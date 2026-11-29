@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { GrammarQuizRunner } from "@/components/grammar-quiz-runner";
 import { N5TranslationPractice } from "@/components/n5-translation-practice";
+import { findN4TranslationLesson } from "@/lib/data/n4-translation-lessons";
 import { findN5TranslationLesson } from "@/lib/data/n5-translation-lessons";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { MaziiLink } from "@/components/mazii-link";
@@ -152,7 +153,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
   }
   if (!detail) return <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">Không tìm thấy mẫu ngữ pháp.</p>;
 
-  const translationLesson = detail.level === "N5" ? findN5TranslationLesson(detail.id, detail.grammar_pattern) : undefined;
+  const translationLesson = detail.level === "N5" ? findN5TranslationLesson(detail.id, detail.grammar_pattern) : detail.level === "N4" ? findN4TranslationLesson(detail.id, detail.grammar_pattern) : undefined;
   const hasMultipleUsages = detail.usages.length > 0;
   const rootExamples = examplesForUsage(detail.examples, null);
   const hasNotesBlock = !!detail.common_mistake || !!detail.notes || !!detail.difference_note;
@@ -226,7 +227,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
       <div>
         <h2 className="mb-2 text-sm font-semibold text-foreground">Bài tập</h2>
         {translationLesson ? (
-          <N5TranslationPractice key={translationLesson.id} lesson={translationLesson} meaning={detail.meaning_vi} />
+          <N5TranslationPractice key={translationLesson.id} lesson={translationLesson} level={detail.level === "N4" ? "N4" : "N5"} meaning={detail.meaning_vi} />
         ) : detail.questions.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-3 text-xs text-muted">Chưa có bài tập.</p>
         ) : !quizStarted ? (

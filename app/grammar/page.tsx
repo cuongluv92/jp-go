@@ -166,9 +166,9 @@ function GrammarListContent() {
         })}
       </div>
 
-      {level === "N5" && (
-        <Link href="/grammar/translation" className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
-          Sổ luyện dịch N5 · Luyện viết, đọc hiểu, in A4 →
+      {(level === "N5" || level === "N4") && (
+        <Link href={level === "N4" ? "/grammar/translation/n4" : "/grammar/translation"} className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
+          Sổ luyện dịch {level} · Luyện viết, đọc hiểu, in A4 →
         </Link>
       )}
 
