@@ -1,0 +1,32 @@
+import { NextResponse } from "next/server";
+import { getKuromojiTokenizer } from "@/lib/exam/kuromoji-tokenizer";
+import { n5TranslationLessons } from "@/lib/data/n5-translation-lessons";
+import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
+import { passageText, reviewText, type N5FuriganaMap } from "@/lib/data/n5-reading-text";
+
+// Only the fixed, public N5 curriculum is tokenized, once per build.
+export const dynamic = "force-static";
+
+export async function GET() {
+  const tokenizer = await getKuromojiTokenizer();
+  const texts = new Set([
+    ...n5TranslationLessons.flatMap(l => [l.titleJp, passageText(l, true), ...l.pairs.map(p => p.jp)]),
+    ...n5ReadingReviews.flatMap(r => [r.titleJp, reviewText(r.passage), ...r.questions.flatMap(q => [q.q, q.a])]),
+  ]);
+  const result: N5FuriganaMap = {};
+  for (const text of texts) {
+    let cursor = 0;
+    result[text] = [];
+    for (const token of tokenizer.tokenize(text)) {
+      const surface = token.surface_form;
+      if (!surface) continue;
+      const start = text.indexOf(surface, cursor);
+      if (start < 0) continue;
+      cursor = start + surface.length;
+      if (!/[一-鿿々〆ヵヶ]/u.test(surface) || !token.reading || token.reading === "*") continue;
+      const reading = token.reading.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+      result[text].push({ surface, reading, start });
+    }
+  }
+  return NextResponse.json(result);
+}
