@@ -13,8 +13,11 @@ import { n5Conversations } from "@/lib/data/n5-conversations";
 import { n4Conversations } from "@/lib/data/n4-conversations";
 import type { ConversationLesson } from "@/lib/data/grammar-conversation-types";
 import { speakJapanese, type JapaneseSpeechRate } from "@/lib/speech";
-type WorkbookLevel = "N5" | "N4";
-const curriculum = { N5: { lessons: n5TranslationLessons, reviews: n5ReadingReviews, conversations: n5Conversations }, N4: { lessons: n4TranslationLessons, reviews: n4ReadingReviews, conversations: n4Conversations } };
+import { n3TranslationLessons } from "@/lib/data/n3-translation-lessons";
+import { n3ReadingReviews } from "@/lib/data/n3-reading-reviews";
+import { n3Conversations } from "@/lib/data/n3-conversations";
+type WorkbookLevel = "N5" | "N4" | "N3";
+const curriculum = { N5: { lessons: n5TranslationLessons, reviews: n5ReadingReviews, conversations: n5Conversations }, N4: { lessons: n4TranslationLessons, reviews: n4ReadingReviews, conversations: n4Conversations }, N3: { lessons: n3TranslationLessons, reviews: n3ReadingReviews, conversations: n3Conversations } };
 
 type Mode = "write" | "read" | "conversation";
 type TranslationMode = Exclude<Mode, "conversation">;
@@ -89,6 +92,23 @@ function PrintLesson({ lesson, mode, answers, vocab, grammar, tokens, furigana, 
   level: WorkbookLevel; lesson: N5TranslationLesson; mode: TranslationMode; answers: boolean; vocab: boolean; grammar: boolean; tokens: N5FuriganaMap; furigana: boolean;
 }) {
   const read = mode === "read";
+  if (level === "N3") return <>
+    <section className="n5-paper">
+      <div className="n5-meta"><span>JP-GO · JLPT N3</span><span>{answers ? "Đáp án tham khảo · Đề bài" : "Họ tên: __________________   Ngày: __________"}</span></div>
+      <h1>Bài {lesson.number}: {lesson.title}</h1>
+      <p className="n5-center"><PrintJapanese text={lesson.titleJp} tokens={tokens} furigana={furigana}/></p>
+      <h2>{read?"Đoạn văn tiếng Nhật":"Đoạn văn tiếng Việt"}</h2>
+      {lesson.pairs.map((p,i)=><div className="n5-answer" key={i}><strong>{i+1}.</strong> <span lang={read?"ja":"vi"}>{read?<PrintJapanese text={p.jp} tokens={tokens} furigana={furigana}/>:p.vi}</span></div>)}
+      {vocab&&<><h2>Từ vựng gợi ý</h2><div className="n5-vocab">{lesson.vocab.map(v=><span key={v}>{v}</span>)}</div></>}
+      {grammar&&<><h2>Ngữ pháp trọng tâm</h2><p>{lesson.pattern} · {lesson.meaning}</p></>}
+    </section>
+    <section className="n5-paper">
+      <div className="n5-meta"><span>JP-GO · JLPT N3</span><span>Bài {lesson.number} · {answers?"Đáp án":"Bài làm"}</span></div>
+      <h1>{answers?"Bản dịch tham khảo":"Bài dịch của bạn"}</h1>
+      {lesson.pairs.map((p,i)=>answers?<div className="n5-answer" key={i}><strong>{i+1}.</strong> <span lang={read?"vi":"ja"}>{read?p.vi:<PrintJapanese text={p.jp} tokens={tokens} furigana={furigana}/>}</span></div>:<div className="n5-lines" key={i}><div className="n5-line">{i+1}.</div><div className="n5-line"/><div className="n5-line"/><div className="n5-line"/></div>)}
+      {answers&&<p>Có thể có nhiều bản dịch đúng. Đối chiếu ý nghĩa, liên kết câu và mẫu ngữ pháp trọng tâm.</p>}
+    </section>
+  </>;
   return <section className={`n5-paper ${level === "N4" ? `n4-paper ${lesson.pairs.length >= 7 ? "n4-long" : ""}` : ""}`}>
     <div className="n5-meta"><span>JP-GO · JLPT {level}</span><span>{answers ? "Đáp án tham khảo" : "Họ tên: __________________   Ngày: __________"}</span></div>
     <h1>Bài {lesson.number}: {lesson.title}</h1>
@@ -199,9 +219,10 @@ export function N5TranslationPractice({ lesson, meaning, workbook = false, level
   const review = reviews.find(r => groupEnd(r.start,level) === lesson.number);
   const answerModes = printKind === "both" ? [false, true] : [printKind === "answers"];
   return <section className="rounded-2xl border border-border bg-surface p-4">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N4"?"/grammar/translation/n4":"/grammar/translation"} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
+    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
     <p className="font-jp text-sm text-muted" lang="ja">{lesson.titleJp}</p>
     {level === "N4" && <p className="mt-1 text-xs text-muted">Giai đoạn {Math.ceil(lesson.number / 23)}/4 · {lesson.pairs.length} mục dịch</p>}
+    {level === "N3" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=90?2:3}/3 · {lesson.pairs.length} mục dịch (mỗi mục gồm nhiều câu)</p>}
     <div className="my-4 flex flex-wrap gap-2" aria-label="Chế độ luyện tập">
       {([["write","Luyện viết"],["read","Luyện đọc"],["conversation","Giao tiếp"]] as const).map(([value,label]) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => {setMode(value);setShowAnswers(false);}} className={control + (mode === value ? " border-accent text-accent font-semibold" : "")}>{label}</button>)}
     </div>
@@ -217,7 +238,7 @@ export function N5TranslationPractice({ lesson, meaning, workbook = false, level
     </div>
     <h4 className="mt-5 text-sm font-semibold">Bài dịch của bạn</h4>
     {lesson.pairs.map((p,i) => <div key={i} className="mt-2">
-      <label className="block text-xs text-muted">Câu {i+1}<textarea rows={2} value={drafts[mode][i]} onChange={e => {const v=e.target.value;setDrafts(prev => ({...prev,[mode]:prev[mode].map((s,j)=>i===j?v:s)}));}} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2 text-sm text-foreground" lang={read ? "vi" : "ja"} /></label>
+      <label className="block text-xs text-muted">{level==="N3"?"Mục dịch":"Câu"} {i+1}<textarea rows={level==="N3"?4:2} value={drafts[mode][i]} onChange={e => {const v=e.target.value;setDrafts(prev => ({...prev,[mode]:prev[mode].map((s,j)=>i===j?v:s)}));}} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2 text-sm text-foreground" lang={read ? "vi" : "ja"} /></label>
       {showAnswers && (read ? <p className="mt-1 text-sm text-accent" lang="vi">{p.vi}</p> : <div className="mt-1 text-accent"><ReadJapanese text={p.jp} tokens={tokens} className="text-sm"/></div>)}
     </div>)}
     <button type="button" className={control + " mt-3 font-semibold text-accent"} onClick={() => setShowAnswers(v => !v)}>{showAnswers ? "Ẩn đáp án" : "Hiện đáp án tham khảo"}</button>
@@ -227,7 +248,7 @@ export function N5TranslationPractice({ lesson, meaning, workbook = false, level
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
     <div className="mt-5 border-t border-border pt-4">
       <h4 className="text-sm font-semibold">In A4 / Lưu PDF</h4>
-      <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
+      <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : level==="N3" ? "Mỗi bài N3 có trang đề và trang viết riêng, có thể in riêng đáp án." : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
         <label className="text-xs">Nội dung<select className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
@@ -254,7 +275,7 @@ export function N5TranslationWorkbook({ level = "N5" }: { level?: WorkbookLevel 
   return <div className="flex flex-col gap-4">
     <Link href={`/grammar?level=${level}`} className="text-xs font-semibold text-accent">← Ngữ pháp {level}</Link>
     <h1 className="text-xl font-bold">Sổ luyện dịch {level}</h1>
-    <p className="text-sm text-muted">{lessons.length} bài · {lessons.reduce((n,l)=>n+l.pairs.length,0)} câu · {reviews.length} bài đọc hiểu tổng hợp</p>
+    <p className="text-sm text-muted">{lessons.length} bài · {lessons.reduce((n,l)=>n+l.pairs.length,0)} {level==="N3"?"mục dịch":"câu"} · {reviews.length} bài đọc hiểu tổng hợp</p>
     <label className="text-sm font-semibold">Chọn bài<select value={number} onChange={e => setNumber(Number(e.target.value))} className={control + " mt-1 block w-full"}>{lessons.map(l => <option key={l.id} value={l.number}>{l.number}. {l.title} · {l.pattern}</option>)}</select></label>
     <div className="flex justify-between gap-2">
       <button type="button" className={control} disabled={number===1} onClick={()=>setNumber(n=>n-1)}>← Bài trước</button>
