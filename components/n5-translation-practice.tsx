@@ -10,6 +10,13 @@ type Mode = "write" | "read" | "test";
 type Scope = "one" | "group" | "all";
 type PrintKind = "questions" | "answers" | "both";
 type Review = (typeof n5ReadingReviews)[number];
+function passageText(lesson: N5TranslationLesson, read: boolean) {
+  const lines = lesson.pairs.map(p => read ? p.jp : p.vi);
+  return lines.join(lines.some(line => /^[AB][：:]/.test(line)) ? "\n" : read ? "" : " ");
+}
+function reviewText(text: string) {
+  return text.replace(/([^\n])([AB]：)/g, "$1\n$2");
+}
 const groupStart = (n: number) => Math.floor((n - 1) / 5) * 5 + 1;
 const groupEnd = (n: number) => Math.min(groupStart(n) + 4, n5TranslationLessons.length);
 const subscribe = () => () => {};
@@ -48,7 +55,7 @@ function PrintLesson({ lesson, mode, answers, vocab, grammar }: {
     <h1>Bài {lesson.number}: {lesson.title}</h1>
     <p className="n5-center" lang="ja">{lesson.titleJp}</p>
     <h2>{read ? "Đoạn văn tiếng Nhật" : "Đoạn văn tiếng Việt"}</h2>
-    <p className="n5-passage" lang={read ? "ja" : "vi"}>{lesson.pairs.map(p => read ? p.jp : p.vi).join(read ? "" : " ")}</p>
+    <p className="n5-passage" lang={read ? "ja" : "vi"}>{passageText(lesson, read)}</p>
     {vocab && mode !== "test" && <><h2>Từ vựng gợi ý</h2><div className="n5-vocab">{lesson.vocab.map(v => <span key={v}>{v}</span>)}</div></>}
     {grammar && mode !== "test" && <><h2>Ngữ pháp trọng tâm</h2><p>{lesson.pattern} · {lesson.meaning}</p></>}
     <h2>{answers ? "Bản dịch tham khảo" : "Bài dịch của bạn"}</h2>
@@ -64,7 +71,7 @@ function PrintReview({ review, answers }: { review: Review; answers: boolean }) 
     <div className="n5-meta"><span>JP-GO · Đọc hiểu N5</span><span>{answers ? "Đáp án tham khảo" : "Ngày: __________"}</span></div>
     <h1>Ôn tập bài {review.start}–{groupEnd(review.start)}: {review.title}</h1>
     <p className="n5-center" lang="ja">{review.titleJp}</p>
-    <h2>Đọc đoạn văn</h2><p lang="ja" className="n5-passage">{review.passage}</p>
+    <h2>Đọc đoạn văn</h2><p lang="ja" className="n5-passage">{reviewText(review.passage)}</p>
     <h2>Câu hỏi</h2>
     {review.questions.map((q, i) => <div key={q.q} className="n5-answer"><p lang="ja">{i + 1}. {q.q}</p>{answers ? <p lang="ja">{q.a}</p> : <div className="n5-line" />}</div>)}
   </section>;
@@ -75,7 +82,7 @@ function ReadingReview({ review }: { review: Review }) {
   return <section className="mt-4 rounded-xl border border-border bg-surface p-4">
     <h3 className="font-semibold">Đọc hiểu tổng hợp · Bài {review.start}–{groupEnd(review.start)}</h3>
     <p className="mt-1 text-sm text-muted">{review.title} · {review.titleJp}</p>
-    <p lang="ja" className="mt-3 font-jp text-base leading-relaxed">{review.passage}</p>
+    <p lang="ja" className="mt-3 whitespace-pre-line font-jp text-base leading-relaxed">{reviewText(review.passage)}</p>
     {review.questions.map((q, i) => <div key={q.q} className="mt-3"><label className="block text-sm font-jp" lang="ja">{i + 1}. {q.q}<textarea className="mt-1 block w-full rounded-lg border border-border bg-surface p-2" rows={2} aria-label={q.q} /></label>{show && <p className="mt-1 font-jp text-sm text-accent" lang="ja">{q.a}</p>}</div>)}
     <button type="button" className={control + " mt-3"} onClick={() => setShow(v => !v)}>{show ? "Ẩn đáp án" : "Hiện đáp án đọc hiểu"}</button>
   </section>;
@@ -101,7 +108,7 @@ export function N5TranslationPractice({ lesson, meaning, workbook = false }: { l
       {([["write","Luyện viết"],["read","Luyện đọc"],["test","Kiểm tra"]] as const).map(([value,label]) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => {setMode(value);setShowAnswers(false);}} className={control + (mode === value ? " border-accent text-accent font-semibold" : "")}>{label}</button>)}
     </div>
     <h4 className="font-semibold text-sm">{read ? "Đoạn văn tiếng Nhật" : "Đoạn văn tiếng Việt"}</h4>
-    <p lang={read ? "ja" : "vi"} className={"mt-2 leading-relaxed " + (read ? "font-jp text-base" : "text-sm")}>{lesson.pairs.map(p => read ? p.jp : p.vi).join(read ? "" : " ")}</p>
+    <p lang={read ? "ja" : "vi"} className={"mt-2 whitespace-pre-line leading-relaxed " + (read ? "font-jp text-base" : "text-sm")}>{passageText(lesson, read)}</p>
     {mode !== "test" && <div className="mt-4 space-y-3">
       <label className="flex gap-2 items-center text-sm"><input type="checkbox" checked={vocab} onChange={e => setVocab(e.target.checked)} /> Từ vựng gợi ý</label>
       {vocab && <ul className="grid gap-1 sm:grid-cols-2 text-sm">{lesson.vocab.map(v => <li key={v}>{v}</li>)}</ul>}
