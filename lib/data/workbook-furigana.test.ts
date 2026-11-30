@@ -532,6 +532,25 @@ describe("Independent contextual audit: same reading, different meaning",()=>{
   });
 });
 
+describe("N2 corpus contrasts for 限り・限って",()=>{
+  const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+  it("separates formal applicability restrictions from the ～に限る recommendation",()=>{
+    expect(g("実施月に初めて登録する人に限り割引が適用される。","限り","かぎり")).toMatchObject({kind:"context",meaning:expect.stringContaining("Chỉ áp dụng")});
+    expect(g("平日の指定時間帯に限る。","限る","かぎる")?.meaning).toContain("Chỉ giới hạn");
+    expect(g("正式な窓口に直接確認するに限る。","限る","かぎる")?.meaning).toContain("Tốt nhất");
+    expect(g("安定している限り大きな問題はない。","限り","かぎり")?.meaning).toContain("Chừng nào");
+  });
+  it("separates unlucky coincidences from restricted opening hours",()=>{
+    expect(g("今日に限って目覚まし時計が鳴らなかったよ。","限っ","かぎっ")?.meaning).toContain("Trớ trêu");
+    expect(g("顧客に資料を提出する日に限って、動かなくなってしまった。","限っ","かぎっ")?.meaning).toContain("Trớ trêu");
+    expect(g("試験の日に限って通信に異常が生じた。","限っ","かぎっ")?.meaning).toContain("Trớ trêu");
+    expect(g("需要の高い時間帯に限って別室を開ける。","限っ","かぎっ")?.meaning).toContain("Chỉ vào");
+    const ambiguous="ほかの条件に限って検討する。";
+    expect(g(ambiguous,"限っ","かぎっ")?.meaning).toContain("tùy câu");
+    expect(reviewedN2Gloss("今日に限って目覚まし時計が鳴らなかったよ。","限っ",0,"かぎっ")).toBeUndefined();
+  });
+});
+
 it("N5 distinguishes quoted polite questions without question marks from reported facts",()=>{
   const q="どちらですか」と聞きました。";
   expect(reviewedN5Gloss(q,"聞き",q.indexOf("聞き"),"きき")?.meaning).toContain("Hỏi");

@@ -1597,10 +1597,21 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
     if(/(?:変わらない|ない|続く|できる|安定している)$/u.test(before))return c("Chừng nào điều kiện nêu trước còn đúng (～限り).");
   }
   if(is("限る:かぎる 限り:かぎり")&&before.endsWith("に")){
-    if(/(?:確認する|散歩する|直接聞く)に$/u.test(before))return c("Tốt nhất là (～に限る).");
-    if(/(?:指定時間帯|登録者|登録の方|登録する人|利用経験者|二択)に$/u.test(before))return c("Chỉ giới hạn ở đối tượng hoặc phạm vi nêu trước (～に限る).");
+    if(is("限る:かぎる")&&/(?:確認する|散歩する|直接聞く)に$/u.test(before))return c("Tốt nhất là (～に限る, lời khuyên).");
+    if(/(?:指定時間帯|登録者|登録の方|登録する人|利用経験者|二択)に$/u.test(before)){
+      return is("限り:かぎり")
+        ? c("Chỉ áp dụng cho đối tượng hoặc phạm vi vừa nêu (～に限り, giới hạn trong quy định/thông báo).")
+        : c("Chỉ giới hạn ở đối tượng hoặc phạm vi nêu trước (～に限る).");
+    }
   }
-  if(is("限っ:かぎっ")&&before.endsWith("に")&&after.startsWith("て"))return c("Riêng, chỉ đúng vào đối tượng/thời điểm nêu trước (～に限って).");
+  if(is("限っ:かぎっ")&&before.endsWith("に")&&after.startsWith("て")){
+    // These are independently checked occurrences in the fixed N2 workbook.
+    if(/(?:今日|提出する日|試験の日)に$/u.test(before)&&/^て[、，]?(?:目覚まし時計が鳴らなかった|動かなくなってしまった|通信に異常が生じ)/u.test(after))
+      return c("Trớ trêu thay, đúng vào thời điểm vừa nêu lại xảy ra sự cố (～に限って).");
+    if(before.endsWith("需要の高い時間帯に")&&after.startsWith("て別室を開け"))
+      return c("Chỉ vào những khung giờ nhu cầu cao (～に限って: giới hạn thời gian, không phải sự trớ trêu).");
+    return c("Chỉ riêng đối tượng hoặc thời điểm vừa nêu; tùy câu có thể là giới hạn hoặc sự trớ trêu (～に限って).");
+  }
   if(is("限ら:かぎら")&&before.endsWith("に")&&/^(?:ない|ず)/u.test(after))return c("Không giới hạn ở đối tượng nêu trước (～に限らない／ず).");
   if(is("限ら:かぎら 限り:かぎり")&&/(?:とは|とも)$/u.test(before)&&/^(?:ない|なかった|ません)/u.test(after))return c("Không nhất thiết (～とは限らない).");
   if(is("末:すえ")&&/(?:重ねた|協議の|考えた|迷った)$/u.test(before))return c("Sau một quá trình dài cân nhắc hoặc thảo luận (～末に).");
