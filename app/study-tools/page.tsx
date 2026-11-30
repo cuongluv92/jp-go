@@ -12,8 +12,9 @@ import { createClient } from "@/lib/supabase/client";
 import type { VocabWord } from "@/lib/types";
 
 const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
-const pageSize=30;
 const batchSize=20;
+// Match the page to the session cap so every listed word can be reviewed.
+const pageSize=batchSize;
 export default function StudyToolsPage(){
   const {words,toggleFavorite}=useVocabulary();
   const [level,setLevel]=useState<StudyLevel>("N5");
@@ -59,7 +60,7 @@ export default function StudyToolsPage(){
         <h2 className="font-semibold">{tab==="favorite"?"Từ đã lưu":"Từ từng trả lời sai"}</h2>
         <p className="text-xs text-muted">{tab==="favorite"?"Dùng chung dấu ☆ Lưu từ ở các câu ví dụ, không tạo kho từ trùng.":"Xếp theo số lần sai đã ghi nhận; không phải đánh giá trình độ toàn diện. Từ chưa làm bài không bị coi là yếu."}</p>
         <input className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}} placeholder="Tìm chữ, cách đọc hoặc nghĩa" aria-label="Tìm từ"/>
-        <div className="flex items-center justify-between gap-2"><span className="text-xs text-muted">{filtered.length} từ phù hợp</span><button type="button" className={control} disabled={!filtered.length} onClick={()=>setSession(filtered.slice(activePage*pageSize,activePage*pageSize+batchSize))}>Ôn tối đa 20 từ trang này</button></div>
+        <div className="flex items-center justify-between gap-2"><span className="text-xs text-muted">{filtered.length} từ phù hợp</span><button type="button" className={control} disabled={!filtered.length} onClick={()=>setSession(filtered.slice(activePage*pageSize,activePage*pageSize+batchSize))}>Ôn toàn bộ từ trang này (tối đa 20)</button></div>
         {!filtered.length&&<p className="text-sm text-muted">Chưa có mục phù hợp trong dữ liệu hiện đã tải.</p>}
         {filtered.slice(activePage*pageSize,(activePage+1)*pageSize).map(w=><div key={w.id} className="flex items-center justify-between gap-2 border-t border-border pt-2"><Link href={"/vocabulary/"+encodeURIComponent(w.id)} className="min-w-0 flex-1"><p lang="ja" className="font-jp font-semibold">{w.word} · {w.reading}</p><p className="text-sm">{w.meaningVi}</p>{tab==="weak"&&<p className="text-xs text-muted">Sai {w.progress.timesWrong} · Đúng {w.progress.timesCorrect}</p>}</Link><button type="button" className={control} aria-label={w.progress.isFavorite?"Bỏ lưu "+w.word:"Lưu "+w.word} aria-pressed={w.progress.isFavorite} onClick={()=>toggleFavorite(w.id)}>{w.progress.isFavorite?"★":"☆"}</button></div>)}
         {lastPage>0&&<div className="flex items-center justify-between gap-2"><button type="button" className={control} disabled={!activePage} onClick={()=>setPage(activePage-1)}>Trước</button><span className="text-xs">{activePage+1}/{lastPage+1}</span><button type="button" className={control} disabled={activePage>=lastPage} onClick={()=>setPage(activePage+1)}>Sau</button></div>}
