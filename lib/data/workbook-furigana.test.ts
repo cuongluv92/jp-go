@@ -91,8 +91,8 @@ describe("workbook furigana audit", () => {
     expect(reviewedN5Overrides("四月一日。十一回。金融市場。五日間。")).toEqual([]);
   });
   it("checks complete N5 half-hour and school-year compounds", () => {
-    expect(reviewedN5Overrides("一年生。八時半。七時半。四時半。").map(t=>[t.surface,t.reading])).toEqual([
-      ["一年生","いちねんせい"],["八時半","はちじはん"],["七時半","しちじはん"],["四時半","よじはん"],
+    expect(reviewedN5Overrides("一年生。八時半。七時半。四時半。九時半。").map(t=>[t.surface,t.reading])).toEqual([
+      ["一年生","いちねんせい"],["八時半","はちじはん"],["七時半","しちじはん"],["四時半","よじはん"],["九時半","くじはん"],
     ]);
   });
 });
