@@ -412,3 +412,6 @@
 - User ưu tiên bố trí gọn 1 trang A4. Thêm mặc định Gọn (ước tính chiều cao, dòng tối thiểu 6,2 mm, chữ 9,5 pt, lề 8 mm), tự chọn A4 dọc cho bài dài và ngang cho bài ít từ nhiều cột, cho đổi hướng giấy và chế độ Thoáng. Không hứa mọi bài vừa một trang vì từ dài có thể xuống dòng; luôn đủ từ và tự phân trang. Thêm test layout. Chưa kiểm bản in thực tế.
 
 - CI 46439987662 lỗi TypeScript ở test union có mục không khai báo lessonNo. Thêm ràng buộc id chung cho generic sourceWritingGroups, giữ nguyên runtime, không loại từ chưa phân bài. Cần xác minh CI mới.
+
+## N5–N2 — mở rộng luyện viết đồng bộ (2026-11-30 JST)
+- CI 46440473512 của 8537311 PASS: 183/183 test, TypeScript, build 31/31. Mở rộng chung N5–N2 (chỉ kho current, không N1 hoặc hai module điện), giữ bài gốc nếu có metadata và cho chọn mọi bài app 20 từ, kể cả nhóm cuối chưa đủ 20; không gom cả kho thiếu metadata vào một phiếu khổng lồ. Không sửa dữ liệu. Thêm kiểm thử chọn bài/level và kiểm in PDF trên Chromium với dữ liệu fixture 21/38/55 từ; chưa kiểm máy in/iPhone thật. Không deploy trước gate.

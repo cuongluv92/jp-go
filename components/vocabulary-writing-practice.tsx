@@ -1,15 +1,15 @@
 "use client";
 import {useRef,useState} from "react";
 import {createPortal} from "react-dom";
-import {checkWritingAnswer,writingColumns,writingExpected,writingPrintLayout,writingPrompts,type WritingColumn,type WritingMode,type WritingWord,type WritingOrientation,type WritingDensity} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,writingColumns,writingExpected,writingPrintLayout,writingPrompts,type WritingColumn,type WritingMode,type WritingWord,type WritingOrientation,type WritingDensity,type WritingLevel} from "@/lib/vocabulary-writing";
 const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
 const defaultVisible:Record<WritingColumn,boolean>={word:true,reading:true,meaningVi:true};
 const modes:{key:WritingMode;label:string}[]=[{key:"word",label:"Viết tiếng Nhật"},{key:"reading",label:"Viết cách đọc"},{key:"meaningVi",label:"Nhập nghĩa Việt"}];
 const printId="vocab-writing-print";
-export function VocabularyWritingSheet({words,lesson,lessonLabel,visible,count}:{words:WritingWord[];lesson:number;lessonLabel?:string;visible:Record<WritingColumn,boolean>;count:number}){
+export function VocabularyWritingSheet({words,level="N5",lesson,lessonLabel,visible,count}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;visible:Record<WritingColumn,boolean>;count:number}){
   const columns=writingColumns.filter(c=>visible[c.key]);
   return <div className="vw-sheet" lang="vi">
-    <h1>N5 · {lessonLabel??"Bài "+lesson} — 語彙練習</h1><p>Họ tên: ....................................　Ngày: ....................　{words.length} từ</p>
+    <h1>{level} · {lessonLabel??"Bài "+lesson} — 語彙練習</h1><p>Họ tên: ....................................　Ngày: ....................　{words.length} từ</p>
     <table><colgroup><col style={{width:"7mm"}}/>{columns.map(c=><col key={c.key} style={{width:c.key==="meaningVi"?"24%":"17%"}}/>)}{Array.from({length:count},(_,i)=><col key={"write"+i}/>)}</colgroup>
       <thead><tr><th>STT</th>{columns.map(c=><th key={c.key}>{c.label}</th>)}{Array.from({length:count},(_,i)=><th key={i}>Lần {i+1}</th>)}</tr></thead>
       <tbody>{words.map((w,i)=><tr key={w.id}><td>{i+1}</td>{columns.map(c=><td key={c.key} lang={c.key==="meaningVi"?"vi":"ja"}>{w[c.key]}</td>)}{Array.from({length:count},(_,j)=><td key={j} className="vw-blank"/>)}</tr>)}</tbody>
@@ -38,7 +38,7 @@ export function writingSheetCss(count:number,rows:number,orientation:WritingOrie
  #${printId} tr {break-inside:avoid;page-break-inside:avoid;}
 }
 `;}
-export function VocabularyWritingPractice({words,lesson,lessonLabel,onExit}:{words:WritingWord[];lesson:number;lessonLabel?:string;onExit:()=>void}){
+export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,onExit}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;onExit:()=>void}){
  const [tab,setTab]=useState<"print"|"quiz">("print");
  const [visible,setVisible]=useState(defaultVisible);
  const [count,setCount]=useState(3);
@@ -60,10 +60,10 @@ export function VocabularyWritingPractice({words,lesson,lessonLabel,onExit}:{wor
  function grade(correct:boolean){if(!word)return;setResults(prev=>({...prev,[word.id]:correct}));setResult(correct?"correct":"wrong");}
  function check(){if(!word||result||!answer.trim()||composing.current)return;const valid=checkWritingAnswer(word,mode,answer);if(valid===null)setResult("manual");else grade(valid);}
  function next(){if(result!=="correct"&&result!=="wrong")return;setIndex(i=>i+1);setAnswer("");setResult(null);composing.current=false;}
- const sheetProps={words,lesson,lessonLabel,visible,count};
+ const sheetProps={words,level,lesson,lessonLabel,visible,count};
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
-  <h1 className="text-xl font-bold">Luyện viết từ vựng N5 · {lessonLabel??"Bài "+lesson}</h1><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
+  <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
   <div className="flex gap-2"><button type="button" className={control} aria-pressed={tab==="print"} onClick={()=>setTab("print")}>Phiếu in A4</button><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button></div>
   {tab==="print"?<section className="space-y-3 rounded-xl border border-border p-3">
     <h2 className="font-semibold">Tùy chỉnh cột trước khi in</h2>

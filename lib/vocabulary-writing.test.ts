@@ -2,7 +2,7 @@ import {describe,it,expect,vi} from "vitest";
 import {createRequire} from "node:module";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout,vocabularyWritingOptions,defaultWritingGroup,isWritingLevel} from "@/lib/vocabulary-writing";
 import {VocabularyWritingSheet,VocabularyWritingPractice,writingSheetCss} from "@/components/vocabulary-writing-practice";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 type Node={children:unknown[];props:Record<string,unknown>};
@@ -105,5 +105,28 @@ describe("compact A4 layout",()=>{
    expect(css).toContain("display:table-header-group");
    expect(css).toContain("break-inside:avoid");
    expect(css).not.toContain("overflow:hidden");
+ });
+});
+
+describe("N5–N2 shared vocabulary worksheets",()=>{
+ it("includes every app lesson without dropping the final partial lesson, with or without source metadata",()=>{
+  const all=Array.from({length:45},(_,i)=>({...word,id:String(i),lessonNo:i<21?26:undefined}));
+  const options=vocabularyWritingOptions(all);
+  expect(options.map(g=>g.id)).toEqual(["source-26","app-1","app-2","app-3"]);
+  expect(options[0].words).toHaveLength(21);
+  expect(options.filter(g=>g.id.startsWith("app-")).flatMap(g=>g.words.map(w=>w.id))).toEqual(all.map(w=>w.id));
+  expect(defaultWritingGroup(options,1)).toBe("source-26");
+  expect(defaultWritingGroup(options,3)).toBe("app-3");
+  const noSource=vocabularyWritingOptions(all.map(({lessonNo,...w})=>w));
+  expect(noSource.map(g=>g.words.length)).toEqual([20,20,5]);
+  expect(defaultWritingGroup(noSource,2)).toBe("app-2");
+ });
+ it("keeps N1 out of scope and renders the selected level rather than hard-coded N5",()=>{
+  for(const level of ["N5","N4","N3","N2"] as const){
+   expect(isWritingLevel(level)).toBe(true);
+   const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:[word],level,lesson:1,visible:{word:true,reading:true,meaningVi:true},count:3}));
+   expect(html).toContain(level+" · Bài 1");
+  }
+  expect(isWritingLevel("N1")).toBe(false);
  });
 });

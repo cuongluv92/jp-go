@@ -1,4 +1,10 @@
 import type { VocabWord } from "@/lib/types";
+import { LESSON_SIZES } from "@/lib/data/lesson-structure";
+
+export const writingLevels=["N5","N4","N3","N2"] as const;
+export type WritingLevel=typeof writingLevels[number];
+export function isWritingLevel(level:unknown):level is WritingLevel{return writingLevels.some(l=>l===level);}
+
 
 export type WritingWord=Pick<VocabWord,"id"|"word"|"dictionaryForm"|"reading"|"meaningVi">;
 export type WritingColumn="word"|"reading"|"meaningVi";
@@ -65,4 +71,20 @@ export function sourceWritingGroups<T extends {id:string;lessonNo?:number|null}>
     label:number===null?"Từ chưa phân bài gốc":"Bài gốc "+number,
     words,
   }));
+}
+
+/** All app lessons remain available even when a level has no original lesson metadata.
+ * Unassigned words are still reachable through these app lessons; avoid offering an
+ * entire unassigned corpus as a single worksheet. */
+export function vocabularyWritingOptions<T extends {id:string;lessonNo?:number|null}>(words:readonly T[]){
+  const original=sourceWritingGroups(words).filter(g=>g.id!=="unassigned");
+  const app=Array.from({length:Math.ceil(words.length/LESSON_SIZES.vocabulary)},(_,i)=>({
+    id:"app-"+(i+1),label:"Bài trong app "+(i+1),words:words.slice(i*LESSON_SIZES.vocabulary,(i+1)*LESSON_SIZES.vocabulary)
+  }));
+  return [...original,...app];
+}
+export function defaultWritingGroup<T extends {id:string;lessonNo?:number|null}>(options:ReturnType<typeof vocabularyWritingOptions<T>>,appLesson:number){
+  const app=options.find(g=>g.id==="app-"+appLesson);
+  const first=app?.words[0];
+  return options.find(g=>g.id.startsWith("source-")&&g.words.some(w=>w.id===first?.id))?.id??app?.id??options[0]?.id??null;
 }

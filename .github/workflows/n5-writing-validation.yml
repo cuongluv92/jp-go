@@ -23,4 +23,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:workbook
+      - name: Verify actual A4 pagination in Chromium
+        run: npx --no-install tsx scripts/verify-vocabulary-print.ts
       - run: npm run build
