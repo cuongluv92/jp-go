@@ -277,3 +277,7 @@
 - Batch 28 eeb846c: 113/113 tests and TS PASS, production build BLOCKED by 3 unresolved checks: 間に合う inside 時間に合う (2), 方 inside その方法 (1). Old 4b2df7d production remains READY. Do not bypass gate.
 - Batch 28 audit 11423 positions, 727 context + 10133 lexical, 563 residual/306 forms. Read all 306 log examples including reading question choices. Added 310 lexical surface/reading entries; corrected verified readings 来る人 (くる), 家にいる (いえ), 今精算 (いま), 退館 (たいかん), 一番上 (うえ). Room numbers standardized with まる (not declaring れい universally incorrect). Do not add known incorrect readings to glossary.
 - Explicit boundary groups 着たい＋服, どうやって＋来, くらい＋なら＋いい, くださり, kana compounds. Check original surface offsets and crossing before replacement. Add regression cases for false substrings, reading, offsets. Await actual build and alias; no preview, DB/corpus unchanged. Device UI NOT RUN.
+
+## Batch 30 — N4 final two residual positions
+- Batch 29 ef3d6d7 confirmed Production READY, 116/116 tests, TS/build PASS, N4 11392 positions, 759 context + 10631 lexical = 11390/11392; 596/596 reviewed checks; zero missing/overlap/invalid/renderMismatch/overrideSkipped. N5 6610/6610 and 743/743 unchanged; N3/N2 unchanged.
+- Residual log shows 今:こん 2 positions, lesson 86 今準備しています (individual + joined text). Contextually いま. Extend existing exact 今精算 override to 今準備して, test unaffected 今後/今回. No gloss for incorrect reading. Await gate/alias; N4 annotation coverage only, not proof every occurrence fully semantically verified. Next N3.

@@ -138,7 +138,7 @@ export function reviewedN4AdditionalOverrides(text:string):FuriganaToken[]{
   };
   const pattern=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).join("|"),"gu");
   const out=Array.from(text.matchAll(pattern)).filter(m=>(!NUM.test(text[m.index!-1]??"")||!NUM.test(m[0][0])) && !(m[0].startsWith("間に合")&&text.slice(0,m.index!).endsWith("時"))).map(m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
-  for(const m of text.matchAll(/来ら(?=れ)|降[りっるら]|方|行っ(?=[たて])|来る(?=人の数)|家(?=にいる)|今(?=精算)/gu)){
+  for(const m of text.matchAll(/来ら(?=れ)|降[りっるら]|方|行っ(?=[たて])|来る(?=人の数)|家(?=にいる)|今(?=精算|準備して)/gu)){
     const surface=m[0],start=m.index!,before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface==="来ら")reading="こら";

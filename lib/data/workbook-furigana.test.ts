@@ -331,5 +331,7 @@ describe("N4 review gate residual corrections",()=>{
   it("fixes confirmed reading errors without adding a wrong lexical reading",()=>{
     expect(reviewedN4AdditionalOverrides("来る人の数。結局家にいる。今精算。退館。").map(t=>[t.surface,t.reading])).toEqual([["来る","くる"],["家","いえ"],["今","いま"],["退館","たいかん"]]);
     expect(reviewedN4Gloss("今精算。","今",0,"こん")).toBeUndefined();
+    expect(reviewedN4AdditionalOverrides("先生に質問できるように、今準備しています。").map(t=>[t.surface,t.reading])).toEqual([["今","いま"]]);
+    expect(reviewedN4AdditionalOverrides("今後の準備。今回の発表。")).toEqual([]);
   });
 });
