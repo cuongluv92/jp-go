@@ -12,7 +12,7 @@ export interface JapaneseTextSegment {
   lookupWords?: VocabWord[];
   contextMeaning?: string;
   lessonMeaning?: string;
-  lessonLevel?: "N5" | "N4" | "N3";
+  lessonLevel?: "N5" | "N4" | "N3" | "N2";
 }
 
 export interface FuriganaToken {
@@ -29,7 +29,7 @@ export interface FuriganaToken {
   /** Optional reviewed annotation generated only for the fixed workbook corpus. */
   contextMeaning?: string;
   lessonMeaning?: string;
-  lessonLevel?: "N5" | "N4" | "N3";
+  lessonLevel?: "N5" | "N4" | "N3" | "N2";
 }
 
 type SegmentCandidate = {

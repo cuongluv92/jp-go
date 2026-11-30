@@ -420,3 +420,40 @@ describe("N3 final residual contextual readings and colloquial grammar",()=>{
     expect(g("来るかもしれない。","かも","かも")?.meaning).toContain("Có thể");
   });
 });
+
+import { reviewedN2Gloss } from "./n2-context-gloss";
+import { reviewedN2AdditionalOverrides } from "./workbook-furigana";
+describe("N2 lexical provenance and contextual grammar",()=>{
+  it("distinguishes advanced grammar from literal meanings",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+    expect(g("延期せざるを得ない。","得","え")?.meaning).toContain("Buộc phải");
+    expect(g("起こり得る問題。","得る","うる")?.meaning).toContain("Có khả năng");
+    expect(g("心強い限りです。","限り","かぎり")?.meaning).toContain("Vô cùng");
+    expect(g("条件が変わらない限り。","限り","かぎり")?.meaning).toContain("Chừng nào");
+    expect(g("確認が取れ次第。","次第","しだい")?.meaning).toContain("Ngay khi");
+    expect(g("使い方次第で。","次第","しだい")?.meaning).toContain("Tùy thuộc");
+    expect(g("休暇どころではない。","どころ","どころ")?.meaning).toContain("Không phải lúc");
+    expect(g("問題が起こりかねない。","かね","かね")?.meaning).toContain("Có nguy cơ");
+    expect(g("本日中の提出はいたしかねます。","かね","かね")?.meaning).toContain("từ chối");
+  });
+  it("reads N2 movement, performance, and ability in the actual corpus contexts",()=>{
+    const s="演奏会を聴きに行った。訓練を行った。降りる人。来られない人。起こり得る問題。";
+    expect(reviewedN2AdditionalOverrides(s).map(t=>[t.surface,t.reading])).toEqual([["行っ","いっ"],["行っ","おこなっ"],["降りる","おりる"],["来ら","こら"],["得る","うる"]]);
+    expect(reviewedN2AdditionalOverrides("方法を調べる。利益を得る。")).toEqual([]);
+  });
+  it("uses exact reading and labels source level; excludes names and inappropriate lower-level evidence",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+    expect(g("配慮が必要。","配慮","はいりょ")).toMatchObject({kind:"lexical",sourceLevel:"N2"});
+    expect(g("商店街を歩く。","商店街","しょうてんがい")).toMatchObject({kind:"lexical",sourceLevel:"N3"});
+    expect(g("班長に相談。","班長","はんちょう")).toMatchObject({kind:"lexical",sourceLevel:"N4"});
+    expect(g("配慮が必要。","配慮","はいりょう")).toBeUndefined();
+    expect(g("ゆきが降る。","ゆき","ゆき")).toBeUndefined();
+  });
+  it("preserves the ruby and adds N2 provenance on generated tokens",()=>{
+    const s="配慮";
+    const tokenizer={tokenize:()=>[{surface_form:s,reading:"ハイリョ"}]};
+    const tokens=makeWorkbookFurigana(tokenizer as never,[s],"N2")[s];
+    expect(tokens).toEqual([{surface:s,reading:"はいりょ",start:0,lessonMeaning:expect.any(String),lessonLevel:"N2"}]);
+    expect(auditFuriganaCoverage(s,tokens).invalid).toBe(0);
+  });
+});

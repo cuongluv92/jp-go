@@ -1869,3 +1869,6 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   const n5=reviewedN5Lexical(surface,reading);
   return n5?{kind:"lexical",meaning:n5,sourceLevel:"N5"}:undefined;
 }
+
+// Exact lower-level lexical reference; no contextual rule reuse.
+export function reviewedN3Lexical(surface:string,reading:string):string|undefined{return lexical.get(surface+":"+reading);}
