@@ -479,3 +479,20 @@ describe("N2 residual compounds and contextual readings",()=>{
     expect(g("耳を傾ける。","耳","みみ")?.meaning).toContain("Lắng nghe");
   });
 });
+
+import { reviewedN2BoundaryGroups } from "./workbook-furigana";
+describe("N2 low-frequency reading and boundary regressions",()=>{
+  it("reads the actual soil, numeric value, word, and correct-action contexts",()=>{
+    const s="土の状態も見ておきましょう。正しい値を確認する。知らない語のたびに。正しく行動する。気づけない。";
+    expect(reviewedN2AdditionalOverrides(s).map(t=>[t.surface,t.reading])).toEqual([["土","つち"],["値","あたい"],["語","ご"],["正しく","ただしく"],["気づけ","きづけ"]]);
+    expect(reviewedN2AdditionalOverrides("価値を確認する。土曜日。日本語の先生。")).toEqual([]);
+  });
+  it("preserves full compounds and particle boundaries",()=>{
+    const s="内見の日。古地図と登山道。山道。弾き方。";
+    expect(reviewedN2LexicalCompounds(s).map(t=>[t.surface,t.reading])).toEqual([["内見","ないけん"],["古地図","こちず"],["登山道","とざんどう"],["山道","やまみち"],["弾き方","ひきかた"]]);
+    const text="混雑状況や異なる立場。資料はいついただけますか。";
+    const groups=reviewedN2BoundaryGroups(text);
+    expect(groups.map(g=>g.tokens.map(t=>t.surface))).toEqual([["混雑状況"],["いつ","いただけ"]]);
+    expect(groups.every(g=>g.tokens.every(t=>text.slice(t.start!,t.start!+t.surface.length)===t.surface))).toBe(true);
+  });
+});

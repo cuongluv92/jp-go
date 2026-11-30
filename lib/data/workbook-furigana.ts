@@ -79,7 +79,7 @@ export function reviewedN2Overrides(text: string): FuriganaToken[] {
 // N2 actual corpus: do not transfer N3 readings to unrelated homographs.
 export function reviewedN2AdditionalOverrides(text:string):FuriganaToken[]{
   const out:FuriganaToken[]=[];
-  for(const m of text.matchAll(/来ら(?=れ)|降りる(?=人)|行っ(?=[たて])|得る(?=問題)|方(?=に限)|雨(?=が降る)|降る(?=としても)|道(?=に沿って水)|大勢|土(?=に水がたまり)|上(?=で)|方(?=はもとより|にも)/gu)){
+  for(const m of text.matchAll(/来ら(?=れ)|降りる(?=人)|行っ(?=[たて])|得る|方(?=に限)|雨(?=が降る)|降る(?=としても)|道(?=に沿って水)|大勢|土(?=に水がたまり)|上(?=で)|方(?=はもとより|にも|には)|土(?=の状態)|値(?=を確認)|語(?=のたび)|正しく(?=行動|評価)|気づけ(?=ない)/gu)){
     const surface=m[0],start=m.index!,before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface==="来ら")reading="こら";
@@ -88,11 +88,15 @@ export function reviewedN2AdditionalOverrides(text:string):FuriganaToken[]{
       if(/(?:訓練|運用|支援|変更|アンケート|調査|説明|指導)を$/u.test(before)||before.endsWith("支援も"))reading="おこなっ";
       else if(/(?:聴きに|展覧会に|子どもと|週末に)$/u.test(before))reading="いっ";
     }
-    if(surface==="得る"&&before.endsWith("起こり"))reading="うる";
-    if(surface==="方"&&/(?:初回登録の|困難のある|不慣れな|携帯を使わない)$/u.test(before))reading="かた";
+    if(surface==="得る"&&/(?:起こり|影響し|発生し|あり|両立し|つながり)$/u.test(before))reading="うる";
+    if(surface==="方"&&/(?:初回登録の|困難のある|不慣れな|携帯を使わない|買い物に困っていた)$/u.test(before))reading="かた";
     if(surface==="道"&&before.endsWith("以前"))reading="みち";
     if(surface==="大勢"&&(/(?:人も|人が)$/u.test(before)||after.startsWith("の前")))reading="おおぜい";
-    if(surface==="土"&&before.endsWith("むしろ"))reading="つち";
+    if(surface==="土"&&(before.endsWith("むしろ")||after.startsWith("の状態")))reading="つち";
+    if(surface==="値"&&before.endsWith("正しい"))reading="あたい";
+    if(surface==="語"&&before.endsWith("知らない"))reading="ご";
+    if(surface==="正しく")reading="ただしく";
+    if(surface==="気づけ")reading="きづけ";
     if(surface==="上"&&/(?:選ぶ|考える|決める|得た|集めた|報告した|共有した|整理した|確認した|その)$/u.test(before))reading="うえ";
     if(surface==="雨")reading="あめ";
     if(surface==="降る"&&before.endsWith("雨が"))reading="ふる";
@@ -112,8 +116,20 @@ export function reviewedN2LexicalCompounds(text:string):FuriganaToken[]{
     "専門家":"せんもんか","演奏家":"えんそうか","初期費用":"しょきひよう","人口構成":"じんこうこうせい",
     "合意形成":"ごういけいせい","到達目標":"とうたつもくひょう","再発防止":"さいはつぼうし",
     "維持費":"いじひ","処理能力":"しょりのうりょく","人件費":"じんけんひ","費用対効果":"ひようたいこうか",
+    "内見":"ないけん","当日用":"とうじつよう","多目的":"たもくてき","登山道":"とざんどう","山道":"やまみち","出口":"でぐち","弾き方":"ひきかた","古地図":"こちず","作り手":"つくりて","診療所":"しんりょうじょ",
   };
   return Array.from(text.matchAll(new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).join("|"),"gu")),m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
+}
+
+// Complete known N2 spans where a tokenizer token crosses a particle boundary.
+export function reviewedN2BoundaryGroups(text:string):{start:number;end:number;tokens:FuriganaToken[]}[]{
+  const rules:Record<string,{surface:string;reading:string;offset:number;lookupOnly?:true}[]>={
+    "混雑状況や":[{surface:"混雑状況",reading:"こんざつじょうきょう",offset:0}],
+    "いついただけますか":[{surface:"いつ",reading:"いつ",offset:0,lookupOnly:true},{surface:"いただけ",reading:"いただけ",offset:2,lookupOnly:true}],
+  };
+  return Array.from(text.matchAll(/混雑状況や|いついただけますか/gu),m=>({
+    start:m.index!,end:m.index!+m[0].length,tokens:rules[m[0]].map(({offset,...t})=>({...t,start:m.index!+offset}))
+  }));
 }
 
 // Reviewed N3 corpus readings. The markets here are local food markets;
@@ -390,7 +406,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
       if (start > 0 && NUM.test(text[start-1])) continue;
       checks.push({surface:m[0],reading:readings[m[0]],start});
     }
-    checks.push(...reviewedN2Overrides(text),...reviewedN2AdditionalOverrides(text),...reviewedN2LexicalCompounds(text));
+    checks.push(...reviewedN2Overrides(text),...reviewedN2AdditionalOverrides(text),...reviewedN2LexicalCompounds(text),...reviewedN2BoundaryGroups(text).flatMap(g=>g.tokens.filter(t=>!t.lookupOnly)));
   }
   return checks;
 }
@@ -506,6 +522,13 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens = tokens.filter(t => t.start! >= end || t.start!+t.surface.length <= start);
       tokens.push(override);
       overrides++;
+    }
+    if(level==="N2")for(const group of reviewedN2BoundaryGroups(text)){
+      const crosses=(t:FuriganaToken)=>t.start!<group.end&&t.start!+t.surface.length>group.start&&(t.start!<group.start||t.start!+t.surface.length>group.end);
+      if([...tokens,...kanaTokens].some(crosses))throw new Error("N2 boundary crosses reviewed group: "+text.slice(group.start,group.end));
+      const outside=(t:FuriganaToken)=>t.start!>=group.end||t.start!+t.surface.length<=group.start;
+      tokens=tokens.filter(outside);kanaTokens=kanaTokens.filter(outside);
+      tokens.push(...group.tokens.filter(t=>!t.lookupOnly));kanaTokens.push(...group.tokens.filter(t=>t.lookupOnly));
     }
     if(level==="N3")for(const group of reviewedN3KanaGroups(text)){
       const crosses=(t:FuriganaToken)=>t.start!<group.end&&t.start!+t.surface.length>group.start&&(t.start!<group.start||t.start!+t.surface.length>group.end);

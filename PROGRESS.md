@@ -316,3 +316,7 @@
 
 ## Batch 37b — fix malformed mixed-script gloss
 - Batch 37 6f7f6bb stopped in module initialization: やり直し missing explicit reading. Production remained batch 36. Correct to やりなおし; checked all 1146 N2 exact forms for normalized hiragana and duplicate keys, zero invalid/duplicates. No gate bypass. Await full tests and production alias.
+
+## Batch 38 — N2 low-frequency residual review
+- Batch 37b dc46191 confirmed Production READY, 133/133 tests, TS/build PASS. N2 32260 positions (765 context + 30612 lexical = 31377), 883 residual/530 forms; 562/562 reading checks; zero missing/invalid/overlap/render mismatch.
+- Reviewed remaining diagnostic examples (520 retrieved, 10 entries not recovered by timestamp boundary); added 509 explicit lexical forms, with corrected readings for 内見, 土, 値, 語, 正しく, 気づけ, 弾き方, 出口, etc. Fix full compound boundaries, separate 混雑状況＋や and いつ＋いただけ. Context glosses for ～にほかなりません, ～てはいられない, ～にわたって, 身につく. No claim all 883 positions resolved until measured. Two new regressions. No preview/DB/corpus modifications; physical UI NOT RUN.
