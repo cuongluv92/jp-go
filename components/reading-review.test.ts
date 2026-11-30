@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe,it,expect,vi } from "vitest";
 import { ReadingReview, PrintReview } from "./n5-translation-practice";
+import { JapaneseSentence } from "./japanese-sentence";
 import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
 import { n4ReadingReviews } from "@/lib/data/n4-reading-reviews";
 import { n3ReadingReviews } from "@/lib/data/n3-reading-reviews";
@@ -158,6 +159,37 @@ describe("N2 five-question review",()=>{
         expect(exam).not.toContain(c.explanationVi);
         expect(key).toContain(c.explanationVi);
       }
+    }finally{vi.unstubAllGlobals();}
+  });
+});
+
+describe("assisted study and self-test lookup boundary",()=>{
+  it("locks all question and passage lookup and translation until submission, then locks again on retry",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    let view:ReturnType<typeof create>;
+    try{
+      await act(async()=>{view=create(createElement(Fixture));});
+      const button=(text:string)=>view.root.findAllByType("button").find((n:Node)=>label(n)===text);
+      const click=async(n:Node)=>act(async()=>{(n.props.onClick as ()=>void)();});
+      const parts=()=>view.root.findAllByType(JapaneseSentence);
+      await click(button("Hiện bản dịch đoạn văn")!);
+      await click(button("Tự kiểm tra")!);
+      expect(parts().length).toBeGreaterThan(0);
+      expect(parts().every((n:Node)=>n.props.lookupEnabled===false)).toBe(true);
+      expect(button("Hiện bản dịch đoạn văn")).toBeUndefined();
+      expect(JSON.stringify(view.toJSON())).not.toContain(review.translationVi);
+      const radios=view.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio");
+      for(const [i,q] of review.questions.entries())await act(async()=>{(radios[i*4+q.correctIndex].props.onChange as ()=>void)();});
+      await click(button("Kiểm tra đáp án")!);
+      expect(parts().every((n:Node)=>n.props.lookupEnabled!==false)).toBe(true);
+      expect(button("Hiện bản dịch đoạn văn")).toBeDefined();
+      await click(button("Làm lại")!);
+      expect(parts().every((n:Node)=>n.props.lookupEnabled===false)).toBe(true);
+      await click(button("Tự luận")!);
+      expect(parts().every((n:Node)=>n.props.lookupEnabled===false)).toBe(true);
+      await click(button("Hiện đáp án đọc hiểu")!);
+      expect(parts().every((n:Node)=>n.props.lookupEnabled!==false)).toBe(true);
+      await act(async()=>view.unmount());
     }finally{vi.unstubAllGlobals();}
   });
 });

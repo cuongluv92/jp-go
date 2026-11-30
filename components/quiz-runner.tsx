@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { QuizReviewText } from "@/components/quiz-review-text";
 
 import { normalizeJapaneseAnswer } from "@/lib/japanese-text";
 
@@ -79,7 +80,7 @@ export function QuizRunner({
       <span className="text-xs text-muted">{queued.isRetry ? "Ôn lại câu đã sai" : `Câu ${index + 1}/${items.length}`}</span>
 
       <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-        <p className="font-jp text-lg font-semibold leading-relaxed">{item.prompt}</p>
+        <QuizReviewText text={item.prompt} revealed={isTyped?typedChecked:selected!==null} className="font-jp text-lg font-semibold leading-relaxed"/>
       </div>
 
       {isTyped ? (
@@ -98,6 +99,7 @@ export function QuizRunner({
               <p className="font-semibold">
                 {normalizeJapaneseAnswer(typedInput) === normalizeJapaneseAnswer(item.answer!) ? "Đúng" : `Chưa đúng · Đáp án: ${item.answer}`}
               </p>
+              {item.answer&&<QuizReviewText text={item.answer} revealed className="font-jp mt-2 text-sm"/>}
               {item.explanation && <p className="mt-1 whitespace-pre-line text-xs leading-relaxed">{item.explanation}</p>}
             </div>
           )}
@@ -115,6 +117,7 @@ export function QuizRunner({
             if (isCorrect) style = "border-emerald-400 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400";
             else if (isSelected) style = "border-rose-400 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400";
           }
+          if(selected!==null)return <div key={`${option}-${i}`} className={`font-jp rounded-xl border px-4 py-3 text-left text-sm ${style}`}><QuizReviewText text={option} revealed/></div>;
           return (
             <button
               key={`${option}-${i}`}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { segmentJapaneseText, segmentWorkbookJapaneseText } from "@/lib/japanese-text";
+import { segmentJapaneseText, segmentWorkbookJapaneseText, segmentStudyJapaneseText } from "@/lib/japanese-text";
 import type { PartOfSpeech, VocabWord, VerbClass } from "@/lib/types";
 
 const word = (id: string, surface: string): VocabWord => ({ id, word: surface, progress: {} }) as VocabWord;
@@ -233,5 +233,67 @@ describe("workbook positioned lookup",()=>{
     const w=entry("wrong","一日","いちにち","mùng một");
     const t=[{surface:"一日",reading:"いちにち",start:0}];
     expect(segmentWorkbookJapaneseText("一日",[{...w,isHidden:true},{...w,needsReview:true}],t)[0].lookupWords).toEqual([]);
+  });
+});
+
+describe("general study lookup (not a workbook semantic audit)",()=>{
+  const entry=(id:string,surface:string,reading:string)=>({...readableWord(id,surface,reading,"noun"),meaningVi:id});
+  it("retains alternatives regardless of input order and suppresses ambiguous ruby",()=>{
+    const a=entry("date","一日","ついたち"),b=entry("duration","一日","いちにち");
+    for(const ws of [[a,b],[b,a]]){
+      const p=segmentStudyJapaneseText("一日休みます。",ws)[0];
+      expect(p.lookupWords?.map(w=>w.id)).toEqual(["date","duration"]);
+      expect(p.word).toBeNull();expect(p.reading).toBeUndefined();expect(p.contextMeaning).toBeUndefined();
+    }
+  });
+  it("retains multiple senses with the same reading; positioned reading filters incompatible entries",()=>{
+    const a=entry("a","一日","いちにち"),b=entry("b","一日","いちにち"),c=entry("c","一日","ついたち");
+    const p=segmentStudyJapaneseText("一日休みます。",[c,b,a],[{surface:"一日",reading:"いちにち",start:0}])[0];
+    expect(p.lookupWords?.map(w=>w.id)).toEqual(["a","b"]);
+    expect(p.word).toBeNull();expect(p.reading).toBe("いちにち");expect(p.contextMeaning).toBeUndefined();
+  });
+  it("anchors unique legacy tokens but never reuses a positionless reading on repeated surfaces",()=>{
+    const a=entry("date","一日","ついたち");
+    expect(segmentStudyJapaneseText("一日休む。",[],[{surface:"一日",reading:"いちにち"}])[0].reading).toBe("いちにち");
+    const p=segmentStudyJapaneseText("一日。一日。",[a],[{surface:"一日",reading:"いちにち"}]);
+    expect(p.filter(x=>x.text==="一日").map(x=>x.reading)).toEqual([undefined,undefined]);
+  });
+  it("rejects conflicting overlapping positions and keeps all original text",()=>{
+    const s="東京駅";const a=entry("station",s,"とうきょうえき");
+    const p=segmentStudyJapaneseText(s,[a],[{surface:"東京",reading:"とうきょう",start:0},{surface:s,reading:"とうきょうえき",start:0}]);
+    expect(p.map(x=>x.text).join("")).toBe(s);expect(p.every(x=>!x.reading)).toBe(true);
+  });
+  it("keeps explicit source boundaries, excludes hidden/review items and does not guess kana substrings",()=>{
+    const a=entry("long","東京駅","とうきょうえき"),b=entry("hidden","東京","とうきょう"),c=entry("review","東京","とうきょう"),d=entry("mashi","まし","まし");
+    const s="東京駅。出しました。";
+    const p=segmentStudyJapaneseText(s,[a,{...b,isHidden:true},{...c,needsReview:true},d],[{surface:"東京",reading:"とうきょう",start:0},{surface:"駅",reading:"えき",start:2}]);
+    expect(p.map(x=>x.text).join("")).toBe(s);
+    expect(p.slice(0,2).map(x=>[x.text,x.reading,x.lookupWords])).toEqual([["東京","とうきょう",[]],["駅","えき",[]]]);
+    expect(p.some(x=>x.lookupWords?.some(w=>w.id==="mashi"))).toBe(false);
+  });
+  it("accepts compatible inflected candidates and preserves kana source tokens without ruby",()=>{
+    const a={...readableWord("verb","書く","かく","verb","godan"),meaningVi:"viết"};
+    const b=entry("kana","する","する");
+    const p=segmentStudyJapaneseText("書きます。する。",[a,b],[{surface:"書き",reading:"かき",start:0},{surface:"する",reading:"する",start:5,lookupOnly:true}]);
+    expect(p[0].lookupWords?.map(w=>w.id)).toEqual(["verb"]);
+    expect(p.find(x=>x.text==="する")).toMatchObject({lookupReading:"する",lookupWords:[{id:"kana"}]});
+    expect(p.find(x=>x.text==="する")?.reading).toBeUndefined();
+  });
+});
+
+describe("study lookup release safeguards",()=>{
+  it("supports a complete kana answer without guessing kana substrings or adding ruby",()=>{
+    const w={...readableWord("kana","する","する","verb"),meaningVi:"làm"};
+    const p=segmentStudyJapaneseText("する",[w]);
+    expect(p[0].lookupWords?.map(x=>x.id)).toEqual(["kana"]);
+    expect(p[0].reading).toBeUndefined();
+    expect(segmentStudyJapaneseText("何をする。",[w]).some(x=>x.lookupWords?.length)).toBe(false);
+  });
+  it("rejects non-kana stored reading and keeps dictionary meaning as reference",()=>{
+    const w={...readableWord("invalid","東京","Tokyo","noun"),meaningVi:"Tokyo"};
+    const p=segmentStudyJapaneseText("東京",[w]);
+    expect(p[0].reading).toBeUndefined();
+    expect(p[0].lookupWords?.map(x=>x.id)).toEqual(["invalid"]);
+    expect(p[0].contextMeaning).toBeUndefined();
   });
 });

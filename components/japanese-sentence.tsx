@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { getConjugation, normalizeDictionaryForm } from "@/lib/conjugation";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
-import { segmentJapaneseText, segmentWorkbookJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
+import { segmentStudyJapaneseText, segmentWorkbookJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
 import { speakJapanese, type JapaneseSpeechRate } from "@/lib/speech";
 
 const EMPTY_FURIGANA_TOKENS: FuriganaToken[] = [];
@@ -14,32 +14,40 @@ export function JapaneseSentence({
   text,
   className = "",
   priorityWordId,
+  lookupEnabled = true,
   furiganaTokens = EMPTY_FURIGANA_TOKENS,
   compact = false,
   workbookLookup = false,
 }: {
   text: string;
   className?: string;
+  /** Display the linked entry first only, never use it to decide the meaning. */
   priorityWordId?: string;
+  lookupEnabled?: boolean;
   furiganaTokens?: FuriganaToken[];
   compact?: boolean;
   workbookLookup?: boolean;
 }) {
   const { words, toggleFavorite } = useVocabulary();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [selectedOccurrence,setSelectedOccurrence]=useState<{text:string;start:number}|null>(null);
+  const [selectedOccurrence,setSelectedOccurrence]=useState<{text:string;start:number;surface:string;workbook:boolean}|null>(null);
   const [rate, setRate] = useState<JapaneseSpeechRate>(1);
   const [showFurigana, setShowFurigana] = useState(true);
   const [speaking, setSpeaking] = useState(false);
   const [activeRange, setActiveRange] = useState<[number, number] | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
-  const segmentWords = useMemo(
-    () => (priorityWordId ? [...words].sort((a, b) => Number(b.id === priorityWordId) - Number(a.id === priorityWordId)) : words),
-    [priorityWordId, words],
-  );
-  const segments = useMemo(() => workbookLookup ? segmentWorkbookJapaneseText(text,segmentWords,furiganaTokens) : segmentJapaneseText(text, segmentWords, furiganaTokens), [text, segmentWords, furiganaTokens,workbookLookup]);
-  const workbookSelected=workbookLookup&&selectedOccurrence?.text===text?segments.find(s=>s.start===selectedOccurrence.start&&s.lookupReading):undefined;
-  const selected = !workbookLookup && selectedId ? (words.find((word) => word.id === selectedId) ?? null) : null;
+  const segments = useMemo(() => workbookLookup
+    ? segmentWorkbookJapaneseText(text,words,furiganaTokens)
+    : segmentStudyJapaneseText(text,words,furiganaTokens), [text,words,furiganaTokens,workbookLookup]);
+  const canLookup=(segment: (typeof segments)[number])=>Boolean(segment.lookupReading||segment.lookupWords?.length);
+  const selected = lookupEnabled&&selectedOccurrence?.text===text&&selectedOccurrence.workbook===workbookLookup
+    ? segments.find(s=>s.start===selectedOccurrence.start&&s.text===selectedOccurrence.surface&&canLookup(s))
+    : undefined;
+  const dictionaryEntries=useMemo(()=>{
+    const entries=selected?.lookupWords??[];
+    return priorityWordId?[...entries].sort((a,b)=>Number(b.id===priorityWordId)-Number(a.id===priorityWordId)):entries;
+  },[selected,priorityWordId]);
+  // A hidden panel must not return after switching sentences or locking lookup.
+  useEffect(()=>{setSelectedOccurrence(null);},[text,workbookLookup,lookupEnabled]);
 
   useEffect(() => () => stopRef.current?.(), [text]);
 
@@ -62,8 +70,6 @@ export function JapaneseSentence({
     });
   }
 
-  const conjugation = selected ? getConjugation(selected) : null;
-
   function renderSegmentText(segmentText: string, verifiedReading?: string) {
     if (showFurigana && verifiedReading) {
       return (
@@ -83,13 +89,13 @@ export function JapaneseSentence({
         <p lang="ja" className={`font-jp min-w-0 flex-1 leading-relaxed ${className}`}>
           {segments.map((segment, index) => {
             const active = activeRange && segment.start < activeRange[1] && segment.start + segment.text.length > activeRange[0];
-            return (workbookLookup ? !!segment.lookupReading : !!segment.word) ? (
+            return lookupEnabled&&canLookup(segment) ? (
               <button
                 key={`${segment.start}-${segment.text}`}
                 type="button"
-                onClick={() => workbookLookup ? setSelectedOccurrence({text,start:segment.start}) : setSelectedId(segment.word!.id)}
+                onClick={() => setSelectedOccurrence({text,start:segment.start,surface:segment.text,workbook:workbookLookup})}
                 className={`rounded px-0.5 underline decoration-dotted underline-offset-4 ${active ? "bg-amber-200 dark:bg-amber-500/20" : "hover:bg-accent-soft"}`}
-                aria-expanded={workbookLookup?workbookSelected?.start===segment.start:undefined}
+                aria-expanded={selected?.start===segment.start}
               >
                 {renderSegmentText(segment.text, segment.reading)}
               </button>
@@ -124,61 +130,36 @@ export function JapaneseSentence({
       </div>
 
 
-      {workbookSelected && (
-        <div className="mt-2 rounded-xl border border-accent/30 bg-accent-soft p-3 text-sm" lang="vi">
+      {selected && (
+        <div className="mt-2 rounded-xl border border-accent/30 bg-accent-soft p-3 text-sm" lang="vi" role="region" aria-label="Nghĩa từ">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-jp font-semibold" lang="ja">{workbookSelected.text} <span className="font-normal text-muted">{workbookSelected.lookupReading}</span></p>
-            <button type="button" aria-label="Đóng nghĩa từ" onClick={()=>setSelectedOccurrence(null)} className="text-xs text-muted">✕</button>
+            <p className="font-jp font-semibold" lang="ja">{selected.text} <span className="font-normal text-muted">{selected.lookupReading??selected.reading??""}</span></p>
+            <button type="button" aria-label="Đóng nghĩa từ" onClick={()=>setSelectedOccurrence(null)} className="rounded px-2 py-1 text-xs text-muted">✕</button>
           </div>
-          {workbookSelected.contextMeaning ? <><p className="mt-1 text-xs font-semibold">Nghĩa trong ngữ cảnh đã rà</p><p>{workbookSelected.contextMeaning}</p></> : workbookSelected.lessonMeaning ? <><p className="mt-1 text-xs font-semibold">{`Nghĩa từ vựng ${workbookSelected.lessonLevel??"N5"} đã đối chiếu`}</p><p>{workbookSelected.lessonMeaning}</p><p className="text-xs text-muted">Chưa xác minh riêng nghĩa của lần xuất hiện này.</p></> : <p className="mt-1 text-xs text-muted">Chưa xác minh nghĩa theo ngữ cảnh này.</p>}
-          {!!workbookSelected.lookupWords?.length && <div className="mt-2 space-y-2">
-            <p className="text-xs text-muted">Nghĩa từ điển tham khảo — có thể khác nghĩa trong câu{workbookSelected.lookupWords.length>1?" (nhiều mục từ cùng khớp)":""}.</p>
-            {workbookSelected.lookupWords.map(w=><div key={w.id} className="border-t border-border pt-2">
-              <p><span lang="ja" className="font-jp font-semibold">{w.word} · {w.reading}</span> {w.jlpt&&<span className="text-xs text-muted">({w.jlpt})</span>}</p>
-              <p>{w.meaningVi}</p>
-              <div className="mt-1 flex flex-wrap gap-3 text-xs font-semibold text-accent">
-                <Link href={`/vocabulary/${w.id}`}>Mở chi tiết →</Link>
-                <button type="button" onClick={()=>toggleFavorite(w.id)}>{w.progress.isFavorite?"★ Đã lưu":"☆ Lưu từ"}</button>
-              </div>
-            </div>)}
+          {workbookLookup&&selected.contextMeaning ? <><p className="mt-1 text-xs font-semibold">Nghĩa trong ngữ cảnh đã rà</p><p>{selected.contextMeaning}</p></> : workbookLookup&&selected.lessonMeaning ? <><p className="mt-1 text-xs font-semibold">{`Nghĩa từ vựng ${selected.lessonLevel??"N5"} đã đối chiếu`}</p><p>{selected.lessonMeaning}</p><p className="text-xs text-muted">Chưa xác minh riêng nghĩa của lần xuất hiện này.</p></> : <p className="mt-1 text-xs text-muted">Chưa xác minh nghĩa theo ngữ cảnh này.</p>}
+          {dictionaryEntries.length>0 && <div className="mt-2 space-y-2">
+            <p className="text-xs text-muted">Nghĩa từ điển tham khảo — có thể khác nghĩa trong câu{dictionaryEntries.length>1?" (nhiều mục từ cùng khớp)":""}.</p>
+            {dictionaryEntries.map(w=>{
+              const conjugation=workbookLookup?null:getConjugation(w);
+              const base=normalizeDictionaryForm(w.dictionaryForm||w.word);
+              return <div key={w.id} className="border-t border-border pt-2">
+                <p><span lang="ja" className="font-jp font-semibold">{w.word} · {w.reading}</span> {w.jlpt&&<span className="text-xs text-muted">({w.jlpt})</span>}</p>
+                {!workbookLookup&&base!==w.word&&<p className="mt-0.5 text-xs text-muted">Dạng từ điển: <span className="font-jp" lang="ja">{base}</span></p>}
+                <p>{w.meaningVi}</p>
+                {conjugation&&<p className="font-jp mt-2 text-xs text-muted" lang="ja">{conjugation.kind==="verb"
+                  ? `ます: ${conjugation.masuForm} · て: ${conjugation.teForm} · ない: ${conjugation.naiForm}`
+                  : `否定: ${conjugation.negativeForm} · 過去: ${conjugation.pastForm}`}</p>}
+                <div className="mt-1 flex flex-wrap gap-3 text-xs font-semibold text-accent">
+                  <Link href={`/vocabulary/${w.id}`}>Mở chi tiết →</Link>
+                  <button type="button" onClick={()=>toggleFavorite(w.id)}>{w.progress.isFavorite?"★ Đã lưu":"☆ Lưu từ"}</button>
+                </div>
+              </div>;
+            })}
           </div>}
-          {!workbookSelected.lookupWords?.length&&!workbookSelected.contextMeaning&&!workbookSelected.lessonMeaning&&<p className="mt-2 text-xs text-muted">Chưa có mục từ phù hợp trong kho. Không tự gán nghĩa.</p>}
+          {!dictionaryEntries.length&&!(workbookLookup&&(selected.contextMeaning||selected.lessonMeaning))&&<p className="mt-2 text-xs text-muted">Chưa có mục từ phù hợp trong kho. Không tự gán nghĩa.</p>}
         </div>
       )}
 
-      {selected && (
-        <div className="mt-2 rounded-xl border border-accent/30 bg-accent-soft p-3 text-sm">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="font-jp font-semibold">
-                {selected.word} <span className="font-normal text-muted">{selected.reading}</span>
-              </p>
-              {normalizeDictionaryForm(selected.dictionaryForm || selected.word) !== selected.word && (
-                <p className="mt-0.5 text-xs text-muted">
-                  Dạng từ điển: <span className="font-jp">{normalizeDictionaryForm(selected.dictionaryForm || selected.word)}</span>
-                </p>
-              )}
-              <p className="mt-0.5">{selected.meaningVi}</p>
-            </div>
-            <button type="button" aria-label="Đóng nghĩa từ" onClick={() => setSelectedId(null)} className="text-xs text-muted">
-              ✕
-            </button>
-          </div>
-          {conjugation && (
-            <p className="font-jp mt-2 text-xs text-muted">
-              {conjugation.kind === "verb"
-                ? `ます: ${conjugation.masuForm} · て: ${conjugation.teForm} · ない: ${conjugation.naiForm}`
-                : `否定: ${conjugation.negativeForm} · 過去: ${conjugation.pastForm}`}
-            </p>
-          )}
-          <div className="mt-2 flex gap-3 text-xs font-semibold text-accent">
-            <Link href={`/vocabulary/${selected.id}`}>Mở chi tiết →</Link>
-            <button type="button" onClick={() => toggleFavorite(selected.id)}>
-              {selected.progress.isFavorite ? "★ Đã lưu" : "☆ Lưu từ"}
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

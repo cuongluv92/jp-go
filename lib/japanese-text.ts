@@ -491,6 +491,105 @@ export function segmentWorkbookJapaneseText(text:string,words:VocabWord[],tokens
   return parts;
 }
 
+
+/** General study lookup. Unlike workbook lookup, legacy content may omit offsets.
+ * Never treat a dictionary match as an occurrence-specific semantic review. */
+export function segmentStudyJapaneseText(text:string,words:VocabWord[],tokens:FuriganaToken[]=[]):JapaneseTextSegment[] {
+  const index=workbookLookupIndex(words);
+  const proposed=new Map<string,FuriganaToken & {start:number}>();
+  const uncertain:Array<{start:number;end:number}>=[];
+  const overlaps=(a:number,b:number,c:number,d:number)=>a<d&&c<b;
+  for(const token of tokens){
+    const {surface,reading}=token;
+    if(!surface||!reading||!/^[ぁ-ゖー]+$/u.test(reading)||
+      (token.lookupOnly?!/^[ぁ-ゖァ-ヶー]+$/u.test(surface):!hasKanji(surface)))continue;
+    let start=token.start;
+    if(start===undefined){
+      const first=text.indexOf(surface);
+      if(first<0)continue;
+      // Unpositioned legacy tokens must identify one safe occurrence.
+      if(first!==text.lastIndexOf(surface)||token.lookupOnly||
+        hasKanji(text[first-1]??"")||hasKanji(text[first+surface.length]??"")){
+        for(let at=first;at>=0;at=text.indexOf(surface,at+1))uncertain.push({start:at,end:at+surface.length});
+        continue;
+      }
+      start=first;
+    }
+    if(!Number.isInteger(start)||start<0||text.slice(start,start+surface.length)!==surface)continue;
+    const key=JSON.stringify([start,surface,reading,Boolean(token.lookupOnly)]);
+    proposed.set(key,{...token,start});
+  }
+  const all=[...proposed.values()];
+  const positioned=new Map<number,FuriganaToken & {start:number}>();
+  for(const token of all){
+    const end=token.start+token.surface.length;
+    if(all.some(other=>other!==token&&overlaps(token.start,end,other.start,other.start+other.surface.length))){
+      uncertain.push({start:token.start,end});
+    }else positioned.set(token.start,token);
+  }
+  const intersectsUncertain=(start:number,end:number)=>uncertain.some(r=>overlaps(start,end,r.start,r.end));
+  const crossesPosition=(start:number,end:number)=>{
+    for(let i=start+1;i<end;i++)if(positioned.has(i))return true;
+    return false;
+  };
+  const sortedWords=(candidates:SegmentCandidate[])=>[...new Map(candidates.flatMap(c=>c.word?[[c.word.id,c.word] as const]:[])).values()].sort((a,b)=>a.id.localeCompare(b.id));
+  const declaredReadings=(candidate:SegmentCandidate):string[]=>{
+    if(candidate.reading){const r=kanaReading(candidate.reading);return /^[ぁ-ゖー]+$/u.test(r)?[r]:[];}
+    if(candidate.word&&normalizeDictionaryForm(candidate.word.word)===candidate.surface)
+      return (candidate.word.reading||"").split(/[／/・,，;]/u).map(kanaReading).filter(r=>/^[ぁ-ゖー]+$/u.test(r));
+    return [];
+  };
+  const parts:JapaneseTextSegment[]=[];
+  let cursor=0,plainStart=0;
+  const flush=()=>{if(cursor>plainStart)parts.push({text:text.slice(plainStart,cursor),start:plainStart,word:null});};
+  while(cursor<text.length){
+    const candidates=index.candidates.get(String.fromCodePoint(text.codePointAt(cursor)!))??[];
+    const token=positioned.get(cursor);
+    if(token){
+      flush();
+      const {surface,reading}=token;
+      const matching=candidates.filter(c=>{
+        if(c.surface===surface)return declaredReadings(c).includes(reading);
+        const suffix=c.surface.slice(surface.length);
+        return !token.lookupOnly&&c.surface.startsWith(surface)&&/^[ぁ-ゖー]+$/u.test(suffix)&&
+          text.startsWith(c.surface,cursor)&&!crossesPosition(cursor,cursor+c.surface.length)&&
+          declaredReadings(c).includes(reading+suffix);
+      });
+      const lookupWords=sortedWords(matching);
+      // No workbook contextual rules or lesson labels on arbitrary sentences.
+      parts.push({text:surface,start:cursor,word:lookupWords.length===1?lookupWords[0]:null,
+        lookupWords,lookupReading:reading,reading:token.lookupOnly?undefined:reading});
+      cursor+=surface.length;plainStart=cursor;continue;
+    }
+    // Without a tokenizer, kana-only substrings and starts inside a Kanji run
+    // are not safe automatic boundaries. Preserve unknown text as plain.
+    const matches=candidates.filter(c=>{
+      // A complete standalone kana answer is an exact lexical lookup, not a
+      // guessed substring of an unsegmented sentence. Never add kana ruby.
+      const standaloneKana=cursor===0&&c.surface===text&&/^[ぁ-ゖァ-ヶー]+$/u.test(text);
+      return (standaloneKana||hasKanji(c.surface)&&!hasKanji(text[cursor-1]??""))&&
+        candidateMatchesAt(text,cursor,c)&&!crossesPosition(cursor,cursor+c.surface.length);
+    });
+    const length=matches.reduce((max,c)=>Math.max(max,c.surface.length),0);
+    if(length){
+      flush();
+      const same=matches.filter(c=>c.surface.length===length);
+      const surface=text.slice(cursor,cursor+length),lookupWords=sortedWords(same);
+      const alternatives=new Set(same.flatMap(declaredReadings));
+      // A reading inferred from vocabulary is not proof of the occurrence.
+      // Suppress it on conflicting legacy evidence or multiple readings.
+      const reading=hasKanji(surface)&&alternatives.size===1&&!intersectsUncertain(cursor,cursor+length)&&
+        same.every(c=>declaredReadings(c).length===1)?[...alternatives][0]:undefined;
+      parts.push({text:surface,start:cursor,word:lookupWords.length===1?lookupWords[0]:null,
+        lookupWords,reading});
+      cursor+=length;plainStart=cursor;continue;
+    }
+    cursor+=1;
+  }
+  flush();
+  return parts;
+}
+
 export function normalizeJapaneseAnswer(value: string): string {
   return value
     .normalize("NFKC")
