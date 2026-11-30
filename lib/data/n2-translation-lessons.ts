@@ -1004,7 +1004,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "割引は有益な場合もあるが、条件の検討に代わるものではない。長期的な影響のある契約には十分な情報と考える時間が必要だ。",
-        "vi": "Giảm giá có ích nhưng không thay được xem điều kiện. Hợp đồng ảnh hưởng lâu dài cần đủ thông tin và thời gian suy nghĩ."
+        "vi": "Giảm giá có thể mang lại lợi ích, nhưng không thể thay thế việc xem xét các điều kiện. Những hợp đồng có ảnh hưởng lâu dài đòi hỏi thông tin đầy đủ và thời gian cân nhắc."
       }
     ]
   },
@@ -1100,7 +1100,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "案件が終わり、二度と同じ過ちを繰り返すまいと決意した。しかし、決意するだけでは長く身についた習慣を変えるには不十分だ。",
-        "vi": "Xong dự án tôi quyết không lặp lỗi. Nhưng chỉ quyết tâm chưa đủ đổi thói quen lâu năm."
+        "vi": "Sau khi dự án kết thúc, tôi quyết tâm không bao giờ lặp lại sai lầm đó nữa. Tuy nhiên, chỉ quyết tâm thôi thì chưa đủ để thay đổi những thói quen đã hình thành từ lâu."
       },
       {
         "jp": "上司と相談し、すぐに報告すべき場合と自分で判断できる場合を整理した。解決できた問題も含め、発生した問題を記録するようにした。",
@@ -1472,7 +1472,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "目立つ一つの数字だけでは選択の価値を十分に示せない。複数の案を比べる際には、間接的な費用や取り戻せない時間も考える必要がある。",
-        "vi": "Một con số nổi bật không thể hiện hết giá trị lựa chọn. So phương án cần tính phí gián tiếp và thời gian không lấy lại được."
+        "vi": "Chỉ một con số nổi bật không thể thể hiện đầy đủ giá trị của một lựa chọn. Khi so sánh nhiều phương án, cần cân nhắc cả chi phí gián tiếp và thời gian không thể lấy lại."
       }
     ]
   },
@@ -1544,7 +1544,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "簡潔な案内は理由や制限を効果的に伝えられるが、影響を受ける人が次に何をすればよいかも示す必要がある。変更の通知だけでは十分でない場合がある。",
-        "vi": "Thông báo ngắn truyền lý do và giới hạn hiệu quả, nhưng cũng cần nêu người bị ảnh hưởng làm gì tiếp. Chỉ báo thay đổi có khi chưa đủ."
+        "vi": "Thông báo súc tích có thể truyền đạt lý do và các giới hạn một cách hiệu quả, nhưng cũng cần chỉ rõ những người bị ảnh hưởng nên làm gì tiếp theo. Đôi khi chỉ thông báo về sự thay đổi là chưa đủ."
       }
     ]
   },
@@ -2264,7 +2264,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "一つの観点から正しい評価でも、総合的な判断には不十分な場合がある。どの観点から評価するか明示し、目的に関係する基準を組み合わせる必要がある。",
-        "vi": "Đánh giá đúng một góc độ có khi chưa đủ quyết tổng hợp. Nêu rõ góc nhìn và kết hợp tiêu chí liên quan mục đích."
+        "vi": "Ngay cả một đánh giá đúng từ một góc độ cũng có thể chưa đủ để đưa ra nhận định tổng thể. Cần nêu rõ góc độ đánh giá và kết hợp các tiêu chí liên quan đến mục đích."
       }
     ]
   },
@@ -2392,7 +2392,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "開発チームが資料の保管を助ける機器を作り、最初の試作品を利用者に見せた。色やボタンの配置はまだ十分に整っていなかった。",
-        "vi": "Nhóm làm thiết bị hỗ trợ lưu tài liệu, cho người dùng xem mẫu đầu. Màu và nút chưa hoàn thiện."
+        "vi": "Nhóm phát triển đã chế tạo một thiết bị hỗ trợ bảo quản tài liệu và cho người sử dụng xem nguyên mẫu đầu tiên. Màu sắc và cách bố trí các nút bấm vẫn chưa được hoàn thiện đầy đủ."
       },
       {
         "jp": "ある利用者は、外観はともかくとして資料を早く見つけられるかが先だと指摘した。基本機能が要求を満たさなければ、見た目を直しても意味がないという。",
@@ -2836,7 +2836,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "帰宅後、高低差や登山道の状態を調べた。平均的な所要時間は一人一人にとっての難しさを十分に示すものではないと理解した。",
-        "vi": "Về nhà xem độ cao và đường. Hiểu giờ trung bình không thể hiện đủ khó từng người."
+        "vi": "Sau khi về nhà, tôi tìm hiểu độ chênh cao và tình trạng đường leo núi. Tôi nhận ra thời gian di chuyển trung bình không phản ánh đầy đủ mức độ khó đối với từng người."
       },
       {
         "jp": "予想外の体験は会話で感情豊かに語れるが、人に助言する際には具体的な情報も必要だ。相手が自分の力を判断できる材料を伝えたい。",
@@ -2976,7 +2976,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "友人が転職先を探して求人情報を比較していた。給料に注目していたが、日常的に担当する仕事の内容は十分調べていなかった。",
-        "vi": "Bạn tìm việc mới, so tin tuyển dụng. Chú ý lương nhưng chưa tìm kỹ việc hàng ngày."
+        "vi": "Một người bạn đang tìm nơi làm việc mới và so sánh các thông tin tuyển dụng. Người bạn ấy chú trọng mức lương nhưng chưa tìm hiểu đầy đủ về nội dung công việc sẽ phụ trách hằng ngày."
       },
       {
         "jp": "仕事を選ぶ上で、待遇だけでなく自分の目的や伸ばしたい技能も考える必要がある。給料が高くても勤務時間や責任が予想と異なる場合がある。",
@@ -3456,7 +3456,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "班は初心者向けのソフトの手引きを作った。書き手は皆システムに慣れていたため、説明した手順は十分明確だと考えていた。",
-        "vi": "Nhóm làm hướng dẫn phần mềm cho người mới. Người viết quen hệ thống nên nghĩ trình tự đủ rõ."
+        "vi": "Nhóm đã soạn tài liệu hướng dẫn sử dụng phần mềm dành cho người mới bắt đầu. Vì tất cả những người viết đều đã quen với hệ thống, họ cho rằng các bước được giải thích đủ rõ ràng."
       },
       {
         "jp": "未経験者に実際に使ってもらってはじめて途中の操作が省略されていたと気づいた。初心者は開発側が当然知っていると思った記号の意味を知らなかった。",
@@ -3512,7 +3512,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "主催者も古いページから現行の案内へ移動できるよう修正した。利用者が以前の情報にたどり着くなら、新ページを更新するだけでは不十分だと気づいた。",
-        "vi": "Ban tổ chức sửa trang cũ chuyển hướng dẫn hiện hành. Nhận ra người dùng tìm tin cũ thì cập nhật trang mới chưa đủ."
+        "vi": "Ban tổ chức cũng chỉnh sửa để người dùng có thể chuyển từ trang cũ sang thông báo hiện hành. Họ nhận ra rằng nếu người dùng vẫn truy cập được thông tin trước đây, chỉ cập nhật trang mới là chưa đủ."
       },
       {
         "jp": "直接確認すると、情報源を増やすだけでは解決できない相違が明らかになることがある。重要な手続きでは確認結果と完了の証拠を残しておきたい。",
@@ -3584,7 +3584,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "試験中、利用者は登録情報を変更する操作で困っていた。職員も同じ内容の申請が二度送られた場合の対応を十分理解していなかった。",
-        "vi": "Khi thử người dùng khó sửa thông tin. Nhân viên cũng chưa rõ xử lý đơn giống gửi hai lần."
+        "vi": "Trong quá trình thử nghiệm, người sử dụng gặp khó khăn khi thao tác thay đổi thông tin đăng ký. Nhân viên cũng chưa hiểu đầy đủ cách xử lý khi đơn đăng ký có cùng nội dung được gửi hai lần."
       },
       {
         "jp": "情報を訂正できる機能と重複時の対応手順を整えて再試験した。操作に慣れていない人には窓口で申し込む選択肢も残した。",
@@ -3784,7 +3784,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "電話すると、担当者が不在の間に別の人が資料を確認していたことが分かった。回答すべき項目と期限が十分に引き継がれていなかったという。",
-        "vi": "Gọi thì biết lúc phụ trách vắng người khác xem tài liệu. Mục cần trả lời và hạn chưa bàn giao đủ."
+        "vi": "Khi gọi điện, tôi biết rằng trong thời gian người phụ trách vắng mặt, một người khác đã kiểm tra tài liệu. Theo lời họ, những mục cần trả lời và thời hạn chưa được bàn giao đầy đủ."
       },
       {
         "jp": "私は依頼内容を箇条書きにし、判断が必要な項目と参考情報を区別して再送した。回答できない項目は理由と予定日を知らせてもらうことにした。",
@@ -4108,7 +4108,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "管理者と調べると、資料を持ち出した場合の記録方法が十分に共有されていなかった。新しい社員には保管場所の説明も不足していた。",
-        "vi": "Cùng quản lý xem thấy cách ghi khi mang đi chưa chia sẻ đủ. Người mới cũng thiếu hướng dẫn nơi lưu."
+        "vi": "Khi kiểm tra cùng người quản lý, tôi nhận ra phương pháp ghi chép khi mang tài liệu ra ngoài chưa được phổ biến đầy đủ. Nhân viên mới cũng chưa được giải thích đầy đủ về nơi bảo quản tài liệu."
       },
       {
         "jp": "持ち出す際の記録と返却の手順を明確にし、全員に周知した。必要な情報を探せるように、管理方法を定期的に確認することにした。",
