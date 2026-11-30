@@ -1769,6 +1769,7 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
     if(/^(?:ではな|でもな)/u.test(after))return c("Không hẳn, không có nghĩa là (phủ định một phần).");
     if(/^にはいか/u.test(after))return c("Không thể làm vì hoàn cảnh/trách nhiệm (～わけにはいかない).");
     if(/^がな/u.test(after))return c("Không thể nào, không có lý nào (～わけがない).");
+    if(/(?:客が増えた|時間がかかっていた)$/u.test(before)&&after.startsWith("だ"))return c("Thảo nào, hóa ra là vậy (～わけだ: kết luận có căn cứ).");
   }
   if(is("はず:はず")){
     if(after.startsWith("がない"))return c("Không thể nào, không có lý nào (～はずがない).");
@@ -1864,7 +1865,16 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   if(is("ついて:ついて")&&/電気が朝まで$/u.test(before)&&/^た/u.test(after))return c("Đèn vẫn bật (電気が朝までついていた).");
   if(before.endsWith("計画に")&&(is("ついて:ついて")&&after.startsWith("いけなく")||is("ついていけ:ついていけ")&&after.startsWith("なく")))return c("Theo kịp kế hoạch (ついていく); trong câu này: không theo kịp nữa.");
   if(is("しょうが:しょうが")&&before.endsWith("気になって"))return c("Rất bận tâm, không thể không để ý (～てしょうがない).");
-  if(is("ところ:ところ")&&before.endsWith("お忙しい"))return c("Trong lúc quý vị đang bận (lời mở đầu lịch sự).");
+  if(is("ところ:ところ")){
+    if(/(?:向かう|行く|転ぶ|降りられなくなる|乗り間違える)$/u.test(before)&&after.startsWith("だった"))return c("Suýt nữa xảy ra việc vừa nêu (～ところだった).");
+    if(before.endsWith("確認している")&&after.startsWith("です"))return c("Đang thực hiện việc vừa nêu (～ているところ).");
+    if(before.endsWith("休憩しようとしていた")&&after.startsWith("です"))return c("Vừa đúng lúc đang định nghỉ giải lao.");
+    if(/(?:電話しようとした|確認していた)$/u.test(before)&&/^(?:に|へ)/u.test(after))return c("Đúng vào lúc thực hiện hoặc định thực hiện việc vừa nêu (～ところに／へ).");
+    if(/(?:確認した|試した)$/u.test(before)&&/^[、，]/u.test(after))return c("Sau khi thực hiện việc vừa nêu thì biết được kết quả (～たところ).");
+    if(/(?:分かりにくい|分からない)$/u.test(before))return c("Chỗ, điểm chưa rõ hoặc khó hiểu.");
+    if(/(?:お忙しい|忙しい)$/u.test(before)&&after.startsWith("を"))return c("Trong lúc quý vị đang bận (lời nói lịch sự, cảm ơn hoặc xin lỗi).");
+    if(before.endsWith("お忙しい"))return c("Trong lúc quý vị đang bận (lời mở đầu lịch sự).");
+  }
   if(is("たんだ:たんだ")&&before.endsWith("待って"))return c("Đã đợi đấy (～ていたんだ rút gọn trong hội thoại).");
   const meaning=lexical.get(surface+":"+reading);
   if(meaning)return {kind:"lexical",meaning,sourceLevel:"N3"};

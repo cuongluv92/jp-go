@@ -1649,8 +1649,16 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   }
   if((is("ばかりに:ばかりに")||is("ばかり:ばかり")&&after.startsWith("に"))&&/(?:間違えた|見落とした)$/u.test(before))return c("Chỉ vì sai sót vừa nêu mà dẫn đến hậu quả không mong muốn (～ばかりに).");
   if(is("こと:こと")&&after.startsWith("か")&&/(?:助けられた|うれしかった|驚いた)$/u.test(before))return c("Biết bao, vô cùng (～ことか).");
-  if(is("きり:きり")&&/(?:した|送った|出た|会った)$/u.test(before))return c("Kể từ khi làm việc đó đến nay không có thay đổi (～たきり).");
-  if(is("まい:まい")&&/(?:繰り返す|引き受け|する|行く)$/u.test(before))return c("Quyết không làm, hoặc dự đoán phủ định tùy câu (～まい).");
+  if(is("きり:きり")){
+    if(before.endsWith("資料を送った")&&after.startsWith("で"))return c("Chỉ dừng lại ở việc gửi tài liệu, chưa làm bước tiếp theo (～たきりで).");
+    if(/(?:連絡した|メールを送った|卒業式で会った)$/u.test(before))return c("Kể từ lần thực hiện việc đó đến nay không có lần tiếp theo hoặc không có phản hồi (～たきり).");
+    if(/(?:した|送った|出た|会った)$/u.test(before))return c("Kể từ khi làm việc đó đến nay không có thay đổi (～たきり).");
+  }
+  if(is("まい:まい")){
+    if(before.endsWith("引き受け")&&after.startsWith("か")&&before.includes("引き受けようか"))return c("Có nên nhận hay không (～ようか～まいか, phân vân giữa hai lựa chọn).");
+    if(/(?:繰り返す|する|出す)$/u.test(before)&&/^(?:と決意|という決意|と思って)/u.test(after))return c("Quyết không làm việc vừa nêu (～まい, ý chí phủ định).");
+    if(/(?:繰り返す|引き受け|する|行く)$/u.test(before))return c("Quyết không làm, hoặc dự đoán phủ định tùy câu (～まい).");
+  }
   if(is("抜き:ぬき")&&after.startsWith("にして"))return c("Không tính đến, gạt điều nêu trước ra (～抜きにして).");
   if(is("問わ:とわ")&&/^(?:ず|ない)/u.test(after)&&/(?:年齢|経験|国籍|性別)を$/u.test(before))return c("Không phân biệt, không xét đến điều kiện nêu trước (～を問わず).");
   if(is("反し:はんし")&&before.endsWith("に")&&after.startsWith("て"))return c("Trái với điều nêu trước (～に反して).");

@@ -1132,7 +1132,7 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
   if(is("読める:よめる 読め:よめ"))return c("Có thể đọc (thể khả năng của 読む).");
   if(is("かかる:かかる かかり:かかり かかっ:かかっ")){
     if(before.endsWith("電話が"))return c("Có cuộc gọi đến.");
-    if(/(?:時間が|時間も|時間ぐらい|分|時間近く|のに)$/u.test(before))return c("Mất, tốn thời gian.");
+    if(/(?:時間が|時間も|時間ぐらい|分|時間近く|のに|一時間ぐらい|一時間も|二時間は)$/u.test(before))return c("Mất, tốn thời gian.");
   }
   if(is("かけ:かけ かける:かける")&&before.endsWith("電話を"))return c("Gọi điện thoại.");
   if(is("見る:みる 見:み")&&/(?:資料を|書類を|この部分を)$/u.test(before))return c("Xem, kiểm tra tài liệu.");
@@ -1198,7 +1198,10 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
   if(is("もと:もと")&&after.startsWith("に"))return c("Dựa trên, căn cứ vào (～をもとに).");
   if(is("やっ:やっ")&&before.endsWith("どう")&&after.startsWith("て"))return c("Bằng cách nào (どうやって).");
   if(is("やら:やら")&&before.endsWith("餌を"))return c("Cho động vật ăn.");
-  if(is("着ける:つける")&&before.endsWith("家に"))return c("Có thể về đến nhà.");
+  if(is("着ける:つける")){
+    if(before.endsWith("家に"))return c("Có thể về đến nhà.");
+    if(before.endsWith("時間どおりに"))return c("Có thể đến nơi đúng giờ (thể khả năng của 着く).");
+  }
   const meaning=lexical.get(surface+":"+reading);
   if(meaning)return {kind:"lexical",meaning,sourceLevel:"N4"};
   // N5 lexical reference only; avoid fragments and context-specific senses.

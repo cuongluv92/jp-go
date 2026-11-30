@@ -657,3 +657,25 @@ describe("Batch 45: choice, state change and grammar contrasts",()=>{
     expect(g(reviewedN2Gloss,"一つの条件を見落としたばかりに、余分な作業をさせた。","ばかり","ばかり")?.meaning).toContain("Chỉ vì");
   });
 });
+
+describe("Batch 46: actual ところ, わけ, まい and きり contexts",()=>{
+  const g=(fn:typeof reviewedN2Gloss,s:string,w:string,r:string)=>fn(s,w,s.indexOf(w),r);
+  it("N3 distinguishes near misses, an ongoing action, timing, result and unclear points",()=>{
+    expect(g(reviewedN3Gloss,"もう少しで階段で転ぶところだった。","ところ","ところ")?.meaning).toContain("Suýt nữa");
+    expect(g(reviewedN3Gloss,"最後の数値を確認しているところです。","ところ","ところ")?.meaning).toContain("Đang thực hiện");
+    expect(g(reviewedN3Gloss,"電話しようとしたところへ本人が来た。","ところ","ところ")?.meaning).toContain("Đúng vào lúc");
+    expect(g(reviewedN3Gloss,"新しい作業方法を試したところ、時間が短くなった。","ところ","ところ")?.meaning).toContain("kết quả");
+    expect(g(reviewedN3Gloss,"分からないところがあります。","ところ","ところ")?.meaning).toContain("chưa rõ");
+    expect(g(reviewedN3Gloss,"それで夜の客が増えたわけだ。","わけ","わけ")?.meaning).toContain("Thảo nào");
+  });
+  it("N2 distinguishes negative intent from indecision, and a missing next step",()=>{
+    expect(g(reviewedN2Gloss,"引き受けようか引き受けまいか、決められません。","まい","まい")?.meaning).toContain("phân vân");
+    expect(g(reviewedN2Gloss,"二度と結論を出すまいと決意した。","まい","まい")?.meaning).toContain("Quyết không");
+    expect(g(reviewedN2Gloss,"資料を送ったきりで必要な確認が済んだと思い込む。","きり","きり")?.meaning).toContain("Chỉ dừng lại");
+    expect(g(reviewedN2Gloss,"卒業式で会ったきりなんだ。","きり","きり")?.meaning).toContain("không có lần tiếp theo");
+  });
+  it("N4 labels travel ability and duration in actual contexts",()=>{
+    expect(g(reviewedN4Gloss,"時間どおりに着けるように。","着ける","つける")?.meaning).toContain("đúng giờ");
+    expect(g(reviewedN4Gloss,"料理に一時間もかかるんです。","かかる","かかる")?.meaning).toContain("tốn thời gian");
+  });
+});
