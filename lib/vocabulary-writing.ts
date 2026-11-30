@@ -1,0 +1,39 @@
+import type { VocabWord } from "@/lib/types";
+
+export type WritingWord=Pick<VocabWord,"id"|"word"|"dictionaryForm"|"reading"|"meaningVi">;
+export type WritingColumn="word"|"reading"|"meaningVi";
+export type WritingMode="word"|"reading"|"meaningVi";
+export const writingColumns: {key:WritingColumn;label:string}[]=[
+  {key:"word",label:"Từ tiếng Nhật"},
+  {key:"reading",label:"Cách đọc (kana)"},
+  {key:"meaningVi",label:"Nghĩa tiếng Việt"},
+];
+export function normalizedJapanese(value:string){
+  return value.normalize("NFKC").replace(/\s+/gu,"").trim();
+}
+export function spellingAnswer(word:WritingWord){
+  // Ignore source sense labels, not particles, okurigana or other text.
+  return (word.dictionaryForm||word.word).replace(/[①-⑳]+$/u,"").trim();
+}
+export function kanaAnswer(value:string){
+  return normalizedJapanese(value).replace(/[ァ-ヶ]/gu,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+}
+export function checkWritingAnswer(word:WritingWord,mode:WritingMode,input:string):boolean|null{
+  if(!input.trim())return false;
+  if(mode==="meaningVi")return null; // No unreliable exact-text grading of Vietnamese synonyms.
+  if(mode==="reading")return kanaAnswer(input)===kanaAnswer(word.reading);
+  const canonical=spellingAnswer(word);
+  // Accept only explicit source variants: e.g. あの人（あの方）. Do not infer other spellings.
+  const variant=canonical.match(/^([^()（）]+)[（(]([^()（）]+)[）)]$/u);
+  const allowed=variant?[canonical,variant[1],variant[2]]:[canonical];
+  return allowed.some(v=>normalizedJapanese(v)===normalizedJapanese(input));
+}
+export function writingPrompts(word:WritingWord,mode:WritingMode):{label:string;value:string}[]{
+  if(mode==="word")return [{label:"Nghĩa",value:word.meaningVi},{label:"Cách đọc",value:word.reading}];
+  if(mode==="reading")return [{label:"Từ tiếng Nhật",value:word.word},{label:"Nghĩa",value:word.meaningVi}];
+  return [{label:"Từ tiếng Nhật",value:word.word},{label:"Cách đọc",value:word.reading}];
+}
+export function writingExpected(word:WritingWord,mode:WritingMode){
+  return mode==="word"?spellingAnswer(word):word[mode];
+}
+export function writingPageOrientation(count:number){return count>=4?"landscape":"portrait";}

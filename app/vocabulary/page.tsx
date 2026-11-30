@@ -6,6 +6,7 @@ import { Suspense, useMemo, useState } from "react";
 
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
+import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
 import { LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
 import { filterWords, type VocabularyFilter } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -87,6 +88,7 @@ function VocabularyPageContent() {
   });
   const [viewMode, setViewMode] = useState<VocabularyViewMode>("lesson");
   const [selectedLesson, setSelectedLesson] = useState(1);
+  const [writingLesson,setWritingLesson]=useState<{number:number;words:VocabWord[]}|null>(null);
   const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState<PartOfSpeechSelection>("all");
 
   const collectionFixedLevel = useMemo(() => {
@@ -144,6 +146,8 @@ function VocabularyPageContent() {
   }
 
   const headerScope = effectiveLevel ? `${effectiveLevel} · ${levelWords.length} từ` : `${visibleWords.length} từ`;
+
+  if(writingLesson)return <VocabularyWritingPractice key={writingLesson.number} lesson={writingLesson.number} words={writingLesson.words} onExit={()=>setWritingLesson(null)}/>;
 
   return (
     <div className="flex flex-col gap-4">
@@ -236,6 +240,8 @@ function VocabularyPageContent() {
           title="Bài từ vựng"
         />
       )}
+
+      {collection==="current"&&effectiveLevel==="N5"&&viewMode==="lesson"&&!queryActive&&lessonWords.length>0&&<button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson({number:selectedLesson,words:lessonWords})}>✎ Luyện viết & in A4 · Bài {selectedLesson} ({lessonWords.length} từ)<span className="mt-1 block text-xs font-normal text-muted">Toàn bộ từ trong bài, không phụ thuộc bộ lọc trạng thái.</span></button>}
 
       {viewMode === "lesson" && !queryActive && !effectiveLevel && (
         <p className="rounded-xl border border-dashed border-border bg-slate-50 dark:bg-surface-muted p-4 text-sm text-muted">

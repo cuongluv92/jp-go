@@ -401,3 +401,6 @@
 ## Mục 5 — release gate (2026-11-30 JST)
 - Checkpoint 08143499b3f5de663e72de6fbb3e10e031c9f91d: CI 46435149751 completed success; 174/174 Vitest, TypeScript, build 31/31 pages, 79113/79113 lookup positions, 2656/2656 targeted readings; zero missing/invalid/overlap/renderMismatch in full corpus. Physical iOS microphone, audio and interaction NOT RUN.
 - Người dùng đã xác nhận phát hành Production một lần. Giữ nguyên mã runtime/test của checkpoint, bỏ hai file cấu hình chỉ dành cho nhánh validation. Không sửa DB hoặc hai module điện. Production READY phải xác minh sau cập nhật main.
+
+## N5 — luyện viết từ vựng A4 và nhập đáp án (2026-11-30 JST)
+- User duyệt N5 trước, bật/tắt độc lập từng cột từ Nhật/kana/nghĩa Việt; 2–5 ô viết, xem trước, A4 dọc (2–3) hoặc ngang (4–5), không cắt từ dài. Dùng đúng bài trong kho (20 từ tối đa, loại từ ẩn), không dùng danh sách giả. Nhập dạng chữ, kana, nghĩa Việt (tự đối chiếu), tổng kết và ôn lại từ sai. Kết quả trong phiên, không thay DB/API, không ảnh/nhận diện chữ viết. Chưa kiểm thử thiết bị/máy in. CI riêng tắt deploy; không thay main, không sửa module điện.
