@@ -1195,3 +1195,6 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
   const basic=reviewedN5Lexical(surface,reading);
   return basic?{kind:"lexical",meaning:basic,sourceLevel:"N5"}:undefined;
 }
+
+// Exact lexical evidence only, for reuse with explicit source-level provenance.
+export function reviewedN4Lexical(surface:string,reading:string):string|undefined {return lexical.get(surface+":"+reading);}

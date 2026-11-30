@@ -102,7 +102,7 @@ describe("workbook furigana audit", () => {
     expect(reviewedN3BoundaryGroups("十一日間違える。")).toEqual([]);
     expect(reviewedN3BoundaryGroups("一日間休む。")).toEqual([]);
     const tokenizer={tokenize:()=>[{surface_form:"一日間",reading:"イチニチカン"},{surface_form:"違える",reading:"チガエル"},{surface_form:"。",reading:"*"}]};
-    expect(makeWorkbookFurigana(tokenizer as never,[text],"N3")[text]).toEqual(expected);
+    expect(makeWorkbookFurigana(tokenizer as never,[text],"N3")[text].map(({lessonMeaning,lessonLevel,contextMeaning,...t})=>t)).toEqual(expected);
   });
 });
 
@@ -333,5 +333,38 @@ describe("N4 review gate residual corrections",()=>{
     expect(reviewedN4Gloss("今精算。","今",0,"こん")).toBeUndefined();
     expect(reviewedN4AdditionalOverrides("先生に質問できるように、今準備しています。").map(t=>[t.surface,t.reading])).toEqual([["今","いま"]]);
     expect(reviewedN4AdditionalOverrides("今後の準備。今回の発表。")).toEqual([]);
+  });
+});
+
+import { reviewedN3Gloss } from "./n3-context-gloss";
+import { reviewedN3AdditionalOverrides } from "./workbook-furigana";
+describe("N3 context-specific glossary and readings",()=>{
+  it("separates grammatical meaning from a literal gloss",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN3Gloss(s,w,s.indexOf(w),r);
+    expect(g("正しいとは限らない。","限ら","かぎら")?.meaning).toContain("Không nhất thiết");
+    expect(g("席が限られている。","限ら","かぎら")?.meaning).toContain("giới hạn");
+    expect(g("意見に過ぎない。","過ぎ","すぎ")?.meaning).toContain("Chỉ là");
+    expect(g("過ぎた時間。","過ぎ","すぎ")?.meaning).toContain("trôi qua");
+    expect(g("感謝せずにはいられない。","せず","せず")?.meaning).toContain("Không thể không");
+    expect(g("確認せずに送る。","せず","せず")?.meaning).toContain("Không làm");
+    expect(g("分かったふりをする。","ふり","ふり")?.meaning).toContain("Giả vờ");
+  });
+  it("marks lower-level lexical evidence without applying a lower-level context rule",()=>{
+    expect(reviewedN3Gloss("商店街へ行く。","商店街",0,"しょうてんがい")).toMatchObject({kind:"lexical",sourceLevel:"N3"});
+    expect(reviewedN3Gloss("班長に相談。","班長",0,"はんちょう")).toMatchObject({kind:"lexical",sourceLevel:"N4"});
+    expect(reviewedN3Gloss("ゆきが降る。","ゆき",0,"ゆき")).toBeUndefined();
+    expect(reviewedN3Gloss("商店街へ行く。","商店街",0,"しょうてんかい")).toBeUndefined();
+  });
+  it("distinguishes going, performing and rain from getting off",()=>{
+    const s="雨が降りそう。慌てて降りた。神社へ行った。調査を行った。来られる。生の玉ねぎ。";
+    expect(reviewedN3AdditionalOverrides(s).map(t=>[t.surface,t.reading])).toEqual([["降り","ふり"],["降り","おり"],["行っ","いっ"],["行っ","おこなっ"],["来ら","こら"],["生","なま"]]);
+    expect(reviewedN3AdditionalOverrides("人生の話。辛くつらい経験。")).toEqual([]);
+  });
+  it("passes the new provenance through the generator without changing the displayed surface",()=>{
+    const s="商店街";
+    const tokenizer={tokenize:()=>[{surface_form:s,reading:"ショウテンガイ"}]};
+    const tokens=makeWorkbookFurigana(tokenizer as never,[s],"N3")[s];
+    expect(tokens).toEqual([{surface:s,reading:"しょうてんがい",start:0,lessonMeaning:expect.any(String),lessonLevel:"N3"}]);
+    expect(auditFuriganaCoverage(s,tokens).invalid).toBe(0);
   });
 });
