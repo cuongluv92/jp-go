@@ -100,3 +100,10 @@
 - Tổng batch 7a–f: đối chiếu 112/112 hội thoại, 960/960 lượt, sửa 670 trường VI và 14 trường JP. Hậu kiểm so main gốc: nguyên ID, metadata, thứ tự và số lượt; không trường JP/VI rỗng. Chỉ cập nhật main một lần, không Preview.
 - Các câu JP mới phải kiểm token ngữ cảnh và tra từ sau build (bài:lượt): 9:2, 51:1, 51:2, 51:3, 51:4, 51:5, 51:6, 51:7, 51:8, 71:3, 84:4, 98:1, 106:2, 109:6. Chưa có xác minh runtime, test cục bộ chưa chạy. Không đánh dấu PASS furigana chỉ vì build READY.
 - Checkpoint: xác minh Production batch 7; rà soát N2 23 bài đọc/115 câu hỏi về chất lượng và logic (mục 1); chưa nâng cấp chức năng trắc nghiệm mục 2. Sau đó kiểm định ngữ pháp mục tiêu, furigana và các cấp độ còn lại theo QUALITY.md. Không quay lại bản dịch hoặc hội thoại N2 toàn bộ nếu không phát hiện lỗi cụ thể. Mục 1 IN PROGRESS.
+
+## Batch 8 — N2 đọc hiểu 23 bài / 115 câu hỏi (2026-11-30 JST)
+- Production batch 7 645c401 đã READY.
+- Đọc đối chiếu 23 văn bản, 115 cặp câu hỏi/đáp án hiện hữu. Sửa 13 đoạn văn (diễn đạt, logic, bối cảnh), 1 tiêu đề VI và 47 cặp câu hỏi/đáp án (suy luận, đối chiếu, lý do, hàm ý, điều kiện và hệ quả). Giữ 5 câu/bài, 23 start, cấu trúc q/a và thứ tự; không thêm thông tin ngoài bài vào đáp án như sự thật. Các câu suy luận có căn cứ từ đoạn văn.
+- Vị trí sửa (start: số câu 1-based; P là passage): 1:P,2,3; 6:P,3,4; 11:P,1,3; 16:P,2,4; 21:P,3,5; 26:2,4; 31:1,4; 36:P,2,5; 41:P,3,5; 46:3,5; 51:1,4; 56:1,2,4; 61:2,4; 66:2,5; 71:P,3,4; 76:2,5; 81:P,2,4; 86:1,5; 91:P,2,4; 96:P,3,4; 101:P,2,4; 106:3,5; 111:P,1,4.
+- Hậu kiểm parse, số lượng, start, trường bắt buộc. Chưa có bản dịch toàn văn và 4 lựa chọn + giải thích từng phương án: thuộc mục 2, không được coi đã hoàn thành. Chưa xác minh furigana/lookup cho các câu JP thay đổi, chưa test UI/cục bộ.
+- Checkpoint: xác minh Production commit batch 8, kiểm ngữ pháp mục tiêu N2 và token furigana thực tế, ưu tiên các JP vừa sửa; kiểm trực tiếp API/UI nếu công cụ hỗ trợ. Tiếp theo N5–N3 theo QUALITY.md. Mục 1 vẫn IN PROGRESS; N2 đã qua lượt đọc đối chiếu 112 bài dịch, 112 hội thoại, 23 bài đọc, chưa nghiệm thu toàn cấp độ.
