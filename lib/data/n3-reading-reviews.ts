@@ -1131,22 +1131,123 @@ export const n3ReadingReviews = [
     "passage": "班長は「業務改善とは何か」と会議で質問した。ある人は時間を短くすることとか、費用を減らすこととかを挙げた。私は、すぐに改善策を考えるというより、まず今の仕事の目的を確認する必要があると思った。例えば、確認に時間がかかっていても、必要な確認なら省くべきではない。改善といえば新しい仕組みを作ることを想像する人もいるが、既存の方法を整理するだけで効果が出ることもある。そこで、全員で困っている点を具体的に書き出し、最も影響の大きい課題を一つ選んだ。次の会議までに小さな対策を試し、時間と修正件数の変化を記録することにした。何を改善したいかを明確にしてから方法を選ぶことが大切だ。",
     "questions": [
       {
-        "q": "会議で出た改善の例を二つ答えよ。",
-        "a": "時間の短縮と費用の削減。"
+        "q": "会議で挙げられた改善の例はどれか。",
+        "a": "時間と費用を減らすこと。",
+        "questionVi": "Ví dụ cải tiến được nêu trong cuộc họp là gì?",
+        "evidenceJp": "時間を短くすることとか、費用を減らすこととかを挙げた。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "時間と費用を減らすこと。",
+            "vi": "Giảm thời gian và chi phí.",
+            "explanationVi": "Đúng hai ví dụ được liệt kê."
+          },
+          {
+            "jp": "人数と会議の回数を増やすこと。",
+            "vi": "Tăng nhân sự và số cuộc họp.",
+            "explanationVi": "Không được nêu là ví dụ."
+          },
+          {
+            "jp": "必要な確認を全てやめること。",
+            "vi": "Bỏ hết kiểm tra cần thiết.",
+            "explanationVi": "Tác giả phản đối bỏ kiểm tra cần thiết."
+          },
+          {
+            "jp": "新しい仕事を引き受けないこと。",
+            "vi": "Không nhận công việc mới.",
+            "explanationVi": "Không có đề xuất như vậy."
+          }
+        ]
       },
       {
-        "q": "筆者は方法を決める前に何が必要だと考えたか。",
-        "a": "今の仕事の目的や具体的な課題を確認すること。"
+        "q": "方法を考える前に筆者が重視したものは何か。",
+        "a": "仕事の目的と具体的な課題を明らかにすること。",
+        "questionVi": "Trước khi nghĩ phương pháp, tác giả coi trọng điều gì?",
+        "evidenceJp": "まず今の仕事の目的を確認する必要があると思った。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "新しい仕組みの導入費用だけ。",
+            "vi": "Chỉ chi phí đưa cơ chế mới vào.",
+            "explanationVi": "Chưa chọn cơ chế; trước hết xác định mục đích."
+          },
+          {
+            "jp": "他の班の方法をそのまま使うこと。",
+            "vi": "Dùng nguyên phương pháp nhóm khác.",
+            "explanationVi": "Không có đề xuất sao chép."
+          },
+          {
+            "jp": "仕事の目的と具体的な課題を明らかにすること。",
+            "vi": "Làm rõ mục đích và vấn đề cụ thể của công việc.",
+            "explanationVi": "Đúng lập luận dẫn tới việc liệt kê khó khăn."
+          },
+          {
+            "jp": "現在の方法を全て廃止すること。",
+            "vi": "Bỏ toàn bộ phương pháp hiện tại.",
+            "explanationVi": "Có thể cải tiến bằng sắp xếp lại phương pháp cũ."
+          }
+        ]
       },
       {
-        "q": "班が最も影響の大きい課題を一つ選んだのはなぜだと考えられるか。",
-        "a": "改善の目標を具体的にし、まず一つの対策を試して効果を確認するため。"
+        "q": "一つの課題を選んだ理由として適切なものはどれか。",
+        "a": "対象を絞って対策の効果を確かめやすくするため。",
+        "questionVi": "Lý do phù hợp của việc chọn một vấn đề là gì?",
+        "evidenceJp": "最も影響の大きい課題を一つ選んだ。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "ほかの課題には問題がないと分かったから。",
+            "vi": "Vì đã biết các vấn đề khác không có gì sai.",
+            "explanationVi": "Chỉ ưu tiên vấn đề ảnh hưởng lớn, không phủ nhận vấn đề khác."
+          },
+          {
+            "jp": "対象を絞って対策の効果を確かめやすくするため。",
+            "vi": "Để thu hẹp đối tượng và dễ xác nhận hiệu quả biện pháp.",
+            "explanationVi": "Thử một biện pháp nhỏ rồi ghi kết quả."
+          },
+          {
+            "jp": "全員の意見を聞く必要をなくすため。",
+            "vi": "Để không cần nghe ý kiến mọi người.",
+            "explanationVi": "Cả nhóm đã cùng liệt kê khó khăn."
+          },
+          {
+            "jp": "記録を一切取らなくてもよくするため。",
+            "vi": "Để khỏi ghi chép gì.",
+            "explanationVi": "Nhóm quyết định ghi hai chỉ số."
+          }
+        ]
       },
       {
-        "q": "時間だけでなく修正件数も記録するのはなぜか。",
-        "a": "時間が短くなっても間違いや修正が増えては、仕事全体が改善したとは言えないから。"
+        "q": "修正件数も記録する意味は何か。",
+        "a": "時間が短くなっても質が落ちていないか確かめるため。",
+        "questionVi": "Ý nghĩa của việc ghi cả số trường hợp phải sửa là gì?",
+        "evidenceJp": "時間と修正件数の変化を記録することにした。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "作業時間だけで全て判断するため。",
+            "vi": "Để chỉ dựa vào thời gian đánh giá.",
+            "explanationVi": "Việc ghi thêm chỉ số cho thấy không chỉ xét thời gian."
+          },
+          {
+            "jp": "費用を計算せずに済むようにするため。",
+            "vi": "Để khỏi tính chi phí.",
+            "explanationVi": "Không có quan hệ như vậy."
+          },
+          {
+            "jp": "修正を増やすこと自体が目標だから。",
+            "vi": "Vì mục tiêu là tăng số lần sửa.",
+            "explanationVi": "Số lần sửa là tiêu chí theo dõi, không phải mục tiêu tăng."
+          },
+          {
+            "jp": "時間が短くなっても質が落ちていないか確かめるため。",
+            "vi": "Để kiểm tra chất lượng có giảm dù thời gian ngắn hơn không.",
+            "explanationVi": "Phù hợp lập luận không bỏ bước kiểm tra cần thiết."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Trong cuộc họp, trưởng nhóm hỏi: “Cải tiến công việc là gì?”. Có người nêu việc rút ngắn thời gian, giảm chi phí và những việc tương tự. Tôi nghĩ thay vì lập tức nghĩ biện pháp cải tiến, trước hết cần xác nhận mục đích của công việc hiện tại. Ví dụ dù việc kiểm tra mất thời gian, nếu cần thiết thì không nên bỏ qua. Nói đến cải tiến, có người nghĩ đến xây dựng cơ chế mới, nhưng đôi khi chỉ cần sắp xếp lại phương pháp hiện có cũng đem lại hiệu quả. Vì vậy mọi người liệt kê cụ thể những khó khăn, chọn một vấn đề ảnh hưởng lớn nhất. Chúng tôi quyết định thử biện pháp nhỏ trước cuộc họp tiếp theo, ghi lại thay đổi về thời gian và số trường hợp phải sửa. Điều quan trọng là xác định rõ muốn cải tiến điều gì rồi mới chọn phương pháp."
   },
   {
     "start": 51,
@@ -1155,22 +1256,123 @@ export const n3ReadingReviews = [
     "passage": "住まいを選ぶには、家賃だけでなく、毎日の生活を想像することが必要だ。私は以前、買い物のついでに駅前の不動産店に寄り、安い部屋を紹介してもらった。ところが、その部屋は駅から遠いうえに、夜は帰り道が暗かった。家族に相談すると、「お金を節約したいと言うくせに、交通費のことは考えていないね」と指摘された。そこで、実際に駅から歩いてみた。部屋を見るたびに、家賃以外の条件も記録し、交通費や通勤時間を含めて比べた。少し高くても職場に近い部屋なら、家族との時間が増えると分かった。最も安い選択ではなく、生活全体に合った選択をすることにした。",
     "questions": [
       {
-        "q": "最初の部屋の問題点は何か。",
-        "a": "駅から遠く、夜の帰り道が暗かった。"
+        "q": "最初に紹介された部屋にはどんな問題があったか。",
+        "a": "駅から遠く、夜の道も暗かった。",
+        "questionVi": "Căn phòng đầu tiên có vấn đề gì?",
+        "evidenceJp": "その部屋は駅から遠いうえに、夜は帰り道が暗かった。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "家賃が予算を大きく超えていた。",
+            "vi": "Tiền thuê vượt xa ngân sách.",
+            "explanationVi": "Phòng được giới thiệu là rẻ."
+          },
+          {
+            "jp": "駅に近いが部屋が狭すぎた。",
+            "vi": "Gần ga nhưng quá chật.",
+            "explanationVi": "Bài nói xa ga, không nói diện tích."
+          },
+          {
+            "jp": "駅から遠く、夜の道も暗かった。",
+            "vi": "Xa ga và đường ban đêm tối.",
+            "explanationVi": "うえに nối hai bất lợi."
+          },
+          {
+            "jp": "家族と一緒に住めなかった。",
+            "vi": "Không thể sống cùng gia đình.",
+            "explanationVi": "Không nói quy định ở chung."
+          }
+        ]
       },
       {
-        "q": "家族の指摘を受けて、筆者はどんな考え方を改めたか。",
-        "a": "家賃だけが安ければ節約になるという考え方を改め、交通費なども含めて比較した。"
+        "q": "家族の指摘は何を問題にしていたか。",
+        "a": "家賃だけでは実際の節約になるか判断できないこと。",
+        "questionVi": "Gia đình chỉ ra vấn đề nào?",
+        "evidenceJp": "お金を節約したいと言うくせに、交通費のことは考えていないね",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "家賃だけでは実際の節約になるか判断できないこと。",
+            "vi": "Chỉ tiền thuê không đủ để biết thực sự tiết kiệm hay không.",
+            "explanationVi": "Cần tính thêm chi phí đi lại."
+          },
+          {
+            "jp": "安い部屋には必ず欠点があること。",
+            "vi": "Phòng rẻ nhất định có khuyết điểm.",
+            "explanationVi": "Gia đình không khẳng định mọi phòng rẻ đều xấu."
+          },
+          {
+            "jp": "交通費は家賃より必ず高いこと。",
+            "vi": "Tiền đi lại luôn cao hơn tiền thuê.",
+            "explanationVi": "Không có so sánh số tiền như vậy."
+          },
+          {
+            "jp": "買い物を減らす必要があること。",
+            "vi": "Cần giảm mua sắm.",
+            "explanationVi": "Lời góp ý về chi phí đi lại."
+          }
+        ]
       },
       {
-        "q": "筆者は部屋を見るたびに何をしたか。",
-        "a": "家賃以外の条件も記録して比較した。"
+        "q": "部屋を比較する方法はどう変わったか。",
+        "a": "実際の移動や家賃以外の条件も考えた。",
+        "questionVi": "Cách so sánh phòng thay đổi thế nào?",
+        "evidenceJp": "交通費や通勤時間を含めて比べた。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "不動産店の説明だけで決めた。",
+            "vi": "Quyết định chỉ theo lời công ty bất động sản.",
+            "explanationVi": "Tác giả còn đi thử và ghi chép."
+          },
+          {
+            "jp": "家賃の安い順にだけ並べた。",
+            "vi": "Chỉ xếp theo giá thuê.",
+            "explanationVi": "Đã mở rộng tiêu chí ngoài tiền thuê."
+          },
+          {
+            "jp": "夜の道を確認しなくなった。",
+            "vi": "Không kiểm tra đường ban đêm nữa.",
+            "explanationVi": "Không có việc bỏ kiểm tra."
+          },
+          {
+            "jp": "実際の移動や家賃以外の条件も考えた。",
+            "vi": "Xem xét việc di chuyển thực tế và điều kiện ngoài tiền thuê.",
+            "explanationVi": "Phù hợp việc đi bộ thử và ghi các điều kiện."
+          }
+        ]
       },
       {
-        "q": "家賃が高い部屋を選んでもよいと考えたのはなぜか。",
-        "a": "職場に近ければ通勤時間が短くなり、家族と過ごす時間が増えるなどの利点があるから。"
+        "q": "筆者の住まい選びの基準として最も適切なものはどれか。",
+        "a": "費用だけでなく時間や家族との生活も含めて判断する。",
+        "questionVi": "Tiêu chí chọn nơi ở phù hợp nhất với tác giả là gì?",
+        "evidenceJp": "最も安い選択ではなく、生活全体に合った選択をすることにした。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "家賃が一番安ければほかの条件は無視する。",
+            "vi": "Nếu thuê rẻ nhất thì bỏ qua điều kiện khác.",
+            "explanationVi": "Trái kết luận."
+          },
+          {
+            "jp": "費用だけでなく時間や家族との生活も含めて判断する。",
+            "vi": "Đánh giá cả chi phí, thời gian và cuộc sống cùng gia đình.",
+            "explanationVi": "Bao quát các tiêu chí mới."
+          },
+          {
+            "jp": "職場に近い部屋ならどんな家賃でもよい。",
+            "vi": "Gần công ty thì thuê giá nào cũng được.",
+            "explanationVi": "Tác giả chỉ nói hơi đắt cũng có lợi, không bỏ qua giá."
+          },
+          {
+            "jp": "家族の意見だけで自分では確認しない。",
+            "vi": "Chỉ nghe gia đình mà không tự kiểm tra.",
+            "explanationVi": "Tác giả đã tự đi bộ và so sánh."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Khi chọn nơi ở, cần hình dung cuộc sống hằng ngày chứ không chỉ tiền thuê. Trước đây, nhân tiện đi mua sắm, tôi ghé công ty bất động sản trước ga và được giới thiệu một căn phòng rẻ. Tuy nhiên, phòng vừa xa ga, vừa có đường về tối tăm vào ban đêm. Khi hỏi ý kiến gia đình, tôi được chỉ ra: “Nói muốn tiết kiệm mà lại không tính tiền đi lại nhỉ”. Vì vậy tôi thử đi bộ từ ga. Mỗi lần xem phòng, tôi ghi cả các điều kiện ngoài tiền thuê, so sánh cả tiền đi lại và thời gian đi làm. Tôi nhận ra căn phòng hơi đắt nhưng gần nơi làm việc sẽ giúp tăng thời gian bên gia đình. Tôi quyết định chọn nơi phù hợp toàn bộ cuộc sống thay vì lựa chọn rẻ nhất."
   },
   {
     "start": 56,
@@ -1179,22 +1381,123 @@ export const n3ReadingReviews = [
     "passage": "班では以前、全員が同じ時間に事務所で会議をしていた。ある日、会議を始めたとたんに、別の現場から急な連絡が入り、二人が途中で退出した。移動時間が長いせいで、参加できない人も増えていた。そこで、説明を聞くためだけに集まるかわりに、資料を事前に共有し、会議では意見交換を中心にすることにした。資料を先に読めるおかげで、会議の時間も短くなった。班長によると、次の月からはオンライン参加も認めるということだ。ただし、決定事項を全員が確認できるよう議事録を必ず残す。便利になることだけでなく、情報が正確に伝わることも重視したい。",
     "questions": [
       {
-        "q": "以前の会議ではどんな問題があったか。",
-        "a": "現場の連絡で退出する人や、移動時間のため参加できない人がいた。"
+        "q": "以前の会議の問題として正しいものはどれか。",
+        "a": "現場の用事や移動の負担で参加が難しい人がいた。",
+        "questionVi": "Điều nào đúng về vấn đề của cách họp cũ?",
+        "evidenceJp": "移動時間が長いせいで、参加できない人も増えていた。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "全員が資料を読めず意見がなかった。",
+            "vi": "Mọi người không đọc được tài liệu và không có ý kiến.",
+            "explanationVi": "Không có thông tin này."
+          },
+          {
+            "jp": "現場の用事や移動の負担で参加が難しい人がいた。",
+            "vi": "Có người khó tham gia vì công việc hiện trường và việc di chuyển.",
+            "explanationVi": "Hai người rời họp, người khác không tham gia được vì di chuyển."
+          },
+          {
+            "jp": "会議に参加する人が多すぎた。",
+            "vi": "Quá nhiều người tham dự.",
+            "explanationVi": "Vấn đề là người không thể tham gia."
+          },
+          {
+            "jp": "オンライン会議で通信が切れた。",
+            "vi": "Mất kết nối khi họp trực tuyến.",
+            "explanationVi": "Họp trực tuyến mới dự kiến cho tháng sau."
+          }
+        ]
       },
       {
-        "q": "新しい会議方法では何を事前にするか。",
-        "a": "資料を共有する。"
+        "q": "新しい方法では会議の役割はどう変わったか。",
+        "a": "事前に内容を理解し、会議では意見を交換するようになった。",
+        "questionVi": "Vai trò cuộc họp thay đổi thế nào?",
+        "evidenceJp": "資料を事前に共有し、会議では意見交換を中心にすることにした。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "資料を作る時間だけになった。",
+            "vi": "Chỉ còn thời gian làm tài liệu.",
+            "explanationVi": "Tài liệu chia sẻ trước."
+          },
+          {
+            "jp": "全員が説明を聞くだけになった。",
+            "vi": "Mọi người chỉ nghe giải thích.",
+            "explanationVi": "Đây là cách muốn thay đổi."
+          },
+          {
+            "jp": "会議を全て中止することになった。",
+            "vi": "Hủy toàn bộ cuộc họp.",
+            "explanationVi": "Vẫn tổ chức để trao đổi."
+          },
+          {
+            "jp": "事前に内容を理解し、会議では意見を交換するようになった。",
+            "vi": "Tìm hiểu nội dung trước, họp để trao đổi ý kiến.",
+            "explanationVi": "Đúng cách phân chia công việc trước và trong cuộc họp."
+          }
+        ]
       },
       {
-        "q": "資料の事前共有によって会議時間が短くなったのはなぜだと考えられるか。",
-        "a": "参加者が説明の内容をあらかじめ読めるため、会議では資料の説明より意見交換に時間を使えるから。"
+        "q": "時間が短くなった理由として適切なものはどれか。",
+        "a": "資料の内容を会議で最初から説明する時間を減らせたから。",
+        "questionVi": "Lý do phù hợp khiến họp ngắn hơn là gì?",
+        "evidenceJp": "資料を先に読めるおかげで、会議の時間も短くなった。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "資料の内容を会議で最初から説明する時間を減らせたから。",
+            "vi": "Vì giảm được thời gian giải thích lại tài liệu từ đầu.",
+            "explanationVi": "Mọi người có thể đọc trước."
+          },
+          {
+            "jp": "重要な意見を聞かないことにしたから。",
+            "vi": "Vì không nghe ý kiến quan trọng nữa.",
+            "explanationVi": "Trao đổi ý kiến là trọng tâm mới."
+          },
+          {
+            "jp": "全員が会議の途中で帰るから。",
+            "vi": "Vì mọi người đều về giữa cuộc họp.",
+            "explanationVi": "Không phải cách rút ngắn thời gian."
+          },
+          {
+            "jp": "オンライン参加がすでに始まったから。",
+            "vi": "Vì tham gia trực tuyến đã bắt đầu.",
+            "explanationVi": "Việc đó dự kiến từ tháng sau."
+          }
+        ]
       },
       {
-        "q": "議事録を必ず残すのは、以前の会議にあった問題とどのように関係しているか。",
-        "a": "会議に参加できなかった人や途中で退出した人も、後から決定事項を正確に確認できるようにするため。"
+        "q": "議事録を残すことは何につながるか。",
+        "a": "途中で退出した人などにも決定を正確に伝えること。",
+        "questionVi": "Việc lưu biên bản giúp đạt điều gì?",
+        "evidenceJp": "決定事項を全員が確認できるよう議事録を必ず残す。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "会議の内容を参加者だけに知らせること。",
+            "vi": "Chỉ thông báo cho người tham dự.",
+            "explanationVi": "Mục tiêu là tất cả mọi người."
+          },
+          {
+            "jp": "参加できない人に別の仕事をさせること。",
+            "vi": "Giao việc khác cho người không tham dự.",
+            "explanationVi": "Không phải mục đích biên bản."
+          },
+          {
+            "jp": "途中で退出した人などにも決定を正確に伝えること。",
+            "vi": "Truyền đạt quyết định chính xác cả cho người rời họp giữa chừng.",
+            "explanationVi": "Giải quyết vấn đề bỏ lỡ thông tin của cách họp cũ."
+          },
+          {
+            "jp": "意見交換の必要をなくすこと。",
+            "vi": "Loại bỏ nhu cầu trao đổi ý kiến.",
+            "explanationVi": "Biên bản không thay thế trao đổi."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Trước đây, cả nhóm họp cùng giờ tại văn phòng. Một hôm vừa bắt đầu họp thì có liên lạc khẩn từ hiện trường khác, hai người phải rời giữa chừng. Do mất nhiều thời gian di chuyển, số người không tham dự được cũng tăng. Vì vậy, thay vì tập trung chỉ để nghe giải thích, chúng tôi quyết định chia sẻ tài liệu trước và dùng cuộc họp chủ yếu để trao đổi ý kiến. Nhờ đọc trước tài liệu, thời gian họp cũng ngắn hơn. Theo trưởng nhóm, từ tháng sau sẽ cho phép tham gia trực tuyến. Tuy nhiên, chúng tôi nhất định lưu biên bản để mọi người xác nhận được các quyết định. Tôi muốn coi trọng cả sự tiện lợi lẫn việc truyền đạt thông tin chính xác."
   },
   {
     "start": 61,
@@ -1203,26 +1506,152 @@ export const n3ReadingReviews = [
     "passage": "駅前に新しい学習センターが開設された。子ども向けの本はもちろん、社会人が資格試験のために使える専門書も置いてある。施設は勉強の場であるばかりでなく、地域の人が交流できる場所でもある。利用者が自由に意見を交換できる反面、静かに勉強したい人への配慮も必要になる。そのため、会話できる部屋と自習室を分けた。自習室は利用登録を済ませてからでなければ使えない。最初の案内を読むと、全ての人が同じ方法で利用するかのように見えたが、実際には年齢や目的に合った複数の利用方法が用意されている。私は仕事帰りに自習室を使い、週末は子どもと交流の部屋を利用している。異なる目的を持つ人が互いに邪魔をせず利用できる工夫が、この施設の魅力だと感じる。",
     "questions": [
       {
-        "q": "センターはどんな役割を持つか。",
-        "a": "勉強と地域交流の場。"
+        "q": "センターの役割について正しいものはどれか。",
+        "a": "学習と地域交流の両方の場になっている。",
+        "questionVi": "Điều nào đúng về vai trò trung tâm?",
+        "evidenceJp": "施設は勉強の場であるばかりでなく、地域の人が交流できる場所でもある。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "資格試験を受ける社会人だけの施設だ。",
+            "vi": "Chỉ dành cho người đi làm thi chứng chỉ.",
+            "explanationVi": "Có cả sách trẻ em và giao lưu."
+          },
+          {
+            "jp": "子どもを預かることが主な目的だ。",
+            "vi": "Mục đích chính là trông trẻ.",
+            "explanationVi": "Không có dịch vụ trông trẻ được nêu."
+          },
+          {
+            "jp": "学習と地域交流の両方の場になっている。",
+            "vi": "Là nơi vừa học tập vừa giao lưu địa phương.",
+            "explanationVi": "ばかりでなく…も nêu hai vai trò."
+          },
+          {
+            "jp": "本を買うための店だ。",
+            "vi": "Là cửa hàng mua sách.",
+            "explanationVi": "Không nói bán sách."
+          }
+        ]
       },
       {
-        "q": "会話を自由にできるようにするだけでは、なぜ全員が使いやすい施設にならないのか。",
-        "a": "静かな環境で集中して勉強したい利用者にとっては、会話が妨げになることがあるから。"
+        "q": "部屋を分けた理由は何か。",
+        "a": "会話したい人と集中したい人の両方に配慮するため。",
+        "questionVi": "Vì sao tách các phòng?",
+        "evidenceJp": "静かに勉強したい人への配慮も必要になる。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "会話したい人と集中したい人の両方に配慮するため。",
+            "vi": "Để quan tâm cả người muốn nói chuyện và người muốn tập trung.",
+            "explanationVi": "Hai nhu cầu có thể xung đột."
+          },
+          {
+            "jp": "大人と子どもが一緒に利用できないため。",
+            "vi": "Vì người lớn và trẻ em không thể dùng chung.",
+            "explanationVi": "Tác giả cùng con sử dụng phòng giao lưu."
+          },
+          {
+            "jp": "会話を施設全体で禁止するため。",
+            "vi": "Để cấm nói chuyện toàn bộ trung tâm.",
+            "explanationVi": "Vẫn có phòng được trò chuyện."
+          },
+          {
+            "jp": "専門書を全て別の施設へ移すため。",
+            "vi": "Để chuyển sách chuyên môn sang nơi khác.",
+            "explanationVi": "Không liên quan mục đích phân phòng."
+          }
+        ]
       },
       {
-        "q": "自習室を使う前に何が必要か。",
-        "a": "利用登録。"
+        "q": "自習室の利用条件はどれか。",
+        "a": "先に利用登録を終える必要がある。",
+        "questionVi": "Điều kiện dùng phòng tự học là gì?",
+        "evidenceJp": "自習室は利用登録を済ませてからでなければ使えない。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "社会人であれば登録は不要だ。",
+            "vi": "Người đi làm không cần đăng ký.",
+            "explanationVi": "Bài không nêu ngoại lệ."
+          },
+          {
+            "jp": "交流の部屋を先に使う必要がある。",
+            "vi": "Phải dùng phòng giao lưu trước.",
+            "explanationVi": "Không có điều kiện này."
+          },
+          {
+            "jp": "週末に限って使える。",
+            "vi": "Chỉ dùng được cuối tuần.",
+            "explanationVi": "Tác giả dùng sau giờ làm."
+          },
+          {
+            "jp": "先に利用登録を終える必要がある。",
+            "vi": "Phải hoàn tất đăng ký trước.",
+            "explanationVi": "からでなければ…ない biểu thị điều kiện bắt buộc."
+          }
+        ]
       },
       {
-        "q": "筆者が仕事帰りと週末で別の部屋を選んでいることは、施設のどんな特徴を示しているか。",
-        "a": "利用する人や目的に合わせて、静かに勉強する場所と交流する場所を選べること。"
+        "q": "筆者の利用方法から分かることは何か。",
+        "a": "目的や同行する人に応じて部屋を選べる。",
+        "questionVi": "Có thể hiểu gì từ cách sử dụng của tác giả?",
+        "evidenceJp": "私は仕事帰りに自習室を使い、週末は子どもと交流の部屋を利用している。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "一度選んだ部屋を変更できない。",
+            "vi": "Không thể đổi phòng đã chọn.",
+            "explanationVi": "Tác giả dùng hai phòng khác nhau."
+          },
+          {
+            "jp": "目的や同行する人に応じて部屋を選べる。",
+            "vi": "Có thể chọn phòng theo mục đích và người đi cùng.",
+            "explanationVi": "Ví dụ sau giờ làm và cuối tuần minh họa tính linh hoạt."
+          },
+          {
+            "jp": "子どもは自習室に登録しなければならない。",
+            "vi": "Trẻ em bắt buộc đăng ký tự học.",
+            "explanationVi": "Không suy ra điều đó."
+          },
+          {
+            "jp": "週末は勉強する人がいない。",
+            "vi": "Cuối tuần không có người học.",
+            "explanationVi": "Bài chỉ nói lựa chọn cá nhân."
+          }
+        ]
       },
       {
-        "q": "筆者が施設の魅力と考える点は何か。",
-        "a": "利用目的の異なる人が互いに邪魔をせず使えること。"
+        "q": "筆者が魅力と考えているのはどんな点か。",
+        "a": "異なる目的を持つ人が共存できる点。",
+        "questionVi": "Tác giả coi điểm nào là hấp dẫn?",
+        "evidenceJp": "異なる目的を持つ人が互いに邪魔をせず利用できる工夫",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "全員に同じ利用方法を求める点。",
+            "vi": "Yêu cầu mọi người dùng cùng một cách.",
+            "explanationVi": "Trái với thực tế đa dạng."
+          },
+          {
+            "jp": "駅前にあることだけ。",
+            "vi": "Chỉ việc nằm trước ga.",
+            "explanationVi": "Địa điểm không phải trọng tâm kết luận."
+          },
+          {
+            "jp": "異なる目的を持つ人が共存できる点。",
+            "vi": "Người có mục đích khác nhau có thể cùng sử dụng.",
+            "explanationVi": "Đúng ý về thiết kế không làm phiền nhau."
+          },
+          {
+            "jp": "交流をしない人を利用させない点。",
+            "vi": "Không cho người không giao lưu sử dụng.",
+            "explanationVi": "Phòng tự học đáp ứng nhu cầu đó."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Một trung tâm học tập mới được mở trước ga. Không chỉ có sách dành cho trẻ em, ở đó còn có sách chuyên môn người đi làm có thể dùng để thi chứng chỉ. Cơ sở này không chỉ là nơi học mà còn là nơi người dân giao lưu. Mặt khác, bên cạnh việc người dùng được tự do trao đổi ý kiến, cũng cần quan tâm những người muốn học yên tĩnh. Vì vậy trung tâm tách phòng được trò chuyện và phòng tự học. Phòng tự học chỉ sử dụng được sau khi hoàn tất đăng ký. Đọc hướng dẫn ban đầu, tôi tưởng mọi người dùng theo cùng một cách, nhưng thực tế có nhiều cách sử dụng phù hợp tuổi và mục đích. Tôi dùng phòng tự học sau giờ làm, cuối tuần cùng con dùng phòng giao lưu. Tôi thấy điểm hấp dẫn là cách bố trí giúp người có mục đích khác nhau sử dụng mà không làm phiền nhau."
   },
   {
     "start": 66,
@@ -1231,26 +1660,152 @@ export const n3ReadingReviews = [
     "passage": "私は毎晩、仕事のあとで二時間勉強することにしていた。しかし仕事が忙しくなると、疲れて教材を開こうともしなくなった。勉強が嫌いになったわけではなく、時間の使い方に無理があったのだ。そこで、朝の十分間を読解の時間にすることにした。最初は短い文章しか読めなかったが、次第に長い文章の内容も分かってきた。これからは、読んだ内容を自分の言葉で説明する練習も増やしていく予定だ。以前は試験の結果が気になってしかたがなかったが、今は毎週の小さな変化を記録している。どの程度上達したかを確認することで、不安だけに振り回されずに済むようになった。計画を決めるときは、理想の勉強時間よりも、現実の生活の中で続けられる時間を考えるべきだと思う。",
     "questions": [
       {
-        "q": "なぜ以前の計画は続かなかったか。",
-        "a": "仕事のあと疲れて勉強できなかったため。"
+        "q": "以前の計画が続かなかった本当の原因は何か。",
+        "a": "疲れている時間帯に長い学習を予定していたこと。",
+        "questionVi": "Nguyên nhân thực sự khiến kế hoạch cũ không duy trì được là gì?",
+        "evidenceJp": "勉強が嫌いになったわけではなく、時間の使い方に無理があったのだ。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "教材の内容に興味を失ったこと。",
+            "vi": "Mất hứng thú với tài liệu.",
+            "explanationVi": "Tác giả phủ nhận việc ghét học."
+          },
+          {
+            "jp": "試験を受ける必要がなくなったこと。",
+            "vi": "Không còn cần thi.",
+            "explanationVi": "Không nói bỏ mục tiêu thi."
+          },
+          {
+            "jp": "朝しか教材を使えなかったこと。",
+            "vi": "Chỉ có thể dùng tài liệu buổi sáng.",
+            "explanationVi": "Không có hạn chế về tài liệu."
+          },
+          {
+            "jp": "疲れている時間帯に長い学習を予定していたこと。",
+            "vi": "Lên lịch học dài vào lúc mệt.",
+            "explanationVi": "Đúng vấn đề thời gian không phù hợp."
+          }
+        ]
       },
       {
-        "q": "朝の十分間に変えたことは、以前の計画のどんな問題を解決したか。",
-        "a": "仕事で疲れた夜に長時間勉強する負担を減らし、短時間でも学習を続けられるようにした。"
+        "q": "朝の学習に変えた結果として正しいものはどれか。",
+        "a": "短時間の学習でも理解できる文章が広がった。",
+        "questionVi": "Kết quả nào đúng sau khi chuyển sang học sáng?",
+        "evidenceJp": "次第に長い文章の内容も分かってきた。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "短い文章も読めなくなった。",
+            "vi": "Không còn đọc được cả bài ngắn.",
+            "explanationVi": "Trái với tiến bộ."
+          },
+          {
+            "jp": "短時間の学習でも理解できる文章が広がった。",
+            "vi": "Dù học ngắn, dần hiểu được nhiều loại bài hơn.",
+            "explanationVi": "Ban đầu bài ngắn, sau hiểu bài dài."
+          },
+          {
+            "jp": "勉強時間を毎朝二時間に増やした。",
+            "vi": "Tăng giờ học sáng lên hai giờ.",
+            "explanationVi": "Chọn mười phút buổi sáng."
+          },
+          {
+            "jp": "試験に合格したことが確認できた。",
+            "vi": "Đã xác nhận đỗ kỳ thi.",
+            "explanationVi": "Không nêu kết quả thi."
+          }
+        ]
       },
       {
-        "q": "今後増やす予定の練習は何か。",
-        "a": "読んだ内容を自分の言葉で説明する練習。"
+        "q": "次に増やしたい練習は何か。",
+        "a": "読んだ内容を自分で説明する練習。",
+        "questionVi": "Tác giả muốn tăng luyện tập gì tiếp theo?",
+        "evidenceJp": "読んだ内容を自分の言葉で説明する練習も増やしていく予定だ。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "読んだ内容を自分で説明する練習。",
+            "vi": "Luyện tự giải thích nội dung đã đọc.",
+            "explanationVi": "Đúng kế hoạch nêu trực tiếp."
+          },
+          {
+            "jp": "文章を全て暗記する練習。",
+            "vi": "Luyện thuộc toàn bộ bài.",
+            "explanationVi": "Không yêu cầu học thuộc."
+          },
+          {
+            "jp": "試験の結果を毎日調べる練習。",
+            "vi": "Luyện kiểm tra kết quả thi mỗi ngày.",
+            "explanationVi": "Đã chuyển trọng tâm sang tiến bộ."
+          },
+          {
+            "jp": "夜遅くまで教材を読む練習。",
+            "vi": "Luyện đọc tài liệu đến khuya.",
+            "explanationVi": "Đã bỏ cách học tối dài."
+          }
+        ]
       },
       {
-        "q": "筆者は試験結果を何度も気にする代わりに、なぜ毎週の変化を記録するようになったか。",
-        "a": "実際の学習の進歩を確認でき、不安だけに振り回されずに済むから。"
+        "q": "毎週の記録にはどんな意味があるか。",
+        "a": "実際の進歩を把握し、不安に偏らないようにするため。",
+        "questionVi": "Việc ghi chép hằng tuần có ý nghĩa gì?",
+        "evidenceJp": "どの程度上達したかを確認することで、不安だけに振り回されずに済むようになった。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "他の人と毎週順位を競うため。",
+            "vi": "Để cạnh tranh thứ hạng với người khác mỗi tuần.",
+            "explanationVi": "Không có so sánh người khác."
+          },
+          {
+            "jp": "勉強をしなくても結果がよくなると示すため。",
+            "vi": "Để chứng minh không học vẫn có kết quả tốt.",
+            "explanationVi": "Tác giả vẫn học đều."
+          },
+          {
+            "jp": "実際の進歩を把握し、不安に偏らないようにするため。",
+            "vi": "Để nắm tiến bộ thực tế, không chỉ chìm trong lo lắng.",
+            "explanationVi": "Đúng tác dụng tác giả nhận thấy."
+          },
+          {
+            "jp": "試験を受ける日を毎週変更するため。",
+            "vi": "Để đổi ngày thi hằng tuần.",
+            "explanationVi": "Không có kế hoạch này."
+          }
+        ]
       },
       {
-        "q": "筆者の考える計画の基準は何か。",
-        "a": "現実の生活で続けられること。"
+        "q": "学習計画について筆者が最も伝えたいことは何か。",
+        "a": "生活に合い、無理なく続けられる計画が重要だ。",
+        "questionVi": "Điều tác giả muốn nói nhất về kế hoạch học là gì?",
+        "evidenceJp": "理想の勉強時間よりも、現実の生活の中で続けられる時間を考えるべきだと思う。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "毎日必ず二時間勉強すべきだ。",
+            "vi": "Phải học hai giờ mỗi ngày.",
+            "explanationVi": "Kế hoạch đó từng không duy trì được."
+          },
+          {
+            "jp": "朝以外の勉強は効果がない。",
+            "vi": "Học ngoài buổi sáng không hiệu quả.",
+            "explanationVi": "Buổi sáng chỉ phù hợp hoàn cảnh cá nhân."
+          },
+          {
+            "jp": "結果が気になったら勉強をやめるべきだ。",
+            "vi": "Lo kết quả thì nên ngừng học.",
+            "explanationVi": "Tác giả theo dõi tiến bộ để tiếp tục."
+          },
+          {
+            "jp": "生活に合い、無理なく続けられる計画が重要だ。",
+            "vi": "Kế hoạch phù hợp đời sống và duy trì được là quan trọng.",
+            "explanationVi": "Khái quát đúng câu kết."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Tôi từng đặt kế hoạch học hai giờ mỗi tối sau giờ làm. Nhưng khi công việc bận, tôi mệt đến mức chẳng buồn mở tài liệu. Không phải tôi ghét học, mà là cách sử dụng thời gian không thực tế. Vì vậy tôi dành mười phút buổi sáng để luyện đọc hiểu. Ban đầu chỉ đọc được bài ngắn, dần dần cũng hiểu được nội dung bài dài. Sắp tới tôi định tăng luyện giải thích nội dung đã đọc bằng lời của mình. Trước kia tôi lo lắng khôn nguôi về kết quả thi, giờ thì ghi lại thay đổi nhỏ mỗi tuần. Nhờ kiểm tra mình tiến bộ đến đâu, tôi không còn chỉ bị nỗi lo chi phối. Khi lập kế hoạch, tôi nghĩ nên xem xét thời gian có thể duy trì trong cuộc sống thực tế hơn là số giờ học lý tưởng."
   },
   {
     "start": 71,
@@ -1259,26 +1814,152 @@ export const n3ReadingReviews = [
     "passage": "家族で旅行する前日、宿泊先から電話があり、私は予約が取り消されたのかと思った。実際には、台風によって近くの交通機関が止まる可能性があるという連絡だった。宿泊先によると、利用する路線によっては早く運転を終える場合もあるという。私は家族と移動方法について話し合い、運行情報を確認することにした。車なら必ず行けるというわけでもない。安全な移動手段が確認できなければ、日程を変更するつもりだ。宿泊先には変更方法を問い合わせ、公式の案内を家族に共有した。情報を一つの場所にまとめることによって、誰でも同じ条件を確認できた。旅行を楽しみにしていても、予定どおりに行くことだけを優先してはならないと思う。",
     "questions": [
       {
-        "q": "筆者は最初、何が起きたと思ったか。",
-        "a": "予約が取り消されたと思った。"
+        "q": "電話を受けた直後、筆者は何を心配したか。",
+        "a": "宿泊予約が取り消されたこと。",
+        "questionVi": "Ngay khi nhận điện thoại, tác giả lo điều gì?",
+        "evidenceJp": "私は予約が取り消されたのかと思った。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "宿泊予約が取り消されたこと。",
+            "vi": "Đặt chỗ lưu trú bị hủy.",
+            "explanationVi": "Đây là suy nghĩ ban đầu, chưa phải sự thật."
+          },
+          {
+            "jp": "家族が旅行に興味を失ったこと。",
+            "vi": "Gia đình mất hứng đi du lịch.",
+            "explanationVi": "Không có thông tin này."
+          },
+          {
+            "jp": "宿泊先が移転したこと。",
+            "vi": "Nơi lưu trú chuyển địa điểm.",
+            "explanationVi": "Không nêu chuyển địa điểm."
+          },
+          {
+            "jp": "交通機関がすでに全て止まったこと。",
+            "vi": "Mọi phương tiện đã dừng chạy.",
+            "explanationVi": "Thông báo thực tế chỉ nêu khả năng dừng."
+          }
+        ]
       },
       {
-        "q": "電話の実際の内容は何か。",
-        "a": "台風によって交通機関が止まる可能性があるという連絡。"
+        "q": "宿泊先からの実際の連絡は何だったか。",
+        "a": "台風で交通に影響が出る可能性があるという知らせ。",
+        "questionVi": "Thông báo thực tế từ nơi lưu trú là gì?",
+        "evidenceJp": "台風によって近くの交通機関が止まる可能性があるという連絡だった。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "予約を取り消すという知らせ。",
+            "vi": "Thông báo hủy đặt chỗ.",
+            "explanationVi": "Đó chỉ là suy đoán ban đầu."
+          },
+          {
+            "jp": "全ての路線が通常どおり動くという知らせ。",
+            "vi": "Thông báo mọi tuyến hoạt động bình thường.",
+            "explanationVi": "Có tuyến có thể kết thúc sớm."
+          },
+          {
+            "jp": "台風で交通に影響が出る可能性があるという知らせ。",
+            "vi": "Thông báo bão có thể ảnh hưởng giao thông.",
+            "explanationVi": "Đúng nội dung và mức độ chưa chắc chắn."
+          },
+          {
+            "jp": "車で来ることを必ず求める知らせ。",
+            "vi": "Thông báo bắt buộc đến bằng ô tô.",
+            "explanationVi": "Không có yêu cầu này."
+          }
+        ]
       },
       {
-        "q": "電車が止まる可能性があると聞いても、筆者がすぐに車で行くと決めなかったのはなぜか。",
-        "a": "車であっても安全に移動できるとは限らず、安全な手段を確認する必要があるから。"
+        "q": "筆者が車に変更すればよいとすぐ判断しなかったのはなぜか。",
+        "a": "車でも安全に移動できるとは限らないから。",
+        "questionVi": "Vì sao tác giả không lập tức quyết định đổi sang ô tô?",
+        "evidenceJp": "車なら必ず行けるというわけでもない。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "家族が車を持っていないから。",
+            "vi": "Vì gia đình không có ô tô.",
+            "explanationVi": "Không có thông tin sở hữu xe."
+          },
+          {
+            "jp": "車でも安全に移動できるとは限らないから。",
+            "vi": "Vì ô tô cũng chưa chắc di chuyển an toàn.",
+            "explanationVi": "Đúng ý phủ định sự bảo đảm."
+          },
+          {
+            "jp": "宿泊先が車での来場を禁止したから。",
+            "vi": "Vì nơi lưu trú cấm đến bằng ô tô.",
+            "explanationVi": "Không có lệnh cấm."
+          },
+          {
+            "jp": "電車のほうが必ず安いから。",
+            "vi": "Vì tàu nhất định rẻ hơn.",
+            "explanationVi": "Tiêu chí đang xét là an toàn, không phải giá."
+          }
+        ]
       },
       {
-        "q": "情報をまとめた目的は何か。",
-        "a": "家族が同じ条件を確認できるようにするため。"
+        "q": "情報を一か所にまとめる目的は何か。",
+        "a": "家族が共通の情報に基づいて判断できるようにするため。",
+        "questionVi": "Mục đích tập hợp thông tin một nơi là gì?",
+        "evidenceJp": "誰でも同じ条件を確認できた。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "家族に情報を見せないため。",
+            "vi": "Để không cho gia đình xem thông tin.",
+            "explanationVi": "Trái mục đích chia sẻ."
+          },
+          {
+            "jp": "宿泊先への問い合わせを全てやめるため。",
+            "vi": "Để ngừng mọi liên hệ nơi lưu trú.",
+            "explanationVi": "Tác giả đã hỏi cách đổi lịch."
+          },
+          {
+            "jp": "不確かな情報だけを集めるため。",
+            "vi": "Để chỉ thu thập thông tin chưa chắc chắn.",
+            "explanationVi": "Tác giả chia sẻ thông báo chính thức."
+          },
+          {
+            "jp": "家族が共通の情報に基づいて判断できるようにするため。",
+            "vi": "Để gia đình quyết định dựa trên thông tin chung.",
+            "explanationVi": "Tất cả cùng kiểm tra điều kiện di chuyển."
+          }
+        ]
       },
       {
-        "q": "安全に移動できないと分かった場合、筆者はどんな判断をするか。その理由も答えなさい。",
-        "a": "日程を変更する。予定どおりに旅行することより、安全を優先すると考えているから。"
+        "q": "安全が確認できない場合の判断として正しいものはどれか。",
+        "a": "予定を変えてでも安全を優先する。",
+        "questionVi": "Nếu chưa xác nhận được an toàn, quyết định nào đúng?",
+        "evidenceJp": "安全な移動手段が確認できなければ、日程を変更するつもりだ。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "予定を変えてでも安全を優先する。",
+            "vi": "Ưu tiên an toàn dù phải đổi lịch.",
+            "explanationVi": "Đúng điều kiện và quan điểm kết bài."
+          },
+          {
+            "jp": "予約があるので必ず出発する。",
+            "vi": "Vì có đặt chỗ nên nhất định đi.",
+            "explanationVi": "Không ưu tiên lịch hơn an toàn."
+          },
+          {
+            "jp": "運行情報を見ず車で出発する。",
+            "vi": "Không xem thông tin mà đi ô tô.",
+            "explanationVi": "Tác giả muốn xác nhận an toàn trước."
+          },
+          {
+            "jp": "今後一切旅行しない。",
+            "vi": "Từ nay không du lịch nữa.",
+            "explanationVi": "Chỉ nói đổi lịch khi không an toàn."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Ngày trước chuyến du lịch gia đình, nơi lưu trú gọi điện khiến tôi tưởng đặt phòng bị hủy. Thực tế họ báo khả năng phương tiện giao thông gần đó ngừng chạy do bão. Theo nơi lưu trú, tùy tuyến sử dụng, có trường hợp kết thúc vận hành sớm. Tôi bàn với gia đình về cách di chuyển và quyết định kiểm tra thông tin vận hành. Đi ô tô cũng không có nghĩa là nhất định đi được. Nếu không xác nhận được phương tiện an toàn, tôi định đổi lịch. Tôi hỏi nơi lưu trú cách thay đổi và chia sẻ thông báo chính thức với gia đình. Nhờ tập hợp thông tin một chỗ, ai cũng có thể kiểm tra cùng điều kiện. Dù mong chờ chuyến đi, tôi nghĩ không nên chỉ ưu tiên việc đi đúng kế hoạch."
   },
   {
     "start": 76,
@@ -1287,26 +1968,152 @@ export const n3ReadingReviews = [
     "passage": "会社では在宅勤務に関するアンケートを行った。在宅勤務を選べることに対して、通勤時間が減るという肯定的な意見が多かった。しかし、仕事の内容によっては在宅で十分な対応ができない場合もある。資料を作る仕事は自宅でも進めやすいのに対して、現場で設備を確認する仕事は出社する必要がある。以前に比べて、連絡に使う時間が増えたという人もいた。そこで会社は全員に同じ勤務方法を求めるのではなく、職場における業務の特徴を考えて制度を調整することにした。試験的に導入する部署では、作業時間だけでなく、連絡のしやすさや修正件数も記録する。便利になったかどうかは、働く場所だけでなく、仕事全体の進み方から判断する必要がある。",
     "questions": [
       {
-        "q": "肯定的な意見は何か。",
-        "a": "通勤時間が減ること。"
+        "q": "在宅勤務への肯定的な意見は何だったか。",
+        "a": "通勤に使う時間が少なくなること。",
+        "questionVi": "Ý kiến tích cực về làm tại nhà là gì?",
+        "evidenceJp": "通勤時間が減るという肯定的な意見が多かった。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "設備の確認が不要になること。",
+            "vi": "Không cần kiểm tra thiết bị nữa.",
+            "explanationVi": "Việc hiện trường vẫn cần thiết."
+          },
+          {
+            "jp": "通勤に使う時間が少なくなること。",
+            "vi": "Thời gian dành cho đi làm giảm.",
+            "explanationVi": "Đúng lợi ích được nêu."
+          },
+          {
+            "jp": "連絡する時間が全員減ったこと。",
+            "vi": "Thời gian liên lạc của mọi người đều giảm.",
+            "explanationVi": "Có người thấy thời gian liên lạc tăng."
+          },
+          {
+            "jp": "修正が全くなくなったこと。",
+            "vi": "Không còn phải sửa gì.",
+            "explanationVi": "Chưa có kết quả này."
+          }
+        ]
       },
       {
-        "q": "資料作成と設備確認では何が違うか。",
-        "a": "資料作成は自宅でも進めやすいが、設備確認には出社が必要。"
+        "q": "二種類の仕事の違いは何か。",
+        "a": "仕事内容によって在宅勤務への適性が異なる。",
+        "questionVi": "Hai loại công việc khác nhau thế nào?",
+        "evidenceJp": "資料を作る仕事は自宅でも進めやすいのに対して、現場で設備を確認する仕事は出社する必要がある。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "どちらも自宅でしかできない。",
+            "vi": "Cả hai chỉ làm được tại nhà.",
+            "explanationVi": "Kiểm tra thiết bị cần đến công ty."
+          },
+          {
+            "jp": "資料作成も設備確認も出社が必須だ。",
+            "vi": "Cả hai bắt buộc đến công ty.",
+            "explanationVi": "Làm tài liệu có thể làm tại nhà."
+          },
+          {
+            "jp": "設備確認のほうが自宅で進めやすい。",
+            "vi": "Kiểm tra thiết bị dễ làm ở nhà hơn.",
+            "explanationVi": "Đảo ngược đối chiếu."
+          },
+          {
+            "jp": "仕事内容によって在宅勤務への適性が異なる。",
+            "vi": "Mức độ phù hợp làm tại nhà khác nhau theo công việc.",
+            "explanationVi": "Đúng quan hệ đối chiếu のに対して."
+          }
+        ]
       },
       {
-        "q": "通勤時間が減ったという意見だけで、在宅勤務が便利だと判断できないのはなぜか。",
-        "a": "連絡に使う時間が増えた人や、現場でなければ仕事ができない人もいるから。"
+        "q": "通勤時間だけで制度を評価できないのはなぜか。",
+        "a": "連絡の負担や現場での作業など別の条件もあるから。",
+        "questionVi": "Vì sao không thể đánh giá chế độ chỉ bằng thời gian đi lại?",
+        "evidenceJp": "以前に比べて、連絡に使う時間が増えたという人もいた。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "通勤時間は全員増えたから。",
+            "vi": "Vì thời gian đi làm của mọi người đều tăng.",
+            "explanationVi": "Nhiều người đánh giá tích cực vì giảm đi lại."
+          },
+          {
+            "jp": "仕事の内容は全員同じだから。",
+            "vi": "Vì công việc mọi người giống nhau.",
+            "explanationVi": "Bài nói công việc khác nhau."
+          },
+          {
+            "jp": "連絡の負担や現場での作業など別の条件もあるから。",
+            "vi": "Vì còn gánh nặng liên lạc và việc tại hiện trường.",
+            "explanationVi": "Một lợi ích không đủ đại diện toàn bộ công việc."
+          },
+          {
+            "jp": "アンケートは通勤について質問しなかったから。",
+            "vi": "Vì khảo sát không hỏi đi lại.",
+            "explanationVi": "Ý kiến đi lại xuất hiện rõ."
+          }
+        ]
       },
       {
-        "q": "会社はどのように制度を調整するか。",
-        "a": "業務の特徴に合わせて調整する。"
+        "q": "会社が選んだ制度の方針はどれか。",
+        "a": "業務の特徴に合うよう勤務方法を調整する。",
+        "questionVi": "Chính sách công ty chọn là gì?",
+        "evidenceJp": "職場における業務の特徴を考えて制度を調整することにした。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "業務の特徴に合うよう勤務方法を調整する。",
+            "vi": "Điều chỉnh cách làm phù hợp đặc điểm nghiệp vụ.",
+            "explanationVi": "Đúng quyết định của công ty."
+          },
+          {
+            "jp": "全員に在宅勤務を義務づける。",
+            "vi": "Bắt buộc mọi người làm tại nhà.",
+            "explanationVi": "Không áp dụng đồng nhất."
+          },
+          {
+            "jp": "在宅勤務を全面的に禁止する。",
+            "vi": "Cấm hoàn toàn làm tại nhà.",
+            "explanationVi": "Vẫn triển khai thử."
+          },
+          {
+            "jp": "通勤時間が長い人だけを評価する。",
+            "vi": "Chỉ đánh giá người đi làm lâu.",
+            "explanationVi": "Không phải chính sách nêu ra."
+          }
+        ]
       },
       {
-        "q": "試験導入で作業時間以外の項目も記録するのはなぜか。",
-        "a": "働く場所が変わることで、連絡や修正を含む仕事全体の進み方がどう変わるかを確認するため。"
+        "q": "試験導入で複数の項目を記録する目的は何か。",
+        "a": "働く場所の変化が仕事全体にどう影響するか調べるため。",
+        "questionVi": "Mục đích ghi nhiều chỉ số trong thí điểm là gì?",
+        "evidenceJp": "仕事全体の進み方から判断する必要がある。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "在宅勤務を選ぶ人数だけを増やすため。",
+            "vi": "Để chỉ tăng số người chọn làm tại nhà.",
+            "explanationVi": "Mục tiêu là đánh giá hiệu quả."
+          },
+          {
+            "jp": "働く場所の変化が仕事全体にどう影響するか調べるため。",
+            "vi": "Để tìm hiểu thay đổi nơi làm ảnh hưởng toàn bộ công việc ra sao.",
+            "explanationVi": "Xét thời gian, liên lạc và số lần sửa."
+          },
+          {
+            "jp": "修正が必要な仕事を全て廃止するため。",
+            "vi": "Để bỏ mọi việc cần sửa.",
+            "explanationVi": "Ghi số lần sửa nhằm đánh giá, không phải xóa việc."
+          },
+          {
+            "jp": "通勤時間を記録しないようにするため。",
+            "vi": "Để tránh ghi thời gian đi làm.",
+            "explanationVi": "Không có ý định loại bỏ chỉ số đó."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Công ty tiến hành khảo sát về làm việc tại nhà. Nhiều ý kiến tích cực cho rằng có thể chọn làm tại nhà giúp giảm thời gian đi lại. Tuy nhiên, tùy nội dung công việc, có trường hợp không thể xử lý đầy đủ tại nhà. Trong khi công việc làm tài liệu dễ thực hiện tại nhà, công việc kiểm tra thiết bị hiện trường cần đến công ty. Có người nói thời gian liên lạc tăng so với trước. Vì vậy, thay vì yêu cầu mọi người cùng một cách làm việc, công ty quyết định điều chỉnh chế độ theo đặc điểm nghiệp vụ. Bộ phận thí điểm sẽ ghi không chỉ thời gian làm việc mà cả mức độ dễ liên lạc và số trường hợp phải sửa. Cần đánh giá có tiện lợi hơn không dựa trên cách tiến triển toàn bộ công việc, không chỉ nơi làm việc."
   },
   {
     "start": 81,
@@ -1315,26 +2122,152 @@ export const n3ReadingReviews = [
     "passage": "地域の歴史を伝えるため、市の図書館で写真展が開かれた。準備は一年間にわたって行われ、古い写真を中心に展示が構成された。担当者として参加した私は、写真の撮影場所や年代を確認する役割を任された。高齢の住民にとっては昔の生活を思い出す機会であり、若い住民にとっては知らなかった町の姿を学ぶ機会だった。活動を通じて、写真だけでは分からない背景について多くの人から話を聞いた。一部の写真は撮影年を確認できなかったため、推測で書かず、不明と表示した。展示終了後も住民から情報が寄せられている。私にとってこの活動の意味は、資料を完成させるだけでなく、地域の人が記憶を共有できる場を作ることにあった。今後も確認できた情報を少しずつ加えていきたい。",
     "questions": [
       {
-        "q": "展示の中心となったものは何か。",
-        "a": "古い写真。"
+        "q": "展示の特徴として正しいものはどれか。",
+        "a": "地域の古い写真を主に展示した。",
+        "questionVi": "Điều nào đúng về đặc điểm triển lãm?",
+        "evidenceJp": "古い写真を中心に展示が構成された。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "新しい写真の撮り方を教える展示だった。",
+            "vi": "Triển lãm dạy cách chụp ảnh mới.",
+            "explanationVi": "Mục tiêu là lịch sử địa phương."
+          },
+          {
+            "jp": "外国の町の歴史だけを紹介した。",
+            "vi": "Chỉ giới thiệu lịch sử thị trấn nước ngoài.",
+            "explanationVi": "Nói về địa phương."
+          },
+          {
+            "jp": "準備に一週間しかかからなかった。",
+            "vi": "Chuẩn bị chỉ mất một tuần.",
+            "explanationVi": "Chuẩn bị kéo dài một năm."
+          },
+          {
+            "jp": "地域の古い写真を主に展示した。",
+            "vi": "Chủ yếu trưng bày ảnh cũ địa phương.",
+            "explanationVi": "Đúng nội dung mở bài."
+          }
+        ]
       },
       {
-        "q": "筆者が担当した仕事は何か。",
-        "a": "撮影場所や年代の確認。"
+        "q": "筆者が任された役割は何か。",
+        "a": "写真が撮られた場所や時期を調べること。",
+        "questionVi": "Tác giả được giao vai trò gì?",
+        "evidenceJp": "写真の撮影場所や年代を確認する役割を任された。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "写真が撮られた場所や時期を調べること。",
+            "vi": "Tìm hiểu địa điểm và thời gian ảnh được chụp.",
+            "explanationVi": "Đúng công việc xác minh tư liệu."
+          },
+          {
+            "jp": "全ての写真を新しく撮影すること。",
+            "vi": "Chụp mới toàn bộ ảnh.",
+            "explanationVi": "Ảnh cũ là trung tâm."
+          },
+          {
+            "jp": "住民に写真を販売すること。",
+            "vi": "Bán ảnh cho cư dân.",
+            "explanationVi": "Không có mục đích bán."
+          },
+          {
+            "jp": "展示会の入場料を決めること。",
+            "vi": "Quyết định phí vào cửa.",
+            "explanationVi": "Không được nêu."
+          }
+        ]
       },
       {
-        "q": "同じ写真展が高齢の住民と若い住民に異なる価値を持つのはなぜか。",
-        "a": "高齢の住民には昔の生活を思い出す機会になり、若い住民には知らなかった町の姿を学ぶ機会になるから。"
+        "q": "世代によって展示の価値が異なるのはなぜか。",
+        "a": "経験した過去を思い出す人と新しく知る人がいるから。",
+        "questionVi": "Vì sao giá trị triển lãm khác nhau theo thế hệ?",
+        "evidenceJp": "高齢の住民にとっては昔の生活を思い出す機会であり、若い住民にとっては知らなかった町の姿を学ぶ機会だった。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "高齢者と若者は別の写真しか見られないから。",
+            "vi": "Vì hai nhóm chỉ được xem ảnh khác nhau.",
+            "explanationVi": "Không nói hạn chế ảnh xem."
+          },
+          {
+            "jp": "若者には地域の歴史が不要だから。",
+            "vi": "Vì người trẻ không cần lịch sử địa phương.",
+            "explanationVi": "Người trẻ có cơ hội học lịch sử."
+          },
+          {
+            "jp": "経験した過去を思い出す人と新しく知る人がいるから。",
+            "vi": "Vì có người nhớ lại quá khứ từng trải và có người mới biết.",
+            "explanationVi": "Đúng đối chiếu hai thế hệ."
+          },
+          {
+            "jp": "高齢者だけが写真の年代を必ず知っているから。",
+            "vi": "Vì chỉ người lớn tuổi chắc chắn biết niên đại.",
+            "explanationVi": "Một số năm chụp vẫn chưa rõ."
+          }
+        ]
       },
       {
-        "q": "撮影年を推測で書かずに不明と表示したことには、どんな意味があるか。",
-        "a": "確認できていない情報を事実として伝えるのを避け、後から正しい情報を加えられるようにすること。"
+        "q": "撮影年を不明と表示した理由は何か。",
+        "a": "確かめられない情報を事実として伝えないため。",
+        "questionVi": "Vì sao ghi năm chụp chưa rõ?",
+        "evidenceJp": "一部の写真は撮影年を確認できなかったため、推測で書かず、不明と表示した。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "古い写真に年代は必要ないと考えたから。",
+            "vi": "Vì nghĩ ảnh cũ không cần niên đại.",
+            "explanationVi": "Tác giả được giao xác minh niên đại."
+          },
+          {
+            "jp": "確かめられない情報を事実として伝えないため。",
+            "vi": "Để không truyền thông tin chưa xác minh như sự thật.",
+            "explanationVi": "Đúng nguyên tắc không ghi theo phỏng đoán."
+          },
+          {
+            "jp": "住民からの情報を断りたいから。",
+            "vi": "Vì muốn từ chối thông tin cư dân gửi.",
+            "explanationVi": "Sau triển lãm vẫn tiếp nhận thông tin."
+          },
+          {
+            "jp": "全ての撮影年が同じだったから。",
+            "vi": "Vì mọi ảnh chụp cùng năm.",
+            "explanationVi": "Không có kết luận đó."
+          }
+        ]
       },
       {
-        "q": "筆者が考える活動の意味は何か。",
-        "a": "資料作りだけでなく、地域の人が記憶を共有する場を作ること。"
+        "q": "筆者がこの活動で大切にしていることは何か。",
+        "a": "住民が記憶を共有し、確認した情報を積み重ねること。",
+        "questionVi": "Tác giả coi trọng điều gì trong hoạt động?",
+        "evidenceJp": "地域の人が記憶を共有できる場を作ることにあった。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "展示を終えたら情報を追加しないこと。",
+            "vi": "Kết thúc triển lãm thì không thêm thông tin.",
+            "explanationVi": "Tác giả muốn bổ sung dần."
+          },
+          {
+            "jp": "写真の数だけを競うこと。",
+            "vi": "Chỉ cạnh tranh số ảnh.",
+            "explanationVi": "Không phải mục đích."
+          },
+          {
+            "jp": "資料を早く完成させることだけ。",
+            "vi": "Chỉ hoàn thành tư liệu thật nhanh.",
+            "explanationVi": "Bài nói không chỉ hoàn thành tư liệu."
+          },
+          {
+            "jp": "住民が記憶を共有し、確認した情報を積み重ねること。",
+            "vi": "Cư dân chia sẻ ký ức và tích lũy thông tin đã xác nhận.",
+            "explanationVi": "Bao quát ý nghĩa và hướng tiếp tục."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Để truyền tải lịch sử địa phương, thư viện thành phố tổ chức triển lãm ảnh. Công tác chuẩn bị kéo dài một năm, triển lãm lấy ảnh cũ làm trung tâm. Tôi tham gia với tư cách người phụ trách, được giao xác nhận nơi và niên đại chụp ảnh. Với cư dân lớn tuổi, đây là dịp nhớ lại cuộc sống trước kia; với người trẻ, là dịp học về diện mạo thị trấn chưa từng biết. Qua hoạt động, tôi nghe nhiều người kể về bối cảnh không thể biết chỉ từ ảnh. Vì không xác nhận được năm chụp của một số ảnh, tôi không ghi theo phỏng đoán mà ghi chưa rõ. Sau triển lãm, người dân vẫn gửi thông tin. Với tôi, ý nghĩa hoạt động không chỉ là hoàn thành tư liệu mà là tạo nơi để người dân chia sẻ ký ức. Tôi muốn tiếp tục bổ sung từng chút những thông tin đã xác nhận."
   },
   {
     "start": 86,
@@ -1343,26 +2276,152 @@ export const n3ReadingReviews = [
     "passage": "日本語の教室で、私よりずっと上手に話す友人がいる。以前はその人ほど話せないことが悔しく、睡眠時間を削ってまで勉強したこともあった。しかし、疲れている状態で練習を続けるくらいなら、十分休んで翌日に取り組むほうがよいと気づいた。私にとっては、仕事で必要な内容を相手に伝えられることほど重要な目標はない。そこで、まず二分くらいは自分の仕事について説明できるように練習した。初めは言葉が出ずに困るほど緊張したが、毎週録音を聞き直すと少しずつ変化が分かった。友人と比べること自体が悪いわけではないが、学んだ期間や使う機会が異なるなら、同じ基準で自分を評価するのは適切ではない。学習の目的を明確にし、できるようになったことを確認しながら進みたい。",
     "questions": [
       {
-        "q": "筆者はなぜ睡眠時間を削って勉強する方法を見直したか。",
-        "a": "疲れている状態で勉強するより、十分に休んで翌日取り組むほうがよいと気づいたから。"
+        "q": "睡眠時間を削る勉強を見直した理由は何か。",
+        "a": "疲れたまま続けるより休んで取り組むほうがよいと考えたから。",
+        "questionVi": "Vì sao xem xét lại cách học cắt giờ ngủ?",
+        "evidenceJp": "疲れている状態で練習を続けるくらいなら、十分休んで翌日に取り組むほうがよいと気づいた。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "友人が日本語を勉強しなくなったから。",
+            "vi": "Vì bạn không học tiếng Nhật nữa.",
+            "explanationVi": "Không nêu điều đó."
+          },
+          {
+            "jp": "録音する機械がなくなったから。",
+            "vi": "Vì không còn thiết bị ghi âm.",
+            "explanationVi": "Sau đó vẫn nghe lại bản ghi."
+          },
+          {
+            "jp": "疲れたまま続けるより休んで取り組むほうがよいと考えたから。",
+            "vi": "Vì nghĩ nghỉ rồi học tốt hơn cố học trong trạng thái mệt.",
+            "explanationVi": "Đúng sự thay đổi về phương pháp."
+          },
+          {
+            "jp": "仕事で日本語を使わなくなったから。",
+            "vi": "Vì không còn dùng tiếng Nhật khi làm việc.",
+            "explanationVi": "Công việc vẫn là mục tiêu học."
+          }
+        ]
       },
       {
-        "q": "今の筆者にとって重要な目標は何か。",
-        "a": "仕事で必要な内容を相手に伝えられること。"
+        "q": "筆者にとって重要な学習目標はどれか。",
+        "a": "仕事に必要なことを相手に伝えること。",
+        "questionVi": "Mục tiêu học quan trọng của tác giả là gì?",
+        "evidenceJp": "仕事で必要な内容を相手に伝えられることほど重要な目標はない。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "友人より長時間話すこと。",
+            "vi": "Nói lâu hơn bạn.",
+            "explanationVi": "Đã chuyển khỏi tiêu chuẩn cạnh tranh."
+          },
+          {
+            "jp": "仕事に必要なことを相手に伝えること。",
+            "vi": "Truyền đạt điều cần thiết trong công việc.",
+            "explanationVi": "Được nhấn mạnh là mục tiêu quan trọng nhất."
+          },
+          {
+            "jp": "全ての日本語の言葉を覚えること。",
+            "vi": "Ghi nhớ toàn bộ từ tiếng Nhật.",
+            "explanationVi": "Không phải mục tiêu cụ thể."
+          },
+          {
+            "jp": "録音を一度も聞き直さないこと。",
+            "vi": "Không nghe lại bản ghi lần nào.",
+            "explanationVi": "Tác giả nghe hằng tuần."
+          }
+        ]
       },
       {
-        "q": "最初にどんな練習をしたか。",
-        "a": "仕事について二分くらい説明する練習。"
+        "q": "最初に選んだ練習は何か。",
+        "a": "自分の仕事を短い時間で説明する練習。",
+        "questionVi": "Bài luyện đầu tiên được chọn là gì?",
+        "evidenceJp": "まず二分くらいは自分の仕事について説明できるように練習した。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "自分の仕事を短い時間で説明する練習。",
+            "vi": "Luyện giải thích công việc của mình trong thời gian ngắn.",
+            "explanationVi": "Mục tiêu khoảng hai phút."
+          },
+          {
+            "jp": "友人の発言を全て書き写す練習。",
+            "vi": "Luyện chép toàn bộ lời bạn nói.",
+            "explanationVi": "Không có cách luyện này."
+          },
+          {
+            "jp": "毎日二時間の会話試験を受ける練習。",
+            "vi": "Luyện thi hội thoại hai giờ mỗi ngày.",
+            "explanationVi": "Nhầm hai phút với hai giờ."
+          },
+          {
+            "jp": "仕事以外の難しい話題だけを話す練習。",
+            "vi": "Chỉ luyện nói chủ đề khó ngoài công việc.",
+            "explanationVi": "Tập trung chính vào công việc."
+          }
+        ]
       },
       {
-        "q": "進歩をどのように確かめたか。",
-        "a": "毎週録音を聞き直した。"
+        "q": "筆者は何を使って進歩を確認したか。",
+        "a": "自分の話を録音したもの。",
+        "questionVi": "Tác giả dùng gì để kiểm tra tiến bộ?",
+        "evidenceJp": "毎週録音を聞き直すと少しずつ変化が分かった。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "友人が受けた試験の点数。",
+            "vi": "Điểm thi của bạn.",
+            "explanationVi": "Tác giả muốn xét thay đổi của chính mình."
+          },
+          {
+            "jp": "毎日の睡眠時間だけ。",
+            "vi": "Chỉ giờ ngủ mỗi ngày.",
+            "explanationVi": "Không phải phương tiện đánh giá nói."
+          },
+          {
+            "jp": "先生がつけたクラスの順位。",
+            "vi": "Thứ hạng lớp do giáo viên chấm.",
+            "explanationVi": "Không có thứ hạng được nêu."
+          },
+          {
+            "jp": "自分の話を録音したもの。",
+            "vi": "Bản ghi âm lời nói của chính mình.",
+            "explanationVi": "Nghe lại mỗi tuần để thấy thay đổi."
+          }
+        ]
       },
       {
-        "q": "友人より上手に話せなくても、筆者は何を基準に上達を判断できると考えているか。",
-        "a": "自分の学習目的に照らし、仕事で必要な内容を説明できるようになったかなど、以前の自分からの変化で判断する。"
+        "q": "筆者の考えに合う上達の評価方法はどれか。",
+        "a": "自分の目的に照らして以前より何ができるか確認する。",
+        "questionVi": "Cách đánh giá tiến bộ nào phù hợp quan điểm tác giả?",
+        "evidenceJp": "学習の目的を明確にし、できるようになったことを確認しながら進みたい。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "学習期間が違っても友人と同じ基準だけで評価する。",
+            "vi": "Dù thời gian học khác nhau vẫn chỉ đánh giá cùng tiêu chuẩn với bạn.",
+            "explanationVi": "Bài cho rằng cách đó không phù hợp."
+          },
+          {
+            "jp": "友人より上手でなければ進歩していないと判断する。",
+            "vi": "Không giỏi hơn bạn thì coi như không tiến bộ.",
+            "explanationVi": "Trái với việc xét năng lực đạt được."
+          },
+          {
+            "jp": "自分の目的に照らして以前より何ができるか確認する。",
+            "vi": "Đối chiếu mục tiêu riêng, xem làm được gì hơn trước.",
+            "explanationVi": "Phù hợp việc nghe lại bản ghi và mục tiêu công việc."
+          },
+          {
+            "jp": "他人との比較を一切してはいけないと考える。",
+            "vi": "Cho rằng tuyệt đối không được so sánh người khác.",
+            "explanationVi": "Tác giả nói so sánh tự nó không xấu."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Trong lớp tiếng Nhật có một người bạn nói giỏi hơn tôi rất nhiều. Trước đây tôi bực vì không nói được như bạn ấy, có lúc học đến mức cắt cả thời gian ngủ. Tuy nhiên, tôi nhận ra thay vì cố luyện khi mệt, nên nghỉ ngơi đầy đủ rồi học ngày hôm sau. Với tôi, không mục tiêu nào quan trọng bằng việc truyền đạt nội dung cần thiết trong công việc cho người khác. Vì vậy, trước hết tôi luyện để có thể giải thích công việc của mình khoảng hai phút. Ban đầu tôi căng thẳng tới mức không thốt được lời, nhưng nghe lại bản ghi mỗi tuần thì thấy thay đổi từng chút. Bản thân việc so sánh với bạn không xấu, nhưng nếu thời gian học và cơ hội sử dụng khác nhau, đánh giá mình bằng cùng tiêu chuẩn là không phù hợp. Tôi muốn làm rõ mục đích học, tiến lên bằng cách xác nhận những việc mình đã có thể làm được."
   },
   {
     "start": 91,
