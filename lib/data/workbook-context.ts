@@ -79,11 +79,16 @@ const fixed: Record<string,string> = {
   "何より:なにより":"Hơn hết, trên hết.",
 };
 export function workbookContextMeaning(text: string, surface: string, start: number, reading: string): string | undefined {
+  if(!Number.isInteger(start)||start<0||text.slice(start,start+surface.length)!==surface)return undefined;
   const before=text.slice(0,start), after=text.slice(start+surface.length);
   if(surface==="一日"&&reading==="ついたち"&&!/(?:月|日付は|誕生日は)$/u.test(before))return undefined;
   const exact=fixed[surface+":"+reading];
   if(exact) return exact;
-  if(surface==="何か"&&reading==="なにか")return /^[。！？?」]/u.test(after)||!after?"Điều gì? (câu hỏi).":"Điều gì đó; một thứ gì đó.";
+  if(surface==="何か"&&reading==="なにか"){
+    if(/(?:は|とは)$/u.test(before)&&(!after||/^[。！？?」]/u.test(after)))return "Điều gì? (何 + trợ từ nghi vấn か; câu hỏi).";
+    if(/^(?:あります|ある|あった|ありました|食べ|飲み|買|入|持|言|お探し|急用|話|いい|目標|注意|必要|特別|甘|質問|知らない|手伝|事情|対策|工夫|予定|記録|困|活動|問題|イベント|聞)/u.test(after))return "Điều gì đó; một thứ gì đó (đại từ phiếm chỉ).";
+    return "Điều gì đó; một thứ gì đó; trong câu hỏi có thể là điều gì.";
+  }
   if(surface==="何"&&/^(なに|なん)$/u.test(reading)&&reviewedPolysemyOverrides(text).some(t=>t.start===start&&t.surface===surface&&t.reading===reading))return "Gì, điều gì.";
   if(reviewedPolysemyOverrides(text).some(t=>t.start===start&&t.surface===surface&&t.reading===reading)){
     if(surface==="抱きしめ")return "Ôm chặt vào lòng.";
@@ -122,7 +127,7 @@ export function workbookContextMeaning(text: string, surface: string, start: num
     if (before.endsWith("声を")) return "Cất lời, bắt chuyện, gọi ai đó.";
     if (before.endsWith("迷惑を")) return "Gây phiền hà.";
     if (before.endsWith("負担を")) return "Gây thêm gánh nặng.";
-    if (/(?:時間を|数か月)$/u.test(before)) return "Dành, bỏ ra thời gian.";
+    if (/(?:時間を|数か月|二時間)$/u.test(before)) return "Dành, bỏ ra thời gian.";
     if (before.endsWith("道案内に") && (after.startsWith("ては")||surface.endsWith("て")&&after.startsWith("は"))) return "Xét riêng về khả năng chỉ đường (～にかけては).";
     if (/(?:携帯電話に|電話を)$/u.test(before)) return "Gọi điện thoại.";
   }

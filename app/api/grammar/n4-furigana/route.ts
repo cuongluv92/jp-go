@@ -16,5 +16,5 @@ export async function GET() {
     ...n4TranslationLessons.flatMap(l => [l.titleJp, passageText(l, true), ...l.pairs.map(p => p.jp)]),
     ...n4ReadingReviews.flatMap(readingReviewTexts),
   ]);
-  return NextResponse.json(makeWorkbookFurigana(tokenizer, texts, "N4"));
+  return NextResponse.json(makeWorkbookFurigana(tokenizer, texts, "N4", true));
 }

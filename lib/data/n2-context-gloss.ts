@@ -1637,12 +1637,19 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   if(is("沿っ:そっ")&&before.endsWith("に")&&after.startsWith("た"))return c("Theo, phù hợp với hướng dẫn/chính sách nêu trước.");
   if(is("先立っ:さきだっ")&&before.endsWith("に")&&after.startsWith("て"))return c("Trước khi tiến hành việc nêu trước (～に先立って).");
   if(is("かけ:かけ")&&before.endsWith("道案内に")&&after.startsWith("ては"))return c("Riêng xét về năng lực chỉ đường (～にかけては).");
+  if(is("かけ:かけ")&&before.endsWith("地域の歴史に")&&after.startsWith("ては"))return c("Riêng xét về kiến thức lịch sử địa phương (～にかけては).");
   if(is("かけ:かけ かける:かける")){
     if(before.endsWith("声を"))return c("Cất lời, bắt chuyện.");
     if(before.endsWith("負担を"))return c("Gây thêm gánh nặng.");
     if(before.endsWith("迷惑を"))return c("Gây phiền hà.");
     if(before.endsWith("時間を"))return c("Dành thời gian.");
   }
+  if(is("かかる:かかる かかり:かかり かかっ:かかっ かから:かから")){
+    if(/(?:時間が|時間も|時間は)$/u.test(before)||after.startsWith("時間"))return c("Mất, tốn thời gian.");
+    if(/(?:費用が|固定費が|金額が|受講料が|交通費が予想以上に)$/u.test(before))return c("Tốn chi phí, phát sinh khoản tiền.");
+    if(before.endsWith("通勤に")&&after.startsWith("本当の負担"))return c("Liên quan đến, phát sinh do việc đi làm.");
+  }
+  if(is("手:て")&&after.startsWith("を加え"))return c("Chỉnh sửa, can thiệp vào (手を加える).");
   if(is("行っ:おこなっ 行う:おこなう"))return c("Thực hiện, tiến hành hoạt động.");
   if(is("気:き")&&after.startsWith("になってなら"))return c("Bận tâm đến mức không thể thôi nghĩ (気になってならない).");
   if(is("取れ:とれ")&&before.endsWith("確認が"))return c("Có được xác nhận.");
@@ -1655,6 +1662,7 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
     if(before.endsWith("ように"))return c("Trở nên có thể hoặc hình thành thói quen.");
     if(before.endsWith("ことに"))return c("Được quyết định, dẫn đến kết quả.");
   }
+  if(is("かかわら:かかわら")&&before.endsWith("にも")&&after.startsWith("ず"))return c("Mặc dù, bất chấp điều vừa nêu (～にもかかわらず).");
   if(is("かかわら:かかわら")&&before.endsWith("に")&&after.startsWith("ず"))return c("Bất kể, không phụ thuộc vào (～にかかわらず).");
   if(is("しろ:しろ せよ:せよ")&&before.endsWith("に"))return c("Dù là, cho dù (～にしろ／にせよ).");
   if(is("いれ:いれ")&&after.startsWith("ば")){

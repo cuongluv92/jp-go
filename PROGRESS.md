@@ -331,3 +331,8 @@
 
 ## Batch 40b — N5 coverage regression correction
 - Batch 40 edcb9c2: 139/139 tests, TS/build PASS; full corpus N4/N3/N2 retained 100% annotations; N5 diagnostic found two 聞き occurrences in どちらですか」と聞きました missing after narrowing ambiguity rule. Correct polite quoted questions without question mark, add general lexical fallback for 聞き and a contrast with reported facts. No override/gate bypass. Await build and alias.
+
+## Batch 41 — independent shared context audit and gloss release gate
+- Verified batch 40b 0d0cb6d live alias READY, 140/140 tests, TypeScript/build PASS; N5 6610 (470 context), N4 11392 (770 context), N3 28872 (1059 context), N2 32239 (802 context), total 79113 positions; all annotated, 2656/2656 targeted reading checks, zero missing/invalid/overlap/render mismatch.
+- Re-read actual corpus occurrences of 何か, 何も, かける, かかる, 便, 間, 見送る. Correct N2 concession vs irrelevance 〜にもかかわらず/〜にかかわらず, domain expertise 地域の歴史にかけては, costs vs time かかる, idiom 手を加える. Distinguish shared 何か as indefinite pronoun vs question ending; ambiguous standalone use not asserted as definite question. Guard exact surface offset in shared gloss. Two-hour duration かける. Add regression tests.
+- Introduce explicit strict gloss coverage gate for all four static workbook API routes: block release when gloss coverage regresses (as in batch 40), while fixture/mock generator calls can still inspect incomplete data. Test failure and success paths. This is structural coverage, not a semantic accuracy certificate. No preview, DB or lesson edits. Physical UI NOT RUN. Await production verification.

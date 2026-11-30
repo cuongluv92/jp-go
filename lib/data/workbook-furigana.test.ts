@@ -538,3 +538,26 @@ it("N5 distinguishes quoted polite questions without question marks from reporte
   const r="明日は休みだと聞きました。";
   expect(reviewedN5Gloss(r,"聞き",r.indexOf("聞き"),"きき")?.kind).toBe("lexical");
 });
+
+describe("Independent contrast and production gloss gate",()=>{
+  it("separates concession from irrelevance and domain expertise",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r)?.meaning;
+    expect(g("水をやっているにもかかわらず葉が黄色い。","かかわら","かかわら")).toContain("Mặc dù");
+    expect(g("雇用形態にかかわらず応募できます。","かかわら","かかわら")).toContain("Bất kể");
+    expect(g("地域の歴史にかけては誰にも負けない。","かけ","かけ")).toContain("lịch sử địa phương");
+    expect(g("費用がかかります。","かかり","かかり")).toContain("chi phí");
+    expect(g("時間がかかります。","かかり","かかり")).toContain("thời gian");
+  });
+  it("distinguishes a question from indefinite 何か and rejects wrong offsets",()=>{
+    expect(workbookContextMeaning("理由は何か。","何か",3,"なにか")).toContain("câu hỏi");
+    expect(workbookContextMeaning("何か食べましたか。","何か",0,"なにか")).toContain("phiếm chỉ");
+    expect(workbookContextMeaning("何か。","何か",0,"なにか")).toContain("gì đó");
+    expect(workbookContextMeaning("一日","一日",1,"いちにち")).toBeUndefined();
+  });
+  it("blocks production generation when a positioned word lacks any gloss",()=>{
+    const tokenizer={tokenize:()=>[{surface_form:"鬱蒼",reading:"ウッソウ"}]};
+    expect(()=>makeWorkbookFurigana(tokenizer as never,["鬱蒼"],"N5",true)).toThrow("Workbook gloss coverage release gate failed");
+    const valid={tokenize:()=>[{surface_form:"誕生日",reading:"タンジョウビ"}]};
+    expect(makeWorkbookFurigana(valid as never,["誕生日"],"N5",true)["誕生日"][0].contextMeaning).toBe("Sinh nhật.");
+  });
+});

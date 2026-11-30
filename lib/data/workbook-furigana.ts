@@ -464,7 +464,7 @@ export function workbookRenderMatches(text: string, tokens: FuriganaToken[]): bo
   return true;
 }
 
-export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterable<string>, level: string): N5FuriganaMap {
+export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterable<string>, level: string, requireGlossCoverage = false): N5FuriganaMap {
   const result: N5FuriganaMap = {};
   let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0, kanaLookupTokens = 0, lookupPositions = 0, contextGlossPositions = 0, lessonGlossPositions = 0;
   const lessonGlossForms = new Set<string>();
@@ -609,6 +609,9 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
   if(level==="N5"||level==="N4"||level==="N3"||level==="N2"){
     const ranked=[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count);
     for(let i=0;i<(level==="N2"?ranked.length:ranked.length);i+=10) console.info("["+level+"_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));
+  }
+  if (requireGlossCoverage && (unresolvedGlosses.size || contextGlossPositions + lessonGlossPositions !== lookupPositions)) {
+    throw new Error("Workbook gloss coverage release gate failed: "+level);
   }
   if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
     throw new Error("Workbook furigana release gate failed: "+level);
