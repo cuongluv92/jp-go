@@ -19,9 +19,9 @@ export function VocabularyWritingSheet({words,level="N5",lesson,lessonLabel,visi
 export function writingSheetCss(count:number,rows:number,orientation:WritingOrientation="auto",density:WritingDensity="compact"){const layout=writingPrintLayout(count,rows,orientation,density);return `
 #${printId} {display:none}
 .vw-preview {overflow:auto;background:white;color:black;padding:12px;border:1px solid #bbb;border-radius:8px;}
-.vw-sheet {color:black;background:white;font-family:Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:${layout.fontPt}pt;}
-.vw-sheet h1 {font-size:13pt;text-align:center;margin:0 0 1mm;font-weight:bold;}
-.vw-sheet p {font-size:9pt;margin:0 0 2mm;}
+.vw-sheet {color:black;background:white;font-family:Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:${layout.fontPt}pt;line-height:1.2;}
+.vw-sheet h1 {font-size:13pt;line-height:1.15;text-align:center;margin:0 0 1mm;font-weight:bold;}
+.vw-sheet p {font-size:9pt;line-height:1.2;margin:0 0 2mm;}
 .vw-sheet table {width:100%;table-layout:fixed;border-collapse:collapse;}
 .vw-preview .vw-sheet {min-width:${layout.orientation==="landscape"?820:650}px}
 .vw-sheet th,.vw-sheet td {border:1px solid #777;padding:${layout.paddingMm}mm;vertical-align:middle;overflow-wrap:anywhere;white-space:normal;line-height:1.2;}

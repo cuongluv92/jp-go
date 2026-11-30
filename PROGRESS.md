@@ -415,3 +415,5 @@
 
 ## N5–N2 — mở rộng luyện viết đồng bộ (2026-11-30 JST)
 - CI 46440473512 của 8537311 PASS: 183/183 test, TypeScript, build 31/31. Mở rộng chung N5–N2 (chỉ kho current, không N1 hoặc hai module điện), giữ bài gốc nếu có metadata và cho chọn mọi bài app 20 từ, kể cả nhóm cuối chưa đủ 20; không gom cả kho thiếu metadata vào một phiếu khổng lồ. Không sửa dữ liệu. Thêm kiểm thử chọn bài/level và kiểm in PDF trên Chromium với dữ liệu fixture 21/38/55 từ; chưa kiểm máy in/iPhone thật. Không deploy trước gate.
+
+- CI 46441541011: TypeScript PASS, 185/185 Vitest PASS; Chrome 21/3 và 38/3 in 1 trang, 21/5 tràn 2 trang, 55 chưa chạy, build skipped. Tăng vùng dự phòng chiều cao (34 mm ngang/26 mm dọc), chuẩn hóa line-height. Không hạ chiều cao tối thiểu 6,2 mm. Bắt buộc pdfinfo/pdftotext và kiểm đúng một marker mỗi dòng, cài công cụ PDF/font trong CI riêng. Chờ CI mới, không deploy.

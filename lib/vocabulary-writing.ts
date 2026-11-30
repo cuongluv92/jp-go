@@ -53,7 +53,8 @@ export function writingPrintLayout(count:number,rows:number,choice:WritingOrient
   // Use the full printable A4 height but keep a minimum writable row height.
   // Wrapped content may grow naturally; the browser must paginate, never clip.
   const available=orientation==="portrait"?281:194;
-  const rowMm=density==="comfortable"?9:Math.max(6.2,Math.min(9,(available-19)/Math.max(1,rows)));
+  const reserved=orientation==="landscape"?34:26; // Heading, table header, border and browser pagination tolerance.
+  const rowMm=density==="comfortable"?9:Math.max(6.2,Math.min(9,(available-reserved)/Math.max(1,rows)));
   return {orientation,rowMm:Math.floor(rowMm*10)/10,fontPt:density==="comfortable"?10:9.5,paddingMm:density==="comfortable"?1:0.55};
 }
 

@@ -23,6 +23,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:workbook
+      - name: Install PDF inspection tools and Japanese font (CI only)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-noto-cjk
       - name: Verify actual A4 pagination in Chromium
         run: npx --no-install tsx scripts/verify-vocabulary-print.ts
       - run: npm run build

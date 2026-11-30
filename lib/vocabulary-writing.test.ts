@@ -97,7 +97,8 @@ describe("compact A4 layout",()=>{
    const normal=writingPrintLayout(3,21);
    const compact=writingPrintLayout(3,38);
    expect(normal.rowMm).toBe(9);
-   expect(compact.rowMm*38+19).toBeLessThanOrEqual(281);
+   expect(compact.rowMm*38+26).toBeLessThanOrEqual(281);
+   expect(writingPrintLayout(5,21).rowMm*21+34).toBeLessThanOrEqual(194);
    expect(writingPrintLayout(3,80).rowMm).toBe(6.2);
    expect(writingPrintLayout(3,38,"auto","comfortable").rowMm).toBe(9);
    const css=writingSheetCss(3,38);
