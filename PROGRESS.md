@@ -35,3 +35,10 @@
 - Danh sách vị trí đã sửa (số bài:số cặp, bắt đầu từ 1): 1:3, 1:5, 2:2, 2:4, 3:3, 3:4, 3:5, 4:2, 4:3, 4:5, 5:1, 5:2, 5:5, 6:2, 6:3, 6:4, 7:3, 7:4, 8:2, 8:3, 8:5, 10:3, 10:4, 10:5, 11:3, 11:4, 11:5, 12:1, 12:3, 12:4, 13:1, 13:3, 13:5, 14:3, 14:4, 14:5, 15:3, 15:4, 15:5.
 - Thử git ls-remote tại container: Could not resolve host github.com. Test cục bộ/tsc chưa chạy. Chưa audit hội thoại N2 bài 1–15, chưa kiểm token thật ở runtime. Chưa chốt mục 1.
 - Checkpoint tiếp theo: đọc đối chiếu bản dịch N2 bài 16 trở đi, tiếp đó hội thoại N2, các cấp độ còn lại; kiểm furigana theo ngữ cảnh. Các đoạn N2 bài 1–15 đã kiểm dịch, không lặp vô cớ. Xác minh SHA mới và Production READY trước khi ghi nhận phát hành.
+
+## Batch 3 — N2 bài dịch 16–35 (2026-11-30 JST)
+- Batch 2 b8303e4 xác minh READY tại alias Production; không Preview.
+- Đối chiếu 100 cặp JP–VI ở 20 bài N2 số 16–35, sửa 64 trường vi. Giữ nguyên JP, metadata, ID, thứ tự, 112 bài/592 cặp. Hậu kiểm parse và diff trước commit đạt.
+- Vị trí sửa (bài:cặp, 1-based): 16:1, 16:4, 16:5, 17:1, 17:3, 17:5, 18:2, 18:3, 18:4, 19:1, 19:3, 19:5, 20:1, 20:3, 20:5, 21:2, 21:5, 22:3, 23:3, 23:4, 23:5, 24:3, 24:4, 24:5, 25:1, 25:4, 25:5, 26:1, 26:3, 26:4, 26:5, 27:1, 27:3, 27:4, 28:1, 28:2, 28:3, 29:1, 29:3, 29:4, 29:5, 30:1, 30:2, 30:3, 30:5, 31:1, 31:4, 31:5, 32:1, 32:3, 32:4, 32:5, 33:1, 33:3, 33:4, 33:5, 34:1, 34:2, 34:4, 34:5, 35:1, 35:3, 35:4, 35:5.
+- Lũy kế 116 trường vi sửa trong ba batch; đã đọc đầy đủ 175 cặp dịch thuộc 35 bài N2 đầu tiên. Chưa kiểm hội thoại, furigana thực tế, UI, test cục bộ. Mục 1 IN PROGRESS.
+- Checkpoint mới: N2 bài dịch 36 trở đi. Xác minh Production READY của batch này; không quay lại bài 1–35 trừ khi phát hiện lỗi cụ thể. Sau N2 dịch, kiểm hội thoại và các cấp độ còn lại theo QUALITY.md.
