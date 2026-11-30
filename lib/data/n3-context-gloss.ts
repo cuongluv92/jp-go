@@ -721,12 +721,12 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   const before=text.slice(0,start),after=text.slice(start+surface.length);
   const is=(forms:string)=>forms.split(" ").includes(surface+":"+reading);
   const c=(meaning:string):Gloss=>({kind:"context",meaning});
-  if(is("限ら:かぎら")&&/(?:と|も)$/u.test(before)&&after.startsWith("ない"))return c("Không nhất thiết (～とは限らない).");
+  if(is("限ら:かぎら")&&/(?:とは|とも)$/u.test(before)&&/^(?:ない|なかった|ません)/u.test(after))return c("Không nhất thiết (～とは限らない).");
   if(is("限ら:かぎら")&&after.startsWith("れて"))return c("Bị giới hạn, có hạn.");
   if(is("過ぎ:すぎ")&&before.endsWith("に")&&/^(?:ない|なかった|ません)/u.test(after))return c("Chỉ là, không hơn (～に過ぎない).");
   if(is("過ぎ:すぎ")&&after.startsWith("た時間"))return c("Thời gian đã trôi qua.");
   if(is("わけ:わけ")){
-    if(/^ではな|でもな/u.test(after))return c("Không hẳn, không có nghĩa là (phủ định một phần).");
+    if(/^(?:ではな|でもな)/u.test(after))return c("Không hẳn, không có nghĩa là (phủ định một phần).");
     if(/^にはいか/u.test(after))return c("Không thể làm vì hoàn cảnh/trách nhiệm (～わけにはいかない).");
     if(/^がな/u.test(after))return c("Không thể nào, không có lý nào (～わけがない).");
   }
@@ -744,9 +744,9 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   if(is("ふり:ふり")&&/^を/u.test(after))return c("Giả vờ, làm ra vẻ (～ふりをする).");
   if(is("せず:せず")&&after.startsWith("にはいられ"))return c("Không thể không làm (～せずにはいられない).");
   if(is("せず:せず"))return c("Không làm (dạng phủ định văn viết của する).");
-  if(is("ごらん:ごらん")&&before.endsWith("て")||is("ごらん:ごらん")&&before.endsWith("で"))return c("Hãy thử làm xem (～てごらん).");
+  if(is("ごらん:ごらん")&&/[てで]$/u.test(before))return c("Hãy thử làm xem (～てごらん).");
   if(is("おき:おき")&&/(?:日|分|時間|週間)$/u.test(before))return c("Cách mỗi khoảng thời gian nêu trước (～おきに).");
-  if(is("ごと:ごと")&&/^に|^の/u.test(after))return c("Mỗi, từng đơn vị hoặc mỗi lần (～ごとに).");
+  if(is("ごと:ごと")&&/^(?:に|の)/u.test(after))return c("Mỗi, từng đơn vị hoặc mỗi lần (～ごとに).");
   if(is("通じ:つうじ")&&before.endsWith("を")&&after.startsWith("て"))return c("Thông qua (～を通じて).");
   if(is("かけ:かけ")&&after.startsWith("て")&&/(?:月|年|時|地域|地方)に$/u.test(before)&&before.includes("から"))return c("Trong khoảng từ… đến… (～から～にかけて).");
   if(is("かけ:かけ")&&/(?:読み|やめ)$/u.test(before))return c("Đang làm dở, chưa hoàn thành hoặc vừa định làm (～かけ).");

@@ -342,6 +342,8 @@ describe("N3 context-specific glossary and readings",()=>{
   it("separates grammatical meaning from a literal gloss",()=>{
     const g=(s:string,w:string,r:string)=>reviewedN3Gloss(s,w,s.indexOf(w),r);
     expect(g("正しいとは限らない。","限ら","かぎら")?.meaning).toContain("Không nhất thiết");
+    expect(g("全員に合うとも限らない。","限ら","かぎら")?.meaning).toContain("Không nhất thiết");
+    expect(g("時間を限らない。","限ら","かぎら")?.kind).toBe("lexical");
     expect(g("席が限られている。","限ら","かぎら")?.meaning).toContain("giới hạn");
     expect(g("意見に過ぎない。","過ぎ","すぎ")?.meaning).toContain("Chỉ là");
     expect(g("過ぎた時間。","過ぎ","すぎ")?.meaning).toContain("trôi qua");
