@@ -867,240 +867,1250 @@ export const n4ReadingReviews = [
     "start": 46,
     "title": "Một ngày tại triển lãm",
     "titleJp": "展覧会での一日",
-    "passage": "昨日、美術館で開かれた展覧会に行きました。展示されている絵は地元の画家によって描かれたものです。私は絵を見るのが好きなので、時間を忘れてしまいました。帰る前に写真を撮ろうとしたら、係の人に注意されました。写真は禁止だと知らなくて、恥ずかしかったです。係の人によると、入り口の案内には写真撮影についての注意が書いてあったそうです。私は絵ばかり見ていて、その案内を読んでいませんでした。次からは、展示室に入る前に注意事項を確認しようと思います。",
+    "passage": "昨日、美術館で開かれた展覧会に行きました。展示されている絵は地元の画家によって描かれたものです。私は絵を見るのが好きなので、時間を忘れてしまいました。帰る前に写真を撮ろうとしたら、係の人に注意されました。写真は禁止だと知らなくて、恥ずかしかったです。入り口の案内には撮影について書いてあったそうですが、私は絵ばかり見ていて、読んでいませんでした。写真の代わりに、売店で好きな絵のカードを買いました。次からは展示室に入る前に案内を読もうと思います。",
     "questions": [
       {
-        "q": "絵は誰によって描かれましたか。",
-        "a": "地元の画家によって描かれました。"
+        "q": "展示されている絵について正しいものはどれですか。",
+        "a": "地元の画家が描いた絵です。",
+        "questionVi": "Điều nào đúng về tranh trưng bày?",
+        "evidenceJp": "地元の画家によって描かれたものです。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "外国の画家だけが描いた絵です。",
+            "vi": "Chỉ là tranh do họa sĩ nước ngoài vẽ.",
+            "explanationVi": "Bài nói các họa sĩ địa phương."
+          },
+          {
+            "jp": "地元の画家が描いた絵です。",
+            "vi": "Tranh do họa sĩ địa phương vẽ.",
+            "explanationVi": "によって chỉ người thực hiện hành động trong câu bị động."
+          },
+          {
+            "jp": "美術館の係の人が描いた絵です。",
+            "vi": "Tranh do nhân viên bảo tàng vẽ.",
+            "explanationVi": "Nhân viên chỉ nhắc nhở khách."
+          },
+          {
+            "jp": "見に来た人がその場で描いた絵です。",
+            "vi": "Tranh do khách vẽ tại chỗ.",
+            "explanationVi": "Không có hoạt động vẽ tranh của khách."
+          }
+        ]
       },
       {
-        "q": "なぜ時間を忘れましたか。",
-        "a": "絵を見るのが好きだからです。"
+        "q": "なぜ係の人に注意されましたか。",
+        "a": "撮影が禁止なのに写真を撮ろうとしたから。",
+        "questionVi": "Vì sao người kể bị nhân viên nhắc?",
+        "evidenceJp": "写真は禁止だと知らなくて、恥ずかしかったです。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "閉館時間を過ぎても帰らなかったから。",
+            "vi": "Vì quá giờ đóng cửa vẫn chưa về.",
+            "explanationVi": "Không nói đã quá giờ đóng cửa."
+          },
+          {
+            "jp": "売店でカードを買ったから。",
+            "vi": "Vì mua bưu thiếp ở quầy.",
+            "explanationVi": "Đó là việc làm sau khi bị nhắc."
+          },
+          {
+            "jp": "絵を触ろうとしたから。",
+            "vi": "Vì định chạm vào tranh.",
+            "explanationVi": "Không có hành động chạm tranh."
+          },
+          {
+            "jp": "撮影が禁止なのに写真を撮ろうとしたから。",
+            "vi": "Vì định chụp ảnh dù có quy định cấm.",
+            "explanationVi": "Đây là sự việc trực tiếp dẫn đến lời nhắc."
+          }
+        ]
       },
       {
-        "q": "写真を撮ってはいけないことを知らなかったのはなぜですか。",
-        "a": "絵ばかり見ていて、入り口の案内を読んでいなかったからです。"
+        "q": "写真を撮る代わりに何をしましたか。",
+        "a": "好きな絵のカードを買いました。",
+        "questionVi": "Người kể làm gì thay cho chụp ảnh?",
+        "evidenceJp": "写真の代わりに、売店で好きな絵のカードを買いました。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "好きな絵のカードを買いました。",
+            "vi": "Mua bưu thiếp in tranh mình thích.",
+            "explanationVi": "代わりに nêu hành động thay thế."
+          },
+          {
+            "jp": "自分で絵を描きました。",
+            "vi": "Tự vẽ tranh.",
+            "explanationVi": "Không có việc tự vẽ."
+          },
+          {
+            "jp": "係の人に写真を頼みました。",
+            "vi": "Nhờ nhân viên chụp ảnh.",
+            "explanationVi": "Không nói nhờ ai chụp."
+          },
+          {
+            "jp": "何も買わずに帰りました。",
+            "vi": "Về mà không mua gì.",
+            "explanationVi": "Đã mua bưu thiếp ở quầy."
+          }
+        ]
       },
       {
-        "q": "次から、なぜ注意事項を確認しようと思っていますか。",
-        "a": "同じ失敗をしないためです。"
+        "q": "次から気をつけたいことは何ですか。",
+        "a": "展示室に入る前に規則を確認すること。",
+        "questionVi": "Từ lần sau người kể muốn chú ý điều gì?",
+        "evidenceJp": "次からは展示室に入る前に案内を読もうと思います。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "絵を見る時間を短くすること。",
+            "vi": "Rút ngắn thời gian xem tranh.",
+            "explanationVi": "Vấn đề là chưa đọc quy định."
+          },
+          {
+            "jp": "写真を撮ってから案内を読むこと。",
+            "vi": "Chụp ảnh rồi mới đọc hướng dẫn.",
+            "explanationVi": "Thứ tự này không tránh được lỗi cũ."
+          },
+          {
+            "jp": "展示室に入る前に規則を確認すること。",
+            "vi": "Kiểm tra quy định trước khi vào phòng.",
+            "explanationVi": "Đúng ý định nêu cuối bài."
+          },
+          {
+            "jp": "展覧会にはもう行かないこと。",
+            "vi": "Không đi triển lãm nữa.",
+            "explanationVi": "Người kể vẫn muốn đi, chỉ thay đổi cách chuẩn bị."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Hôm qua tôi đến một triển lãm được tổ chức tại bảo tàng mỹ thuật. Những bức tranh trưng bày là tác phẩm của các họa sĩ địa phương. Vì thích ngắm tranh nên tôi quên cả thời gian. Trước khi về, khi định chụp ảnh, tôi bị nhân viên nhắc nhở. Tôi thấy ngượng vì không biết việc chụp ảnh bị cấm. Nghe nói hướng dẫn ở lối vào có ghi về việc chụp ảnh, nhưng tôi chỉ mải xem tranh nên chưa đọc. Thay vì chụp ảnh, tôi mua một tấm bưu thiếp in bức tranh mình thích ở quầy bán hàng. Từ lần sau tôi định đọc hướng dẫn trước khi vào phòng trưng bày."
   },
   {
     "start": 51,
     "title": "Lỡ hẹn vì xe đạp hỏng",
     "titleJp": "約束に遅れた理由",
-    "passage": "友達と新しい店で会う約束をしていました。店がどこにあるか分からなかったので、地図を見て出かけました。ところが、店に行く途中で自転車が壊れました。近くの自転車屋に修理を頼みました。それから友達に電話して、先に店に入れるかどうか確認してもらいました。私はバスに乗って、予定より三十分遅れて着きました。友達は先に飲み物を注文して待っていてくれました。修理が終わるのは夕方になるそうなので、帰りもバスで駅まで行くことにしました。",
+    "passage": "友達と新しい店で十二時に会う約束をしていました。店がどこにあるか分からなかったので、地図を見て出かけました。ところが、途中で自転車が壊れました。近くの自転車屋に修理を頼み、友達に電話して先に店に入って待っていてほしいと伝えました。私はバスに乗って、予定より三十分遅れて着きました。友達は先に飲み物を注文していました。修理が終わるのは夕方になるそうです。食事のあと、友達と駅へ行くので、自転車は明日取りに行くことにしました。",
     "questions": [
       {
-        "q": "なぜ地図を見ましたか。",
-        "a": "店がどこにあるか分からなかったからです。"
+        "q": "予定が変わった原因は何ですか。",
+        "a": "自転車が途中で壊れたこと。",
+        "questionVi": "Nguyên nhân khiến kế hoạch thay đổi là gì?",
+        "evidenceJp": "途中で自転車が壊れました。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "友達が約束を忘れたこと。",
+            "vi": "Bạn quên cuộc hẹn.",
+            "explanationVi": "Bạn đã đến và đợi trong quán."
+          },
+          {
+            "jp": "店の場所が変わったこと。",
+            "vi": "Quán đổi địa điểm.",
+            "explanationVi": "Người kể xem bản đồ vì chưa biết vị trí quán mới."
+          },
+          {
+            "jp": "自転車が途中で壊れたこと。",
+            "vi": "Xe đạp hỏng giữa đường.",
+            "explanationVi": "Sự cố buộc người kể chuyển sang xe buýt."
+          },
+          {
+            "jp": "バスが来なかったこと。",
+            "vi": "Xe buýt không đến.",
+            "explanationVi": "Người kể đã đi xe buýt đến quán."
+          }
+        ]
       },
       {
-        "q": "途中で何が起きましたか。",
-        "a": "自転車が壊れました。"
+        "q": "友達に電話で何を頼みましたか。",
+        "a": "先に店に入って待つこと。",
+        "questionVi": "Người kể nhờ bạn điều gì qua điện thoại?",
+        "evidenceJp": "先に店に入って待っていてほしいと伝えました。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "先に店に入って待つこと。",
+            "vi": "Vào quán đợi trước.",
+            "explanationVi": "Đúng nội dung lời nhắn."
+          },
+          {
+            "jp": "自転車を修理すること。",
+            "vi": "Sửa xe đạp.",
+            "explanationVi": "Người sửa là cửa hàng xe đạp."
+          },
+          {
+            "jp": "駅まで迎えに来ること。",
+            "vi": "Ra ga đón.",
+            "explanationVi": "Không có lời nhờ đón ở ga."
+          },
+          {
+            "jp": "別の日に会うこと。",
+            "vi": "Gặp vào ngày khác.",
+            "explanationVi": "Cuộc hẹn vẫn diễn ra hôm đó."
+          }
+        ]
       },
       {
-        "q": "何を確認してもらいましたか。",
-        "a": "先に店に入れるかどうかです。"
+        "q": "店に着いたのは何時ごろですか。",
+        "a": "十二時半ごろ。",
+        "questionVi": "Người kể đến quán khoảng mấy giờ?",
+        "evidenceJp": "予定より三十分遅れて着きました。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "十一時半ごろ。",
+            "vi": "Khoảng 11 giờ rưỡi.",
+            "explanationVi": "Đó là sớm hơn giờ hẹn 30 phút."
+          },
+          {
+            "jp": "十二時ごろ。",
+            "vi": "Khoảng 12 giờ.",
+            "explanationVi": "Đây là giờ hẹn ban đầu."
+          },
+          {
+            "jp": "午後一時ごろ。",
+            "vi": "Khoảng 1 giờ chiều.",
+            "explanationVi": "Muộn 60 phút, không phải 30 phút."
+          },
+          {
+            "jp": "十二時半ごろ。",
+            "vi": "Khoảng 12 giờ rưỡi.",
+            "explanationVi": "12 giờ cộng 30 phút là 12 giờ rưỡi."
+          }
+        ]
       },
       {
-        "q": "店に着いたあと、自転車で帰れないのはなぜですか。",
-        "a": "自転車の修理が夕方まで終わらないからです。"
+        "q": "食事のあと、どうする予定ですか。",
+        "a": "友達と駅へ行き、明日自転車を取りに行く。",
+        "questionVi": "Sau bữa ăn, người kể dự định làm gì?",
+        "evidenceJp": "食事のあと、友達と駅へ行くので、自転車は明日取りに行くことにしました。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "すぐ自転車屋へ行く。",
+            "vi": "Đến cửa hàng xe đạp ngay.",
+            "explanationVi": "Xe chưa sửa xong và đã định lấy ngày mai."
+          },
+          {
+            "jp": "友達と駅へ行き、明日自転車を取りに行く。",
+            "vi": "Đến ga cùng bạn và ngày mai lấy xe.",
+            "explanationVi": "Đúng cả hai bước theo kế hoạch."
+          },
+          {
+            "jp": "友達と自転車で帰る。",
+            "vi": "Về cùng bạn bằng xe đạp.",
+            "explanationVi": "Xe còn ở cửa hàng sửa chữa."
+          },
+          {
+            "jp": "夕方まで店で一人で待つ。",
+            "vi": "Đợi một mình ở quán đến chiều tối.",
+            "explanationVi": "Bài nói sẽ đi ga cùng bạn."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Tôi hẹn gặp bạn lúc 12 giờ tại một quán mới. Vì không biết quán ở đâu nên tôi xem bản đồ rồi đi. Tuy nhiên, xe đạp bị hỏng giữa đường. Tôi nhờ một cửa hàng xe đạp gần đó sửa, rồi gọi điện cho bạn, nhắn bạn vào quán đợi trước. Tôi đi xe buýt và đến muộn 30 phút so với dự kiến. Bạn đã gọi đồ uống trước. Nghe nói đến chiều tối mới sửa xong xe. Sau khi ăn, tôi sẽ đi đến ga cùng bạn, nên quyết định ngày mai mới đến lấy xe."
   },
   {
     "start": 56,
     "title": "Quà cảm ơn giáo viên",
     "titleJp": "先生へのお礼",
-    "passage": "日本語教室の最後の日、私は先生にお茶を差し上げました。先生は私に励ましのカードをくださいました。クラスメートからも写真をもらいました。友達は私がカードを書きたいと知って、日本語を直してくれました。その友達が写真を欲しがっていたので、お礼に写真を送ってあげました。帰宅してから、先生のカードをもう一度読みました。そこには、間違いを恐れずに話してほしいと書いてありました。授業が終わっても、友達と日本語で話す機会を作りたいです。",
+    "passage": "日本語教室の最後の日、私は先生にお茶を差し上げました。先生は私に励ましのカードをくださいました。クラスメートからも写真をもらいました。先生へのお礼のカードを書くとき、友達が日本語を直してくれました。その友達もみんなの写真を欲しがっていたので、あとで写真を送ってあげました。家へ帰って先生のカードを読みました。「間違いを恐れずに話してください」と書いてありました。教室が終わっても、月に一回友達と日本語で話す会を開こうと思います。",
     "questions": [
       {
-        "q": "先生に何を差し上げましたか。",
-        "a": "お茶です。"
+        "q": "先生との贈り物のやり取りで正しいものはどれですか。",
+        "a": "私はお茶を渡し、先生からカードをもらった。",
+        "questionVi": "Điều nào đúng về việc trao quà với giáo viên?",
+        "evidenceJp": "私は先生にお茶を差し上げました。先生は私に励ましのカードをくださいました。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "先生がお茶をくれ、私は写真をあげた。",
+            "vi": "Giáo viên tặng trà, tôi tặng ảnh.",
+            "explanationVi": "Đảo người cho trà; ảnh gửi cho bạn."
+          },
+          {
+            "jp": "私は先生にカードをもらってもらった。",
+            "vi": "Tôi nhờ giáo viên nhận thiệp.",
+            "explanationVi": "Không diễn đạt đúng việc tặng trà và nhận thiệp."
+          },
+          {
+            "jp": "先生からお茶と写真をもらった。",
+            "vi": "Nhận trà và ảnh từ giáo viên.",
+            "explanationVi": "Ảnh từ bạn cùng lớp, trà là quà tôi biếu."
+          },
+          {
+            "jp": "私はお茶を渡し、先生からカードをもらった。",
+            "vi": "Tôi biếu trà và nhận thiệp từ giáo viên.",
+            "explanationVi": "差し上げる và くださる xác định đúng chiều trao nhận."
+          }
+        ]
       },
       {
-        "q": "先生から何をいただきましたか。",
-        "a": "励ましのカードです。"
+        "q": "友達に何をしてもらいましたか。",
+        "a": "お礼のカードの日本語を直してもらった。",
+        "questionVi": "Người kể được bạn giúp việc gì?",
+        "evidenceJp": "友達が日本語を直してくれました。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "お茶を買ってもらった。",
+            "vi": "Được mua trà giúp.",
+            "explanationVi": "Không nói bạn mua trà."
+          },
+          {
+            "jp": "お礼のカードの日本語を直してもらった。",
+            "vi": "Được sửa tiếng Nhật trong thiệp cảm ơn.",
+            "explanationVi": "Đây là việc bạn làm giúp."
+          },
+          {
+            "jp": "日本語教室を紹介してもらった。",
+            "vi": "Được giới thiệu lớp tiếng Nhật.",
+            "explanationVi": "Không có tình tiết giới thiệu lớp."
+          },
+          {
+            "jp": "先生のカードを読んでもらった。",
+            "vi": "Được đọc thiệp giáo viên giúp.",
+            "explanationVi": "Người kể tự đọc khi về nhà."
+          }
+        ]
       },
       {
-        "q": "友達は何をしてくれましたか。",
-        "a": "カードの日本語を直してくれました。"
+        "q": "なぜ友達に写真を送りましたか。",
+        "a": "友達も写真を欲しがっていたから。",
+        "questionVi": "Vì sao người kể gửi ảnh cho bạn?",
+        "evidenceJp": "その友達もみんなの写真を欲しがっていたので",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "先生に頼まれたから。",
+            "vi": "Vì giáo viên nhờ.",
+            "explanationVi": "Không có yêu cầu từ giáo viên."
+          },
+          {
+            "jp": "写真が嫌いになったから。",
+            "vi": "Vì không còn thích ảnh.",
+            "explanationVi": "Không nói ghét ảnh."
+          },
+          {
+            "jp": "友達も写真を欲しがっていたから。",
+            "vi": "Vì bạn cũng muốn có ảnh.",
+            "explanationVi": "欲しがる diễn tả mong muốn quan sát được của người khác."
+          },
+          {
+            "jp": "カードを書く時間がなかったから。",
+            "vi": "Vì không có thời gian viết thiệp.",
+            "explanationVi": "Ảnh được gửi sau khi bạn giúp sửa tiếng Nhật."
+          }
+        ]
       },
       {
-        "q": "先生のカードにはどんなことが書いてありましたか。",
-        "a": "間違いを恐れずに話してほしいと書いてありました。"
+        "q": "先生の言葉を読んだあと、どんなことを続けたいと考えましたか。",
+        "a": "友達と日本語で話す機会を作ること。",
+        "questionVi": "Sau khi đọc lời giáo viên, người kể muốn tiếp tục việc gì?",
+        "evidenceJp": "月に一回友達と日本語で話す会を開こうと思います。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "友達と日本語で話す機会を作ること。",
+            "vi": "Tạo cơ hội nói tiếng Nhật với bạn bè.",
+            "explanationVi": "Kế hoạch phù hợp lời khuyên đừng sợ sai."
+          },
+          {
+            "jp": "間違えないように話すのをやめること。",
+            "vi": "Ngừng nói để tránh sai.",
+            "explanationVi": "Ngược với lời khuyên."
+          },
+          {
+            "jp": "毎日先生にお茶を送ること。",
+            "vi": "Gửi trà cho giáo viên mỗi ngày.",
+            "explanationVi": "Quà trà chỉ xuất hiện vào ngày cuối lớp."
+          },
+          {
+            "jp": "友達に毎月カードを書いてもらうこと。",
+            "vi": "Nhờ bạn viết thiệp mỗi tháng.",
+            "explanationVi": "Hoạt động hằng tháng là trò chuyện."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Vào ngày cuối của lớp tiếng Nhật, tôi biếu giáo viên trà. Giáo viên tặng tôi một tấm thiệp động viên. Tôi cũng nhận ảnh từ các bạn cùng lớp. Khi viết thiệp cảm ơn giáo viên, một người bạn đã sửa tiếng Nhật giúp tôi. Người bạn ấy cũng muốn có ảnh của mọi người nên sau đó tôi gửi ảnh cho bạn. Về nhà, tôi đọc thiệp của giáo viên. Trong thiệp viết: “Hãy nói chuyện mà đừng sợ mắc lỗi”. Dù lớp đã kết thúc, tôi định tổ chức một buổi trò chuyện bằng tiếng Nhật với bạn bè mỗi tháng một lần."
   },
   {
     "start": 61,
     "title": "Chuẩn bị quà cho gia đình",
     "titleJp": "家族への贈り物",
-    "passage": "母の誕生日のプレゼントに、写真のアルバムを作っています。家族の写真を集めるために、兄にも連絡しました。兄は昔の写真を送ってくれました。写真を選ぶのに二時間はかかりそうです。でも、母が喜ぶと思うと、作るのが楽しいです。最初は市販のアルバムを買うつもりでしたが、写真を見ながら昔のことを思い出し、自分で作ることにしました。写真のそばには、いつ、どこで撮ったものかも書いておきます。",
+    "passage": "母の誕生日のプレゼントに、写真のアルバムを作っています。家族の写真を集めるために兄にも連絡しました。兄は昔の写真を送ってくれました。写真を選ぶのに二時間はかかりそうです。最初は店でアルバムを買うつもりでしたが、写真を見ながら昔のことを思い出し、自分で作ることにしました。母は最近、昔住んでいた町の話をよくします。そこで、その町で撮った写真を最初のページに置くつもりです。写真のそばには、いつ、どこで撮ったかも書いておきます。",
     "questions": [
       {
-        "q": "何のためにアルバムを作っていますか。",
-        "a": "母の誕生日のプレゼントのためです。"
+        "q": "アルバムを作る目的は何ですか。",
+        "a": "母の誕生日に渡すため。",
+        "questionVi": "Mục đích làm album là gì?",
+        "evidenceJp": "母の誕生日のプレゼントに、写真のアルバムを作っています。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "兄の旅行の記録を作るため。",
+            "vi": "Để ghi lại chuyến du lịch của anh trai.",
+            "explanationVi": "Anh chỉ giúp gửi ảnh cũ."
+          },
+          {
+            "jp": "母の誕生日に渡すため。",
+            "vi": "Để tặng mẹ vào sinh nhật.",
+            "explanationVi": "Mục đích được nêu ngay đầu bài."
+          },
+          {
+            "jp": "写真を店で売るため。",
+            "vi": "Để bán ảnh tại cửa hàng.",
+            "explanationVi": "Không có mục đích bán ảnh."
+          },
+          {
+            "jp": "自分の仕事で使うため。",
+            "vi": "Để dùng cho công việc.",
+            "explanationVi": "Đây là món quà gia đình."
+          }
+        ]
       },
       {
-        "q": "兄は何をしてくれましたか。",
-        "a": "昔の写真を送ってくれました。"
+        "q": "写真を選ぶ時間について正しいものはどれですか。",
+        "a": "少なくとも二時間ぐらい必要だと考えている。",
+        "questionVi": "Điều nào đúng về thời gian chọn ảnh?",
+        "evidenceJp": "写真を選ぶのに二時間はかかりそうです。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "二時間よりずっと短いと考えている。",
+            "vi": "Cho rằng ngắn hơn hai giờ rất nhiều.",
+            "explanationVi": "は nhấn mạnh mức thời gian tối thiểu dự kiến."
+          },
+          {
+            "jp": "もう二時間かけて選び終わった。",
+            "vi": "Đã dành hai giờ và chọn xong.",
+            "explanationVi": "そうです ở đây là dự đoán, chưa hoàn thành."
+          },
+          {
+            "jp": "兄が二時間で全部選んだ。",
+            "vi": "Anh trai đã chọn hết trong hai giờ.",
+            "explanationVi": "Anh gửi ảnh; người kể chọn ảnh."
+          },
+          {
+            "jp": "少なくとも二時間ぐらい必要だと考えている。",
+            "vi": "Cho rằng cần ít nhất khoảng hai giờ.",
+            "explanationVi": "Đúng sắc thái 二時間はかかりそう."
+          }
+        ]
       },
       {
-        "q": "写真を選ぶのにどのくらいかかりそうですか。",
-        "a": "少なくとも二時間です。"
+        "q": "最初のページにどんな写真を置きますか。",
+        "a": "母が昔住んでいた町の写真。",
+        "questionVi": "Trang đầu sẽ đặt ảnh nào?",
+        "evidenceJp": "その町で撮った写真を最初のページに置くつもりです。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "母が昔住んでいた町の写真。",
+            "vi": "Ảnh thị trấn mẹ từng sống.",
+            "explanationVi": "その町 chỉ thị trấn mẹ hay kể gần đây."
+          },
+          {
+            "jp": "店で買った新しいアルバムの写真。",
+            "vi": "Ảnh album mới mua ở cửa hàng.",
+            "explanationVi": "Đã đổi sang tự làm album."
+          },
+          {
+            "jp": "兄が今住んでいる家の写真。",
+            "vi": "Ảnh nhà hiện tại của anh trai.",
+            "explanationVi": "Không có chi tiết này."
+          },
+          {
+            "jp": "母が最近旅行した外国の写真。",
+            "vi": "Ảnh nước ngoài mẹ mới du lịch.",
+            "explanationVi": "Mẹ kể về nơi từng sống, không phải chuyến đi gần đây."
+          }
+        ]
       },
       {
-        "q": "写真のそばに日付や場所を書くと、どんなことが分かりますか。",
-        "a": "いつ、どこで撮った写真か分かります。"
+        "q": "写真のそばに説明を書くのは何のためですか。",
+        "a": "写真を撮った時と場所が分かるようにするため。",
+        "questionVi": "Ghi chú bên cạnh ảnh để làm gì?",
+        "evidenceJp": "写真のそばには、いつ、どこで撮ったかも書いておきます。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "写真の値段を知らせるため。",
+            "vi": "Để cho biết giá ảnh.",
+            "explanationVi": "Không ghi giá."
+          },
+          {
+            "jp": "ページを全部同じにするため。",
+            "vi": "Để các trang giống nhau.",
+            "explanationVi": "Ghi chú giúp phân biệt các bức ảnh."
+          },
+          {
+            "jp": "写真を撮った時と場所が分かるようにするため。",
+            "vi": "Để biết ảnh chụp khi nào và ở đâu.",
+            "explanationVi": "Nội dung ghi chú chính là thời gian và địa điểm."
+          },
+          {
+            "jp": "兄に新しい写真を頼むため。",
+            "vi": "Để nhờ anh gửi ảnh mới.",
+            "explanationVi": "Không phải mục đích của ghi chú."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Tôi đang làm album ảnh làm quà sinh nhật cho mẹ. Để thu thập ảnh gia đình, tôi cũng liên lạc với anh trai. Anh đã gửi cho tôi những bức ảnh cũ. Có vẻ việc chọn ảnh sẽ mất ít nhất hai giờ. Ban đầu tôi định mua album ở cửa hàng, nhưng khi xem ảnh và nhớ chuyện xưa, tôi quyết định tự làm. Gần đây mẹ thường kể về thị trấn từng sinh sống. Vì vậy, tôi định đặt ảnh chụp ở thị trấn ấy vào trang đầu. Bên cạnh ảnh tôi cũng sẽ ghi thời gian và địa điểm chụp."
   },
   {
     "start": 66,
     "title": "Bữa tiệc nhiều đồ ăn",
     "titleJp": "料理が多すぎた日",
-    "passage": "昨日のパーティーには友達が十人も来ました。私は料理を作りすぎて、たくさん残ってしまいました。友達と一緒に残った料理を小さく分けて、冷蔵庫に入れました。次のパーティーでは簡単な料理にします。そして人数に合わせて量を決めようと思います。また、今回は飲み物が途中で足りなくなり、友達が買って来てくれました。料理だけでなく飲み物の量も、次は事前に確認しておくつもりです。",
+    "passage": "昨日のパーティーには友達が十人も来ました。私は料理を作りすぎて、たくさん残ってしまいました。友達と一緒に残った料理を小さく分けて、冷蔵庫に入れました。一方、飲み物は途中で足りなくなり、友達が買って来てくれました。次のパーティーでは、来る人の数を先に確認し、料理は簡単な物にします。飲み物についても、今回は何本買って何本足りなかったかをメモしておきます。次はそのメモを見て買う量を決めようと思います。",
     "questions": [
       {
-        "q": "何人来ましたか。",
-        "a": "十人です。"
+        "q": "パーティーの人数について正しいものはどれですか。",
+        "a": "友達が十人来て、話し手は多いと感じている。",
+        "questionVi": "Điều nào đúng về số người dự tiệc?",
+        "evidenceJp": "友達が十人も来ました。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "友達が十人来て、話し手は多いと感じている。",
+            "vi": "Có mười người bạn đến, người kể cảm thấy đông.",
+            "explanationVi": "も nhấn mạnh số lượng nhiều."
+          },
+          {
+            "jp": "友達が一人しか来なかった。",
+            "vi": "Chỉ có một người bạn đến.",
+            "explanationVi": "Sai số lượng."
+          },
+          {
+            "jp": "十人の友達が来られなかった。",
+            "vi": "Mười người bạn không đến được.",
+            "explanationVi": "Bài nói họ đã đến."
+          },
+          {
+            "jp": "友達は全部で二十人だった。",
+            "vi": "Tổng cộng hai mươi người bạn.",
+            "explanationVi": "Không có con số này."
+          }
+        ]
       },
       {
-        "q": "料理と飲み物では、それぞれどんな問題がありましたか。",
-        "a": "料理は多すぎて残り、飲み物は途中で足りなくなりました。"
+        "q": "料理と飲み物の問題はどう違いましたか。",
+        "a": "料理は余り、飲み物は足りなかった。",
+        "questionVi": "Vấn đề đồ ăn và đồ uống khác nhau thế nào?",
+        "evidenceJp": "飲み物は途中で足りなくなり、友達が買って来てくれました。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "両方とも足りなかった。",
+            "vi": "Cả hai đều thiếu.",
+            "explanationVi": "Đồ ăn làm quá nhiều."
+          },
+          {
+            "jp": "両方とも余った。",
+            "vi": "Cả hai đều thừa.",
+            "explanationVi": "Đồ uống thiếu giữa chừng."
+          },
+          {
+            "jp": "料理は余り、飲み物は足りなかった。",
+            "vi": "Đồ ăn thừa, đồ uống thiếu.",
+            "explanationVi": "Đối chiếu hai vấn đề được kể."
+          },
+          {
+            "jp": "料理は足りず、飲み物は余った。",
+            "vi": "Đồ ăn thiếu, đồ uống thừa.",
+            "explanationVi": "Đảo ngược thực tế."
+          }
+        ]
       },
       {
-        "q": "次はどんな料理にしますか。",
-        "a": "簡単な料理にします。"
+        "q": "次のパーティーの料理はどうするつもりですか。",
+        "a": "人数を確認して、簡単な料理にする。",
+        "questionVi": "Lần tới dự định chuẩn bị đồ ăn thế nào?",
+        "evidenceJp": "来る人の数を先に確認し、料理は簡単な物にします。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "今回より必ず多く作る。",
+            "vi": "Chắc chắn nấu nhiều hơn lần này.",
+            "explanationVi": "Lần này đã bị thừa."
+          },
+          {
+            "jp": "人数を確認して、簡単な料理にする。",
+            "vi": "Xác nhận số người và chọn món đơn giản.",
+            "explanationVi": "Đúng hai điều chỉnh đã nêu."
+          },
+          {
+            "jp": "友達全員に料理を持って来てもらう。",
+            "vi": "Nhờ tất cả bạn mang đồ ăn.",
+            "explanationVi": "Không có kế hoạch này."
+          },
+          {
+            "jp": "料理を作らずに飲み物だけ出す。",
+            "vi": "Không nấu mà chỉ phục vụ đồ uống.",
+            "explanationVi": "Người kể vẫn định nấu món đơn giản."
+          }
+        ]
       },
       {
-        "q": "次回、料理以外に何を確認する必要がありますか。",
-        "a": "飲み物の量です。"
+        "q": "飲み物の本数をメモするのはなぜですか。",
+        "a": "次回買う量を決めるため。",
+        "questionVi": "Vì sao ghi lại số chai đồ uống?",
+        "evidenceJp": "次はそのメモを見て買う量を決めようと思います。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "友達に飲み物の代金を払わせるため。",
+            "vi": "Để bắt bạn trả tiền đồ uống.",
+            "explanationVi": "Không nói thu tiền bạn."
+          },
+          {
+            "jp": "今回の料理の量を計算するため。",
+            "vi": "Để tính lượng đồ ăn lần này.",
+            "explanationVi": "Ghi chép liên quan đến đồ uống."
+          },
+          {
+            "jp": "次から飲み物を買わないため。",
+            "vi": "Để từ lần sau không mua đồ uống.",
+            "explanationVi": "Mục đích là mua đủ lượng phù hợp."
+          },
+          {
+            "jp": "次回買う量を決めるため。",
+            "vi": "Để quyết định lượng mua lần tới.",
+            "explanationVi": "Câu cuối nêu trực tiếp cách dùng ghi chép."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Hôm qua có tới mười người bạn đến dự tiệc. Tôi nấu quá nhiều đồ ăn nên còn thừa nhiều. Tôi cùng bạn bè chia phần thức ăn còn lại thành các phần nhỏ rồi cho vào tủ lạnh. Mặt khác, đồ uống bị thiếu giữa chừng và một người bạn đã đi mua thêm giúp. Lần tổ chức tiệc tới, tôi sẽ xác nhận trước số người đến và chọn các món đơn giản. Về đồ uống, tôi sẽ ghi lại lần này đã mua bao nhiêu chai và thiếu bao nhiêu chai. Lần sau tôi định dựa vào ghi chép đó để quyết định lượng mua."
   },
   {
     "start": 71,
     "title": "Chuyến đi bị thay đổi",
     "titleJp": "変わった旅行の予定",
-    "passage": "旅行のために切符を買ったばかりでしたが、天気予報を見たら雨が降りそうでした。せっかく準備したのに、外で遊べないかもしれません。雨の場合は美術館へ行くことにしました。そこならゆっくり絵を見ることができます。旅行に出かける前に、駅前の店で傘を買って来ます。美術館は午後五時までですが、午後三時からは混むそうです。そのため、先に美術館へ行き、雨がやんだら公園を散歩することにしました。",
+    "passage": "旅行のために切符を買ったばかりですが、天気予報を見たら雨が降りそうでした。せっかく準備したのに、外で遊べないかもしれません。雨の場合は美術館へ行くことにしました。出かける前に、駅前の店で傘を買って来ます。美術館は午後五時まで開いていますが、午後三時からは混むそうです。そのため、昼ご飯のあとすぐ美術館へ行きます。雨がやんだら公園を散歩し、まだ降っていたら駅の近くの喫茶店で休むつもりです。",
     "questions": [
       {
-        "q": "なぜ予定を変えましたか。",
-        "a": "雨が降りそうだからです。"
+        "q": "旅行の予定を考え直したのはなぜですか。",
+        "a": "雨で外の活動ができないかもしれないから。",
+        "questionVi": "Vì sao người kể xem xét lại lịch du lịch?",
+        "evidenceJp": "天気予報を見たら雨が降りそうでした。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "切符が買えなかったから。",
+            "vi": "Vì không mua được vé.",
+            "explanationVi": "Vé vừa được mua."
+          },
+          {
+            "jp": "美術館が休みだから。",
+            "vi": "Vì bảo tàng đóng cửa.",
+            "explanationVi": "Bảo tàng mở đến 5 giờ."
+          },
+          {
+            "jp": "雨で外の活動ができないかもしれないから。",
+            "vi": "Vì có thể không hoạt động ngoài trời được do mưa.",
+            "explanationVi": "Đúng suy đoán trong hai câu đầu."
+          },
+          {
+            "jp": "旅行するお金がないから。",
+            "vi": "Vì không có tiền đi du lịch.",
+            "explanationVi": "Không có vấn đề tiền bạc."
+          }
+        ]
       },
       {
-        "q": "雨の場合はどこへ行きますか。",
-        "a": "美術館です。"
+        "q": "出かける前に何をする予定ですか。",
+        "a": "駅前で傘を買って来る。",
+        "questionVi": "Trước khi đi, người kể định làm gì?",
+        "evidenceJp": "駅前の店で傘を買って来ます。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "切符を買い直す。",
+            "vi": "Mua lại vé.",
+            "explanationVi": "Vé đã mua, không nói đổi vé."
+          },
+          {
+            "jp": "駅前で傘を買って来る。",
+            "vi": "Đi mua ô trước ga rồi về.",
+            "explanationVi": "Đây là việc chuẩn bị trước chuyến đi."
+          },
+          {
+            "jp": "美術館の絵を買う。",
+            "vi": "Mua tranh ở bảo tàng.",
+            "explanationVi": "Không có việc mua tranh."
+          },
+          {
+            "jp": "喫茶店で昼ご飯を食べる。",
+            "vi": "Ăn trưa ở quán cà phê.",
+            "explanationVi": "Quán cà phê là lựa chọn sau khi tham quan nếu vẫn mưa."
+          }
+        ]
       },
       {
-        "q": "雨がやんだら、何をする予定ですか。",
-        "a": "公園を散歩する予定です。"
+        "q": "昼ご飯のあとすぐ美術館へ行く理由は何ですか。",
+        "a": "混む前に絵を見たいから。",
+        "questionVi": "Vì sao đến bảo tàng ngay sau bữa trưa?",
+        "evidenceJp": "午後三時からは混むそうです。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "昼に美術館が閉まるから。",
+            "vi": "Vì bảo tàng đóng cửa buổi trưa.",
+            "explanationVi": "Bài nói mở đến 5 giờ."
+          },
+          {
+            "jp": "公園が午後三時に閉まるから。",
+            "vi": "Vì công viên đóng lúc 3 giờ chiều.",
+            "explanationVi": "Không nói giờ đóng cửa công viên."
+          },
+          {
+            "jp": "午後三時までしか電車がないから。",
+            "vi": "Vì chỉ có tàu đến 3 giờ chiều.",
+            "explanationVi": "Không có thông tin lịch tàu."
+          },
+          {
+            "jp": "混む前に絵を見たいから。",
+            "vi": "Vì muốn xem tranh trước khi đông.",
+            "explanationVi": "Kế hoạch đến sớm nhằm tránh lúc đông từ 3 giờ."
+          }
+        ]
       },
       {
-        "q": "なぜ先に美術館へ行くことにしましたか。",
-        "a": "午後三時から混むそうだからです。"
+        "q": "美術館を出たとき、まだ雨が降っていたらどうしますか。",
+        "a": "駅の近くの喫茶店で休む。",
+        "questionVi": "Ra khỏi bảo tàng mà vẫn mưa thì làm gì?",
+        "evidenceJp": "まだ降っていたら駅の近くの喫茶店で休むつもりです。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "駅の近くの喫茶店で休む。",
+            "vi": "Nghỉ ở quán cà phê gần ga.",
+            "explanationVi": "Đây là phương án nếu mưa chưa tạnh."
+          },
+          {
+            "jp": "公園を散歩する。",
+            "vi": "Đi dạo công viên.",
+            "explanationVi": "Chỉ làm nếu mưa tạnh."
+          },
+          {
+            "jp": "もう一度切符を買う。",
+            "vi": "Mua vé thêm lần nữa.",
+            "explanationVi": "Không liên quan điều kiện thời tiết."
+          },
+          {
+            "jp": "傘を買いに家へ帰る。",
+            "vi": "Về nhà để mua ô.",
+            "explanationVi": "Ô đã được chuẩn bị trước chuyến đi."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Tôi vừa mua vé cho chuyến du lịch, nhưng xem dự báo thời tiết thì có vẻ trời sẽ mưa. Mất công chuẩn bị vậy mà có thể không chơi ngoài trời được. Nếu mưa, tôi quyết định đến bảo tàng mỹ thuật. Trước khi khởi hành, tôi sẽ đi mua ô ở cửa hàng trước ga rồi về. Bảo tàng mở đến 5 giờ chiều, nhưng nghe nói từ 3 giờ chiều sẽ đông. Vì vậy, ăn trưa xong tôi sẽ đến bảo tàng ngay. Nếu mưa tạnh, tôi sẽ đi dạo công viên; nếu vẫn mưa, tôi định nghỉ ở quán cà phê gần ga."
   },
   {
     "start": 76,
     "title": "Chờ bạn đến quán",
     "titleJp": "友達を待つ",
-    "passage": "友達から電話がありました。私はちょうど喫茶店に入ったところでした。友達は今、電車に乗るところだと言いました。予定では三十分後に着くはずです。駅の近くの道は工事中だそうですから、少し遅れるかもしれません。この店はメニューが読みやすく、席も空いていたので、ゆっくり待つことにしました。友達は最初、店の外で会おうと言いましたが、雨も降りそうです。私は、先に店の中で待っていることと、駅からの行き方をメッセージで伝えました。",
+    "passage": "友達から電話がありました。私はちょうど喫茶店に入ったところでした。友達は今、電車に乗るところだと言いました。予定では三十分後に着くはずです。ただ、駅の近くの道は工事中だそうですから、少し遅れるかもしれません。この店は席が空いているし、雨も降りそうなので、中で待つことにしました。最初は店の外で会う約束でした。私は、先に中に入ったことと、駅からの行き方をメッセージで伝えました。友達が来てから一緒に注文するつもりです。",
     "questions": [
       {
-        "q": "電話があったとき、私は何をしたところでしたか。",
-        "a": "喫茶店に入ったところでした。"
+        "q": "電話のとき、二人は何をしていましたか。",
+        "a": "私は店に入ったばかりで、友達は電車に乗る直前だった。",
+        "questionVi": "Lúc gọi điện, hai người đang ở giai đoạn nào?",
+        "evidenceJp": "私はちょうど喫茶店に入ったところでした。友達は今、電車に乗るところだと言いました。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "二人とも店に入るところだった。",
+            "vi": "Cả hai sắp vào quán.",
+            "explanationVi": "Bạn mới chuẩn bị lên tàu."
+          },
+          {
+            "jp": "私は電車に乗り、友達は店に入った。",
+            "vi": "Tôi lên tàu, bạn vào quán.",
+            "explanationVi": "Đảo vai hai người."
+          },
+          {
+            "jp": "私は店に入ったばかりで、友達は電車に乗る直前だった。",
+            "vi": "Tôi vừa vào quán, bạn sắp lên tàu.",
+            "explanationVi": "たところ chỉ vừa xong; るところ chỉ sắp làm."
+          },
+          {
+            "jp": "二人とも店で注文したところだった。",
+            "vi": "Cả hai vừa gọi món tại quán.",
+            "explanationVi": "Bạn chưa đến; người kể định đợi để gọi chung."
+          }
+        ]
       },
       {
-        "q": "友達は何分後に着くはずですか。",
-        "a": "三十分後です。"
+        "q": "友達が遅れるかもしれない理由は何ですか。",
+        "a": "駅の近くで工事をしているから。",
+        "questionVi": "Vì sao bạn có thể đến muộn?",
+        "evidenceJp": "駅の近くの道は工事中だそうですから",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "駅の近くで工事をしているから。",
+            "vi": "Vì gần ga đang thi công.",
+            "explanationVi": "Bài nêu đây là nguyên nhân có thể chậm."
+          },
+          {
+            "jp": "友達が店で長く待っているから。",
+            "vi": "Vì bạn đợi lâu tại quán.",
+            "explanationVi": "Người đang đợi là người kể."
+          },
+          {
+            "jp": "電車に乗り遅れたから。",
+            "vi": "Vì lỡ tàu.",
+            "explanationVi": "Bạn nói đang chuẩn bị lên tàu."
+          },
+          {
+            "jp": "店がまだ開いていないから。",
+            "vi": "Vì quán chưa mở cửa.",
+            "explanationVi": "Người kể đã vào quán."
+          }
+        ]
       },
       {
-        "q": "なぜ遅れるかもしれませんか。",
-        "a": "駅の近くの道が工事中だからです。"
+        "q": "待つ場所を変えた理由として合っているものはどれですか。",
+        "a": "席があり、雨も降りそうだったから。",
+        "questionVi": "Lý do đổi chỗ chờ nào phù hợp?",
+        "evidenceJp": "この店は席が空いているし、雨も降りそうなので、中で待つことにしました。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "店の中に席がなかったから。",
+            "vi": "Vì trong quán không còn chỗ.",
+            "explanationVi": "Bài nói còn chỗ trống."
+          },
+          {
+            "jp": "友達が先に中で待っていたから。",
+            "vi": "Vì bạn đã đợi bên trong.",
+            "explanationVi": "Bạn đang trên đường đến."
+          },
+          {
+            "jp": "雨がもうやんだから。",
+            "vi": "Vì mưa đã tạnh.",
+            "explanationVi": "Trời có vẻ sắp mưa."
+          },
+          {
+            "jp": "席があり、雨も降りそうだったから。",
+            "vi": "Vì có chỗ và trời có vẻ sắp mưa.",
+            "explanationVi": "Đúng cả hai lý do."
+          }
+        ]
       },
       {
-        "q": "友達が迷わないように、どんな情報を送りましたか。",
-        "a": "店の中で待っていることと、駅からの行き方を送りました。"
+        "q": "友達へのメッセージには何が書いてありますか。",
+        "a": "店の中で待っていることと駅からの道。",
+        "questionVi": "Tin nhắn cho bạn có nội dung gì?",
+        "evidenceJp": "先に中に入ったことと、駅からの行き方をメッセージで伝えました。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "電車の出発時間と注文した料理。",
+            "vi": "Giờ tàu chạy và món đã gọi.",
+            "explanationVi": "Người kể chưa gọi món."
+          },
+          {
+            "jp": "店の中で待っていることと駅からの道。",
+            "vi": "Việc đang đợi trong quán và đường đi từ ga.",
+            "explanationVi": "Hai thông tin giúp bạn tìm đúng chỗ."
+          },
+          {
+            "jp": "工事が終わったことと店の閉店時間。",
+            "vi": "Thi công đã xong và giờ quán đóng cửa.",
+            "explanationVi": "Không nói thi công đã xong."
+          },
+          {
+            "jp": "今日の約束を取り消すこと。",
+            "vi": "Hủy hẹn hôm nay.",
+            "explanationVi": "Cuộc hẹn vẫn giữ nguyên."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Bạn gọi điện cho tôi. Tôi vừa mới vào quán cà phê. Bạn nói đang chuẩn bị lên tàu. Theo dự kiến, bạn sẽ đến sau 30 phút. Tuy nhiên, nghe nói đường gần ga đang thi công nên có thể đến chậm một chút. Quán còn chỗ trống và trời có vẻ sắp mưa nên tôi quyết định đợi bên trong. Ban đầu chúng tôi hẹn gặp bên ngoài quán. Tôi nhắn cho bạn rằng mình đã vào trong trước và chỉ đường từ ga đến quán. Tôi định đợi bạn đến rồi cùng gọi món."
   },
   {
     "start": 81,
     "title": "Một buổi nấu ăn cùng con",
     "titleJp": "子どもと作る料理",
-    "passage": "台所からいいにおいがします。子どもが私に「今日は料理を作らせて」と言いました。そこで、野菜を洗わせて、皿を並べさせました。子どもが楽しそうだったので、明日は一緒に料理教室へ行くことにしました。夕方、上司に電話して「明日は午前中だけ休ませていただけませんか」とお願いしました。上司から許可をいただき、「では、明日の午前中は休ませていただきます」と伝えました。午後の仕事に間に合うように、教室が終わったらすぐ帰る予定です。",
+    "passage": "夕食の準備をしていると、子どもが「今日は私にも料理を作らせて」と言いました。そこで、野菜を洗わせて、皿を並べさせました。子どもは楽しそうでした。近くの料理教室では、明日の午前中に親子で料理を作ることができます。一緒に参加したいと思い、上司に「明日は午前中だけ休ませていただけませんか」とお願いしました。上司から許可をいただきました。教室は昼の十二時に終わり、仕事は午後一時からです。教室のあと寄り道をしないで、すぐ会社へ行くつもりです。",
     "questions": [
       {
-        "q": "子どもは何をしたいと言いましたか。",
-        "a": "料理を作りたいと言いました。"
+        "q": "子どもは夕食の準備で何をしましたか。",
+        "a": "野菜を洗い、皿を並べた。",
+        "questionVi": "Con làm gì khi chuẩn bị bữa tối?",
+        "evidenceJp": "野菜を洗わせて、皿を並べさせました。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "一人で料理を全部作った。",
+            "vi": "Tự nấu toàn bộ bữa ăn.",
+            "explanationVi": "Chỉ được giao rửa rau và xếp đĩa."
+          },
+          {
+            "jp": "野菜を洗い、皿を並べた。",
+            "vi": "Rửa rau và xếp đĩa.",
+            "explanationVi": "Cấu trúc sai khiến cho biết người kể cho con làm hai việc."
+          },
+          {
+            "jp": "親に料理を作らせた。",
+            "vi": "Bắt cha/mẹ nấu ăn.",
+            "explanationVi": "Đảo vai trong câu sai khiến."
+          },
+          {
+            "jp": "料理教室で皿を買った。",
+            "vi": "Mua đĩa tại lớp nấu ăn.",
+            "explanationVi": "Lớp diễn ra ngày mai."
+          }
+        ]
       },
       {
-        "q": "子どもに何をさせましたか。",
-        "a": "野菜を洗わせて、皿を並べさせました。"
+        "q": "料理教室に参加したいと思ったのはなぜですか。",
+        "a": "子どもが楽しそうで、一緒に料理をしたいから。",
+        "questionVi": "Vì sao muốn tham gia lớp nấu ăn?",
+        "evidenceJp": "子どもは楽しそうでした。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "子どもが料理を嫌がったから。",
+            "vi": "Vì con không thích nấu ăn.",
+            "explanationVi": "Con trông vui khi được tham gia."
+          },
+          {
+            "jp": "上司に参加するように言われたから。",
+            "vi": "Vì cấp trên yêu cầu tham gia.",
+            "explanationVi": "Người kể tự xin phép."
+          },
+          {
+            "jp": "会社で料理を教える必要があるから。",
+            "vi": "Vì cần dạy nấu ăn ở công ty.",
+            "explanationVi": "Không liên quan công việc."
+          },
+          {
+            "jp": "子どもが楽しそうで、一緒に料理をしたいから。",
+            "vi": "Vì con vui và người kể muốn nấu cùng con.",
+            "explanationVi": "Lớp dành cho cha mẹ và con cùng tham gia."
+          }
+        ]
       },
       {
-        "q": "上司に午前中だけ休みたいと頼んだのはなぜですか。",
-        "a": "午前中に子どもと料理教室へ行くためです。"
+        "q": "上司にお願いしたことは何ですか。",
+        "a": "明日の午前中に休みを取ること。",
+        "questionVi": "Người kể xin cấp trên điều gì?",
+        "evidenceJp": "明日は午前中だけ休ませていただけませんか",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "明日の午前中に休みを取ること。",
+            "vi": "Nghỉ buổi sáng ngày mai.",
+            "explanationVi": "だけ giới hạn thời gian xin nghỉ."
+          },
+          {
+            "jp": "明日の午後に休むこと。",
+            "vi": "Nghỉ buổi chiều ngày mai.",
+            "explanationVi": "Buổi chiều vẫn đi làm."
+          },
+          {
+            "jp": "会社で子どもに料理を作らせること。",
+            "vi": "Cho con nấu ở công ty.",
+            "explanationVi": "Không có yêu cầu này."
+          },
+          {
+            "jp": "一日中休むこと。",
+            "vi": "Nghỉ cả ngày.",
+            "explanationVi": "Chỉ xin nghỉ buổi sáng."
+          }
+        ]
       },
       {
-        "q": "料理教室が終わったあと、すぐ帰るのはなぜですか。",
-        "a": "午後の仕事に間に合うようにするためです。"
+        "q": "教室のあと、すぐ会社へ行く理由は何ですか。",
+        "a": "午後一時からの仕事に間に合うため。",
+        "questionVi": "Vì sao sau lớp sẽ đến thẳng công ty?",
+        "evidenceJp": "教室は昼の十二時に終わり、仕事は午後一時からです。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "会社の料理教室に参加するから。",
+            "vi": "Vì tham gia lớp nấu ăn ở công ty.",
+            "explanationVi": "Lớp học đã kết thúc lúc 12 giờ."
+          },
+          {
+            "jp": "上司が昼ご飯を用意しているから。",
+            "vi": "Vì cấp trên chuẩn bị bữa trưa.",
+            "explanationVi": "Không có chi tiết này."
+          },
+          {
+            "jp": "午後一時からの仕事に間に合うため。",
+            "vi": "Để kịp công việc bắt đầu lúc 1 giờ chiều.",
+            "explanationVi": "Chỉ có một giờ giữa lớp và giờ làm."
+          },
+          {
+            "jp": "明日の朝までに仕事を終えるため。",
+            "vi": "Để xong việc trước sáng mai.",
+            "explanationVi": "Kế hoạch nói về chiều mai."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Khi tôi đang chuẩn bị bữa tối, con nói: “Hôm nay cho con nấu ăn với”. Vì vậy, tôi cho con rửa rau và xếp đĩa. Con trông rất vui. Tại lớp nấu ăn gần nhà, sáng mai cha mẹ và con có thể cùng nấu ăn. Vì muốn tham gia cùng con, tôi xin cấp trên: “Ngày mai cho tôi xin nghỉ riêng buổi sáng được không ạ?”. Tôi đã được cấp trên cho phép. Lớp kết thúc lúc 12 giờ trưa, công việc bắt đầu lúc 1 giờ chiều. Sau lớp học, tôi định không ghé đâu mà đến thẳng công ty."
   },
   {
     "start": 86,
     "title": "Tiếp khách tại triển lãm",
     "titleJp": "展示会のお客様",
-    "passage": "明日は取引先の方が展示会に来られます。お客様が入り口にいらっしゃったら、受付でお名前を確認します。「こちらにお名前をご記入ください」とお願いして、展示室へご案内します。説明の前に資料をお読みになるか伺います。お帰りの際は、忘れ物がないように声をかけます。展示室には撮影できない製品もございますので、その場合は係員からお客様にご説明します。質問があれば、担当者がお答えしますので、遠慮なくお尋ねください。",
+    "passage": "明日は取引先の方が展示会に来られます。お客様が入り口にいらっしゃったら、受付で「こちらにお名前をご記入ください」とお願いします。そのあと展示室へご案内します。説明の前に資料をお読みになるか伺います。展示室には撮影できない製品もございますので、その場合は係員からご説明します。ご質問があれば担当者がお答えします。展示室では大きな荷物を持って歩けませんので、受付でお預かりします。お帰りの際は、荷物や忘れ物がないか確認します。",
     "questions": [
       {
-        "q": "明日誰が来られますか。",
-        "a": "取引先の方です。"
+        "q": "明日来られる方は誰ですか。",
+        "a": "取引先の方。",
+        "questionVi": "Ngày mai ai sẽ đến?",
+        "evidenceJp": "明日は取引先の方が展示会に来られます。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "日本語教室の先生。",
+            "vi": "Giáo viên lớp tiếng Nhật.",
+            "explanationVi": "Không liên quan triển lãm."
+          },
+          {
+            "jp": "会社で働く新入社員。",
+            "vi": "Nhân viên mới của công ty.",
+            "explanationVi": "Không phải đối tượng khách được nêu."
+          },
+          {
+            "jp": "展示会の係員。",
+            "vi": "Nhân viên triển lãm.",
+            "explanationVi": "Nhân viên làm việc tại triển lãm, không phải khách được nói đến."
+          },
+          {
+            "jp": "取引先の方。",
+            "vi": "Người của công ty đối tác.",
+            "explanationVi": "来られます là cách nói kính trọng hành động đến của khách."
+          }
+        ]
       },
       {
-        "q": "受付で何をお願いしますか。",
-        "a": "名前を記入してもらいます。"
+        "q": "受付から展示室へ行くまでの流れはどれですか。",
+        "a": "受付で名前を書き、案内してもらう。",
+        "questionVi": "Trình tự từ lễ tân đến phòng trưng bày là gì?",
+        "evidenceJp": "こちらにお名前をご記入ください",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "展示室へ入ってから名前を書く。",
+            "vi": "Vào phòng rồi mới ghi tên.",
+            "explanationVi": "Trình tự ngược."
+          },
+          {
+            "jp": "受付で名前を書き、案内してもらう。",
+            "vi": "Ghi tên ở lễ tân rồi được hướng dẫn.",
+            "explanationVi": "Đúng trình tự ở hai câu đầu."
+          },
+          {
+            "jp": "担当者に質問してから受付へ行く。",
+            "vi": "Hỏi người phụ trách rồi mới đến lễ tân.",
+            "explanationVi": "Không phải quy trình tiếp khách."
+          },
+          {
+            "jp": "最初に全ての製品を撮影する。",
+            "vi": "Đầu tiên chụp tất cả sản phẩm.",
+            "explanationVi": "Có sản phẩm cấm chụp."
+          }
+        ]
       },
       {
-        "q": "説明の前に何を伺いますか。",
-        "a": "資料を読むかどうかです。"
+        "q": "写真を撮りたいお客様は何に気をつけますか。",
+        "a": "撮影できない製品もあるので、係員の説明を聞く。",
+        "questionVi": "Khách muốn chụp ảnh cần chú ý điều gì?",
+        "evidenceJp": "展示室には撮影できない製品もございますので",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "撮影できない製品もあるので、係員の説明を聞く。",
+            "vi": "Có sản phẩm không được chụp, cần nghe hướng dẫn nhân viên.",
+            "explanationVi": "も cho thấy quy định khác nhau tùy sản phẩm."
+          },
+          {
+            "jp": "どの製品でも自由に写真を撮る。",
+            "vi": "Tự do chụp mọi sản phẩm.",
+            "explanationVi": "Trái quy định."
+          },
+          {
+            "jp": "担当者に質問してはいけない。",
+            "vi": "Không được hỏi người phụ trách.",
+            "explanationVi": "Bài nói người phụ trách sẽ trả lời."
+          },
+          {
+            "jp": "展示室では全ての写真が禁止されている。",
+            "vi": "Mọi ảnh trong phòng đều bị cấm.",
+            "explanationVi": "Chỉ nói có một số sản phẩm không được chụp."
+          }
+        ]
       },
       {
-        "q": "お客様が写真を撮りたいとき、製品によって何に気をつける必要がありますか。",
-        "a": "撮影できない製品もあるので、係員の説明を聞く必要があります。"
+        "q": "大きな荷物を持っているお客様にはどう対応しますか。",
+        "a": "受付でお預かりし、お帰りのとき確認する。",
+        "questionVi": "Xử lý thế nào với khách có hành lý lớn?",
+        "evidenceJp": "受付でお預かりします。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "展示室へそのまま持って入っていただく。",
+            "vi": "Mời khách mang thẳng vào phòng.",
+            "explanationVi": "Không được mang hành lý lớn vào."
+          },
+          {
+            "jp": "お客様に外へ捨てていただく。",
+            "vi": "Yêu cầu khách vứt bên ngoài.",
+            "explanationVi": "Không có quy định vứt đồ."
+          },
+          {
+            "jp": "受付でお預かりし、お帰りのとき確認する。",
+            "vi": "Giữ ở lễ tân và kiểm tra khi khách ra về.",
+            "explanationVi": "Kết hợp quy định gửi đồ với kiểm tra cuối chuyến thăm."
+          },
+          {
+            "jp": "担当者の家へ運ぶ。",
+            "vi": "Chuyển về nhà người phụ trách.",
+            "explanationVi": "Không liên quan quy trình."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Ngày mai khách hàng đối tác sẽ đến triển lãm. Khi quý khách đến lối vào, tại quầy lễ tân chúng tôi sẽ đề nghị: “Xin quý khách điền tên vào đây”. Sau đó chúng tôi hướng dẫn khách đến phòng trưng bày. Trước khi giải thích, chúng tôi sẽ hỏi khách có muốn đọc tài liệu không. Trong phòng có cả sản phẩm không được chụp ảnh, trong trường hợp đó nhân viên sẽ giải thích. Nếu có câu hỏi, người phụ trách sẽ trả lời. Vì không thể mang hành lý lớn đi trong phòng trưng bày nên quầy lễ tân sẽ giữ giúp. Khi khách ra về, chúng tôi sẽ kiểm tra để khách không bỏ quên hành lý hoặc đồ dùng."
   },
   {
     "start": 91,
     "title": "Đến công ty đối tác",
     "titleJp": "取引先への訪問",
-    "passage": "昨日の午前十時に取引先へ伺いました。受付では「ABCのミンと申します。田中様との約束がございます」と伝えました。受付の方は「会議室は二階でございます。少々お待ちください」と案内してくださいました。会議では前回いただいたご意見をもとに修正した資料をお見せしました。田中様からは新しい希望も伺いましたので、会社へ戻って担当者に伝えることにしました。修正にかかる時間を確認したうえで、明日の午後までにご連絡する予定です。",
+    "passage": "昨日の午前十時に取引先へ伺いました。受付では「ABCのミンと申します。田中様との約束がございます」と伝えました。受付の方は「会議室は二階でございます。少々お待ちください」と案内してくださいました。会議では前回いただいたご意見をもとに直した資料をお見せしました。田中様から新しいご希望も伺いましたが、その場ではいつまでに直せるか分かりませんでした。そこで、会社へ戻って担当者に伝え、修正にかかる時間を確認してから、今日の午後までにご連絡するとお伝えしました。",
     "questions": [
       {
-        "q": "何時に取引先へ伺いましたか。",
-        "a": "午前十時です。"
+        "q": "受付でミンさんが伝えたことは何ですか。",
+        "a": "自分の名前と田中様との約束。",
+        "questionVi": "Minh nói gì tại lễ tân?",
+        "evidenceJp": "ABCのミンと申します。田中様との約束がございます",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "田中様の会社に入りたいこと。",
+            "vi": "Muốn vào làm ở công ty Tanaka.",
+            "explanationVi": "Đây là chuyến thăm theo lịch hẹn."
+          },
+          {
+            "jp": "会議室を予約したいこと。",
+            "vi": "Muốn đặt phòng họp.",
+            "explanationVi": "Nhân viên hướng dẫn đến phòng đã có."
+          },
+          {
+            "jp": "自分の名前と田中様との約束。",
+            "vi": "Tên của mình và cuộc hẹn với Tanaka.",
+            "explanationVi": "申します dùng để tự giới thiệu lịch sự."
+          },
+          {
+            "jp": "今日の午後に初めて来ること。",
+            "vi": "Chiều nay mới đến lần đầu.",
+            "explanationVi": "Chuyến thăm diễn ra hôm qua."
+          }
+        ]
       },
       {
-        "q": "誰との約束がありましたか。",
-        "a": "田中様です。"
+        "q": "会議室はどこでしたか。",
+        "a": "二階。",
+        "questionVi": "Phòng họp ở đâu?",
+        "evidenceJp": "会議室は二階でございます。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "二階。",
+            "vi": "Tầng hai.",
+            "explanationVi": "Thông tin trực tiếp từ lễ tân."
+          },
+          {
+            "jp": "一階。",
+            "vi": "Tầng một.",
+            "explanationVi": "Không đúng tầng được chỉ."
+          },
+          {
+            "jp": "三階。",
+            "vi": "Tầng ba.",
+            "explanationVi": "Bài nói tầng hai."
+          },
+          {
+            "jp": "別の会社。",
+            "vi": "Công ty khác.",
+            "explanationVi": "Phòng họp ở công ty đối tác đang đến."
+          }
+        ]
       },
       {
-        "q": "会議では何をしましたか。",
-        "a": "修正した資料を見せて、新しい希望を伺いました。"
+        "q": "会議で行ったこととして正しいものはどれですか。",
+        "a": "直した資料を見せ、新しい希望も聞いた。",
+        "questionVi": "Điều nào đúng về việc đã làm trong cuộc họp?",
+        "evidenceJp": "前回いただいたご意見をもとに直した資料をお見せしました。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "資料を初めて作ることにした。",
+            "vi": "Quyết định lần đầu làm tài liệu.",
+            "explanationVi": "Tài liệu đã sửa theo ý kiến trước."
+          },
+          {
+            "jp": "田中様に修正の仕事をお願いした。",
+            "vi": "Nhờ Tanaka sửa tài liệu.",
+            "explanationVi": "Việc sửa sẽ do công ty người kể xử lý."
+          },
+          {
+            "jp": "前回のご意見を聞かずに資料を出した。",
+            "vi": "Đưa tài liệu mà không nghe ý kiến lần trước.",
+            "explanationVi": "Tài liệu dựa trên ý kiến đã nhận."
+          },
+          {
+            "jp": "直した資料を見せ、新しい希望も聞いた。",
+            "vi": "Cho xem tài liệu đã sửa và nghe mong muốn mới.",
+            "explanationVi": "Đúng hai nội dung đã làm trong cuộc họp."
+          }
+        ]
       },
       {
-        "q": "なぜすぐに修正の予定を答えないで、会社へ戻ってから連絡する予定なのですか。",
-        "a": "担当者と相談し、修正にかかる時間を確認するためです。"
+        "q": "いつまでに、どんな連絡をする予定ですか。",
+        "a": "今日の午後までに、修正にかかる時間を確認して連絡する。",
+        "questionVi": "Dự định liên lạc nội dung gì và chậm nhất khi nào?",
+        "evidenceJp": "修正にかかる時間を確認してから、今日の午後までにご連絡する",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "昨日の会議中に修正の完了を知らせる。",
+            "vi": "Thông báo đã sửa xong ngay trong cuộc họp hôm qua.",
+            "explanationVi": "Chưa xác định được thời hạn sửa."
+          },
+          {
+            "jp": "今日の午後までに、修正にかかる時間を確認して連絡する。",
+            "vi": "Xác nhận thời gian cần sửa và liên lạc chậm nhất chiều nay.",
+            "explanationVi": "Đúng kế hoạch sau khi về công ty."
+          },
+          {
+            "jp": "明日の午前中に新しい資料を必ず届ける。",
+            "vi": "Chắc chắn giao tài liệu mới sáng mai.",
+            "explanationVi": "Chưa hứa ngày giao tài liệu."
+          },
+          {
+            "jp": "修正が全部終わるまで何も連絡しない。",
+            "vi": "Không liên lạc đến khi sửa xong hết.",
+            "explanationVi": "Đã hẹn liên lạc chiều nay sau khi xác nhận thời gian."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Hôm qua lúc 10 giờ sáng tôi đến thăm công ty đối tác. Tại quầy lễ tân, tôi thưa: “Tôi là Minh của công ty ABC. Tôi có hẹn với ông/bà Tanaka”. Nhân viên hướng dẫn: “Phòng họp ở tầng hai ạ. Xin quý khách chờ một chút”. Trong cuộc họp, tôi trình bày tài liệu đã sửa dựa trên ý kiến nhận được lần trước. Tôi cũng hỏi và nghe những mong muốn mới của ông/bà Tanaka, nhưng lúc đó chưa biết có thể sửa xong trước thời điểm nào. Vì vậy, tôi thưa rằng sẽ trở về công ty, truyền đạt cho người phụ trách, xác nhận thời gian cần sửa rồi liên lạc lại chậm nhất chiều hôm nay."
   }
 ];
