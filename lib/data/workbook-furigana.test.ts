@@ -172,7 +172,9 @@ describe("N5 exact lexical and contextual annotation",()=>{
     expect(gloss("聞く。","聞く","きく")).toBeUndefined();
   });
   it("distinguishes a book from a counter and time from cost",()=>{
-    expect(gloss("日本料理の本があります。","本","ほん")).toMatchObject({kind:"context",meaning:"Sách, quyển sách."});
+    const sentence="日本料理の本があります。";
+    expect(reviewedN5Gloss(sentence,"本",sentence.indexOf("本"),"ほん")).toBeUndefined();
+    expect(reviewedN5Gloss(sentence,"本",sentence.lastIndexOf("本"),"ほん")).toMatchObject({kind:"context",meaning:"Sách, quyển sách."});
     expect(gloss("牛乳を二本買いました。","本","ほん")).toMatchObject({kind:"context",meaning:expect.stringContaining("Đơn vị đếm")});
     expect(gloss("電車代もかかりません。","かかり","かかり")).toMatchObject({kind:"context",meaning:expect.stringContaining("Tốn tiền")});
     expect(gloss("三十分ぐらいかかります。","かかり","かかり")).toMatchObject({kind:"context",meaning:expect.stringContaining("thời gian")});
