@@ -295,7 +295,7 @@ describe("N4 separate lexical evidence and contextual honorifics",()=>{
   });
 });
 
-import { reviewedN4AdditionalOverrides } from "./workbook-furigana";
+import { reviewedN4AdditionalOverrides, reviewedN4BoundaryGroups } from "./workbook-furigana";
 describe("N4 residual reading and lexical meaning",()=>{
   it("corrects 来ら, rain, polite 方 and preserves conducting a meeting action",()=>{
     expect(reviewedN4AdditionalOverrides("先生は学校に来られます。雨が降りそうです。隣の方が来ました。病院へ行って。会議で行ったこと。").map(t=>[t.surface,t.reading])).toEqual([["来ら","こら"],["降り","ふり"],["方","かた"],["行っ","いっ"],["行っ","おこなっ"]]);
@@ -315,5 +315,21 @@ describe("N4 residual reading and lexical meaning",()=>{
       ["熱を出した。","出し","だし","Bị sốt"],
       ["引き継ぎを受けました。","受け","うけ","bàn giao"],
     ])expect(reviewedN4Gloss(s,w,s.indexOf(w),r)?.meaning).toContain(m);
+  });
+});
+
+describe("N4 review gate residual corrections",()=>{
+  it("does not mistake 時間に合う or その方法 for another word",()=>{
+    expect(reviewedN4AdditionalOverrides("仕事の時間に合う教室。その方法を試す。")).toEqual([]);
+  });
+  it("reconstructs real lexical boundaries in mixed kana and Kanji",()=>{
+    const s="着たい服。どうやって来た？くらいならいい。くださり。";
+    const groups=reviewedN4BoundaryGroups(s);
+    expect(groups.map(g=>g.tokens.map(t=>[t.surface,t.reading]))).toEqual([[["着たい","きたい"],["服","ふく"]],[["どうやって","どうやって"],["来","き"]],[["くらい","くらい"],["いい","いい"]],[["くださり","くださり"]]]);
+    expect(groups.every(g=>g.tokens.every(t=>s.slice(t.start!,t.start!+t.surface.length)===t.surface))).toBe(true);
+  });
+  it("fixes confirmed reading errors without adding a wrong lexical reading",()=>{
+    expect(reviewedN4AdditionalOverrides("来る人の数。結局家にいる。今精算。退館。").map(t=>[t.surface,t.reading])).toEqual([["来る","くる"],["家","いえ"],["今","いま"],["退館","たいかん"]]);
+    expect(reviewedN4Gloss("今精算。","今",0,"こん")).toBeUndefined();
   });
 });

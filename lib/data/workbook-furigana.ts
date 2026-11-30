@@ -134,15 +134,19 @@ export function reviewedN4AdditionalOverrides(text:string):FuriganaToken[]{
     "段ボール":"だんぼーる","会員カード":"かいいんかーど","試験会場":"しけんかいじょう","朝食会場":"ちょうしょくかいじょう",
     "気に入る":"きにいる","気に入り":"きにいり","気に入っ":"きにいっ","間に合う":"まにあう","間に合い":"まにあい","間に合っ":"まにあっ","間に合わ":"まにあわ",
     "一回目":"いっかいめ","二回目":"にかいめ","一回":"いっかい","二回":"にかい","三回":"さんかい","一年間":"いちねんかん","三十人":"さんじゅうにん","十人":"じゅうにん","四万円":"よんまんえん","七万円":"ななまんえん","一万円":"いちまんえん","八千円":"はっせんえん",
+    "退館":"たいかん","一番上":"いちばんうえ","三〇五号室":"さんまるごごうしつ","五〇二号室":"ごまるにごうしつ","専門用語":"せんもんようご","コピー機":"こぴーき","新入社員":"しんにゅうしゃいん","注意書き":"ちゅういがき","運動不足":"うんどうぶそく","懐中電灯":"かいちゅうでんとう","飲み水":"のみみず","お召し":"おめし",
   };
   const pattern=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).join("|"),"gu");
-  const out=Array.from(text.matchAll(pattern)).filter(m=>!NUM.test(text[m.index!-1]??"")||!NUM.test(m[0][0])).map(m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
-  for(const m of text.matchAll(/来ら(?=れ)|降[りっるら]|方|行っ(?=[たて])/gu)){
+  const out=Array.from(text.matchAll(pattern)).filter(m=>(!NUM.test(text[m.index!-1]??"")||!NUM.test(m[0][0])) && !(m[0].startsWith("間に合")&&text.slice(0,m.index!).endsWith("時"))).map(m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
+  for(const m of text.matchAll(/来ら(?=れ)|降[りっるら]|方|行っ(?=[たて])|来る(?=人の数)|家(?=にいる)|今(?=精算)/gu)){
     const surface=m[0],start=m.index!,before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface==="来ら")reading="こら";
+    if(surface==="来る")reading="くる";
+    if(surface==="家"&&before.endsWith("結局"))reading="いえ";
+    if(surface==="今")reading="いま";
     if(surface.startsWith("降")&&(/(?:雨が(?:強く|まだ)?|今にも雨が|まだ|雨も)$/u.test(before)||surface==="降り"&&after.startsWith("そう")))reading="ふ"+surface[1];
-    if(surface==="方"&&/(?:隣の|受付の|取引先の|その|担当の|お使いになる|来られる)$/u.test(before))reading="かた";
+    if(surface==="方"&&!after.startsWith("法")&&/(?:隣の|受付の|取引先の|その|担当の|お使いになる|来られる)$/u.test(before))reading="かた";
     if(surface==="行っ"){
       if(before.endsWith("会議で")&&after.startsWith("たこと"))reading="おこなっ";
       else if(/(?:へ|買いに|歩いて|休日に|休みの日に|どう)$/u.test(before))reading="いっ";
@@ -150,6 +154,22 @@ export function reviewedN4AdditionalOverrides(text:string):FuriganaToken[]{
     if(reading&&!out.some(t=>t.start<start+surface.length&&t.start+t.surface.length>start))out.push({surface,reading,start});
   }
   return out.sort((a,b)=>a.start-b.start);
+}
+
+// Rebuild entire reviewed spans where the tokenizer crosses a real word boundary.
+export function reviewedN4BoundaryGroups(text:string):{start:number;end:number;tokens:FuriganaToken[]}[]{
+  const rules:Record<string,{surface:string;reading:string;offset:number;lookupOnly?:true}[]>={
+    "着たい服":[{surface:"着たい",reading:"きたい",offset:0},{surface:"服",reading:"ふく",offset:3}],
+    "どうやって来":[{surface:"どうやって",reading:"どうやって",offset:0,lookupOnly:true},{surface:"来",reading:"き",offset:5}],
+    "くらいならいい":[{surface:"くらい",reading:"くらい",offset:0,lookupOnly:true},{surface:"いい",reading:"いい",offset:5,lookupOnly:true}],
+    "くださり":[{surface:"くださり",reading:"くださり",offset:0,lookupOnly:true}],
+    "ホワイトボード":[{surface:"ホワイトボード",reading:"ほわいとぼーど",offset:0,lookupOnly:true}],
+    "イヤホン":[{surface:"イヤホン",reading:"いやほん",offset:0,lookupOnly:true}],
+    "ただいま":[{surface:"ただいま",reading:"ただいま",offset:0,lookupOnly:true}],
+  };
+  return Array.from(text.matchAll(/着たい服|どうやって来(?=た)|くらいならいい|くださり|ホワイトボード|イヤホン|ただいま(?=外出)/gu),m=>({
+    start:m.index!,end:m.index!+m[0].length,tokens:rules[m[0]].map(({offset,...t})=>({...t,start:m.index!+offset}))
+  }));
 }
 
 // N5 fixed corpus: elementary date, time and counter readings.
@@ -258,7 +278,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
     }
   }
   if (level === "N5") checks.push(...reviewedN5Overrides(text),...reviewedN5AdditionalOverrides(text));
-  if (level === "N4") checks.push(...reviewedN4Overrides(text),...reviewedN4AdditionalOverrides(text));
+  if (level === "N4") checks.push(...reviewedN4Overrides(text),...reviewedN4AdditionalOverrides(text),...reviewedN4BoundaryGroups(text).flatMap(g=>g.tokens.filter(t=>!t.lookupOnly)));
   if (level === "N3") checks.push(...reviewedN3Overrides(text));
   if (level === "N2") {
     const readings: Record<string,string> = {"一日":"いちにち","土星":"どせい","水車":"すいしゃ","大人":"おとな","上手":"じょうず"};
@@ -383,6 +403,15 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens = tokens.filter(t => t.start! >= end || t.start!+t.surface.length <= start);
       tokens.push(override);
       overrides++;
+    }
+    if(level==="N4")for(const group of reviewedN4BoundaryGroups(text)){
+      const crosses=(t:FuriganaToken)=>t.start!<group.end&&t.start!+t.surface.length>group.start&&(t.start!<group.start||t.start!+t.surface.length>group.end);
+      if([...tokens,...kanaTokens].some(crosses))throw new Error("N4 word boundary crosses reviewed group: "+text.slice(group.start,group.end));
+      const outside=(t:FuriganaToken)=>t.start!>=group.end||t.start!+t.surface.length<=group.start;
+      tokens=tokens.filter(outside);
+      kanaTokens=kanaTokens.filter(outside);
+      tokens.push(...group.tokens.filter(t=>!t.lookupOnly));
+      kanaTokens.push(...group.tokens.filter(t=>t.lookupOnly));
     }
     if(level==="N5")for(const group of reviewedN5KanaGroups(text)){
       if(kanaTokens.some(t=>t.start!<group.end&&t.start!+t.surface.length>group.start&&(t.start!<group.start||t.start!+t.surface.length>group.end))){

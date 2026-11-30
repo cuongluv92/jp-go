@@ -272,3 +272,8 @@
 - Batch 27 4b2df7d verified READY, 110/110 tests, N5 6610/6610 annotated, 743/743 checks, N4 9459/11648 annotated (380 context, 9079 lexical), 2189 residual/449 forms.
 - Reviewed top 120 residual forms against 1634 N4 texts. Added 192 surface/reading entries (902 declared), context rules for かもしれない, ～ようになる, ～ことになる, honorific お／ご～になる, 受ける, 熱を出す and corrected 合格したと聞く from asking to receiving news. Keep general lexical senses separate from occurrence evidence.
 - Corrected 来ら (こら, 7 reported wrong), 降り (ふり, 11 reported wrong), polite 方 (かた), 行っ movement vs 会議で行った (おこなっ); standardized 入り口 to いりぐち (いりくち also possible). Added reviewed whole compound boundaries. Output all residual forms in N4 log, not just top 120. 3 regression tests. Chờ production gate and alias. No Preview/DB/corpus changes. Physical UI not tested.
+
+## Batch 29 — N4 complete residual list, repair blocked release
+- Batch 28 eeb846c: 113/113 tests and TS PASS, production build BLOCKED by 3 unresolved checks: 間に合う inside 時間に合う (2), 方 inside その方法 (1). Old 4b2df7d production remains READY. Do not bypass gate.
+- Batch 28 audit 11423 positions, 727 context + 10133 lexical, 563 residual/306 forms. Read all 306 log examples including reading question choices. Added 310 lexical surface/reading entries; corrected verified readings 来る人 (くる), 家にいる (いえ), 今精算 (いま), 退館 (たいかん), 一番上 (うえ). Room numbers standardized with まる (not declaring れい universally incorrect). Do not add known incorrect readings to glossary.
+- Explicit boundary groups 着たい＋服, どうやって＋来, くらい＋なら＋いい, くださり, kana compounds. Check original surface offsets and crossing before replacement. Add regression cases for false substrings, reading, offsets. Await actual build and alias; no preview, DB/corpus unchanged. Device UI NOT RUN.
