@@ -410,3 +410,5 @@
 - User yêu cầu không giới hạn 20 từ khi in một bài. Chế độ luyện viết cho chọn toàn bộ bài gốc theo lessonNo (mặc định bài gốc của từ đầu tiên ở bài app hiện tại), hoặc nhóm 20 từ theo app; nhóm riêng từ chưa có lessonNo, không bỏ sót. Phiếu in và luyện nhập cùng danh sách, bảng tự phân trang theo chiều cao, lặp header, giữ nguyên STT; thêm test 21 và 38 từ. Kiểm máy in/iOS thật NOT RUN.
 
 - User ưu tiên bố trí gọn 1 trang A4. Thêm mặc định Gọn (ước tính chiều cao, dòng tối thiểu 6,2 mm, chữ 9,5 pt, lề 8 mm), tự chọn A4 dọc cho bài dài và ngang cho bài ít từ nhiều cột, cho đổi hướng giấy và chế độ Thoáng. Không hứa mọi bài vừa một trang vì từ dài có thể xuống dòng; luôn đủ từ và tự phân trang. Thêm test layout. Chưa kiểm bản in thực tế.
+
+- CI 46439987662 lỗi TypeScript ở test union có mục không khai báo lessonNo. Thêm ràng buộc id chung cho generic sourceWritingGroups, giữ nguyên runtime, không loại từ chưa phân bài. Cần xác minh CI mới.

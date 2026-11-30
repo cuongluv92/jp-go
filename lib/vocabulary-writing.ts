@@ -52,7 +52,7 @@ export function writingPrintLayout(count:number,rows:number,choice:WritingOrient
 }
 
 /** Keep each original textbook lesson complete; preserve the existing ordered vocabulary list. */
-export function sourceWritingGroups<T extends {lessonNo?:number|null}>(words:readonly T[]){
+export function sourceWritingGroups<T extends {id:string;lessonNo?:number|null}>(words:readonly T[]){
   const groups=new Map<number|null,T[]>();
   for(const word of words){
     const n=word.lessonNo;
