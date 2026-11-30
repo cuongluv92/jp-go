@@ -404,3 +404,19 @@ describe("N3 second residual readings and grammatical boundaries",()=>{
     expect(reviewedN3KanaGroups("半年間にわたって。何年もたって。")).toEqual([]);
   });
 });
+
+describe("N3 final residual contextual readings and colloquial grammar",()=>{
+  it("reads the four actual residual homographs and preserves compounds",()=>{
+    expect(reviewedN3AdditionalOverrides("日本に来たばかりの方向けです。今確認しましょう。夜中まで勉強する。この辺はいつ雨が多いんですか。").map(t=>[t.surface,t.reading])).toEqual([["方","かた"],["今","いま"],["夜中","よなか"],["雨","あめ"]]);
+    expect(reviewedN3AdditionalOverrides("今後の方法。雨天。方向。")).toEqual([]);
+  });
+  it("does not split colloquial grammar or a particle from its following verb",()=>{
+    expect(reviewedN3KanaGroups("できっこないと思う。もしかしたら。無理にはやりません。昨日ずっと待ってたんだよ。").map(g=>g.tokens.map(t=>t.surface))).toEqual([["できっこない"],["もしかしたら"],["やり"],["たんだ"]]);
+    expect(reviewedN3KanaGroups("流行り。食べたんだ。")).toEqual([]);
+    const g=(s:string,w:string,r:string)=>reviewedN3Gloss(s,w,s.indexOf(w),r);
+    expect(g("市の図書館。","市","し")?.meaning).toContain("Thành phố");
+    expect(g("小さな市を開く。","市","し")).toBeUndefined();
+    expect(g("どうすればいいかも紹介する。","かも","かも")?.meaning).toContain("câu hỏi gián tiếp");
+    expect(g("来るかもしれない。","かも","かも")?.meaning).toContain("Có thể");
+  });
+});

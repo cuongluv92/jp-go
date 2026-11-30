@@ -107,7 +107,7 @@ export function reviewedN3Overrides(text: string): FuriganaToken[] {
 // substituting readings for homographs.
 export function reviewedN3AdditionalOverrides(text:string):FuriganaToken[]{
   const out:FuriganaToken[]=[];
-  for(const m of text.matchAll(/降りる|降[りっるら]|来ら(?=れ)|行っ(?=[たて])|生(?=の玉ねぎ)|辛く|開く(?=という知らせ)|開い(?=たからね)|気づける|間(?=眺めて)|市(?=を(?:開|見に行))|木の下(?=に座)|訳(?=を見ず)|正しく(?=守れる)|方(?=にも気をつけ)/gu)){
+  for(const m of text.matchAll(/降りる|降[りっるら]|来ら(?=れ)|行っ(?=[たて])|生(?=の玉ねぎ)|辛く|開く(?=という知らせ)|開い(?=たからね)|気づける|間(?=眺めて)|市(?=を(?:開|見に行))|木の下(?=に座)|訳(?=を見ず)|正しく(?=守れる)|方(?=にも気をつけ|向け)|今(?=確認しましょう)|夜中(?=まで勉強)|雨(?=が多いんですか)/gu)){
     const start=m.index!,surface=m[0],before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface.startsWith("降")){
@@ -121,7 +121,10 @@ export function reviewedN3AdditionalOverrides(text:string):FuriganaToken[]{
     if(surface==="木の下")reading="きのした";
     if(surface==="訳")reading="やく";
     if(surface==="正しく")reading="ただしく";
-    if(surface==="方"&&before.endsWith("周りの"))reading="かた";
+    if(surface==="方"&&/(?:周りの|来たばかりの)$/u.test(before))reading="かた";
+    if(surface==="今")reading="いま";
+    if(surface==="夜中")reading="よなか";
+    if(surface==="雨")reading="あめ";
     if(surface==="来ら")reading="こら";
     if(surface==="行っ"){
       if(/(?:手続きは私が|調査を|アンケートを)$/u.test(before))reading="おこなっ";
@@ -151,9 +154,13 @@ export function reviewedN3KanaGroups(text:string):{start:number;end:number;token
     "がちなんだ":[{surface:"がち",offset:0}],
     "とかしている":[{surface:"とか",offset:0}],
     "もうこの":[{surface:"もう",offset:0},{surface:"この",offset:2}],
+    "できっこない":[{surface:"できっこない",offset:0}],
+    "もしかしたら":[{surface:"もしかしたら",offset:0}],
+    "はやりません":[{surface:"やり",offset:1}],
+    "たんだ":[{surface:"たんだ",offset:0}],
   };
-  return Array.from(text.matchAll(/たって|がちなんだ|とかしている|もうこの(?=店で買うものか)/gu))
-    .filter(m=>m[0]!=="たって"||/(?:なく|忙しく|あっ)$/u.test(text.slice(0,m.index!)))
+  return Array.from(text.matchAll(/たって|がちなんだ|とかしている|もうこの(?=店で買うものか)|できっこない|もしかしたら|はやりません|たんだ/gu))
+    .filter(m=>{const before=text.slice(0,m.index!);return m[0]==="たって"?/(?:なく|忙しく|あっ)$/u.test(before):m[0]==="はやりません"?before.endsWith("無理に"):m[0]==="たんだ"?before.endsWith("待って"):true;})
     .map(m=>({start:m.index!,end:m.index!+m[0].length,tokens:rules[m[0]].map(({surface,offset})=>({surface,reading:surface,start:m.index!+offset,lookupOnly:true}))}));
 }
 

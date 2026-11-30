@@ -301,3 +301,7 @@
 ## Batch 34 — N3 low-frequency residual review
 - Batch 33 1f7413c verified production alias, 122/122 tests, TS/build PASS. N3 28868 positions (1027 context + 26807 lexical = 27834), 1034 residual/611 forms; 687/687 reviewed readings; zero missing/invalid/overlap/render mismatch. N4/N5 unchanged.
 - Read 390 examples from the remaining diagnostic, add 396 explicit lexical forms, plus context rules. Fix 木の下 (きのした), 訳を見ず (やく), 正しく守れる (ただしく), 周りの方 (かた), all 気づける occurrences; kana-only fragment groups たって, がち, とか, もう＋この. Keep original ruby, offsets, and no fabricated gloss for malformed fragment. Remove N3 diagnostic cap to reveal all remaining residuals. Two new tests. Await actual gate/alias; device UI still NOT RUN. No Preview or DB/corpus modification.
+
+## Batch 35 — N3 final residual list
+- Batch 34 b91c343 verified READY via production alias, 124/124 tests, TS/build PASS; 28870 positions (1046 context + 27588 lexical), 236 residual/214 forms; 696/696 checked readings; no missing, invalid, overlap or screen/print mismatch. N5/N4 unchanged.
+- Reviewed all 214 residual forms, add 209 exact surface/readings, disambiguate 市 in 市の図書館 vs 市 market, ちなん (valid inflection in ～にちなんだ), 何年もたって, 身につく, かも (か＋も vs ～かもしれない). Correct 今確認 (いま), 夜中 (よなか), 雨が多い (あめ), 来たばかりの方 (かた); repair できっこない, もしかしたら, 無理にはやりません, 待ってたんだ kana spans. Do not infer final coverage until production gate. No Preview, DB/corpus changes; device UI NOT RUN.
