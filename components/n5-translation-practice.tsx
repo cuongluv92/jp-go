@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
-import { passageText, reviewText, rubyParts, type N5FuriganaMap } from "@/lib/data/n5-reading-text";
+import { passageText, reviewText, rubyParts, readingReviewTexts, type N5FuriganaMap } from "@/lib/data/n5-reading-text";
 import { createPortal } from "react-dom";
 import { validateWorkbookFurigana } from "@/lib/data/workbook-furigana";
 import { n5TranslationLessons, type N5TranslationLesson } from "@/lib/data/n5-translation-lessons";
@@ -27,7 +27,8 @@ type Mode = "write" | "read" | "conversation";
 type TranslationMode = Exclude<Mode, "conversation">;
 type Scope = "one" | "group" | "all";
 type PrintKind = "questions" | "answers" | "both";
-type Review = (typeof n5ReadingReviews)[number];
+type Review = ReadingReview;
+import { hasReadingChoices, isChoiceQuestion, readingScore, type ReadingReview, type ReadingFormat } from "@/lib/data/reading-review-types";
 const emptyTokens: N5FuriganaMap = {};
 const cachedTokens: Partial<Record<WorkbookLevel,N5FuriganaMap>> = {};
 const pendingTokens: Partial<Record<WorkbookLevel,Promise<N5FuriganaMap>>> = {};
@@ -39,7 +40,7 @@ function loadFurigana(level:WorkbookLevel) {
     const data = await response.json() as N5FuriganaMap;
     const texts = [
       ...lessons.flatMap(l=>[l.titleJp,passageText(l,true),...l.pairs.map(p=>p.jp)]),
-      ...reviews.flatMap(r=>[r.titleJp,reviewText(r.passage),...r.questions.flatMap(q=>[q.q,q.a])]),
+      ...reviews.flatMap(readingReviewTexts),
       ...conversations.flatMap(c=>c.turns.map(t=>t.jp)),
     ];
     if (!validateWorkbookFurigana(data,texts)) throw new Error("Dữ liệu furigana chưa đầy đủ hoặc token không hợp lệ.");
@@ -55,8 +56,8 @@ function PrintJapanese({ text, tokens, furigana }: { text: string; tokens: N5Fur
     : <span key={p.start}>{p.text}</span>) : text}</span>;
 }
 
-function ReadJapanese({ text, tokens, className = "" }: { text: string; tokens: N5FuriganaMap; className?: string }) {
-  return <JapaneseSentence text={text} furiganaTokens={tokens[text]} className={"whitespace-pre-line " + className} />;
+function ReadJapanese({ text, tokens, className = "", compact = false }: { text: string; tokens: N5FuriganaMap; className?: string; compact?: boolean }) {
+  return <JapaneseSentence text={text} furiganaTokens={tokens[text]} compact={compact} className={"whitespace-pre-line " + className} />;
 }
 
 const groupStart = (n: number) => Math.floor((n - 1) / 5) * 5 + 1;
@@ -84,6 +85,9 @@ const printCss = `
   #n5-print-root .n5-lines { margin: 1mm 0 2mm; break-inside: avoid; }
   #n5-print-root .n5-line { height: 9mm; border-bottom: 1px dotted #777; }
   #n5-print-root .n5-answer { margin: 2mm 0; break-inside: avoid; }
+  #n5-print-root .n5-review-choice { margin: 1mm 0 1mm 4mm; break-inside: avoid; }
+  #n5-print-root .n5-review-question { margin: 3mm 0; }
+  #n5-print-root .n5-review-question > p:first-child { break-after: avoid; }
   #n5-print-root p { margin: 1.5mm 0; }
   #n5-print-root ruby { ruby-position: over; }
   #n5-print-root rt { font-size: 0.55em; line-height: 1; }
@@ -183,25 +187,71 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
   </div>;
 }
 
-function PrintReview({ review, answers, tokens, furigana, level }: { level: WorkbookLevel; review: Review; answers: boolean; tokens: N5FuriganaMap; furigana: boolean }) {
+const choiceLetter = (i:number) => "ABCD"[i];
+
+export function PrintReview({ review, answers, tokens, furigana, level, format = "choice" }: { level: WorkbookLevel; review: Review; answers: boolean; tokens: N5FuriganaMap; furigana: boolean; format?: ReadingFormat }) {
+  const multipleChoice = format === "choice" && hasReadingChoices(review);
   return <section className="n5-paper">
-    <div className="n5-meta"><span>JP-GO · Đọc hiểu {level}</span><span>{answers ? "Đáp án tham khảo" : "Ngày: __________"}</span></div>
+    <div className="n5-meta"><span>JP-GO · Đọc hiểu {level} · {multipleChoice?"Trắc nghiệm":"Tự luận"}</span><span>{answers ? "Đáp án tham khảo" : "Ngày: __________"}</span></div>
     <h1>Ôn tập bài {review.start}–{groupEnd(review.start,level)}: {review.title}</h1>
-    <p className="n5-center"><PrintJapanese text={review.titleJp} tokens={tokens} furigana={furigana} /></p>
-    <h2>Đọc đoạn văn</h2><p lang="ja" className="n5-passage"><PrintJapanese text={reviewText(review.passage)} tokens={tokens} furigana={furigana} /></p>
+    <p className="n5-center"><PrintJapanese text={review.titleJp} tokens={tokens} furigana={furigana}/></p>
+    <h2>Đọc đoạn văn</h2><p lang="ja" className="n5-passage"><PrintJapanese text={reviewText(review.passage)} tokens={tokens} furigana={furigana}/></p>
+    {answers && review.translationVi && <><h2>Bản dịch tiếng Việt</h2><p lang="vi" className="n5-passage">{review.translationVi}</p></>}
     <h2>Câu hỏi</h2>
-    {review.questions.map((q, i) => <div key={q.q} className="n5-answer"><p lang="ja">{i + 1}. <PrintJapanese text={q.q} tokens={tokens} furigana={furigana} /></p>{answers ? <p lang="ja"><PrintJapanese text={q.a} tokens={tokens} furigana={furigana} /></p> : <div className="n5-line" />}</div>)}
+    {review.questions.map((q,i)=><div key={i} className="n5-review-question">
+      <p lang="ja"><strong>{i+1}.</strong> <PrintJapanese text={q.q} tokens={tokens} furigana={furigana}/></p>
+      {multipleChoice&&isChoiceQuestion(q)?q.choices.map((c,k)=><div className="n5-review-choice" key={k}>
+        <p lang="ja">{choiceLetter(k)}. <PrintJapanese text={c.jp} tokens={tokens} furigana={furigana}/>{answers&&k===q.correctIndex?" ✓":""}</p>
+        {answers&&<p lang="vi">{c.vi} — {k===q.correctIndex?"Đúng":"Sai"}: {c.explanationVi}</p>}
+      </div>):answers?<p lang="ja"><PrintJapanese text={q.a} tokens={tokens} furigana={furigana}/></p>:<div className="n5-lines"><div className="n5-line"/><div className="n5-line"/></div>}
+      {answers&&q.questionVi&&<p lang="vi">Câu hỏi: {q.questionVi}</p>}
+      {answers&&!multipleChoice&&isChoiceQuestion(q)&&<p lang="vi">{q.choices[q.correctIndex].vi} — {q.choices[q.correctIndex].explanationVi}</p>}
+      {answers&&q.evidenceJp&&<p lang="ja">根拠: <PrintJapanese text={q.evidenceJp} tokens={tokens} furigana={furigana}/></p>}
+    </div>)}
   </section>;
 }
 
-function ReadingReview({ review, tokens, level }: { level: WorkbookLevel; review: Review; tokens: N5FuriganaMap }) {
+export function ReadingReview({ review, tokens, level, format, onFormatChange }: { level: WorkbookLevel; review: Review; tokens: N5FuriganaMap; format: ReadingFormat; onFormatChange:(format:ReadingFormat)=>void }) {
   const [show, setShow] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(false);
+  const [selected,setSelected] = useState<Record<number,number>>({});
+  const [submitted,setSubmitted] = useState(false);
+  const enriched=hasReadingChoices(review);
+  const multipleChoice=enriched&&format==="choice";
+  const allSelected=review.questions.every((_,i)=>selected[i]!==undefined);
   return <section className="mt-4 rounded-xl border border-border bg-surface p-4">
     <h3 className="font-semibold">Đọc hiểu tổng hợp · Bài {review.start}–{groupEnd(review.start,level)}</h3>
-    <p className="mt-1 text-sm text-muted">{review.title} · {review.titleJp}</p>
-    <div className="mt-3"><ReadJapanese text={reviewText(review.passage)} tokens={tokens} className="text-base" /></div>
-    {review.questions.map((q, i) => <div key={q.q} className="mt-3"><div className="text-xs text-muted">Câu {i + 1}</div><ReadJapanese text={q.q} tokens={tokens} className="text-sm"/><textarea className="mt-1 block w-full rounded-lg border border-border bg-surface p-2" rows={2} aria-label={q.q} />{show && <div className="mt-1 text-accent"><ReadJapanese text={q.a} tokens={tokens} className="text-sm"/></div>}</div>)}
-    <button type="button" className={control + " mt-3"} onClick={() => setShow(v => !v)}>{show ? "Ẩn đáp án" : "Hiện đáp án đọc hiểu"}</button>
+    <p className="mt-1 text-sm text-muted">{review.title}</p>
+    <ReadJapanese text={review.titleJp} tokens={tokens} compact className="text-sm"/>
+    {enriched&&<div className="mt-3 flex flex-wrap gap-2" aria-label="Dạng câu hỏi đọc hiểu">
+      {([["choice","Trắc nghiệm"],["written","Tự luận"]] as const).map(([value,label])=><button type="button" key={value} aria-pressed={format===value} onClick={()=>{onFormatChange(value);setShow(false);}} className={control+(format===value?" border-accent text-accent font-semibold":"")}>{label}</button>)}
+    </div>}
+    <div className="mt-3"><ReadJapanese text={reviewText(review.passage)} tokens={tokens} className="text-base"/></div>
+    {review.translationVi&&<div className="mt-3">
+      <button type="button" className={control} aria-expanded={showTranslation} onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?"Ẩn bản dịch đoạn văn":"Hiện bản dịch đoạn văn"}</button>
+      {showTranslation&&<p lang="vi" className="mt-2 whitespace-pre-line rounded-lg bg-accent-soft p-3 text-sm leading-relaxed">{review.translationVi}</p>}
+    </div>}
+    {review.questions.map((q,i)=><div key={i} className="mt-4 border-t border-border pt-3">
+      <div className="text-xs font-semibold text-muted">Câu {i+1}</div>
+      <ReadJapanese text={q.q} tokens={tokens} className="text-sm"/>
+      {multipleChoice&&isChoiceQuestion(q)?<div role="group" aria-label={"Phương án câu "+(i+1)} className="mt-2 space-y-2">
+        {q.choices.map((c,k)=>{
+          const chosen=selected[i]===k, correct=k===q.correctIndex;
+          return <div key={k} className={"rounded-lg border p-2 "+(submitted&&correct?"border-green-600":submitted&&chosen?"border-red-600":chosen?"border-accent bg-accent-soft":"border-border")}>
+            <div className="flex items-start gap-2">
+              <label className="flex shrink-0 items-center gap-1 pt-1 font-semibold text-sm"><input type="radio" name={"reading-"+level+"-"+review.start+"-"+i} checked={chosen} disabled={submitted} onChange={()=>setSelected(prev=>({...prev,[i]:k}))} aria-label={choiceLetter(k)+". "+c.jp}/>{choiceLetter(k)}.</label>
+              <div className="min-w-0 flex-1"><ReadJapanese text={c.jp} tokens={tokens} compact className="text-sm"/></div>
+            </div>
+            {submitted&&<div lang="vi" className="mt-2 text-sm"><p>{c.vi}</p><p className={correct?"font-medium text-green-700 dark:text-green-400":"text-muted"}>{correct?"Đúng":"Sai"}: {c.explanationVi}</p></div>}
+          </div>;
+        })}
+        {submitted&&<div className="mt-2 rounded-lg bg-accent-soft p-2 text-sm"><p lang="vi">{q.questionVi}</p><p className="mt-1 font-semibold">Dẫn chứng trong bài</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></div>}
+      </div>:<>
+        <textarea className="mt-1 block w-full rounded-lg border border-border bg-surface p-2" rows={2} aria-label={q.q}/>
+        {show&&<div className="mt-1 rounded-lg bg-accent-soft p-2 text-sm"><ReadJapanese text={q.a} tokens={tokens} className="text-sm"/>{isChoiceQuestion(q)&&<><p lang="vi">{q.questionVi}</p><p lang="vi">{q.choices[q.correctIndex].vi} — {q.choices[q.correctIndex].explanationVi}</p><p className="mt-1 font-semibold">Dẫn chứng</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></>}</div>}
+      </>}
+    </div>)}
+    {multipleChoice?(submitted?<div className="mt-3 flex flex-wrap items-center gap-3"><p role="status" className="font-semibold">Kết quả: {readingScore(review,selected)}/{review.questions.length} câu đúng</p><button type="button" className={control} onClick={()=>{setSelected({});setSubmitted(false);}}>Làm lại</button></div>:<button type="button" disabled={!allSelected} className={control+" mt-3 font-semibold disabled:opacity-50"} onClick={()=>{if(allSelected)setSubmitted(true);}}>Kiểm tra đáp án</button>):<button type="button" className={control+" mt-3"} onClick={()=>setShow(v=>!v)}>{show?"Ẩn đáp án":"Hiện đáp án đọc hiểu"}</button>}
   </section>;
 }
 
@@ -215,6 +265,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const [scope, setScope] = useState<Scope>("one");
   const [printKind, setPrintKind] = useState<PrintKind>("questions");
   const [printFurigana, setPrintFurigana] = useState(true);
+  const [readingFormat,setReadingFormat] = useState<ReadingFormat>("choice");
   const [tokens, setTokens] = useState<N5FuriganaMap>(cachedTokens[level] ?? emptyTokens);
   const [tokenError, setTokenError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -256,7 +307,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     </div>)}
     <button type="button" className={control + " mt-3 font-semibold text-accent"} onClick={() => setShowAnswers(v => !v)}>{showAnswers ? "Ẩn đáp án" : "Hiện đáp án tham khảo"}</button>
     {showAnswers && <p className="mt-2 text-xs text-muted">Tự đối chiếu ý nghĩa, trợ từ, cách chia và mẫu trọng tâm. Không chấm sai chỉ vì khác câu mẫu; chưa có chấm tự động.</p>}
-    {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level}/>}
+    {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
     <div className="mt-5 border-t border-border pt-4">
@@ -266,6 +317,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
         <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
         <label className="text-xs">Nội dung<select className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
       </div>
+      {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
       <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={printFurigana} onChange={e=>setPrintFurigana(e.target.checked)} /> In kèm furigana tiếng Nhật</label>
       {printFurigana && !tokensReady && <p className="mt-1 text-xs text-muted">Để in ngay khi chưa tải xong, bỏ chọn furigana.</p>}
       <button type="button" disabled={!mounted || (printFurigana && !tokensReady)} onClick={() => window.print()} className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50">In A4 / Lưu PDF</button>
@@ -276,7 +328,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
         return dialogue ? [<PrintConversation key={String(answers)+l.id} lesson={l} conversation={dialogue} level={level} bilingual={answers} tokens={tokens} furigana={printFurigana}/>] : [];
       }
       const r = reviews.find(v => groupEnd(v.start,level) === l.number);
-      return [<PrintLesson key={String(answers)+l.id} lesson={l} level={level} mode={mode} answers={answers} vocab={vocab} grammar={grammar} tokens={tokens} furigana={printFurigana} />, ...(r ? [<PrintReview key={String(answers)+"review"+r.start} review={r} level={level} answers={answers} tokens={tokens} furigana={printFurigana}/>] : [])];
+      return [<PrintLesson key={String(answers)+l.id} lesson={l} level={level} mode={mode} answers={answers} vocab={vocab} grammar={grammar} tokens={tokens} furigana={printFurigana} />, ...(r ? [<PrintReview key={String(answers)+"review"+r.start} review={r} level={level} answers={answers} tokens={tokens} furigana={printFurigana} format={readingFormat}/>] : [])];
     }))}</div>, document.body)}
   </section>;
 }

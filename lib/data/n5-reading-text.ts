@@ -1,5 +1,6 @@
 import type { N5TranslationLesson } from "./n5-translation-lessons";
 import type { FuriganaToken } from "@/lib/japanese-text";
+import type { ReadingReview } from "./reading-review-types";
 
 export type N5FuriganaMap = Record<string, FuriganaToken[]>;
 
@@ -9,6 +10,13 @@ export function passageText(lesson: N5TranslationLesson, read: boolean) {
 }
 export function reviewText(text: string) {
   return text.replace(/([^\n])([AB]：)/g, "$1\n$2");
+}
+
+/** Shared by API generation and client validation; all visible Japanese has tokens. */
+export function readingReviewTexts(review: ReadingReview): string[] {
+  return [review.titleJp,reviewText(review.passage),...review.questions.flatMap(q=>[
+    q.q,q.a,...(q.choices??[]).map(c=>c.jp),...(q.evidenceJp?[q.evidenceJp]:[]),
+  ])];
 }
 
 // Preserve original text and use only correctly positioned contextual readings.

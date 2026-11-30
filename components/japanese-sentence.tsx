@@ -15,11 +15,13 @@ export function JapaneseSentence({
   className = "",
   priorityWordId,
   furiganaTokens = EMPTY_FURIGANA_TOKENS,
+  compact = false,
 }: {
   text: string;
   className?: string;
   priorityWordId?: string;
   furiganaTokens?: FuriganaToken[];
+  compact?: boolean;
 }) {
   const { words, toggleFavorite } = useVocabulary();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -93,7 +95,7 @@ export function JapaneseSentence({
             );
           })}
         </p>
-        <button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
+        {!compact&&<><button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
           {speaking ? "■" : "🔊"}
         </button>
         <button
@@ -113,7 +115,7 @@ export function JapaneseSentence({
           <option value={0.7}>0.7×</option>
           <option value={1}>1×</option>
           <option value={1.2}>1.2×</option>
-        </select>
+        </select></>}
       </div>
 
       {selected && (

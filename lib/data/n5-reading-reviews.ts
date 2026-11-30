@@ -135,8 +135,8 @@ export const n5ReadingReviews = [
   },
   {
     "start": 11,
-    "title": "Buổi sáng của một nhân viên mới",
-    "titleJp": "新しい会社で働く朝",
+    "title": "Buổi sáng trước giờ làm",
+    "titleJp": "仕事の前の朝",
     "passage": "今日は月曜日です。今、朝八時二十分です。私は六時に起きましたが、朝ご飯は食べませんでした。仕事は九時からです。会社の近くにパン屋があります。そこでパンを食べて、会社へ行きます。",
     "questions": [
       {
@@ -405,7 +405,7 @@ export const n5ReadingReviews = [
     "start": 31,
     "title": "Cuốn sách giáo viên tặng",
     "titleJp": "先生からの本",
-    "passage": "A：もう日本語の宿題をしましたか。B：はい、しました。先生がこの本をくれました。A：どんな本ですか。B：日本の町の本です。少し難しいですが、写真がたくさんあって、おもしろいです。A：いいですね。私も読みたいです。B：じゃ、私のあとで読んでください。",
+    "passage": "A：もう日本語の宿題をしましたか。B：はい、しました。先生がこの本をくれました。A：どんな本ですか。B：日本の町の本です。少し難しいですが、写真がたくさんあって、おもしろいです。A：いいですね。私も読みたいです。B：じゃ、私が読んだあとで貸しますね。",
     "questions": [
       {
         "q": "Bさんは誰から本をもらいましたか。",
@@ -440,7 +440,7 @@ export const n5ReadingReviews = [
         "q": "Aさんはいつその本を読みますか。",
         "a": "Bさんが読んだあとで読みます。",
         "questionVi": "A sẽ đọc sách khi nào?",
-        "evidenceJp": "私のあとで読んでください。",
+        "evidenceJp": "私が読んだあとで貸しますね。",
         "correctIndex": 1,
         "choices": [
           {
@@ -451,7 +451,7 @@ export const n5ReadingReviews = [
           {
             "jp": "Bさんが読んだあとで読みます。",
             "vi": "Đọc sau khi B đọc xong.",
-            "explanationVi": "B mời A đọc sau lượt của mình."
+            "explanationVi": "B sẽ cho A mượn sách sau khi đọc xong."
           },
           {
             "jp": "先生と一緒に読みます。",
@@ -466,13 +466,13 @@ export const n5ReadingReviews = [
         ]
       }
     ],
-    "translationVi": "A: Bạn đã làm bài tập tiếng Nhật chưa?\nB: Vâng, tôi làm rồi. Thầy/cô đã tặng tôi cuốn sách này.\nA: Sách gì vậy?\nB: Sách về các thành phố ở Nhật. Hơi khó nhưng có nhiều ảnh và rất thú vị.\nA: Hay quá. Tôi cũng muốn đọc.\nB: Vậy bạn đọc sau khi tôi đọc xong nhé."
+    "translationVi": "A: Bạn đã làm bài tập tiếng Nhật chưa?\nB: Vâng, tôi làm rồi. Thầy/cô đã tặng tôi cuốn sách này.\nA: Sách gì vậy?\nB: Sách về các thành phố ở Nhật. Hơi khó nhưng có nhiều ảnh và rất thú vị.\nA: Hay quá. Tôi cũng muốn đọc.\nB: Vậy tôi đọc xong sẽ cho bạn mượn nhé."
   },
   {
     "start": 36,
     "title": "Lý do học tiếng Nhật mỗi sáng",
     "titleJp": "毎朝日本語を勉強する理由",
-    "passage": "私は日本の会社で働いています。初めは会社の人の話が速くて、ほとんど分かりませんでした。今は毎朝、電車で日本語のニュースを聞きます。簡単なニュースが少し分かるようになりました。まだ難しいニュースは分かりませんが、日本語が好きですから、毎日勉強します。",
+    "passage": "私は日本の会社で働いています。初めは会社の人の話が速くて、ほとんど分かりませんでした。今は毎朝、電車で日本語のニュースを聞きます。今は簡単なニュースが少し分かります。まだ難しいニュースは分かりませんが、日本語が好きですから、毎日勉強します。",
     "questions": [
       {
         "q": "初めはどうして会社の人の話が分かりませんでしたか。",
@@ -507,7 +507,7 @@ export const n5ReadingReviews = [
         "q": "今の日本語について、正しいものはどれですか。",
         "a": "簡単なニュースが少し分かります。",
         "questionVi": "Điều nào đúng về tiếng Nhật của người kể hiện nay?",
-        "evidenceJp": "簡単なニュースが少し分かるようになりました。",
+        "evidenceJp": "今は簡単なニュースが少し分かります。",
         "correctIndex": 0,
         "choices": [
           {
@@ -683,8 +683,8 @@ export const n5ReadingReviews = [
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "新しいカメラを買うためです。",
-            "vi": "Để mua máy ảnh mới.",
+            "jp": "新しいカメラを買いに行きますから。",
+            "vi": "Vì đi mua máy ảnh mới.",
             "explanationVi": "Thủy cung là nơi đi xem động vật."
           },
           {
@@ -944,9 +944,9 @@ export const n5ReadingReviews = [
     "passage": "明日は新しい日本語教室の初日です。九時までに教室へ行かなければなりません。ノートとペンは持って行きますが、教科書は学校にありますから、持って行かなくてもいいです。家から学校までバスで三十分ぐらいかかります。今日は早く寝て、明日は八時に家を出ます。",
     "questions": [
       {
-        "q": "明日、何を持って行かなければなりませんか。",
+        "q": "明日、何を持って行きますか。",
         "a": "ノートとペンです。",
-        "questionVi": "Ngày mai phải mang theo những gì?",
+        "questionVi": "Ngày mai người kể sẽ mang theo những gì?",
         "evidenceJp": "ノートとペンは持って行きますが、教科書は学校にありますから、持って行かなくてもいいです。",
         "correctIndex": 2,
         "choices": [
@@ -1140,8 +1140,8 @@ export const n5ReadingReviews = [
   },
   {
     "start": 86,
-    "title": "Một cuộc hẹn bị thay đổi",
-    "titleJp": "変わった約束",
+    "title": "Đổi giờ đi lễ hội",
+    "titleJp": "祭りに行く時間",
     "passage": "明日、公園で祭りがあります。友達は「朝は雨だと思う。午後に行こう」と言いました。私も午後なら晴れると思います。友達は祭りの切符をもう買いました。私は「二時に駅で会うんでしょう？」と聞きました。友達は「うん。駅から一緒に公園へ行こう」と答えました。",
     "questions": [
       {
