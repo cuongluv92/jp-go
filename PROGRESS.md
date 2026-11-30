@@ -193,3 +193,9 @@
 
 ## Batch 17c — đồng nhất nhận diện chữ Hán giữa furigana và màn hình
 - Batch 17b d6bda83: 65/65 test và TypeScript đạt; gate mới chặn build N4 vì 3/1365 văn bản khác nhau giữa bộ hiển thị và bộ in. N3/N2 renderMismatch=0. Kiểm mã nguồn phát hiện 〇 trong hai lượt số phòng bài 92 N4 (và đoạn ghép) thuộc Script=Han nhưng nằm ngoài [一-鿿]. Thay regex màn hình bằng Unicode Script=Han, giữ các ký tự đặc biệt cũ. Thêm test cho 〇 và log ví dụ renderMismatch. Không hạ gate. Cần xác minh lại Production, cả bốn cấp và 66 test.
+
+## Batch 18 — mục 2: 20 bài đọc hiểu N5
+- Xác minh 7ca093e Production READY, 66/66 test; mục 1 phần nội dung và kiểm tự động hoàn thành, giữ kiểm thiết bị thật/audio/in/mobile/lookup DB NOT RUN theo giới hạn đã báo. Không lặp audit.
+- N5: 20/20 review, 40 câu, 160 lựa chọn; bản dịch toàn văn, câu hỏi, lựa chọn, giải thích riêng từng lựa chọn, dẫn chứng JP nằm trong văn bản. Giữ start 1–96, 2 câu/bài, thứ tự nhóm; chỉnh đoạn văn và một số tiêu đề phù hợp nội dung, đáp án phân bố A/B/C/D. Nội dung hướng tới N5, có câu tổng hợp thời gian, lý do, trình tự và suy luận đơn giản; chưa chứng nhận từng từ JLPT hoặc cách đọc ngoài nhóm đã kiểm.
+- Schema enrichment tùy chọn và chung cho bốn cấp; N4/N3/N2 68 bài còn chế độ tự luận như cũ. Trắc nghiệm có chấm điểm sau khi chọn hết, giải thích và dẫn chứng, làm lại, dịch đoạn văn bật/tắt; in đề không lộ lời giải, đáp án có bản dịch/giải thích, giữ tự luận. Mỗi câu/option dùng bộ hiển thị JP hiện có, option dạng gọn (giữ ruby/tra từ, không nút audio riêng), đoạn văn/câu hỏi có audio. API và client dùng chung readingReviewTexts, bao gồm option/evidence, gate furigana không hạ.
+- Thêm 6 test dữ liệu/điểm/UI/print markup vào test:workbook. Chưa nghiệm thu thiết bị thật, phân trang giấy, âm thanh, nghĩa DB thật. Chờ hậu kiểm Vitest/TypeScript/build/Production; không Preview. Checkpoint: nếu batch 18 đạt, mục 2 tiếp tục 19 bài N4, không viết lại N5 từ đầu.
