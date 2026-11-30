@@ -849,8 +849,8 @@ export const n3Conversations: ConversationLesson[] = [
         "vi": "Cẩn thận! Tàu đó đi ngược hướng đấy."
       },
       {
-        "jp": "えっ、本当？ありがとう。",
-        "vi": "Ơ, thật à? Cảm ơn."
+        "jp": "えっ、本当？今すぐ降りるね。ありがとう。",
+        "vi": "Ơ, thật à? Tớ xuống ngay đây. Cảm ơn cậu."
       },
       {
         "jp": "あと少しでドアが閉まって、降りられなくなるところだったね。",
@@ -1123,8 +1123,8 @@ export const n3Conversations: ConversationLesson[] = [
         "vi": "Lúc đầu con tỏ ra sợ nước."
       },
       {
-        "jp": "無理に入れなかった？",
-        "vi": "Không ép xuống à?"
+        "jp": "無理に水に入れたりしなかった？",
+        "vi": "Cậu không ép con xuống nước chứ?"
       },
       {
         "jp": "うん。しばらくしたら自分から水に入りたがったよ。",
@@ -2560,7 +2560,7 @@ export const n3Conversations: ConversationLesson[] = [
       },
       {
         "jp": "担当者として、まず全体の予定を把握してください。",
-        "vi": "Với tư cách phụ trách, trước hết nắm lịch tổng thể."
+        "vi": "Với tư cách người phụ trách, trước hết anh hãy nắm rõ lịch trình của cả nhóm."
       },
       {
         "jp": "問題があったら自分で解決すべきでしょうか。",

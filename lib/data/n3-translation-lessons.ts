@@ -1203,8 +1203,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "初めて子どもをプールに連れて行ったとき、水が好きだろうと思っていた。しかし子どもは水しぶきの音を怖がり、私の手を離したがらなかった。"
       },
       {
-        "jp": "無理に水に入れず、プールのそばで一緒にほかの子どもたちを見ていた。しばらくすると、子どもは自分から足を水につけたがるようになり、少しずつ笑顔が増えた。",
-        "vi": "Tôi không ép con xuống nước mà cùng con quan sát những đứa trẻ khác ở cạnh hồ. Một lúc sau, con bắt đầu muốn tự nhúng chân vào nước và dần mỉm cười nhiều hơn."
+        "jp": "無理に水に入れず、プールのそばで一緒にほかの子どもたちを見ていた。しばらくすると、子どもは自分から足を水につけようとするようになり、少しずつ笑顔が増えた。",
+        "vi": "Tôi không ép con xuống nước mà cùng con đứng bên hồ quan sát những đứa trẻ khác. Một lúc sau, con bắt đầu chủ động thử nhúng chân xuống nước và dần mỉm cười nhiều hơn."
       },
       {
         "vi": "Tôi cũng cho con biết có thể ra khỏi nước bất cứ khi nào cảm thấy sợ. Khi biết mình có quyền lựa chọn, con bình tĩnh hơn trước.",
@@ -1455,8 +1455,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "vi": "Tôi được anh chỉ cho những điều kiện cần ghi rõ, rồi bổ sung cả ví dụ về trường hợp không áp dụng vào tài liệu."
       },
       {
-        "jp": "忙しいところを時間を割いてくれた担当者にお礼を言った。次は締め切り直前まで待たず、早めに相談したい。",
-        "vi": "Tôi cảm ơn người phụ trách vì đã dành thời gian giúp tôi dù đang bận. Lần sau, tôi muốn trao đổi sớm thay vì chờ đến sát hạn."
+        "jp": "忙しいところを、わざわざ時間を割いてくれた担当者にお礼を言った。次は締め切り直前まで待たず、早めに相談したい。",
+        "vi": "Tôi cảm ơn người phụ trách đã dành thời gian giúp tôi dù anh đang bận. Lần sau, tôi muốn trao đổi sớm thay vì chờ đến sát hạn."
       }
     ]
   },
@@ -4054,7 +4054,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "6eba49f1-3af5-5f1a-923e-e49a1ccacc1c",
-    "pattern": "V thể từ điển・いA + ものか/もん / なA・N + なものか/なもん",
+    "pattern": "V thể từ điển・いA + ものか/もんか / なA・N + なものか/なもんか",
     "meaning": "Không đời nào/ Nhất định không ...",
     "number": 118,
     "title": "Một lần mua sắm đáng tiếc",

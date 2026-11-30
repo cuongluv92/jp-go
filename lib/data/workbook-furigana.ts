@@ -59,6 +59,34 @@ export function reviewedN2Overrides(text: string): FuriganaToken[] {
   }));
 }
 
+// Reviewed N3 corpus readings. The markets here are local food markets;
+// 一日 refers to a duration, not the first day of a month.
+// Japanese National Dictionary: 魚市場 (うおいちば), https://kotobank.jp/word/魚市場-34092
+const N3_READINGS: Record<string,string> = {
+  "魚市場":"うおいちば","朝市":"あさいち","市場":"いちば",
+  "一日":"いちにち","最中":"さいちゅう","日帰り":"ひがえり",
+  "一時的":"いちじてき","人気":"にんき","大人":"おとな","上手":"じょうず",
+  "四月":"しがつ","七月":"しちがつ","何時":"なんじ","何人":"なんにん","何日":"なんにち",
+  "十人":"じゅうにん","一時間":"いちじかん","二時間":"にじかん",
+  "一週間":"いっしゅうかん","二週間":"にしゅうかん",
+  "一分":"いっぷん","二分":"にふん","二分間":"にふんかん","五分":"ごふん",
+  "十五分":"じゅうごふん","二十分":"にじゅっぷん","三十分":"さんじゅっぷん","四十分":"よんじゅっぷん",
+};
+export function reviewedN3Overrides(text: string): FuriganaToken[] {
+  return Array.from(text.matchAll(/魚市場|朝市|市場|一日(?!中)|最中|日帰り|一時的|人気|大人|上手|四月|七月|何時|何人|何日|十人|一時間|二時間|一週間|二週間|二分間|十五分|二十分|三十分|四十分|一分|二分|五分/gu))
+    .filter(m => {
+      const start = m.index!, surface = m[0];
+      if (start > 0 && NUM.test(text[start-1])) return false;
+      // Only the reviewed shopping context for the standalone 市場.
+      if (surface === "市場" && !text.slice(0,start).endsWith("祖母と")) return false;
+      // In this fixed corpus 一日 means a duration. Avoid forcing this
+      // pronunciation on a calendar date if one is later added.
+      if (surface === "一日" && (/(月|日付は|誕生日は)$/u.test(text.slice(0,start)) || /^に生まれ/u.test(text.slice(start+2)))) return false;
+      return true;
+    })
+    .map(m=>({surface:m[0],reading:N3_READINGS[m[0]],start:m.index!}));
+}
+
 // Compare the final token map to reviewed readings. A boundary crossing is
 // unresolved, not evidence that the pronunciation is wrong.
 export function readingAt(tokens: FuriganaToken[], start: number, surface: string): string | undefined {
@@ -86,6 +114,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
       checks.push({surface:"十分",reading:"じゅうぶん",start});
     }
   }
+  if (level === "N3") checks.push(...reviewedN3Overrides(text));
   if (level === "N2") {
     const readings: Record<string,string> = {"一日":"いちにち","土星":"どせい","水車":"すいしゃ","大人":"おとな","上手":"じょうず"};
     for (const m of text.matchAll(/一日(?!中)|土星|水車|大人|上手/gu)) {
@@ -169,7 +198,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(...group.tokens);
       overrides++;
     }
-    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : [])]) {
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.

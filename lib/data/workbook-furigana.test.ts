@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, readingAt } from "./workbook-furigana";
+import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, readingAt } from "./workbook-furigana";
 
 describe("workbook furigana audit", () => {
   it("adds reviewed compounds with longest match first", () => {
@@ -64,5 +64,16 @@ describe("workbook furigana audit", () => {
       {surface:"十分",reading:"じゅっぷん",start:2},
       {surface:"時間",reading:"じかん",start:5},
     ]}]);
+  });
+  it("checks the N3 local market, duration and counter readings", () => {
+    const s="朝の魚市場。祖母と市場に行く。朝市。一日おき。最中。四月。七月。二十分。二分間。一分。十五分。";
+    expect(reviewedN3Overrides(s).map(t=>[t.surface,t.reading])).toEqual([
+      ["魚市場","うおいちば"],["市場","いちば"],["朝市","あさいち"],["一日","いちにち"],
+      ["最中","さいちゅう"],["四月","しがつ"],["七月","しちがつ"],["二十分","にじゅっぷん"],
+      ["二分間","にふんかん"],["一分","いっぷん"],["十五分","じゅうごふん"],
+    ]);
+    for (const s of ["金融市場","四月一日","十一日","十一分","一日中"]) {
+      expect(reviewedN3Overrides(s).some(t=>["市場","一日","一分"].includes(t.surface))).toBe(false);
+    }
   });
 });
