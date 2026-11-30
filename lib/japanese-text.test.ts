@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { segmentJapaneseText } from "@/lib/japanese-text";
+import { segmentJapaneseText, segmentWorkbookJapaneseText } from "@/lib/japanese-text";
 import type { PartOfSpeech, VocabWord, VerbClass } from "@/lib/types";
 
 const word = (id: string, surface: string): VocabWord => ({ id, word: surface, progress: {} }) as VocabWord;
@@ -199,5 +199,39 @@ describe("segmentJapaneseText", () => {
     const words=[readableWord("verb","書く","かく","verb","godan")];
     const parts=segmentJapaneseText("書きます。",words,[{surface:"書き",reading:"かき",start:0}]);
     expect(parts[0]).toMatchObject({text:"書き",reading:"かき",word:{id:"verb"}});
+  });
+});
+
+describe("workbook positioned lookup",()=>{
+  const entry=(id:string,surface:string,reading:string,meaningVi:string)=>({...readableWord(id,surface,reading,"noun"),meaningVi});
+  it("keeps context reading and gloss without linking a conflicting dictionary entry",()=>{
+    const r=segmentWorkbookJapaneseText("一日休みます。",[entry("date","一日","ついたち","mùng 1")],[{surface:"一日",reading:"いちにち",start:0}]);
+    expect(r[0]).toMatchObject({text:"一日",reading:"いちにち",word:null,lookupWords:[],contextMeaning:"Một ngày (không phải ngày mùng một)."});
+  });
+  it("retains all same-reading senses independently of database order",()=>{
+    const a=entry("a","する","する","làm"),b=entry("b","する","する","có âm thanh");
+    const t=[{surface:"する",reading:"する",start:2,lookupOnly:true as const,baseForm:"する"}];
+    for(const words of [[a,b],[b,a]]){
+      const r=segmentWorkbookJapaneseText("何をする。",words,t);
+      expect(r[1].lookupWords?.map(w=>w.id)).toEqual(["a","b"]);
+      expect(r[1].word).toBeNull();
+      expect(r[1].reading).toBeUndefined();
+    }
+  });
+  it("does not link substrings or add guessed ruby when tokenizer data is missing",()=>{
+    const words=[entry("mashi","まし","まし","tốt hơn")];
+    expect(segmentWorkbookJapaneseText("出しました。",words,[{surface:"出し",reading:"だし",start:0}]).map(p=>p.lookupWords?.length??0)).toEqual([0,0]);
+    expect(segmentWorkbookJapaneseText("一日",words,[])).toEqual([{text:"一日",start:0,word:null}]);
+  });
+  it("preserves exact kana word position and uses base-form candidates",()=>{
+    const w={...entry("phone","「電話を～」かける","かける","gọi điện thoại"),dictionaryForm:"かける"};
+    const r=segmentWorkbookJapaneseText("時間をかけて準備した。",[w],[{surface:"かけ",reading:"かけ",start:3,lookupOnly:true,baseForm:"かける"}]);
+    expect(r[1]).toMatchObject({text:"かけ",contextMeaning:"Dành, bỏ ra thời gian.",lookupWords:[{id:"phone"}]});
+    expect(r.map(p=>p.text).join("")).toBe("時間をかけて準備した。");
+  });
+  it("does not expose hidden or needs-review entries",()=>{
+    const w=entry("wrong","一日","いちにち","mùng một");
+    const t=[{surface:"一日",reading:"いちにち",start:0}];
+    expect(segmentWorkbookJapaneseText("一日",[{...w,isHidden:true},{...w,needsReview:true}],t)[0].lookupWords).toEqual([]);
   });
 });

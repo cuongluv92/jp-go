@@ -24,6 +24,7 @@ export function rubyParts(text: string, tokens: FuriganaToken[] = []) {
   const parts: { text: string; reading?: string; start: number }[] = [];
   let cursor = 0;
   for (const t of [...tokens].sort((a,b) => (a.start ?? -1) - (b.start ?? -1))) {
+    if (t.lookupOnly) continue;
     const start = t.start;
     if (start === undefined || !Number.isInteger(start) || start < cursor || !t.surface || !/^[ぁ-ゖー]+$/u.test(t.reading) || text.slice(start,start+t.surface.length)!==t.surface) continue;
     if (start > cursor) parts.push({text:text.slice(cursor,start),start:cursor});

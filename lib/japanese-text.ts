@@ -1,5 +1,6 @@
 import { getConjugation, normalizeDictionaryForm } from "@/lib/conjugation";
 import type { VocabWord } from "@/lib/types";
+import { workbookContextMeaning } from "@/lib/data/workbook-context";
 
 export interface JapaneseTextSegment {
   text: string;
@@ -7,6 +8,9 @@ export interface JapaneseTextSegment {
   word: VocabWord | null;
   /** Cách đọc đã được nguồn nội dung xác nhận cho đúng bề mặt trong câu. */
   reading?: string;
+  lookupReading?: string;
+  lookupWords?: VocabWord[];
+  contextMeaning?: string;
 }
 
 export interface FuriganaToken {
@@ -17,6 +21,9 @@ export interface FuriganaToken {
    * phép khớp đúng occurrence này; dùng cho các từ đa âm/đồng hình như 一日・何.
    */
   start?: number;
+  /** Kana-only lexical token, never displayed as ruby. */
+  lookupOnly?: true;
+  baseForm?: string;
 }
 
 type SegmentCandidate = {
@@ -416,6 +423,66 @@ export function segmentJapaneseText(
   }
   flushPlain();
   return segments;
+}
+
+
+/** Workbook-only: preserve tokenizer boundaries, never guess a ruby or a single dictionary sense. */
+type WorkbookLookupIndex = { candidates: Map<string,SegmentCandidate[]>; bases: Map<string,VocabWord[]> };
+const workbookIndexCache = new WeakMap<VocabWord[],WorkbookLookupIndex>();
+const kanaReading = (s:string) => s.normalize("NFKC").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).trim();
+function workbookLookupIndex(words: VocabWord[]): WorkbookLookupIndex {
+  const cached=workbookIndexCache.get(words);
+  if(cached) return cached;
+  const candidates=new Map<string,SegmentCandidate[]>(), bases=new Map<string,VocabWord[]>();
+  for(const w of words) {
+    if(w.jlpt==="N1" || w.isHidden || w.needsReview || !w.meaningVi?.trim() || w.partOfSpeech==="particle") continue;
+    for(const c of computeWordCandidates(w)) {
+      const first=Array.from(c.surface)[0], list=candidates.get(first)??[];
+      list.push(c);candidates.set(first,list);
+    }
+    const base=normalizeDictionaryForm(w.dictionaryForm||w.word);
+    if(base) {const list=bases.get(base)??[];list.push(w);bases.set(base,list);}
+  }
+  const index={candidates,bases};workbookIndexCache.set(words,index);return index;
+}
+export function segmentWorkbookJapaneseText(text:string,words:VocabWord[],tokens:FuriganaToken[]=[]):JapaneseTextSegment[] {
+  const index=workbookLookupIndex(words);
+  const parts:JapaneseTextSegment[]=[];
+  let cursor=0;
+  for(const token of [...tokens].sort((a,b)=>(a.start??-1)-(b.start??-1))){
+    const start=token.start,surface=token.surface,reading=token.reading;
+    if(start===undefined||!Number.isInteger(start)||start<cursor||!surface||!reading||
+      !/^[ぁ-ゖー]+$/u.test(reading)||text.slice(start,start+surface.length)!==surface||
+      (token.lookupOnly ? !/^[ぁ-ゖァ-ヶー]+$/u.test(surface) : !hasKanji(surface)))continue;
+    if(start>cursor)parts.push({text:text.slice(cursor,start),start:cursor,word:null});
+    const found=new Map<string,VocabWord>();
+    const add=(w:VocabWord|null)=>{if(w)found.set(w.id,w);};
+    for(const c of index.candidates.get(Array.from(surface)[0])??[]){
+      if(!c.word)continue;
+      if(c.surface===surface){
+        const exact = c.reading && kanaReading(c.reading)===reading;
+        const declared = normalizeDictionaryForm(c.word.word)===surface &&
+          (c.word.reading||"").split(/[／/・,，;]/u).some(r=>kanaReading(r)===reading);
+        if(exact||declared)add(c.word);
+      }else if(!token.lookupOnly&&c.surface.startsWith(surface)&&text.startsWith(c.surface,start)){
+        const suffix=c.surface.slice(surface.length);
+        if(/^[ぁ-ゖー]+$/u.test(suffix)&&c.reading&&kanaReading(c.reading)===reading+suffix)add(c.word);
+      }
+    }
+    if(token.lookupOnly && token.baseForm && /^[ぁ-ゖァ-ヶー]+$/u.test(token.baseForm)){
+      const base=kanaReading(token.baseForm);
+      for(const w of index.bases.get(token.baseForm)??[]){
+        if((w.reading||"").split(/[／/・,，;]/u).some(r=>kanaReading(r)===base))add(w);
+      }
+    }
+    const lookupWords=[...found.values()].sort((a,b)=>a.id.localeCompare(b.id));
+    parts.push({text:surface,start,word:lookupWords.length===1?lookupWords[0]:null,
+      reading:token.lookupOnly?undefined:reading,lookupReading:reading,lookupWords,
+      contextMeaning:workbookContextMeaning(text,surface,start,reading)});
+    cursor=start+surface.length;
+  }
+  if(cursor<text.length)parts.push({text:text.slice(cursor),start:cursor,word:null});
+  return parts;
 }
 
 export function normalizeJapaneseAnswer(value: string): string {

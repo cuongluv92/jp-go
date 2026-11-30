@@ -105,3 +105,33 @@ describe("workbook furigana audit", () => {
     expect(makeWorkbookFurigana(tokenizer as never,[text],"N3")[text]).toEqual(expected);
   });
 });
+
+import { reviewedOpeningOverrides, workbookContextMeaning } from "./workbook-context";
+describe("reviewed context readings and kana lookup",()=>{
+  it("distinguishes opening a door, organizing an event and a vacant seat",()=>{
+    expect(reviewedOpeningOverrides("ドアが開くか開かないか。会議を開く。空いている席。").map(t=>[t.surface,t.reading])).toEqual([["開く","あく"],["開か","あか"],["開く","ひらく"],["空い","あい"]]);
+    expect(reviewedOpeningOverrides("市場を調べる。空き地。")).toEqual([]);
+  });
+  it("distinguishes grammar senses that share a reading",()=>{
+    for(const [s,w,r,expected] of [
+      ["確認が取れ次第回答する。","次第","しだい","Ngay sau khi"],
+      ["天候次第だ。","次第","しだい","Tùy thuộc"],
+      ["次第に慣れる。","次第","しだい","Dần dần"],
+      ["引き受けた以上、責任がある。","以上","いじょう","Một khi"],
+      ["予想以上に増えた。","以上","いじょう","Vượt quá"],
+    ])expect(workbookContextMeaning(s,w,s.indexOf(w),r)).toContain(expected);
+    expect(workbookContextMeaning("条件を調べる。","条件",0,"じょうけん")).toBeUndefined();
+  });
+  it("adds kana lexical positions without adding print ruby or linking auxiliaries",()=>{
+    const text="ゆっくり書いた。";
+    const tokenizer={tokenize:()=>[
+      {surface_form:"ゆっくり",reading:"ユックリ",pos:"副詞",basic_form:"ゆっくり"},
+      {surface_form:"書い",reading:"カイ",pos:"動詞"},
+      {surface_form:"た",reading:"タ",pos:"助動詞"},
+      {surface_form:"。",reading:"*",pos:"記号"},
+    ]};
+    const tokens=makeWorkbookFurigana(tokenizer as never,[text],"N5")[text];
+    expect(tokens).toEqual([{surface:"ゆっくり",reading:"ゆっくり",start:0,lookupOnly:true,baseForm:"ゆっくり"},{surface:"書い",reading:"かい",start:4}]);
+    expect(auditFuriganaCoverage(text,tokens).missing).toEqual([]);
+  });
+});

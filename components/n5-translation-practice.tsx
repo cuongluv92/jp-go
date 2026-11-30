@@ -57,7 +57,7 @@ function PrintJapanese({ text, tokens, furigana }: { text: string; tokens: N5Fur
 }
 
 function ReadJapanese({ text, tokens, className = "", compact = false }: { text: string; tokens: N5FuriganaMap; className?: string; compact?: boolean }) {
-  return <JapaneseSentence text={text} furiganaTokens={tokens[text]} compact={compact} className={"whitespace-pre-line " + className} />;
+  return <JapaneseSentence text={text} furiganaTokens={tokens[text]} workbookLookup compact={compact} className={"whitespace-pre-line " + className} />;
 }
 
 const groupStart = (n: number) => Math.floor((n - 1) / 5) * 5 + 1;
@@ -283,7 +283,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const answerModes = printKind === "both" ? [false, true] : [printKind === "answers"];
   return <section className="rounded-2xl border border-border bg-surface p-4">
     <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
-    <p className="font-jp text-sm text-muted" lang="ja">{lesson.titleJp}</p>
+    <ReadJapanese text={lesson.titleJp} tokens={tokens} compact className="text-sm text-muted"/>
     {level === "N4" && <p className="mt-1 text-xs text-muted">Giai đoạn {Math.ceil(lesson.number / 23)}/4 · {lesson.pairs.length} mục dịch</p>}
     {level === "N3" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=90?2:3}/3 · {lesson.pairs.length} mục dịch (mỗi mục gồm nhiều câu)</p>}
     {level === "N2" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=80?2:lesson.number<=100?3:4}/4 · {lesson.pairs.length} mục dịch · {lesson.number>80?10:8} lượt hội thoại</p>}

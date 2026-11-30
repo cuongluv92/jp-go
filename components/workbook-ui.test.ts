@@ -34,3 +34,41 @@ describe("workbook JapaneseSentence interactions",()=>{
     } finally {vi.unstubAllGlobals();}
   });
 });
+
+describe("workbook strict lookup panel",()=>{
+  it("opens a checked meaning even without matching DB word and clears when sentence changes",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    fixture.words=[entry("date","ついたち","Ngày mùng một")];
+    let view:ReturnType<typeof create>;
+    try{
+      const props={text:"一日休みます。",workbookLookup:true,furiganaTokens:[{surface:"一日",reading:"いちにち",start:0}]};
+      await act(async()=>{view=create(createElement(JapaneseSentence,props));});
+      const btn=view.root.findAllByType("button").find((n:Node)=>label(n)==="一日いちにち")!;
+      await act(async()=>{(btn.props.onClick as ()=>void)();});
+      expect(JSON.stringify(view.toJSON())).toContain("Một ngày (không phải ngày mùng một)");
+      expect(view.root.findAllByType("a")).toHaveLength(0);
+      await act(async()=>{view.update(createElement(JapaneseSentence,{...props,text:"一日です。",furiganaTokens:[{surface:"一日",reading:"ついたち",start:0}]}));});
+      expect(JSON.stringify(view.toJSON())).not.toContain("Nghĩa trong ngữ cảnh đã rà");
+      await act(async()=>view.unmount());
+    }finally{vi.unstubAllGlobals();}
+  });
+  it("shows same-reading alternatives as dictionary references, not a selected contextual sense",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    fixture.words=[
+      {...entry("a","する","làm"),word:"する",dictionaryForm:"する"},
+      {...entry("b","する","có âm thanh"),word:"する",dictionaryForm:"する"},
+    ];
+    let view:ReturnType<typeof create>;
+    try{
+      await act(async()=>{view=create(createElement(JapaneseSentence,{text:"する。",workbookLookup:true,furiganaTokens:[{surface:"する",reading:"する",start:0,lookupOnly:true}]}));});
+      const btn=view.root.findAllByType("button").find((n:Node)=>label(n)==="する")!;
+      await act(async()=>{(btn.props.onClick as ()=>void)();});
+      const json=JSON.stringify(view.toJSON());
+      expect(json).toContain("Chưa xác minh nghĩa theo ngữ cảnh này");
+      expect(json).toContain("làm");expect(json).toContain("có âm thanh");
+      expect(view.root.findAllByType("a").map((n:Node)=>n.props.href)).toEqual(["/vocabulary/a","/vocabulary/b"]);
+      expect(view.root.findAllByType("rt")).toHaveLength(0);
+      await act(async()=>view.unmount());
+    }finally{vi.unstubAllGlobals();}
+  });
+});
