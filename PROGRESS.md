@@ -388,3 +388,8 @@
 
 ## Mục 5 — học nâng cao, bản nháp 2026-11-30
 - User duyệt đủ 5 tính năng và yêu cầu ưu tiên hạn mức miễn phí. Chỉ JLPT N5–N2; không sửa DenKen/Denkou, không DB migration, không API AI, không upload bản ghi. Sổ từ dùng favorite; điểm yếu dùng lịch sử thực (vocab timesWrong, kanji/grammar hay_sai), chỉ tải theo yêu cầu, ôn tối đa 20 mục/phiên. Shadowing/đóng vai dùng 430 hội thoại, âm thanh Web Speech và MediaRecorder cục bộ tối đa 60s/2MB; không chấm điểm phát âm giả. Đọc hiểu tính giờ dùng 88 bài hiện có; khóa hỗ trợ đến khi nộp/hết giờ; thời lượng tự chọn không giả là JLPT chính thức. Chưa kiểm thử thực tế micro trên iOS; không commit main hay deploy trước khi batch đạt CI và xác nhận phát hành.
+
+## Mục 5 — kiểm thử độc lập và sửa test đa dòng (2026-11-30 JST)
+- Production đã xác minh READY tại 72c3a49 (mục 4). Nhánh validation 8dc8af0 chạy GitHub Actions 46433700633: TypeScript PASS, 172/173 Vitest PASS, build skipped. Log xác nhận bản dịch đa dòng hiển thị sau nộp bài; test cũ so chuỗi JSON escape newline với văn bản gốc nên thất bại. Kiểm trực tiếp nội dung node lang=vi ở cả trước, sau nộp và làm lại; không bỏ kiểm thử hoặc nới tiêu chí.
+- Checkpoint 415f5e9 sửa phân trang sổ từ 30 xuống 20 để mỗi phiên có thể ôn toàn bộ mục trên trang; chưa xác minh CI. Không thay nội dung bài học hoặc hai module điện.
+- Chạy CI trên nhánh chatgpt/jlpt-lookup-validation có vercel.json git.deploymentEnabled=false. Chờ kết quả test/build mới; chưa kiểm thiết bị thật, quyền micro, giọng Nhật, lưu tiến độ. Không cập nhật main hay deploy.

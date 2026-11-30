@@ -40,16 +40,16 @@ describe("advanced learning modes",()=>{
       await click(button("Bắt đầu tính giờ"));
       const radios=view.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio");
       expect(radios).toHaveLength(8);
-      expect(JSON.stringify(view.toJSON())).not.toContain(review.translationVi);
+      expect(view.root.findAllByProps({lang:"vi"}).some((n:Node)=>label(n)===review.translationVi)).toBe(false);
       expect(JSON.stringify(view.toJSON())).not.toContain(review.questions[0].choices[0].explanationVi);
       await act(async()=>{(radios[review.questions[0].correctIndex].props.onChange as ()=>void)();});
       await click(button("Nộp bài (1/2)"));
       expect(label(view.root.findByProps({role:"status"}))).toContain("1/2 đúng");
-      expect(JSON.stringify(view.toJSON())).toContain(review.translationVi);
+      expect(view.root.findAllByProps({lang:"vi"}).some((n:Node)=>label(n)===review.translationVi)).toBe(true);
       expect(JSON.stringify(view.toJSON())).toContain(review.questions[0].choices[0].explanationVi);
       expect(view.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio")).toHaveLength(0);
       await click(button("Làm lại"));
-      expect(JSON.stringify(view.toJSON())).not.toContain(review.translationVi);
+      expect(view.root.findAllByProps({lang:"vi"}).some((n:Node)=>label(n)===review.translationVi)).toBe(false);
       await act(async()=>view.unmount());
     }finally{vi.unstubAllGlobals();}
   });
