@@ -313,8 +313,8 @@ export const n2Conversations: ConversationLesson[] = [
         "vi": "Món đồ nội thất này đẹp đến từng chi tiết nhỉ."
       },
       {
-        "jp": "ありがとうございます。作った職人は長年修業してきただけあって、細かい仕上げが得意なんですよ。",
-        "vi": "Cảm ơn anh. Quả là người thợ làm ra món đồ này đã rèn luyện nhiều năm nên rất giỏi hoàn thiện các chi tiết nhỏ."
+        "jp": "これは弟子の作品です。長年修業してきただけあって、仕上げが丁寧でしょう。",
+        "vi": "Đây là tác phẩm của học trò tôi. Quả là đã rèn luyện nhiều năm nên các chi tiết được hoàn thiện rất cẩn thận, đúng không?"
       },
       {
         "jp": "弟子にも同じ方法を教えますか。",
@@ -2399,8 +2399,8 @@ export const n2Conversations: ConversationLesson[] = [
     "number": 64,
     "turns": [
       {
-        "jp": "調整役を引き受けた以上、何を優先しますか。",
-        "vi": "Một khi đã đảm nhận vai trò điều phối, tôi nên ưu tiên việc gì ạ?"
+        "jp": "調整役を引き受けた以上、私がまず優先すべきことは何でしょうか。",
+        "vi": "Một khi đã đảm nhận vai trò điều phối, trước hết tôi nên ưu tiên việc gì ạ?"
       },
       {
         "jp": "全体に影響する問題を把握してください。",

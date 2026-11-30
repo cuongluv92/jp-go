@@ -5,16 +5,71 @@ import type { FuriganaToken } from "@/lib/japanese-text";
 const KANJI = /[\p{Script=Han}々〆]/u;
 const NUM = /[一二三四五六七八九十百千万億〇零0-9０-９]/u;
 
-// 十分 can mean "enough" or ten minutes. These contexts are present in
-// the workbook and explicitly refer to duration. Never replace 十分な etc.
+// The fixed workbook contains both 十分 (じゅうぶん) and 十分 (じゅっぷん).
+// Only use the duration reading in explicitly reviewed contexts.
 export function durationOverrides(text: string): FuriganaToken[] {
   const tokens: FuriganaToken[] = [];
-  for (const match of text.matchAll(/十分(?=ぐらい|くらい|ほど|だけ|前|後|間|の時間|やって|だって|近く)/gu)) {
+  for (const match of text.matchAll(/十分/gu)) {
     const start = match.index!;
-    if (start > 0 && NUM.test(text[start - 1])) continue;
-    tokens.push({ surface: "十分", reading: "じゅっぷん", start });
+    const before = text.slice(0, start);
+    const after = text.slice(start + 2);
+    // Do not split 二十分, 三十分, or 不十分.
+    if (start > 0 && (NUM.test(text[start - 1]) || text[start - 1] === "不")) continue;
+    const duration =
+      /^(ぐらい|くらい|ほど前|前|間|の時間)/u.test(after) ||
+      (/(毎日|朝|昼休みが)$/u.test(before) && /^(だけ|やって)/u.test(after)) ||
+      (/たった$/u.test(before) && after.startsWith("だって")) ||
+      (/(あと|時)$/u.test(before) && after.startsWith("です")) ||
+      /^は(?:日本語の本を読みます|読むよ)/u.test(after);
+    if (duration) tokens.push({ surface: "十分", reading: "じゅっぷん", start });
   }
   return tokens;
+}
+
+// N2: both occurrences refer to a weekend market, not a financial market.
+export function reviewedN2Overrides(text: string): FuriganaToken[] {
+  return Array.from(text.matchAll(/週末の市場/gu), m => ({
+    surface: "市場", reading: "いちば", start: m.index! + 3,
+  }));
+}
+
+// Compare the final token map to reviewed readings. A boundary crossing is
+// unresolved, not evidence that the pronunciation is wrong.
+export function readingAt(tokens: FuriganaToken[], start: number, surface: string): string | undefined {
+  const end = start + surface.length;
+  const selected = tokens.filter(t => t.start !== undefined && t.start < end && t.start + t.surface.length > start)
+    .sort((a,b) => a.start! - b.start!);
+  let cursor = start, reading = "";
+  for (const t of selected) {
+    if (t.start !== cursor || t.start + t.surface.length > end) return undefined;
+    cursor += t.surface.length;
+    reading += t.reading;
+  }
+  return cursor === end ? reading : undefined;
+}
+
+function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
+  const checks = [...durationOverrides(text)];
+  for (const m of text.matchAll(/十分/gu)) {
+    const start = m.index!;
+    if (start > 0 && (NUM.test(text[start-1]) || text[start-1] === "不")) continue;
+    if (checks.some(t => t.start === start)) continue;
+    const before = text.slice(0,start), after = text.slice(start+2);
+    if (/^(な|に|準備|理解|調べ|明確|休ん|ではない|でない|だと|だよ|かな)/u.test(after) ||
+        (/(には|だけで|ば)$/u.test(before) && /^(です|だ)/u.test(after))) {
+      checks.push({surface:"十分",reading:"じゅうぶん",start});
+    }
+  }
+  if (level === "N2") {
+    const readings: Record<string,string> = {"一日中":"いちにちじゅう","一日":"いちにち","一人一人":"ひとりひとり","一人":"ひとり","二人":"ふたり","土星":"どせい","水車":"すいしゃ","大人":"おとな","上手":"じょうず"};
+    for (const m of text.matchAll(/一日中|一日|一人一人|一人|二人|土星|水車|大人|上手/gu)) {
+      const start = m.index!;
+      if (start > 0 && NUM.test(text[start-1])) continue;
+      checks.push({surface:m[0],reading:readings[m[0]],start});
+    }
+    checks.push(...reviewedN2Overrides(text));
+  }
+  return checks;
 }
 
 // Reviewed compounds omitted by the tokenizer in N4/N2.
@@ -25,12 +80,17 @@ export function reviewedCompoundOverrides(text: string): FuriganaToken[] {
 
 export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
   const covered = new Uint8Array(text.length);
-  let invalid = 0;
-  for (const t of tokens) {
+  let invalid = 0, overlaps = 0;
+  for (const t of [...tokens].sort((a,b) => (a.start ?? -1) - (b.start ?? -1))) {
     if (t.start === undefined || !Number.isInteger(t.start) || t.start < 0 ||
         !t.surface || !t.reading || !/^[ぁ-ゖー]+$/u.test(t.reading) ||
         text.slice(t.start, t.start + t.surface.length) !== t.surface) {
       invalid++;
+      continue;
+    }
+    // Reject overlapping tokens just as the rendering layer does.
+    if (covered.subarray(t.start, t.start + t.surface.length).some(v => v !== 0)) {
+      overlaps++;
       continue;
     }
     for (let i = t.start; i < t.start + t.surface.length; i++) covered[i] = 1;
@@ -45,13 +105,16 @@ export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
     }
     i += ch.length;
   }
-  return { total, missing, invalid };
+  return { total, missing, invalid, overlaps };
 }
 
 export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterable<string>, level: string): N5FuriganaMap {
   const result: N5FuriganaMap = {};
   let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0;
   const examples = new Set<string>();
+  let overlaps = 0, reviewedChecks = 0, reviewedMatch = 0, reviewedMismatch = 0, reviewedUnresolved = 0, overrideSkipped = 0;
+  const readingExamples = new Set<string>();
+  const durationExamples = new Set<string>();
   for (const text of texts) {
     let cursor = 0;
     let tokens: FuriganaToken[] = [];
@@ -66,12 +129,17 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (!/^[ぁ-ゖー]+$/u.test(reading)) continue;
       tokens.push({surface, reading, start});
     }
-    for (const override of [...durationOverrides(text), ...reviewedCompoundOverrides(text)]) {
+    const checks = reviewedReadingChecks(text, level);
+    const original = tokens.slice();
+    for (const override of [...durationOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
       if (tokens.some(t => t.start! < end && t.start! + t.surface.length > start &&
-          (t.start! < start || t.start! + t.surface.length > end))) continue;
+          (t.start! < start || t.start! + t.surface.length > end))) {
+        overrideSkipped++;
+        continue;
+      }
       tokens = tokens.filter(t => t.start! >= end || t.start!+t.surface.length <= start);
       tokens.push(override);
       overrides++;
@@ -82,11 +150,27 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
     kanji += audit.total;
     missingCount += audit.missing.length;
     invalid += audit.invalid;
+    overlaps += audit.overlaps;
+    for (const check of checks) {
+      reviewedChecks++;
+      const actual = readingAt(tokens,check.start!,check.surface);
+      const before = readingAt(original,check.start!,check.surface);
+      const context = text.slice(Math.max(0,check.start!-10),check.start!+check.surface.length+12);
+      if (actual === check.reading) reviewedMatch++;
+      else {
+        if (actual === undefined) reviewedUnresolved++;
+        else reviewedMismatch++;
+        if (readingExamples.size < 24) readingExamples.add(context + " expected=" + check.reading + " actual=" + (actual ?? "boundary"));
+      }
+      if (check.surface === "十分" && check.reading === "じゅっぷん" && durationExamples.size < 24) {
+        durationExamples.add(context + " before=" + (before ?? "boundary") + " after=" + (actual ?? "boundary"));
+      }
+    }
     if (audit.missing.length) incompleteTexts++;
     for (const m of audit.missing) {
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overrides,examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overlaps,overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   return result;
 }
