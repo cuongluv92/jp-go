@@ -35,8 +35,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Anh có thể đi taxi từ trước ga."
       },
       {
-        "jp": "タクシー乗り場はどこへ行ったらいいですか。",
-        "vi": "Muốn đến chỗ taxi thì đi đâu ạ?"
+        "jp": "タクシー乗り場へはどう行ったらいいですか。",
+        "vi": "Tôi nên đi đến điểm đón taxi bằng cách nào ạ?"
       },
       {
         "jp": "東口を出て、右に曲がってください。",
@@ -259,8 +259,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Cửa hàng còn mở không?"
       },
       {
-        "jp": "うん、もう一度買ってくる。夕食の準備は全部してしまったよ。",
-        "vi": "Ừ, anh đi mua lại. Việc chuẩn bị bữa tối đã làm xong hết rồi."
+        "jp": "うん、もう一度買ってくる。夕食の準備も全部済ませてあるよ。",
+        "vi": "Ừ, anh sẽ đi mua lại. Bữa tối cũng đã chuẩn bị xong hết rồi."
       }
     ]
   },
@@ -391,8 +391,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Tôi trả ghế về chỗ cũ được không?"
       },
       {
-        "jp": "はい、椅子だけお願いします。",
-        "vi": "Vâng, nhờ anh chỉ dọn ghế."
+        "jp": "はい、椅子だけ元の場所に戻してください。",
+        "vi": "Vâng, nhờ anh chỉ đưa ghế về chỗ cũ thôi."
       }
     ]
   },
@@ -622,7 +622,7 @@ export const n4Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "お父さん、この「入るな」って何？",
-        "vi": "Bố ơi, chữ 入るな này là gì?"
+        "vi": "Bố ơi, dòng chữ “Cấm vào” (入るな) này nghĩa là gì?"
       },
       {
         "jp": "ここに入ってはいけないという意味だよ。",
@@ -853,8 +853,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Đèn sáng. Tiếp theo làm gì?"
       },
       {
-        "jp": "まず接続を確認して、それでも直らなければ担当者に連絡してください。",
-        "vi": "Trước hết kiểm tra kết nối, nếu vẫn không được thì liên lạc người phụ trách."
+        "jp": "画面とパソコンの接続を確認して、それでも直らなければ担当者に連絡してください。",
+        "vi": "Hãy kiểm tra kết nối giữa màn hình và máy tính. Nếu vẫn không được thì liên hệ người phụ trách."
       }
     ]
   },
@@ -1161,8 +1161,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Anh chỉ giúp tôi nên ra cửa số mấy được không?"
       },
       {
-        "jp": "三番出口です。店の名前が分からなかったら、電話してください。",
-        "vi": "Cửa số ba. Nếu không biết tên quán thì gọi tôi."
+        "jp": "三番出口です。道に迷ったら、電話してください。",
+        "vi": "Cửa số ba. Nếu bị lạc đường thì gọi cho tôi nhé."
       }
     ]
   },
@@ -1271,8 +1271,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Rau họ tự trồng à?"
       },
       {
-        "jp": "はい。前にもお米をくれたので、今度お礼をしたいです。",
-        "vi": "Vâng. Trước đây cũng cho gạo nên lần tới muốn cảm ơn."
+        "jp": "はい。前にもお米をくださったので、今度お礼をしたいです。",
+        "vi": "Vâng. Trước đây bác ấy cũng cho gạo nên lần tới tôi muốn sang cảm ơn."
       }
     ]
   },
@@ -1289,8 +1289,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Vẫn chưa có người khiêng bàn nặng nên tôi đang khó khăn."
       },
       {
-        "jp": "土曜日なら空いていますから、弟と二人で机を運んであげますよ。",
-        "vi": "Thứ Bảy tôi rảnh, tôi và em trai sẽ khiêng bàn giúp anh."
+        "jp": "土曜日なら空いているから、弟と二人で運んであげるよ。",
+        "vi": "Thứ Bảy mình rảnh, mình và em trai sẽ khiêng giúp cậu."
       },
       {
         "jp": "本当ですか。助かります。昼ご飯は私が用意しますね。",
@@ -1348,19 +1348,19 @@ export const n4Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "京都のお土産、何を買ったんですか。",
-        "vi": "Quà lưu niệm Kyoto anh mua gì?"
+        "vi": "Anh mua quà gì ở Kyoto vậy?"
       },
       {
-        "jp": "母にお茶を、妹に小さな人形を買いました。",
-        "vi": "Tôi mua trà cho mẹ, búp bê nhỏ cho em gái."
+        "jp": "母へのお土産にお茶を買いました。",
+        "vi": "Tôi mua trà làm quà cho mẹ."
       },
       {
-        "jp": "そのお菓子は誰にですか。",
-        "vi": "Bánh đó cho ai?"
+        "jp": "この小さな人形もお土産ですか。",
+        "vi": "Con búp bê nhỏ này cũng là quà à?"
       },
       {
-        "jp": "会社のみんなにお土産のお菓子を買ったんです。",
-        "vi": "Tôi mua bánh làm quà cho mọi người ở công ty."
+        "jp": "はい、妹の誕生日のプレゼントに買ったんです。",
+        "vi": "Vâng, tôi mua làm quà sinh nhật cho em gái."
       }
     ]
   },
@@ -1543,8 +1543,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Tôi cần mang gì không?"
       },
       {
-        "jp": "ご本人と分かるものをお持ちの場合は、今から手続きできます。",
-        "vi": "Nếu có giấy tờ xác nhận danh tính thì có thể làm thủ tục ngay."
+        "jp": "ご本人確認ができる書類をお持ちの場合は、今から手続きできます。",
+        "vi": "Nếu quý khách có giấy tờ xác nhận danh tính thì có thể làm thủ tục ngay."
       }
     ]
   },
@@ -1745,8 +1745,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Có phải nhầm nơi tập trung không?"
       },
       {
-        "jp": "昨日送った地図を見ているはずだよ。電話してみよう。",
-        "vi": "Chắc đang xem bản đồ gửi hôm qua. Thử gọi đi."
+        "jp": "昨日地図を送ったから、集合場所は分かっているはずだけどね。電話してみよう。",
+        "vi": "Vì hôm qua đã gửi bản đồ nên lẽ ra cậu ấy phải biết chỗ hẹn. Thử gọi xem."
       },
       {
         "jp": "もしもし、今どこにいる？",
@@ -1925,8 +1925,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Thay anh Tanaka phụ trách trước đây, từ nay tôi xin đảm nhiệm."
       },
       {
-        "jp": "そうですか。では、次回から資料はあなたに送ればよろしいですか。",
-        "vi": "Ra vậy. Từ lần sau gửi tài liệu cho anh là được ạ?"
+        "jp": "そうですか。では、次回からミンさんに資料を送ればよろしいですか。",
+        "vi": "Ra vậy. Từ lần sau tôi gửi tài liệu cho anh Minh là được ạ?"
       },
       {
         "jp": "はい。後ほど新しい連絡先をメールでお知らせします。",
@@ -2045,8 +2045,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Vâng. Trước khi quý khách dùng, nhân viên sẽ giải thích cách dùng."
       },
       {
-        "jp": "どの製品をよく選ばれるんですか。",
-        "vi": "Khách thường chọn sản phẩm nào ạ?"
+        "jp": "お客様はどの製品をよくお選びになりますか。",
+        "vi": "Khách hàng thường chọn sản phẩm nào ạ?"
       },
       {
         "jp": "初めてお使いになる方は、この小さい製品をお選びになることが多いです。",
@@ -2187,8 +2187,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Tôi có đặt phòng tên Minh."
       },
       {
-        "jp": "確認いたしました。お部屋は五〇二号室でございます。",
-        "vi": "Đã xác nhận ạ. Phòng quý khách là 502."
+        "jp": "ご予約を確認いたしました。お部屋は五〇二号室でございます。",
+        "vi": "Tôi đã xác nhận đặt phòng ạ. Phòng của quý khách là 502."
       },
       {
         "jp": "朝食は何時からですか。",
