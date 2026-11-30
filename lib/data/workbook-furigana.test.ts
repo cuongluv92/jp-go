@@ -389,3 +389,18 @@ describe("N3 residual lexical boundaries and market reading",()=>{
     expect(reviewedN3AdditionalOverrides("早く気づけるように。").map(t=>[t.surface,t.reading])).toEqual([["気づける","きづける"]]);
   });
 });
+
+import { reviewedN3KanaGroups } from "./workbook-furigana";
+describe("N3 second residual readings and grammatical boundaries",()=>{
+  it("corrects confirmed contextual readings, without treating all readings as incorrect",()=>{
+    expect(reviewedN3AdditionalOverrides("木の下に座る。訳を見ずに読む。正しく守れる。周りの方にも気をつけます。").map(t=>[t.surface,t.reading])).toEqual([["木の下","きのした"],["訳","やく"],["正しく","ただしく"],["方","かた"]]);
+    expect(reviewedN3AdditionalOverrides("言い訳をする。方法を調べる。")).toEqual([]);
+  });
+  it("keeps grammatical fragments together, without adding kana ruby",()=>{
+    const s="時間がなくたって。抜きがちなんだ。寄るとかしている。もうこの店で買うものか。";
+    const groups=reviewedN3KanaGroups(s);
+    expect(groups.map(g=>g.tokens.map(t=>t.surface))).toEqual([["たって"],["がち"],["とか"],["もう","この"]]);
+    expect(groups.every(g=>g.tokens.every(t=>t.lookupOnly&&s.slice(t.start!,t.start!+t.surface.length)===t.surface))).toBe(true);
+    expect(reviewedN3KanaGroups("半年間にわたって。何年もたって。")).toEqual([]);
+  });
+});

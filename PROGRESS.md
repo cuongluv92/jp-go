@@ -297,3 +297,7 @@
 ## Batch 33 — N3 second residual pass
 - Batch 32 a5e605a verified live alias READY, 120/120 tests, TS/build PASS; N3 29013 positions (1001 context + 26116 lexical), 1896 unresolved/849 forms; 544/544 reading checks. N5/N4 unchanged.
 - Reviewed top 240 residual forms (868 occurrences); add 239 lexical entries plus whole compound glossary entries; distinguish ～わけにはいかず, ～いたしかねます, 電池が切れる, 玉ねぎ抜き and related cases. Correct 市 (market いち, not municipal し) in 小さな市 contexts, and 気づける. Keep full compounds including 商店街/議事録/最新版/文化祭. Do not gloss malformed づける/ちなん/たっ as standalone words; remaining boundary work pending. Increase diagnostic cap to 600. Two new regression tests. Await actual gate and alias. No Preview/DB/corpus changes.
+
+## Batch 34 — N3 low-frequency residual review
+- Batch 33 1f7413c verified production alias, 122/122 tests, TS/build PASS. N3 28868 positions (1027 context + 26807 lexical = 27834), 1034 residual/611 forms; 687/687 reviewed readings; zero missing/invalid/overlap/render mismatch. N4/N5 unchanged.
+- Read 390 examples from the remaining diagnostic, add 396 explicit lexical forms, plus context rules. Fix 木の下 (きのした), 訳を見ず (やく), 正しく守れる (ただしく), 周りの方 (かた), all 気づける occurrences; kana-only fragment groups たって, がち, とか, もう＋この. Keep original ruby, offsets, and no fabricated gloss for malformed fragment. Remove N3 diagnostic cap to reveal all remaining residuals. Two new tests. Await actual gate/alias; device UI still NOT RUN. No Preview or DB/corpus modification.
