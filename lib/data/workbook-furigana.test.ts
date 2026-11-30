@@ -164,7 +164,7 @@ describe("corpus polysemy and question counters",()=>{
 });
 
 import { reviewedN5Gloss } from "./n5-context-gloss";
-import { reviewedN5AdditionalOverrides } from "./workbook-furigana";
+import { reviewedN5AdditionalOverrides, reviewedN5KanaGroups } from "./workbook-furigana";
 describe("N5 exact lexical and contextual annotation",()=>{
   const gloss=(s:string,w:string,r:string)=>reviewedN5Gloss(s,w,s.indexOf(w),r);
   it("distinguishes hearing news from asking a station employee",()=>{
@@ -231,5 +231,25 @@ describe("N5 compound and movement reading regression",()=>{
       ["天気がいいですね。","いい","いい","Đẹp"],
       ["時間があったら。","あっ","あっ","Có"],
     ])expect(reviewedN5Gloss(s,w,s.indexOf(w),r)?.meaning).toContain(m);
+  });
+});
+
+describe("N5 residual reading and kana boundaries",()=>{
+  it("corrects confirmed road, food and location readings without rewriting other senses",()=>{
+    const s="最初の角を右に曲がります。カレー、辛いですか。カレーはあまり辛くないです。ソファの下です。絵を描く。";
+    expect(reviewedN5AdditionalOverrides(s).map(t=>[t.surface,t.reading])).toEqual([["角","かど"],["辛い","からい"],["辛く","からく"],["下","した"],["描く","かく"]]);
+    expect(reviewedN5AdditionalOverrides("辛い経験。直角。指導者の下。夢を描く。")).toEqual([]);
+  });
+  it("repairs exact kana word boundaries without adding ruby",()=>{
+    const s="あまりにぎやかではありません。はい、もうしました。ちょうちん祭り。いりぐち、と読みます。";
+    const groups=reviewedN5KanaGroups(s);
+    expect(groups.map(g=>g.tokens.map(t=>t.surface))).toEqual([["あまり","にぎやか"],["もう","し"],["ちょうちん"],["いりぐち"]]);
+    expect(groups.every(g=>g.tokens.every(t=>t.lookupOnly&&s.slice(t.start!,t.start!+t.surface.length)===t.surface))).toBe(true);
+    expect(reviewedN5KanaGroups("申し込みます。もうしばらく待つ。あまりに大きい。")).toEqual([]);
+  });
+  it("merges the split kana tokenizer output in the real generator",()=>{
+    const text="あまりにぎやか";
+    const tokenizer={tokenize:()=>[{surface_form:"あまりに",reading:"アマリニ",pos:"副詞"},{surface_form:"ぎやか",reading:"ギヤカ",pos:"名詞"}]};
+    expect(makeWorkbookFurigana(tokenizer as never,[text],"N5")[text].map(t=>[t.surface,t.start,t.lookupOnly])).toEqual([["あまり",0,true],["にぎやか",3,true]]);
   });
 });
