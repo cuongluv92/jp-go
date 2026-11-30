@@ -143,6 +143,7 @@ export default function ProgressPage() {
         <p className="mt-1 text-sm text-muted">Tổng hợp lộ trình, từ vựng, kanji và kết quả luyện tập — theo dữ liệu thật.</p>
       </div>
 
+      <Link href="/study-tools" className="rounded-xl border border-accent bg-accent-soft p-3 text-sm font-semibold text-accent">Sổ từ và phân tích điểm yếu →</Link>
       {totalDueCount > 0 && (
         <Link
           href="/review"

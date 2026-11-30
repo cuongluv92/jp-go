@@ -24,3 +24,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Không xóa deployment/project/mã/dữ liệu, không nâng cấp gói hay phát sinh chi phí. Sau triển khai xác minh ứng dụng, báo kết quả.
 
 - Phạm vi mục 4 theo yêu cầu người dùng: KHÔNG sửa 電験三種 (DenKen 3 shu) hoặc 電工二種 (Denkou 2 kyu), kể cả mã giao diện, tài liệu, đề thi, dữ liệu và cơ chế furigana riêng của hai module điện. Chỉ tích hợp phần học/kiểm tra tiếng Nhật JLPT.
+
+- Mục 5: ưu tiên giới hạn Hobby/free cho Vercel, Supabase, GitHub Actions; không thêm dịch vụ trả phí, không upload/lưu audio trên server, không gọi AI API. Dùng dữ liệu có sẵn; CI nhánh riêng tắt auto deployment, không mang cấu hình CI-only sang main; batch release duy nhất sau khi kiểm thử và xác nhận. Không thay đổi hai module điện.

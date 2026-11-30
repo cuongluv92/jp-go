@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import { QuizRunner } from "@/components/quiz-runner";
 import { SegmentedTabs } from "@/components/segmented-tabs";
@@ -57,6 +58,7 @@ export default function PracticePage() {
         <p className="mt-1 text-sm text-muted">Luyện đề theo cấu trúc JLPT, hoặc làm đề bạn tự đưa vào.</p>
       </div>
 
+      <Link href="/study-tools" className="rounded-xl border border-accent bg-accent-soft p-3 text-sm font-semibold text-accent">Học nâng cao · Sổ từ, điểm yếu, Shadowing, đóng vai và đọc hiểu tính giờ →</Link>
       <SegmentedTabs
         value={tab}
         onChange={setTab}

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
+import { SpeakingWorkshop } from "@/components/speaking-workshop";
+import { TimedReadingPractice } from "@/components/timed-reading-practice";
 import { passageText, reviewText, rubyParts, readingReviewTexts, type N5FuriganaMap } from "@/lib/data/n5-reading-text";
 import { createPortal } from "react-dom";
 import { validateWorkbookFurigana } from "@/lib/data/workbook-furigana";
@@ -160,6 +162,7 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
   const [showTranslation,setShowTranslation] = useState(false);
   const [rate,setRate] = useState<JapaneseSpeechRate>(1);
   const [playing,setPlaying] = useState(false);
+  const [workshop,setWorkshop] = useState(false);
   const stop = useRef<(() => void) | null>(null);
   useEffect(()=>()=>{stop.current?.();},[]);
   function playAll() {
@@ -170,6 +173,8 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
   }
   return <div className="space-y-3">
     <h4 className="font-semibold text-sm">会話 · Hội thoại thực tế</h4>
+    <div className="flex gap-2 flex-wrap"><button type="button" className={control} aria-pressed={!workshop} onClick={()=>setWorkshop(false)}>Học hội thoại</button><button type="button" className={control} aria-pressed={workshop} onClick={()=>{stop.current?.();setWorkshop(true);}}>Shadowing & đóng vai</button></div>
+    {workshop?<SpeakingWorkshop conversation={conversation} tokens={tokens}/>:<>
     <p className="text-xs text-muted">Cùng chủ đề và mẫu ngữ pháp của bài, nhưng là tình huống nói chuyện riêng. Nghe từng lượt, đọc theo và thử đóng vai A hoặc B.</p>
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" className={control+" font-semibold text-accent"} onClick={playAll}>{playing?"■ Dừng":"🔊 Nghe toàn bộ"}</button>
@@ -184,6 +189,7 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
       </div>
     </div>)}
     <p className="text-sm"><span className="font-semibold">Ngữ pháp trọng tâm: </span><span className="font-jp">{lesson.pattern}</span> · {lesson.meaning}</p>
+    </>}
   </div>;
 }
 
@@ -211,7 +217,16 @@ export function PrintReview({ review, answers, tokens, furigana, level, format =
   </section>;
 }
 
-export function ReadingReview({ review, tokens, level, format, onFormatChange }: { level: WorkbookLevel; review: Review; tokens: N5FuriganaMap; format: ReadingFormat; onFormatChange:(format:ReadingFormat)=>void }) {
+type ReadingReviewProps = {level:WorkbookLevel;review:Review;tokens:N5FuriganaMap;format:ReadingFormat;onFormatChange:(format:ReadingFormat)=>void;timed?:boolean;onTimedChange?:(timed:boolean)=>void};
+export function ReadingReview(props:ReadingReviewProps){
+  const [localTimed,setLocalTimed]=useState(false);
+  const timed=props.timed??localTimed;
+  const setTimed=props.onTimedChange??setLocalTimed;
+  return <div className="mt-4"><div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={!timed} onClick={()=>setTimed(false)}>Đọc hiểu luyện tập</button>{hasReadingChoices(props.review)&&<button type="button" className={control} aria-pressed={timed} onClick={()=>setTimed(true)}>Thi thử tính giờ</button>}</div>
+    {timed?<TimedReadingPractice key={props.level+":"+props.review.start} review={props.review} tokens={props.tokens} level={props.level}/>:<ReadingReviewStudy {...props}/>}
+  </div>;
+}
+function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingReviewProps){
   const [show, setShow] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [selected,setSelected] = useState<Record<number,number>>({});
@@ -273,6 +288,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const [printKind, setPrintKind] = useState<PrintKind>("questions");
   const [printFurigana, setPrintFurigana] = useState(true);
   const [readingFormat,setReadingFormat] = useState<ReadingFormat>("choice");
+  const [timedReading,setTimedReading]=useState(false);
   const [tokens, setTokens] = useState<N5FuriganaMap>(cachedTokens[level] ?? emptyTokens);
   const [tokenError, setTokenError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -288,6 +304,10 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const printable = scope === "all" ? lessons : scope === "group" ? lessons.slice(groupStart(lesson.number) - 1, groupEnd(lesson.number,level)) : [lesson];
   const review = reviews.find(r => groupEnd(r.start,level) === lesson.number);
   const answerModes = printKind === "both" ? [false, true] : [printKind === "answers"];
+  // Isolate the timed exercise from the workbook hints and the A4 answer portal.
+  if(timedReading&&review)return <section className="rounded-2xl border border-border bg-surface p-4">
+    <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={true} onTimedChange={setTimedReading}/>
+  </section>;
   return <section className="rounded-2xl border border-border bg-surface p-4">
     <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
     <ReadJapanese text={lesson.titleJp} tokens={tokens} compact className="text-sm text-muted"/>
@@ -314,7 +334,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     </div>)}
     <button type="button" className={control + " mt-3 font-semibold text-accent"} onClick={() => setShowAnswers(v => !v)}>{showAnswers ? "Ẩn đáp án" : "Hiện đáp án tham khảo"}</button>
     {showAnswers && <p className="mt-2 text-xs text-muted">Tự đối chiếu ý nghĩa, trợ từ, cách chia và mẫu trọng tâm. Không chấm sai chỉ vì khác câu mẫu; chưa có chấm tự động.</p>}
-    {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat}/>}
+    {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={timedReading} onTimedChange={setTimedReading}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
     <div className="mt-5 border-t border-border pt-4">
