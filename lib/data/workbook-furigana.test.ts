@@ -457,3 +457,25 @@ describe("N2 lexical provenance and contextual grammar",()=>{
     expect(auditFuriganaCoverage(s,tokens).invalid).toBe(0);
   });
 });
+
+import { reviewedN2LexicalCompounds } from "./workbook-furigana";
+describe("N2 residual compounds and contextual readings",()=>{
+  it("keeps actual whole lexical units rather than glossing wrong split readings",()=>{
+    const s="仕入先に連絡し、申込み方法と見積書を確認。聴き手と学芸員。";
+    const tokens=reviewedN2LexicalCompounds(s);
+    expect(tokens.map(t=>[t.surface,t.reading])).toEqual([["仕入先","しいれさき"],["申込み","もうしこみ"],["見積書","みつもりしょ"],["聴き手","ききて"],["学芸員","がくげいいん"]]);
+    expect(tokens.every(t=>s.slice(t.start!,t.start!+t.surface.length)===t.surface)).toBe(true);
+  });
+  it("distinguishes literal soil, road, many people, polite person, and 上で",()=>{
+    expect(reviewedN2AdditionalOverrides("以前道に沿って水が流れた。人も大勢いた。むしろ土に水がたまりすぎた。仕事を選ぶ上で。不慣れな方にも。").map(t=>[t.surface,t.reading])).toEqual([["道","みち"],["大勢","おおぜい"],["土","つち"],["上","うえ"],["方","かた"]]);
+    expect(reviewedN2AdditionalOverrides("システム上で確認。大勢を占める。土曜日。方法。")).toEqual([]);
+  });
+  it("labels the grammar in the observed contexts",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+    expect(g("雇用形態にかかわらず。","かかわら","かかわら")?.meaning).toContain("Bất kể");
+    expect(g("対面にせよオンラインにせよ。","せよ","せよ")?.meaning).toContain("Dù là");
+    expect(g("資料の一部にすぎない。","すぎ","すぎ")?.meaning).toContain("Chỉ là");
+    expect(g("目的を共有した上で。","上","うえ")?.meaning).toContain("Sau khi");
+    expect(g("耳を傾ける。","耳","みみ")?.meaning).toContain("Lắng nghe");
+  });
+});

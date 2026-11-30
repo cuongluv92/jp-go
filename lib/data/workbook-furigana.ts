@@ -79,7 +79,7 @@ export function reviewedN2Overrides(text: string): FuriganaToken[] {
 // N2 actual corpus: do not transfer N3 readings to unrelated homographs.
 export function reviewedN2AdditionalOverrides(text:string):FuriganaToken[]{
   const out:FuriganaToken[]=[];
-  for(const m of text.matchAll(/来ら(?=れ)|降りる(?=人)|行っ(?=[たて])|得る(?=問題)|方(?=に限)|雨(?=が降る)|降る(?=としても)/gu)){
+  for(const m of text.matchAll(/来ら(?=れ)|降りる(?=人)|行っ(?=[たて])|得る(?=問題)|方(?=に限)|雨(?=が降る)|降る(?=としても)|道(?=に沿って水)|大勢|土(?=に水がたまり)|上(?=で)|方(?=はもとより|にも)/gu)){
     const surface=m[0],start=m.index!,before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface==="来ら")reading="こら";
@@ -89,12 +89,31 @@ export function reviewedN2AdditionalOverrides(text:string):FuriganaToken[]{
       else if(/(?:聴きに|展覧会に|子どもと|週末に)$/u.test(before))reading="いっ";
     }
     if(surface==="得る"&&before.endsWith("起こり"))reading="うる";
-    if(surface==="方"&&before.endsWith("初回登録の"))reading="かた";
+    if(surface==="方"&&/(?:初回登録の|困難のある|不慣れな|携帯を使わない)$/u.test(before))reading="かた";
+    if(surface==="道"&&before.endsWith("以前"))reading="みち";
+    if(surface==="大勢"&&(/(?:人も|人が)$/u.test(before)||after.startsWith("の前")))reading="おおぜい";
+    if(surface==="土"&&before.endsWith("むしろ"))reading="つち";
+    if(surface==="上"&&/(?:選ぶ|考える|決める|得た|集めた|報告した|共有した|整理した|確認した|その)$/u.test(before))reading="うえ";
     if(surface==="雨")reading="あめ";
     if(surface==="降る"&&before.endsWith("雨が"))reading="ふる";
     if(reading)out.push({surface,reading,start});
   }
   return out;
+}
+
+// Full N2 lexical compounds identified in the actual residual report.
+export function reviewedN2LexicalCompounds(text:string):FuriganaToken[]{
+  const readings:Record<string,string>={
+    "仕入先":"しいれさき","申込み":"もうしこみ","聴き手":"ききて","学芸員":"がくげいいん",
+    "電子化":"でんしか","二重入力":"にじゅうにゅうりょく","難易度":"なんいど","見積書":"みつもりしょ",
+    "住宅地":"じゅうたくち","交代制":"こうたいせい","年齢層":"ねんれいそう","本格導入":"ほんかくどうにゅう",
+    "後継者":"こうけいしゃ","付属品":"ふぞくひん","所要時間":"しょようじかん","利用率":"りようりつ",
+    "説明板":"せつめいばん","利便性":"りべんせい","高低差":"こうていさ","雇用形態":"こようけいたい",
+    "専門家":"せんもんか","演奏家":"えんそうか","初期費用":"しょきひよう","人口構成":"じんこうこうせい",
+    "合意形成":"ごういけいせい","到達目標":"とうたつもくひょう","再発防止":"さいはつぼうし",
+    "維持費":"いじひ","処理能力":"しょりのうりょく","人件費":"じんけんひ","費用対効果":"ひようたいこうか",
+  };
+  return Array.from(text.matchAll(new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).join("|"),"gu")),m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
 }
 
 // Reviewed N3 corpus readings. The markets here are local food markets;
@@ -371,7 +390,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
       if (start > 0 && NUM.test(text[start-1])) continue;
       checks.push({surface:m[0],reading:readings[m[0]],start});
     }
-    checks.push(...reviewedN2Overrides(text),...reviewedN2AdditionalOverrides(text));
+    checks.push(...reviewedN2Overrides(text),...reviewedN2AdditionalOverrides(text),...reviewedN2LexicalCompounds(text));
   }
   return checks;
 }
@@ -475,7 +494,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(...group.tokens);
       overrides++;
     }
-    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...(level === "N2" ? [...reviewedN2Overrides(text),...reviewedN2AdditionalOverrides(text)] : []), ...(level === "N3" ? [...reviewedN3Overrides(text),...reviewedN3AdditionalOverrides(text),...reviewedN3LexicalCompounds(text)] : []), ...(level === "N4" ? [...reviewedN4Overrides(text),...reviewedN4AdditionalOverrides(text)] : []), ...(level === "N5" ? [...reviewedN5Overrides(text),...reviewedN5AdditionalOverrides(text)] : [])]) {
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...(level === "N2" ? [...reviewedN2Overrides(text),...reviewedN2AdditionalOverrides(text),...reviewedN2LexicalCompounds(text)] : []), ...(level === "N3" ? [...reviewedN3Overrides(text),...reviewedN3AdditionalOverrides(text),...reviewedN3LexicalCompounds(text)] : []), ...(level === "N4" ? [...reviewedN4Overrides(text),...reviewedN4AdditionalOverrides(text)] : []), ...(level === "N5" ? [...reviewedN5Overrides(text),...reviewedN5AdditionalOverrides(text)] : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
@@ -566,7 +585,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
   console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossForms:unresolvedGlosses.size,n5GoChecks,n5GoWrongBefore,n5GoBoundaryBefore,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   if(level==="N5"||level==="N4"||level==="N3"||level==="N2"){
     const ranked=[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count);
-    for(let i=0;i<(level==="N2"?Math.min(300,ranked.length):ranked.length);i+=10) console.info("["+level+"_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));
+    for(let i=0;i<(level==="N2"?ranked.length:ranked.length);i+=10) console.info("["+level+"_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));
   }
   if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
     throw new Error("Workbook furigana release gate failed: "+level);
