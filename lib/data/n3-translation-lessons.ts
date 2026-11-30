@@ -1299,8 +1299,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "先月、四週間ほかの県へ出張した。私が家を空けている間、妻は仕事をしながら子どもの世話をしていた。"
       },
       {
-        "vi": "Trước khi đi, chúng tôi đã bàn về việc phân chia công việc. Tuy vậy, chỉ sau vài ngày tôi nhận ra rằng những việc thường ngày ở nhà không đơn giản như mình nghĩ.",
-        "jp": "出発前に家事の分担について話し合っていた。それでも数日たつと、普段の家事は思っていたほど簡単ではないと気づいた。"
+        "jp": "出発前に家事の分担について話し合っていた。それでも数日たつと、普段の家事は思っていたほど簡単ではないと気づいた。",
+        "vi": "Trước khi đi, chúng tôi đã bàn về việc phân chia việc nhà. Dù vậy, chỉ sau vài ngày tôi nhận ra việc nhà thường ngày không đơn giản như mình nghĩ."
       },
       {
         "vi": "Trong thời gian công tác, tôi gọi điện vào mỗi tối và làm những thủ tục có thể xử lý từ xa. Tôi cũng nhờ người thân giúp đỡ khi vợ quá bận.",
@@ -1311,8 +1311,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "妻に全てをその週のうちに済ませてもらうのではなく、私が帰るまで待てる用事も二人で決めた。"
       },
       {
-        "vi": "Sau khi về nhà, tôi muốn tiếp tục chia sẻ công việc chứ không chỉ giúp vào những lúc đặc biệt. Trải nghiệm ấy khiến tôi hiểu rõ hơn trách nhiệm của mình.",
-        "jp": "帰宅後も特別なときだけでなく、家事を分担し続けたいと思った。この経験を通して、自分の責任をよりよく理解できた。"
+        "jp": "帰宅後も特別なときだけでなく、家事を分担し続けたいと思った。この経験を通して、自分の責任をよりよく理解できた。",
+        "vi": "Sau khi về nhà, tôi muốn tiếp tục chia sẻ việc nhà, chứ không chỉ vào những dịp đặc biệt. Qua trải nghiệm ấy, tôi hiểu rõ hơn trách nhiệm của mình."
       }
     ]
   },
@@ -1339,12 +1339,12 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "同僚に聞くと、会社の近くの郵便局は昼も開いていることが分かった。そこで、昼休みの間に行くことにした。"
       },
       {
-        "vi": "Tôi đã chuẩn bị trước giấy tờ và đi ngay sau khi ăn xong. Nhờ đó, tôi hoàn tất thủ tục trong khoảng hai mươi phút và vẫn còn thời gian nghỉ ngơi.",
-        "jp": "必要な書類を用意して、食事が終わるとすぐ出かけた。そのおかげで二十分ほどで手続きが済み、休む時間も残った。"
+        "jp": "会社を出る前に、必要な書類を用意し、戻る予定の時刻を同僚にも伝えた。食事が終わるとすぐ郵便局へ向かった。",
+        "vi": "Trước khi rời công ty, tôi chuẩn bị giấy tờ cần thiết và báo cho đồng nghiệp giờ dự kiến quay lại. Vừa ăn xong, tôi đi ngay đến bưu điện."
       },
       {
-        "vi": "Trước khi rời công ty, tôi cũng báo đồng nghiệp về thời gian dự kiến quay lại, để họ biết cách xử lý nếu có việc gấp.",
-        "jp": "会社を出る前に、戻る予定の時間を同僚にも伝え、急な用事があった場合に困らないようにした。"
+        "jp": "二十分ほどで手続きが済んだので、午後の仕事が始まるまで少し休むこともできた。",
+        "vi": "Vì thủ tục hoàn tất trong khoảng hai mươi phút nên tôi vẫn có thể nghỉ ngơi một chút trước khi bắt đầu công việc buổi chiều."
       },
       {
         "vi": "Từ đó tôi có thói quen xem trước giờ làm việc của các cơ quan. Chỉ cần sắp xếp tốt, có thể giải quyết nhiều việc nhỏ mà không ảnh hưởng công việc chính.",
@@ -1367,16 +1367,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Một đồng nghiệp giàu kinh nghiệm sắp nghỉ hưu vào cuối năm. Anh ấy đã phụ trách một loại thiết bị đặc biệt trong nhiều năm, nhưng một số kiến thức vẫn chưa được ghi thành tài liệu.",
-        "jp": "経験豊富な同僚が年末に退職する予定だ。長年特殊な設備を担当してきたが、その知識の一部はまだ文書になっていない。"
+        "jp": "経験豊富な同僚が年末に退職する予定だ。長年特殊な設備を担当してきたが、その知識の一部はまだ文書になっていない。",
+        "vi": "Một đồng nghiệp giàu kinh nghiệm dự định nghỉ việc vào cuối năm. Anh đã phụ trách thiết bị đặc thù nhiều năm, nhưng một phần kiến thức vẫn chưa được ghi thành văn bản."
       },
       {
         "vi": "Tôi nghĩ cần học hỏi khi anh ấy vẫn còn ở công ty. Vì vậy tôi xin đi cùng mỗi khi có cơ hội kiểm tra thiết bị và ghi lại những điểm quan trọng.",
         "jp": "まだ会社にいるうちに学んでおく必要があると思った。そこで、設備を確認する機会があるたびに同行させてもらい、重要な点を記録した。"
       },
       {
-        "vi": "Trong lúc nghe giải thích, có những điều tôi từng cho là đơn giản bỗng trở nên phức tạp hơn. Tôi hỏi lại ngay khi còn nhớ rõ tình huống thực tế.",
-        "jp": "説明を聞いているうちに、簡単だと思っていたことが実は複雑だと分かってきた。実際の状況を覚えているうちに、すぐ質問した。"
+        "jp": "説明を聞いているうちに、簡単だと思っていたことが実は複雑だと分かってきた。実際の状況を覚えているうちに、すぐ質問した。",
+        "vi": "Trong quá trình nghe giải thích, tôi dần hiểu rằng những điều mình từng cho là đơn giản thực ra khá phức tạp. Tôi hỏi ngay khi vẫn còn nhớ rõ tình huống thực tế."
       },
       {
         "vi": "Tôi cùng anh ấy xác nhận lại những ghi chú sau mỗi lần đi thực tế; nếu có chỗ hiểu sai thì sửa ngay trong ngày.",
@@ -1415,8 +1415,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "謝って着信音を消し、中断したところから説明を再開した。幸い、その後も内容について多くの質問が出た。"
       },
       {
-        "vi": "Sau đó tôi cũng thử chuẩn bị một bản tài liệu ngắn cho người nghe, để họ không mất dấu nội dung nếu phần trình bày bị gián đoạn.",
-        "jp": "発表が中断しても聞く人が内容を見失わないよう、後日、短い配布資料も作ることにした。"
+        "jp": "次の発表では、聞く人が途中で話の流れを見失っても確認できるよう、要点をまとめた資料を事前に配ることにした。",
+        "vi": "Trong lần thuyết trình tới, tôi quyết định phát trước tài liệu tóm tắt các ý chính để người nghe có thể xem lại nếu không theo kịp mạch trình bày."
       },
       {
         "vi": "Sau buổi họp, tôi ghi việc tắt âm điện thoại vào danh sách chuẩn bị. Một lỗi nhỏ có thể khiến người nghe mất tập trung, vì vậy cần xem xét cả môi trường trình bày.",
@@ -1451,12 +1451,12 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "結果だけでなく適用条件も加える必要があると指摘された。そのおかげで送信前に訂正でき、誤解が生じるのを防げた。"
       },
       {
-        "vi": "Tôi nhờ anh chỉ ra điều kiện nào cần được ghi rõ trong bản tài liệu, rồi bổ sung cả ví dụ về trường hợp không áp dụng.",
-        "jp": "どの条件を明記すべきか教えてもらい、適用できない場合の例も資料に加えた。"
+        "jp": "どの条件を明記すべきか教えてもらい、適用できない場合の例も資料に加えた。",
+        "vi": "Tôi được anh chỉ cho những điều kiện cần ghi rõ, rồi bổ sung cả ví dụ về trường hợp không áp dụng vào tài liệu."
       },
       {
-        "vi": "Tôi cảm ơn vì anh đã dành thời gian trong lúc bận. Lần sau tôi sẽ chủ động hỏi sớm hơn thay vì đợi đến ngay trước hạn.",
-        "jp": "忙しいところをわざわざ時間を割いてくれたことに感謝した。次は締め切り直前まで待たず、早めに相談したい。"
+        "jp": "忙しいところを時間を割いてくれた担当者にお礼を言った。次は締め切り直前まで待たず、早めに相談したい。",
+        "vi": "Tôi cảm ơn người phụ trách vì đã dành thời gian giúp tôi dù đang bận. Lần sau, tôi muốn trao đổi sớm thay vì chờ đến sát hạn."
       }
     ]
   },
@@ -1479,12 +1479,12 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "班の会議で、仕事の効率を上げる方法について話し合った。作業時間を短くするだけでいいという意見もあったが、私は完全には賛成できなかった。"
       },
       {
-        "vi": "Hiệu quả là tạo ra kết quả cần thiết với ít công sức và thời gian lãng phí hơn. Nếu làm nhanh nhưng phải sửa nhiều lần thì khó nói rằng hiệu quả đã được cải thiện.",
-        "jp": "効率とは、無駄な時間や手間を減らしながら、必要な成果を出すことだ。早く作業しても何度も修正するなら、効率が上がったとは言いにくい。"
+        "jp": "効率とは、無駄な時間や手間を減らしながら、必要な成果を出すことだ。早く作業しても何度も修正するなら、効率が上がったとは言いにくい。",
+        "vi": "Hiệu quả là đạt được kết quả cần thiết đồng thời giảm thời gian và công sức lãng phí. Nếu làm nhanh nhưng phải sửa nhiều lần thì khó có thể nói rằng hiệu quả đã được nâng cao."
       },
       {
-        "vi": "Chúng tôi quyết định ghi lại cả thời gian thực hiện và số lỗi cần sửa. Khi xem hai chỉ số cùng nhau, nhóm có thể đánh giá cách làm chính xác hơn.",
-        "jp": "そこで、作業にかかる時間と修正が必要になった件数の両方を記録することにした。二つの指標を合わせて見ることで、方法をより正確に評価できる。"
+        "jp": "そこで、作業にかかる時間と修正が必要になった件数の両方を記録することにした。二つの指標を合わせて見ることで、方法をより正確に評価できる。",
+        "vi": "Vì vậy, chúng tôi quyết định ghi lại cả thời gian thực hiện công việc lẫn số trường hợp cần chỉnh sửa. Xem xét hai chỉ số cùng nhau giúp đánh giá phương pháp chính xác hơn."
       },
       {
         "vi": "Khi thử cách làm mới, chúng tôi giới hạn phạm vi ở một loại công việc để có thể so sánh kết quả với cách làm cũ.",
@@ -1511,16 +1511,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Trước đây tôi thường lập lịch chi tiết cho mọi ngày nghỉ. Tôi ghi nào là đi mua sắm, nào là dọn nhà và học ngoại ngữ vào những khung giờ cố định.",
-        "jp": "以前は休日の予定を細かく決めていた。買い物とか掃除とか語学の勉強とか、時間を決めて予定表に書いていた。"
+        "jp": "以前は休日の予定を細かく決めていた。買い物とか掃除とか語学の勉強とか、時間を決めて予定表に書いていた。",
+        "vi": "Trước đây tôi thường lập kế hoạch chi tiết cho ngày nghỉ. Nào là mua sắm, dọn dẹp, học ngoại ngữ, tôi đều ấn định giờ và ghi vào lịch."
       },
       {
         "vi": "Tuy nhiên, có những ngày gia đình muốn làm việc khác, còn tôi lại cảm thấy sốt ruột vì lịch bị thay đổi. Ngày nghỉ dần trở thành một ngày bận rộn không kém ngày làm việc.",
         "jp": "ところが、家族が別のことをしたい日もあり、予定が変わると私は焦ってしまった。休日が仕事の日と同じくらい忙しくなっていた。"
       },
       {
-        "vi": "Gần đây tôi chỉ ghi những việc cần thiết và để phần còn lại linh hoạt. Khi có thời gian, chúng tôi đi dạo hoặc ghé quán ăn tùy tâm trạng.",
-        "jp": "最近は必要な用事だけを決め、それ以外は柔軟に考えている。時間があれば散歩するとか、気分に合わせて店に寄るとかしている。"
+        "jp": "最近は必要な用事だけを決め、それ以外は柔軟に考えている。時間があれば散歩するとか、気分に合わせて店に寄るとかしている。",
+        "vi": "Gần đây tôi chỉ quyết định trước những việc cần thiết, còn lại thì linh hoạt. Khi có thời gian, tôi đi dạo hoặc ghé cửa hàng tùy theo tâm trạng."
       },
       {
         "vi": "Những việc có thời hạn như thanh toán hóa đơn vẫn được ghi trong lịch; phần linh hoạt chủ yếu là các hoạt động vui chơi của gia đình.",
@@ -1563,8 +1563,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "大量のデータを扱う人からはショートカットの要望も出たので、その要望は別に整理した。"
       },
       {
-        "vi": "Trải nghiệm đó nhắc tôi cần phân biệt vấn đề thực sự với cảm giác khó chịu khi thay đổi. Nếu xác định sai vấn đề, biện pháp cải thiện cũng có thể sai hướng.",
-        "jp": "この経験から、本当の問題と変化に対する不安を区別する必要があると感じた。問題の捉え方が違えば、改善の方法も違ってくる。"
+        "jp": "この経験から、本当の問題と変化に対する不安を区別する必要があると感じた。問題の捉え方が違えば、改善の方法も違ってくる。",
+        "vi": "Qua trải nghiệm này, tôi nhận ra cần phân biệt vấn đề thực sự với sự bất an trước thay đổi. Nếu cách nhìn nhận vấn đề khác nhau thì phương pháp cải thiện cũng sẽ khác nhau."
       }
     ]
   },
@@ -1591,16 +1591,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "都内の観光地をいくつも回るなら、電車のほうが便利だろう。ただ、小さな子どもと大きな荷物があるなら、タクシーが適している場合もある。"
       },
       {
-        "vi": "Bạn cho biết sẽ ở gần ga và chỉ mang một chiếc túi nhỏ. Vì vậy chúng tôi quyết định sử dụng tàu và chỉ gọi taxi nếu cần vào cuối ngày.",
-        "jp": "友人は駅の近くに泊まり、小さなかばん一つで来るという。それなら電車を利用し、必要なときだけタクシーに乗ることにした。"
+        "jp": "友人は子どもと二人で来て、駅の近くのホテルに泊まるという。荷物も少ないので、電車を中心に移動し、疲れたときだけタクシーを使うことを勧めた。",
+        "vi": "Bạn cho biết sẽ đến cùng con và ở khách sạn gần ga. Vì hành lý cũng ít, tôi khuyên chủ yếu đi tàu điện và chỉ sử dụng taxi khi mệt."
       },
       {
         "vi": "Tôi còn kiểm tra các tuyến đường có thang máy để bạn có thể di chuyển thuận tiện hơn khi đi cùng con.",
         "jp": "子ども連れでも移動しやすいよう、エレベーターを利用できる経路も事前に調べた。"
       },
       {
-        "vi": "Tôi nghĩ lời khuyên hữu ích không chỉ nêu lựa chọn phổ biến mà còn phải dựa vào điều kiện của người hỏi.",
-        "jp": "役に立つ助言とは、一般的な選択肢を挙げるだけでなく、相手の条件を考えたものだと思う。"
+        "jp": "友人はその夜、子どもと一緒に行きたい場所を地図で選んだ。私は乗り換えの少ない経路をいくつか送り、当日の予定は二人に任せることにした。",
+        "vi": "Tối hôm đó, bạn cùng con chọn những nơi muốn đến trên bản đồ. Tôi gửi vài tuyến ít phải đổi tàu và để hai người tự quyết định lịch trình trong ngày."
       }
     ]
   },
@@ -1619,16 +1619,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Khi đồng nghiệp hỏi về quê hương tôi, nhiều người nghĩ ngay đến những món ăn nổi tiếng của Việt Nam. Tuy nhiên, quê tôi còn có nhiều nét riêng mà người ngoài ít biết.",
-        "jp": "同僚と故郷について話すと、ベトナムというと有名な料理を思い浮かべる人が多い。しかし、私の故郷には外の人にあまり知られていない魅力もある。"
+        "jp": "同僚と故郷について話していると、ベトナムというと有名な料理を思い浮かべる人が多いことに気づいた。しかし、私の故郷には外の人にあまり知られていない魅力もある。",
+        "vi": "Khi trò chuyện với đồng nghiệp về quê hương, tôi nhận ra nhiều người nhắc đến Việt Nam là nghĩ ngay đến những món ăn nổi tiếng. Tuy nhiên, quê tôi còn có những nét hấp dẫn ít được người ngoài biết đến."
       },
       {
         "vi": "Nhắc tới thị trấn của tôi, điều đầu tiên tôi nhớ là khu chợ cá buổi sáng. Khi còn nhỏ tôi thường đi chợ cùng bà và nghe những người bán hàng trò chuyện.",
         "jp": "私の町といえば、まず朝の魚市場を思い出す。子どものころ、よく祖母と市場に行き、店の人たちの話を聞いていた。"
       },
       {
-        "vi": "Tôi kể về những ký ức ấy thay vì chỉ giới thiệu địa điểm du lịch. Đồng nghiệp rất quan tâm đến sinh hoạt thường ngày của người dân.",
-        "jp": "観光地を紹介するだけでなく、そうした思い出を話した。同僚は地元の人たちの日常生活にも興味を持ってくれた。"
+        "jp": "観光地を紹介するだけでなく、そうした思い出を話した。同僚は地元の人たちの日常生活にも興味を持ってくれた。",
+        "vi": "Tôi không chỉ giới thiệu các địa điểm du lịch mà còn kể những kỷ niệm ấy. Đồng nghiệp cũng tỏ ra quan tâm đến sinh hoạt thường ngày của người dân địa phương."
       },
       {
         "vi": "Đồng nghiệp kể rằng quê anh cũng có khu chợ buổi sáng; từ đó chúng tôi bắt đầu trao đổi về những điểm giống nhau giữa hai vùng.",
@@ -1663,8 +1663,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "先生は、文と文の関係や接続詞に注目する必要があると教えてくれた。要点を見つけるには、まず筆者が何を説明しているかを確かめることが大切だという。"
       },
       {
-        "vi": "Tôi bắt đầu ghi tóm tắt mỗi đoạn bằng một câu ngắn và tìm căn cứ trong bài cho mỗi đáp án. Điều này mất thời gian ban đầu nhưng giúp tôi tránh chọn đáp án chỉ vì thấy từ quen.",
-        "jp": "そこで、段落ごとに短い一文でまとめ、答えの根拠を本文から探すようにした。最初は時間がかかったが、見覚えのある単語だけで答えを選ばなくなった。"
+        "jp": "そこで、段落ごとに短い一文でまとめ、答えの根拠を本文から探すようにした。最初は時間がかかったが、見覚えのある単語だけで答えを選ばなくなった。",
+        "vi": "Vì vậy, tôi bắt đầu tóm tắt mỗi đoạn bằng một câu ngắn và tìm căn cứ của đáp án trong bài. Ban đầu mất nhiều thời gian, nhưng tôi không còn chọn đáp án chỉ vì thấy từ quen thuộc."
       },
       {
         "vi": "Tôi phân biệt những câu nêu ý kiến của tác giả với những ví dụ dùng để giải thích ý kiến đó bằng cách đánh dấu khác nhau.",
@@ -1731,16 +1731,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "新しい住まいを探すとき、最初は家賃だけを比べていた。とても安い部屋が気になり、実際に見に行くことにした。"
       },
       {
-        "vi": "Tuy nhiên, căn hộ xa ga, hơn nữa ánh sáng kém và tiếng xe ngoài đường khá lớn. Nếu sống ở đó, chi phí đi lại và sự bất tiện có thể tăng.",
-        "jp": "ところが、駅から遠いうえに、日当たりが悪く、道路の音も大きかった。そこに住めば、交通費や生活の不便さが増えるかもしれない。"
+        "jp": "ところが、駅から遠いうえに、日当たりが悪く、道路の音も大きかった。そこに住めば、交通費や生活の不便さが増えるかもしれない。",
+        "vi": "Thế nhưng căn hộ không những xa ga mà còn ít ánh nắng, tiếng ồn từ đường phố cũng lớn. Nếu sống ở đó, chi phí đi lại và những bất tiện trong sinh hoạt có thể tăng lên."
       },
       {
         "vi": "Một căn khác đắt hơn một chút nhưng gần nơi làm việc, hơn nữa cách âm tốt. Sau khi tính tổng chi phí và thời gian đi làm, tôi thấy căn đó hợp lý hơn.",
         "jp": "別の部屋は少し高かったが、職場に近いうえ、防音性も高かった。費用全体と通勤時間を考えると、そちらのほうが合理的だと思った。"
       },
       {
-        "vi": "Tôi cũng đến xem căn hộ vào buổi tối vì muốn kiểm tra tiếng ồn và đường từ ga về nhà khi trời tối.",
-        "jp": "夜の騒音や暗くなってからの帰り道を確認したかったので、夕方にも部屋を見に行った。"
+        "jp": "夜の騒音や暗くなってからの帰り道を確認したかったので、夕方にも部屋を見に行った。",
+        "vi": "Tôi muốn kiểm tra tiếng ồn về đêm và đường về nhà sau khi trời tối, nên cũng đi xem căn hộ vào chiều tối."
       },
       {
         "vi": "Tôi quyết định xác định thứ tự ưu tiên trước khi chọn. Giá rẻ không phải lúc nào cũng đồng nghĩa với lựa chọn có lợi nhất.",
@@ -1775,8 +1775,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "直接話してみると、会議前に急な仕事を処理する必要があることが分かった。班では会議の時間を変え、遅れる場合の連絡方法も決めた。"
       },
       {
-        "vi": "Nhóm cũng xác nhận sẽ gửi nội dung cuộc họp trước, để người đến muộn có thể nắm được những việc đã thảo luận.",
-        "jp": "遅れて来た人も話し合った内容を把握できるよう、会議資料を事前に送ることも確認した。"
+        "jp": "遅れて来た人も話し合った内容を把握できるよう、会議のあとに議事録を共有することにした。",
+        "vi": "Để những người đến muộn cũng nắm được nội dung đã thảo luận, nhóm quyết định chia sẻ biên bản sau cuộc họp."
       },
       {
         "vi": "Tôi nhận ra chỉ trách móc người khác không giúp giải quyết vấn đề. Điều quan trọng là làm rõ nguyên nhân và tìm cách để lời nói phù hợp với hành động.",
@@ -1803,8 +1803,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "故郷を離れて長く暮らしているため、年に一度しか帰省できない。帰省するたびに、道路や店が変わっていることに気づく。"
       },
       {
-        "vi": "Một số nơi quen thuộc thời nhỏ đã biến mất, nhưng có những công viên mới cho trẻ em. Mỗi lần nhìn thấy sự thay đổi đó, tôi vừa vui vừa có chút tiếc nuối.",
-        "jp": "子どものころに通った場所がなくなった一方、新しい公園もできている。変化を見るたびに、うれしさと寂しさの両方を感じる。"
+        "jp": "子どものころに通った場所がなくなった一方、新しい公園もできている。変化を見るたびに、うれしさと寂しさの両方を感じる。",
+        "vi": "Những nơi tôi thường đến khi còn nhỏ đã có nơi biến mất, trong khi các công viên mới cũng được xây dựng. Mỗi lần nhìn thấy những thay đổi ấy, tôi vừa vui vừa buồn."
       },
       {
         "vi": "Bố mẹ vẫn kể cho tôi nghe chuyện ngày xưa, còn con tôi thích nghe họ kể. Qua những câu chuyện ấy, ký ức của các thế hệ được kết nối.",
@@ -1815,8 +1815,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "今も残っている場所の写真を撮り、両親の話も記録して、子どもが昔の写真と一緒に見られるようにした。"
       },
       {
-        "vi": "Tôi hiểu rằng dù cảnh vật thay đổi, những mối quan hệ vẫn có thể được gìn giữ. Vì thế mỗi lần về quê tôi cố dành nhiều thời gian hơn cho gia đình.",
-        "jp": "景色が変わっても、人とのつながりは大切にできると感じた。だから帰省するたびに、家族と過ごす時間を増やすようにしている。"
+        "jp": "今度の帰省では、子どもと一緒に昔の通学路を歩いてみたい。私が子どものころに見ていた景色と、今の景色を比べながら話せたらと思う。",
+        "vi": "Lần về quê tới, tôi muốn cùng con đi thử con đường đến trường ngày xưa. Tôi mong có thể vừa so sánh cảnh vật thời thơ ấu với hiện tại, vừa kể chuyện cho con nghe."
       }
     ]
   },
@@ -1835,12 +1835,12 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Hôm qua tôi chuẩn bị đi gặp khách hàng và kiểm tra dự báo trước khi ra ngoài. Trời có vẻ quang nên tôi không mang theo ô.",
-        "jp": "昨日は顧客に会う予定で、出かける前に天気予報を確認した。晴れているように見えたので、傘を持たなかった。"
+        "jp": "昨日は会社で顧客に会う予定だった。出かける前に空を見ると晴れていたので、午後の予報を確かめずに傘を置いて出た。",
+        "vi": "Hôm qua tôi có lịch gặp khách hàng tại công ty. Trước khi ra ngoài, tôi thấy trời quang nên để ô ở nhà mà không kiểm tra dự báo buổi chiều."
       },
       {
-        "vi": "Thế nhưng ngay khi tôi ra khỏi nhà, mưa bất ngờ bắt đầu rơi. Tôi vội quay lại lấy ô nhưng vẫn bị ướt vai áo.",
-        "jp": "ところが、家を出たとたんに雨が降り始めた。急いで傘を取りに戻ったが、服の肩が濡れてしまった。"
+        "jp": "ところが、家を出たとたんに雨が降り始めた。急いで傘を取りに戻ったが、服の肩が濡れてしまった。",
+        "vi": "Thế nhưng vừa bước ra khỏi nhà thì trời bắt đầu mưa. Tôi vội quay lại lấy ô nhưng phần vai áo đã bị ướt."
       },
       {
         "vi": "Đến công ty, tôi thay áo dự phòng đã để trong tủ từ trước. Nhờ đến sớm hơn giờ hẹn, tôi vẫn kịp chuẩn bị tài liệu.",
@@ -1871,8 +1871,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Khi lên kế hoạch chuyến đi, tôi so sánh tàu cao tốc và xe buýt. Xe buýt tiết kiệm tiền nhưng cần nhiều thời gian hơn.",
-        "jp": "旅行を計画するとき、新幹線と高速バスを比べた。バスは費用が安いかわりに、移動時間が長くなる。"
+        "jp": "旅行を計画するとき、新幹線と高速バスを比べた。バスは費用が安いかわりに、移動時間が長くなる。",
+        "vi": "Khi lên kế hoạch du lịch, tôi so sánh Shinkansen với xe buýt đường dài. Xe buýt có chi phí thấp, đổi lại thời gian di chuyển dài hơn."
       },
       {
         "vi": "Vì chỉ có hai ngày nghỉ, chúng tôi quyết định đi tàu cao tốc lúc đi để có thêm thời gian tham quan. Thay vào đó, lúc về sẽ sử dụng xe buýt.",
@@ -1883,8 +1883,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "高いレストランで食事をするかわりに、地元の手頃な店を選んだ。その結果、大切な活動を減らさずに予算内に収められた。"
       },
       {
-        "vi": "Chúng tôi đặt một khoản tiền dự phòng riêng cho những tình huống chưa thể dự đoán, thay vì dùng hết ngân sách đã có.",
-        "jp": "予測できない事態に備え、決めた予算を全て使うのではなく、予備の費用を別に残した。"
+        "jp": "予測できない事態に備え、決めた予算を全て使うのではなく、予備の費用を別に残した。",
+        "vi": "Để đề phòng những tình huống bất ngờ, chúng tôi để riêng một khoản dự phòng thay vì sử dụng hết ngân sách đã định."
       },
       {
         "vi": "Tôi hiểu rằng khi không thể đáp ứng mọi mong muốn, cần quyết định điều nào đáng ưu tiên. Việc lựa chọn là chấp nhận cả mặt lợi và mặt bất lợi.",
@@ -1923,8 +1923,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "別の資料でもその方法を試し、自分のやり方が合っているか同僚に確認してもらった。"
       },
       {
-        "vi": "Tôi nghĩ sự hỗ trợ có giá trị nhất khi người được giúp có thể dần tự làm được. Nhờ vậy, kiến thức cũng được truyền đi trong cả nhóm.",
-        "jp": "助けてもらった人が少しずつ自分でできるようになると、支援の価値はさらに高まると思う。そのおかげで、知識も班全体に広がっていく。"
+        "jp": "助けてもらった人が少しずつ自分でできるようになると、支援の価値はさらに高まると思う。そのおかげで、知識も班全体に広がっていく。",
+        "vi": "Tôi nghĩ giá trị của sự giúp đỡ càng lớn khi người được giúp dần có thể tự làm được. Nhờ vậy, kiến thức cũng lan rộng trong cả nhóm."
       }
     ]
   },
@@ -1943,8 +1943,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Một dự án của nhóm bị chậm vì thông tin cần thiết không đến đúng giờ. Ban đầu một số người nói rằng tất cả là do người phụ trách tài liệu.",
-        "jp": "班の案件が、必要な情報が予定どおり届かなかったために遅れた。初めは、全て資料担当者のせいだと言う人もいた。"
+        "jp": "必要な情報が予定どおり届かなかったため、班の案件は遅れた。初めは、全て資料担当者のせいだと言う人もいた。",
+        "vi": "Do thông tin cần thiết không đến đúng kế hoạch, dự án của nhóm bị chậm. Ban đầu, một số người nói tất cả là lỗi của người phụ trách tài liệu."
       },
       {
         "vi": "Tuy nhiên, khi kiểm tra tiến độ, chúng tôi nhận ra thời hạn gửi tài liệu không được thông báo rõ ràng. Do thiếu xác nhận giữa các bộ phận, công việc tiếp theo cũng không thể bắt đầu.",
@@ -1955,8 +1955,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "そこで、各工程の担当者と報告の時期を明確にした。遅れに早く気づけるよう、状況を共有する仕組みも作った。"
       },
       {
-        "vi": "Ngoài ra, các yêu cầu gấp được ghi riêng trên lịch chung, để mọi người phân biệt được việc cần ưu tiên với việc thông thường.",
-        "jp": "急ぎの依頼は共有の予定表に別の印を付け、優先すべき仕事と通常の仕事を区別できるようにした。"
+        "jp": "急ぎの依頼は共有の予定表に別の印を付け、優先すべき仕事と通常の仕事を区別できるようにした。",
+        "vi": "Chúng tôi đánh dấu riêng các yêu cầu gấp trên lịch chung để phân biệt công việc cần ưu tiên với công việc thông thường."
       },
       {
         "vi": "Thay vì chỉ tìm người để đổ lỗi, tôi nghĩ cần tìm nguyên nhân có thể thay đổi. Điều đó giúp ngăn cùng một vấn đề tái diễn.",
@@ -1987,12 +1987,12 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "センターの公式発表によると、来月から平日の学習室は一時間早く閉まるということだ。ただし、週末の時間は変わらないということだった。"
       },
       {
-        "vi": "Tôi gửi đường dẫn thông báo cho bạn cùng học để tránh truyền đạt sai. Chúng tôi quyết định chuyển một buổi học sang cuối tuần.",
-        "jp": "誤った情報を伝えないよう、一緒に勉強している友人に案内のリンクを送った。勉強する日の一つを週末に移すことにした。"
+        "jp": "誤った情報を伝えないよう、一緒に勉強している友人に案内のリンクを送った。",
+        "vi": "Để tránh truyền đạt thông tin sai, tôi gửi đường dẫn thông báo cho người bạn cùng học."
       },
       {
-        "vi": "Thông báo còn ghi ngày áp dụng quy định mới, vì vậy tôi có thể tiếp tục dùng lịch cũ đến cuối tháng này.",
-        "jp": "案内には変更の実施日も書いてあり、今月末までは今までの予定で利用できることが分かった。"
+        "jp": "案内には変更の実施日も書いてあり、今月末までは今までの予定で利用できることが分かった。来月からは平日の勉強日を一日減らし、その分を土曜日に移すことにした。",
+        "vi": "Thông báo còn ghi ngày bắt đầu thay đổi, nên tôi biết đến cuối tháng này vẫn có thể sử dụng phòng theo lịch cũ. Từ tháng sau, chúng tôi quyết định giảm một buổi học ngày thường và chuyển buổi đó sang thứ Bảy."
       },
       {
         "vi": "Tôi nhận ra cùng một thông tin có thể bị thay đổi khi truyền từ người này sang người khác. Khi quyết định dựa trên thông tin, cần kiểm tra nguồn và nội dung gốc.",
@@ -2019,8 +2019,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "新しい図書館は幅広い世代のニーズに応えるために設計された。以前は子どもも大人も同じ空間を使っていたため、集中しにくいこともあった。"
       },
       {
-        "vi": "Thư viện có sách cho trẻ em là đương nhiên, ngoài ra còn có tài liệu chuyên môn cho người đi làm. Người cao tuổi cũng có thể sử dụng sách chữ lớn và chỗ ngồi dễ tiếp cận.",
-        "jp": "児童書はもちろん、社会人向けの専門書もそろっている。高齢者も大きな文字の本や利用しやすい席を使える。"
+        "jp": "児童書はもちろん、社会人向けの専門書もそろっている。高齢者も大きな文字の本や利用しやすい席を使える。",
+        "vi": "Thư viện không chỉ có sách thiếu nhi mà còn có sách chuyên môn dành cho người đi làm. Người cao tuổi cũng có thể sử dụng sách in chữ lớn và những chỗ ngồi thuận tiện."
       },
       {
         "vi": "Tôi đến đây để học, còn con tôi tham gia buổi đọc truyện. Dù có mục đích khác nhau, cả hai vẫn có thể dành thời gian ở cùng một nơi.",
@@ -2031,8 +2031,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "会話できる区域と静かに過ごす区域も設けられ、異なる活動が互いの妨げにならないようにしている。"
       },
       {
-        "vi": "Tôi cho rằng giá trị của một cơ sở công cộng nằm ở khả năng phục vụ người có nhu cầu khác nhau. Thiết kế phù hợp giúp mở rộng cơ hội tham gia.",
-        "jp": "公共施設の価値は、異なるニーズを持つ人々が利用できることにあると思う。利用しやすい設計は参加の機会を広げる。"
+        "jp": "日曜日、子どもが読み聞かせの会から戻ってきて、気に入った絵本を持ってきた。帰る前に一緒にその本を読み、次の週にも来る約束をした。",
+        "vi": "Chủ nhật, con tôi trở về từ buổi đọc truyện và mang theo một cuốn sách tranh rất thích. Trước khi về, chúng tôi cùng đọc cuốn sách rồi hẹn tuần sau sẽ đến nữa."
       }
     ]
   },
@@ -2055,8 +2055,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "以前は駅から家まで徒歩十五分でも、よくバスを利用していた。早く着くことが最も大切だと思っていた。"
       },
       {
-        "vi": "Gần đây tôi bắt đầu đi bộ không chỉ để tăng thể lực mà còn để thay đổi tâm trạng. Tôi phát hiện những cửa hàng và con đường trước đây chưa từng để ý.",
-        "jp": "最近は体力をつけるためだけでなく、気分転換のためにも歩き始めた。今まで気づかなかった店や道を発見した。"
+        "jp": "最近は体力をつけるためだけでなく、気分転換のためにも歩き始めた。今まで気づかなかった店や道を発見した。",
+        "vi": "Gần đây tôi bắt đầu đi bộ không chỉ để tăng cường thể lực mà còn để thư giãn, đổi gió. Tôi phát hiện những cửa hàng và con đường trước đây chưa từng chú ý."
       },
       {
         "vi": "Việc đi bộ không chỉ có ích cho sức khỏe mà còn tạo cơ hội trò chuyện với hàng xóm. Tôi cảm thấy mình hiểu khu phố hơn trước.",
@@ -2095,8 +2095,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "その反面、不明な点があっても同僚にすぐ相談しにくい。メッセージだけで連絡すると、誤解が必要以上に長引くこともある。"
       },
       {
-        "vi": "Nhóm chúng tôi quyết định họp trực tiếp vào những ngày cần bàn vấn đề phức tạp, còn các việc riêng lẻ được làm từ xa. Mục đích là tận dụng ưu điểm của mỗi phương thức.",
-        "jp": "そこで、複雑な問題を話し合う日は出社し、個別の作業は自宅で行うことにした。それぞれの方法の利点を生かすためだ。"
+        "jp": "そこで、複雑な問題を話し合う日は出社し、個別の作業は自宅で行うことにした。それぞれの方法の利点を生かすためだ。",
+        "vi": "Vì vậy, chúng tôi quyết định đến công ty vào những ngày cần thảo luận vấn đề phức tạp, còn các công việc cá nhân thì thực hiện tại nhà. Mục đích là tận dụng ưu điểm của từng phương thức."
       },
       {
         "vi": "Chúng tôi còn thống nhất thời gian phản hồi và cách liên lạc trong trường hợp gấp, để người làm từ xa không phải chờ quá lâu.",
@@ -2131,12 +2131,12 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "ただし、登録と本人確認を済ませてからでなければ予約できない。利用規約を読んで同意してからでないと、登録も進められない。"
       },
       {
-        "vi": "Tôi đọc kỹ nội dung về phí hủy và giờ sử dụng trước khi hoàn tất thủ tục. Nhờ đó tôi biết cần thay đổi đặt chỗ trước thời hạn nào.",
-        "jp": "キャンセル料や利用時間についてよく読んでから手続きを済ませた。そのおかげで、いつまでに予約を変更すればいいか分かった。"
+        "jp": "利用規約のうち、キャンセル料や利用時間について特によく読んだ。いつまでに予約を変更すればいいかも分かった。",
+        "vi": "Trong điều khoản sử dụng, tôi đặc biệt đọc kỹ phần phí hủy và giờ sử dụng. Tôi cũng biết cần thay đổi đặt chỗ trước thời hạn nào."
       },
       {
-        "vi": "Nếu chưa hiểu một điều khoản, tôi gửi câu hỏi cho người quản lý trước khi đồng ý, thay vì chỉ bấm tiếp theo.",
-        "jp": "分からない規約があれば、そのまま次の画面に進まず、同意する前に管理者に質問した。"
+        "jp": "分からない規約については、そのまま次の画面に進まず、管理者に質問した。回答を読んで納得してから、同意し、登録を済ませた。",
+        "vi": "Với điều khoản chưa hiểu, tôi không chuyển ngay sang màn hình tiếp theo mà hỏi người quản lý. Sau khi đọc câu trả lời và thấy thỏa đáng, tôi mới đồng ý và hoàn tất đăng ký."
       },
       {
         "vi": "Những bước chuẩn bị có vẻ mất thời gian nhưng giúp tránh rắc rối về sau. Tôi muốn đọc điều kiện sử dụng trước khi đăng ký bất kỳ dịch vụ nào.",
@@ -2159,8 +2159,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Khi tìm một ứng dụng học tiếng Nhật, tôi thấy quảng cáo nhấn mạnh có thể nói thành thạo trong một thời gian rất ngắn. Hình ảnh người học trò chuyện vui vẻ làm tôi muốn thử ngay.",
-        "jp": "日本語学習アプリを探していると、ごく短期間で話せるようになることを強調した広告を見た。楽しそうに会話する学習者の映像を見て、すぐ試したくなった。"
+        "jp": "日本語学習アプリを探していると、ごく短期間で話せるようになることを強調した広告を見た。楽しそうに会話する学習者の映像を見て、すぐ試したくなった。",
+        "vi": "Khi tìm ứng dụng học tiếng Nhật, tôi thấy một quảng cáo nhấn mạnh rằng người học có thể nói được tiếng Nhật trong thời gian rất ngắn. Hình ảnh những người học trò chuyện vui vẻ khiến tôi muốn thử ngay."
       },
       {
         "vi": "Quảng cáo trình bày cứ như thể chỉ cần dùng ứng dụng là có thể nói tự nhiên. Tuy nhiên, không có giải thích cụ thể về trình độ ban đầu hay thời gian luyện tập của những người xuất hiện.",
@@ -2171,8 +2171,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "学習内容を確認し、試してから判断することにした。単語の学習には役立ちそうだが、実際に話す練習も必要だと思う。"
       },
       {
-        "vi": "Tôi cũng xem bài học mẫu có yêu cầu người học tự trả lời hay chỉ lặp lại câu có sẵn, vì hai hoạt động rèn kỹ năng khác nhau.",
-        "jp": "見本の授業で自分で答える必要があるのか、用意された文を繰り返すだけなのかも確認した。練習する力が違うからだ。"
+        "jp": "見本の授業では、自分で答えを考える必要があるのか、用意された文を繰り返すだけなのかも確かめた。それぞれの練習で身につく力が違うからだ。",
+        "vi": "Trong bài học mẫu, tôi cũng kiểm tra xem mình có cần tự nghĩ câu trả lời hay chỉ lặp lại câu có sẵn. Bởi vì mỗi cách luyện giúp phát triển một năng lực khác nhau."
       },
       {
         "vi": "Từ đó tôi chú ý sự khác biệt giữa cách trình bày hấp dẫn và căn cứ cho hiệu quả. Không nên coi ấn tượng ban đầu là bằng chứng.",
@@ -2199,16 +2199,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "年の初めにいくつもの技能を伸ばしたいと思い、細かい学習計画を立てた。しかし一か月もすると、計画についていけなくなった。"
       },
       {
-        "vi": "Tôi quyết định tập trung vào đọc hiểu trong ba tháng tới và không bắt đầu thêm khóa mới. Thay vì đặt mục tiêu lớn, tôi chọn một bài đọc mỗi ngày.",
-        "jp": "そこで、今後三か月は読解を中心に勉強することにし、新しい講座には申し込まないことにした。大きな目標のかわりに、一日一つの読解問題にした。"
+        "jp": "そこで、今後三か月は読解を中心に勉強することにし、新しい講座には申し込まないことにした。大きな目標のかわりに、一日一つの読解問題にした。",
+        "vi": "Vì vậy, tôi quyết định tập trung học đọc hiểu trong ba tháng tới và không đăng ký khóa học mới. Thay cho mục tiêu lớn, tôi chọn mỗi ngày giải một bài đọc hiểu."
       },
       {
-        "vi": "Mỗi cuối tuần tôi xem lại kết quả và điều chỉnh độ khó. Khi bài tập dễ hơn, tôi chuyển sang văn bản dài hơn thay vì tăng lượng học một cách máy móc.",
-        "jp": "週末ごとに結果を見直し、難しさを調整した。問題が易しくなってきたら、機械的に量を増やすのではなく、長い文章に進んだ。"
+        "jp": "週末ごとに結果を見直し、難しさを調整した。問題が易しくなってきたら、機械的に量を増やすのではなく、長い文章に進んだ。",
+        "vi": "Mỗi cuối tuần, tôi xem lại kết quả và điều chỉnh độ khó. Khi các bài tập bắt đầu trở nên dễ với mình, tôi chuyển sang văn bản dài hơn thay vì tăng số lượng một cách máy móc."
       },
       {
-        "vi": "Tôi giữ lại kết quả của những bài đã làm, để khi thay đổi độ khó vẫn có thể biết sự tiến bộ đến từ đâu.",
-        "jp": "難しさを変えてもどのように進歩したか分かるように、以前に解いた問題の結果も残しておいた。"
+        "jp": "難しさを変えてもどのように進歩したか分かるように、以前に解いた問題の結果も残しておいた。",
+        "vi": "Tôi giữ lại kết quả của những bài đã giải để có thể nhận ra mình đã tiến bộ như thế nào, ngay cả khi độ khó thay đổi."
       },
       {
         "vi": "Tôi nhận ra quyết định không làm một việc cũng quan trọng như quyết định sẽ làm gì. Nhờ tập trung, tôi có thể thấy sự tiến bộ rõ hơn.",
@@ -2231,8 +2231,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Khi mới vào công ty Nhật, tôi thường không chịu nói trong cuộc họp vì lo mắc lỗi. Dù có ý kiến, tôi đợi người khác phát biểu trước.",
-        "jp": "日本の会社に入ったころ、間違えるのが怖くて、会議で話そうとしなかった。意見があっても、ほかの人が話すのを待っていた。"
+        "jp": "日本の会社に入ったころ、間違えるのが怖くて、会議で話そうとしなかった。意見があっても、ほかの人が話すのを待っていた。",
+        "vi": "Khi mới vào công ty Nhật, vì sợ mắc lỗi, tôi không chủ động phát biểu trong các cuộc họp. Dù có ý kiến, tôi vẫn chờ người khác lên tiếng."
       },
       {
         "vi": "Một lần, đúng lúc tôi định nói thì cuộc họp chuyển sang chủ đề khác. Tôi tiếc vì đã bỏ lỡ cơ hội trình bày điều mình nghĩ.",
@@ -2311,8 +2311,8 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "何度も経験するうちに、ルールが少しずつ分かってきて、自分で済ませられる用事が増えてきた。知らなかった場所にも慣れてきた。"
       },
       {
-        "vi": "Gần đây tôi có thêm thời gian để giúp người mới đến. Khi giải thích các thủ tục, tôi nhớ lại những khó khăn trước kia của chính mình.",
-        "jp": "最近は新しく来た人を助ける余裕も出てきた。手続きを説明すると、以前自分が困っていたことを思い出す。"
+        "jp": "最近は新しく来た人を助ける余裕も出てきた。手続きを説明すると、以前自分が困っていたことを思い出す。",
+        "vi": "Gần đây, tôi cũng đã có đủ khả năng và sự thong thả để giúp những người mới đến. Khi giải thích thủ tục, tôi nhớ lại những khó khăn trước đây của mình."
       },
       {
         "vi": "Tôi vẫn ghi lại những thủ tục có thay đổi, bởi kinh nghiệm cũ không phải lúc nào cũng áp dụng được cho tình hình hiện tại.",
@@ -2343,16 +2343,16 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "何か月も準備した試験を受け終わった。結果がすぐには発表されないと分かっていても、答えに自信のない問題のことばかり考えていた。"
       },
       {
-        "vi": "Tôi sốt ruột muốn biết kết quả đến mức nhiều lần mở trang thông báo. Điều đó không thay đổi được điểm thi mà còn khiến tôi khó tập trung vào công việc.",
-        "jp": "結果が気になってしかたがなく、何度も発表のページを開いた。それで点数が変わるわけではなく、仕事にも集中しにくくなった。"
+        "jp": "結果が気になってしかたがなく、何度も発表のページを開いた。それで点数が変わるわけではなく、仕事にも集中しにくくなった。",
+        "vi": "Tôi nóng lòng muốn biết kết quả đến mức mở trang công bố nhiều lần. Việc ấy không làm điểm số thay đổi mà còn khiến tôi khó tập trung làm việc."
       },
       {
         "vi": "Tôi quyết định chỉ kiểm tra vào ngày công bố và quay lại thói quen sinh hoạt bình thường. Khi cảm thấy lo, tôi đi dạo hoặc đọc sách thay vì tiếp tục nghĩ về kỳ thi.",
         "jp": "そこで、発表の日だけ確認することにし、普段の生活に戻った。不安なときは試験のことを考え続けず、散歩したり本を読んだりした。"
       },
       {
-        "vi": "Khi muốn kiểm tra lại đáp án, tôi ghi câu hỏi vào sổ để ôn sau, thay vì cứ mở nhiều trang mạng tìm cùng một thông tin.",
-        "jp": "答えを確認したくなったときは、何度も同じ情報をネットで探さず、あとで復習できるようノートに疑問点を書いた。"
+        "jp": "答えを確認したくなったときは、何度も同じ情報をネットで探さず、あとで復習できるようノートに疑問点を書いた。",
+        "vi": "Khi muốn kiểm tra lại đáp án, thay vì tìm đi tìm lại cùng một thông tin trên mạng, tôi ghi những điều còn thắc mắc vào sổ để sau này ôn tập."
       },
       {
         "vi": "Tôi nhận ra không phải lúc nào cũng kiểm soát được cảm xúc, nhưng có thể lựa chọn cách hành động. Chờ đợi bình tĩnh cũng là một phần của quá trình học.",
