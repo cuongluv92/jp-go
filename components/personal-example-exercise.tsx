@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { QuizReviewText } from "@/components/quiz-review-text";
 
 import {
   availablePersonalExerciseModes,
@@ -124,6 +125,7 @@ export function PersonalExampleExercise({
       {result !== null && (
         <div className={`mt-2 rounded-lg p-2 text-xs ${result ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-400"}`}>
           {result ? "✓ Chính xác" : `✗ Đáp án: ${exercise.answer}`}
+          <QuizReviewText text={example.sentence_jp} revealed className="font-jp mt-2 text-sm"/>
           {!result && <span className="ml-1">· Đã đưa vào lịch ôn ngày mai.</span>}
           <button type="button" disabled={saving} onClick={() => changeMode(mode)} className="ml-2 font-semibold underline">Làm lại</button>
         </div>

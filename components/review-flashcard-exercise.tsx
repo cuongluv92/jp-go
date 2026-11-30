@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { JapaneseSentence } from "@/components/japanese-sentence";
 import { PronounceButton } from "@/components/pronounce-button";
 import { getExamplesForWord } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -53,16 +54,12 @@ export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWor
         Thẻ {index + 1} / {words.length}
       </p>
 
-      <button
-        type="button"
-        onClick={() => setFlipped((f) => !f)}
-        className="flex min-h-[22rem] flex-col items-center justify-center gap-4 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm active:scale-[0.99]"
-      >
+      <div className="flex min-h-[22rem] flex-col items-center justify-center gap-4 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm">
         {!flipped ? (
-          <>
-            <p className="font-jp text-5xl font-bold">{current.word}</p>
-            <p className="text-xs text-muted">Chạm để lật thẻ</p>
-          </>
+          <button type="button" onClick={()=>setFlipped(true)} className="flex min-h-[17rem] w-full flex-col items-center justify-center gap-4">
+            <span className="font-jp text-5xl font-bold">{current.word}</span>
+            <span className="text-xs text-muted">Chạm để lật thẻ</span>
+          </button>
         ) : (
           <div className="flex w-full flex-col items-center gap-3">
             <p className="font-jp text-2xl font-semibold">{current.word}</p>
@@ -72,16 +69,15 @@ export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWor
               .slice(0, 1)
               .map((example) => (
                 <div key={example.exampleNo} className="mt-2 w-full rounded-xl bg-slate-50 dark:bg-surface-muted p-3 text-left text-sm">
-                  <p className="font-jp">{example.exampleJp}</p>
+                  <JapaneseSentence text={example.exampleJp} furiganaTokens={example.furiganaTokens} priorityWordId={current.id} className="font-jp" />
                   <p className="mt-0.5 text-xs text-muted">{example.exampleVi}</p>
                 </div>
               ))}
-            <div onClick={(e) => e.stopPropagation()}>
-              <PronounceButton text={current.word} />
-            </div>
+            <PronounceButton text={current.word} />
+            <button type="button" onClick={()=>setFlipped(false)} className="rounded-lg border border-border px-3 py-2 text-xs text-muted">Lật lại thẻ</button>
           </div>
         )}
-      </button>
+      </div>
 
       {flipped ? (
         <div className="grid grid-cols-3 gap-2">

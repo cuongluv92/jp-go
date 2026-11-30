@@ -61,7 +61,7 @@ export default function FlashcardsPage() {
         tabIndex={0}
         onClick={() => setFlipped((f) => !f)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             setFlipped((f) => !f);
           }

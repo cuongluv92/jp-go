@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { QuizReviewText } from "@/components/quiz-review-text";
 
 import type { GrammarQuestionRow } from "@/lib/data/grammar-service";
 import { normalizeJapaneseAnswer } from "@/lib/japanese-text";
@@ -88,7 +89,7 @@ export function GrammarQuizRunner({
       </span>
 
       <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
-        <p className="font-jp text-base font-semibold leading-relaxed">{question.question_text}</p>
+        <QuizReviewText text={question.question_text} revealed={checked} className="font-jp text-base font-semibold leading-relaxed"/>
       </div>
 
       {isTyped ? (
@@ -114,6 +115,7 @@ export function GrammarQuizRunner({
             </p>
           )}
           {checked && <QuizExplanation text={question.explanation_vi} />}
+          {checked&&<QuizReviewText text={question.correct_answer} revealed className="font-jp text-center text-sm"/>}
           <button
             type="submit"
             className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition active:scale-[0.98]"
@@ -131,6 +133,7 @@ export function GrammarQuizRunner({
               if (isCorrect) style = "border-emerald-400 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400";
               else if (isSelected) style = "border-rose-400 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400";
             }
+            if(checked)return <div key={choice} className={`font-jp rounded-xl border px-4 py-3 text-left text-sm ${style}`}><QuizReviewText text={choice} revealed/></div>;
             return (
               <button
                 key={choice}
