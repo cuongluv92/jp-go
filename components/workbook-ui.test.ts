@@ -100,7 +100,7 @@ describe("general study lookup UI",()=>{
     fixture.words=[entry("date","ついたち","Ngày mùng một"),entry("duration","いちにち","Một ngày")];
     let view:ReturnType<typeof create>;
     try{
-      await act(async()=>{view=create(createElement(JapaneseSentence,{text:"一日休みます。",priorityWordId:"duration"}));});
+      await act(async()=>{view=create(createElement(JapaneseSentence,{text:"一日だけ休みます。",priorityWordId:"duration"}));});
       expect(view.root.findAllByType("rt")).toHaveLength(0);
       const btn=view.root.findAllByType("button").find((n:Node)=>label(n)==="一日")!;
       await act(async()=>{(btn.props.onClick as ()=>void)();});

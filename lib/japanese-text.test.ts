@@ -241,7 +241,7 @@ describe("general study lookup (not a workbook semantic audit)",()=>{
   it("retains alternatives regardless of input order and suppresses ambiguous ruby",()=>{
     const a=entry("date","一日","ついたち"),b=entry("duration","一日","いちにち");
     for(const ws of [[a,b],[b,a]]){
-      const p=segmentStudyJapaneseText("一日休みます。",ws)[0];
+      const p=segmentStudyJapaneseText("一日だけ休みます。",ws)[0];
       expect(p.lookupWords?.map(w=>w.id)).toEqual(["date","duration"]);
       expect(p.word).toBeNull();expect(p.reading).toBeUndefined();expect(p.contextMeaning).toBeUndefined();
     }
@@ -254,7 +254,7 @@ describe("general study lookup (not a workbook semantic audit)",()=>{
   });
   it("anchors unique legacy tokens but never reuses a positionless reading on repeated surfaces",()=>{
     const a=entry("date","一日","ついたち");
-    expect(segmentStudyJapaneseText("一日休む。",[],[{surface:"一日",reading:"いちにち"}])[0].reading).toBe("いちにち");
+    expect(segmentStudyJapaneseText("一日だけ休む。",[],[{surface:"一日",reading:"いちにち"}])[0].reading).toBe("いちにち");
     const p=segmentStudyJapaneseText("一日。一日。",[a],[{surface:"一日",reading:"いちにち"}]);
     expect(p.filter(x=>x.text==="一日").map(x=>x.reading)).toEqual([undefined,undefined]);
   });
@@ -295,5 +295,20 @@ describe("study lookup release safeguards",()=>{
     expect(p[0].reading).toBeUndefined();
     expect(p[0].lookupWords?.map(x=>x.id)).toEqual(["invalid"]);
     expect(p[0].contextMeaning).toBeUndefined();
+  });
+});
+
+describe("unpositioned adjacent kanji boundary",()=>{
+  it("does not assume a boundary inside an unknown Kanji run; a positioned token can prove it",()=>{
+    const a={...readableWord("date","一日","ついたち","noun"),meaningVi:"mùng một"};
+    const b={...readableWord("duration","一日","いちにち","noun"),meaningVi:"một ngày"};
+    const words=[a,b];
+    for(const text of ["一日中","一日休む。"]){
+      const plain=segmentStudyJapaneseText(text,words,[{surface:"一日",reading:"いちにち"}]);
+      expect(plain.map(p=>p.text).join("")).toBe(text);
+      expect(plain.some(p=>p.lookupWords?.length||p.reading)).toBe(false);
+    }
+    const positioned=segmentStudyJapaneseText("一日休む。",words,[{surface:"一日",reading:"いちにち",start:0}]);
+    expect(positioned[0]).toMatchObject({text:"一日",reading:"いちにち",lookupWords:[{id:"duration"}]});
   });
 });
