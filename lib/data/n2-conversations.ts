@@ -766,15 +766,15 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "週末も相談できるんですね。",
-        "vi": "Cuối tuần cũng tư vấn được nhỉ."
+        "vi": "Cuối tuần tôi cũng có thể đến tư vấn được nhỉ."
       },
       {
         "jp": "はい、途切れることなく対応するため交代制にしました。",
-        "vi": "Vâng, chia ca để hỗ trợ không gián đoạn."
+        "vi": "Vâng, chúng tôi áp dụng chế độ làm việc luân phiên để việc hỗ trợ không bị gián đoạn."
       },
       {
         "jp": "前回の内容は引き継がれますか。",
-        "vi": "Nội dung lần trước có bàn giao không?"
+        "vi": "Nội dung tư vấn lần trước có được bàn giao lại không?"
       },
       {
         "jp": "ご本人の同意を得た範囲で、必要な情報を引き継ぎます。",
@@ -782,19 +782,19 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "同じ説明を繰り返さずに済みますね。",
-        "vi": "Không phải lặp giải thích nhỉ."
+        "vi": "Vậy là không phải giải thích đi giải thích lại nữa nhỉ."
       },
       {
         "jp": "担当が変わっても対応できます。",
-        "vi": "Đổi người vẫn xử lý được."
+        "vi": "Ngay cả khi đổi người phụ trách, chúng tôi vẫn có thể tiếp tục hỗ trợ."
       },
       {
         "jp": "職員の休みも確保できますか。",
-        "vi": "Cũng đảm bảo nghỉ nhân viên chứ?"
+        "vi": "Vậy có bảo đảm thời gian nghỉ ngơi cho nhân viên không?"
       },
       {
         "jp": "はい、無理なく続けられる体制です。",
-        "vi": "Vâng, cơ chế duy trì vừa sức."
+        "vi": "Vâng, đây là cơ chế có thể duy trì mà không tạo ra gánh nặng quá mức."
       }
     ]
   },
@@ -808,7 +808,7 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "方角が分からないことには望遠鏡を向けられないな。",
-        "vi": "Chưa biết hướng thì bố chưa hướng kính được."
+        "vi": "Nếu chưa biết hướng nào thì bố chưa thể hướng kính thiên văn về phía đó được."
       },
       {
         "jp": "あの明るい星じゃないの？",
@@ -820,7 +820,7 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "じゃあ、何も見えないの？",
-        "vi": "Vậy không xem được gì à?"
+        "vi": "Vậy mình không nhìn thấy gì sao bố?"
       },
       {
         "jp": "月なら見えるよ。のぞいてごらん。",
@@ -842,7 +842,7 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "水車通りの由来をご存じですか。",
-        "vi": "Anh biết nguồn gốc tên đường không?"
+        "vi": "Anh có biết nguồn gốc tên phố Cối xay nước không?"
       },
       {
         "jp": "昔水車があったことから名が付いたと考えられます。",
@@ -850,27 +850,27 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "何か記録はありますか。",
-        "vi": "Có ghi chép không?"
+        "vi": "Có tư liệu nào ghi lại chuyện đó không?"
       },
       {
         "jp": "古い地図と穀物をひいた記録があります。",
-        "vi": "Có bản đồ cũ và hồ sơ xay ngũ cốc."
+        "vi": "Có bản đồ cổ và những ghi chép về việc xay ngũ cốc."
       },
       {
         "jp": "いつ命名されたか分かりますか。",
-        "vi": "Biết năm đặt tên không?"
+        "vi": "Có biết con đường được đặt tên vào thời điểm nào không?"
       },
       {
         "jp": "そこまでは確認できていません。",
-        "vi": "Chưa xác nhận đến đó."
+        "vi": "Chúng tôi vẫn chưa xác nhận được đến mức đó."
       },
       {
         "jp": "分かる範囲で資料を整理します。",
-        "vi": "Tôi sắp xếp trong phạm vi biết."
+        "vi": "Tôi sẽ hệ thống lại tư liệu trong phạm vi những gì đã biết."
       },
       {
         "jp": "推測と事実を分けてくださいね。",
-        "vi": "Nhớ tách suy đoán và sự thật."
+        "vi": "Hãy phân biệt rõ suy đoán với sự thật đã được xác nhận nhé."
       }
     ]
   },
@@ -880,7 +880,7 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "新人から感想が届きました。",
-        "vi": "Người mới gửi cảm nhận."
+        "vi": "Chúng ta đã nhận được phản hồi từ nhân viên mới."
       },
       {
         "jp": "うれしいことに、自分で準備できたそうです。",
@@ -888,27 +888,27 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "どこが役立ったんですか。",
-        "vi": "Phần nào hữu ích?"
+        "vi": "Phần nào đã giúp ích cho họ vậy?"
       },
       {
         "jp": "意外なことに、ミスの表だったんです。",
-        "vi": "Bất ngờ là bảng lỗi."
+        "vi": "Điều bất ngờ là bảng tổng hợp các lỗi thường gặp."
       },
       {
         "jp": "修正例も加えたらどうですか。",
-        "vi": "Thêm ví dụ sửa nhé?"
+        "vi": "Thử bổ sung cả ví dụ về cách sửa lỗi thì sao?"
       },
       {
         "jp": "ほかの人にも聞いてみます。",
-        "vi": "Tôi hỏi thêm người khác."
+        "vi": "Tôi sẽ hỏi thêm ý kiến của những người khác."
       },
       {
         "jp": "使い方が分かると改善しやすいですね。",
-        "vi": "Biết cách dùng thì dễ cải thiện."
+        "vi": "Khi hiểu họ sử dụng tài liệu như thế nào, chúng ta sẽ dễ cải tiến hơn nhỉ."
       },
       {
         "jp": "実際の意見を反映させます。",
-        "vi": "Tôi phản ánh ý kiến thực tế."
+        "vi": "Tôi sẽ đưa những ý kiến thực tế đó vào việc cải tiến."
       }
     ]
   },
@@ -918,7 +918,7 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "会議室の規則が変わったんですか。",
-        "vi": "Quy định phòng họp đổi rồi à?"
+        "vi": "Quy định sử dụng phòng họp đã thay đổi rồi ạ?"
       },
       {
         "jp": "はい、使わない場合は予約を取り消すこと、とあります。",
@@ -926,27 +926,27 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "どこから取り消せますか。",
-        "vi": "Hủy ở đâu?"
+        "vi": "Tôi có thể hủy đặt phòng ở đâu?"
       },
       {
         "jp": "通知にあるリンクからできます。",
-        "vi": "Từ link trong thông báo."
+        "vi": "Anh có thể hủy qua đường dẫn trong thông báo."
       },
       {
         "jp": "会議が長引いた場合は？",
-        "vi": "Họp kéo dài thì sao?"
+        "vi": "Nếu cuộc họp kéo dài hơn dự kiến thì sao?"
       },
       {
         "jp": "次の予約がなければ延長できます。",
-        "vi": "Không có đặt tiếp thì gia hạn được."
+        "vi": "Nếu không có lượt đặt phòng tiếp theo, anh có thể gia hạn."
       },
       {
         "jp": "備品も元に戻します。",
-        "vi": "Tôi trả thiết bị về chỗ cũ."
+        "vi": "Tôi cũng sẽ trả các trang thiết bị về vị trí ban đầu."
       },
       {
         "jp": "ご協力をお願いします。",
-        "vi": "Xin hợp tác."
+        "vi": "Mong anh phối hợp thực hiện."
       }
     ]
   },
@@ -998,19 +998,19 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "ええ、近所の方に何度助けられたことか。",
-        "vi": "Vâng, được hàng xóm giúp biết bao lần."
+        "vi": "Vâng, tôi đã được những người hàng xóm giúp đỡ biết bao lần."
       },
       {
         "jp": "今は案内をしているそうですね。",
-        "vi": "Nghe nói giờ anh hướng dẫn người khác."
+        "vi": "Nghe nói bây giờ anh đang giúp hướng dẫn những người khác nhỉ."
       },
       {
         "jp": "必要なときに相談できるようにしています。",
-        "vi": "Tôi tạo điều kiện để họ hỏi lúc cần."
+        "vi": "Tôi cố gắng tạo điều kiện để họ có thể hỏi ý kiến khi cần."
       },
       {
         "jp": "一人で悩まずに済みますね。",
-        "vi": "Không phải lo một mình nhỉ."
+        "vi": "Nhờ vậy, họ không phải một mình loay hoay với những khó khăn nữa nhỉ."
       },
       {
         "jp": "当時は、相談できる人がいてどれほど安心したことか。",
@@ -1018,7 +1018,7 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "無理のない範囲で続けてください。",
-        "vi": "Hãy tiếp tục trong phạm vi vừa sức."
+        "vi": "Anh hãy tiếp tục trong phạm vi mà mình có thể đảm đương nhé."
       },
       {
         "jp": "ありがとうございます。",
@@ -1032,31 +1032,31 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "今日中に契約すれば安くなるそうです。",
-        "vi": "Nghe nói ký hôm nay thì rẻ."
+        "vi": "Nghe nói nếu ký hợp đồng ngay trong hôm nay thì sẽ được giảm giá."
       },
       {
         "jp": "条件が不明なら急ぐことはありませんよ。",
-        "vi": "Chưa rõ điều kiện thì không cần vội."
+        "vi": "Nếu các điều kiện chưa rõ ràng thì anh không cần phải vội đâu."
       },
       {
         "jp": "割引がなくなるかもしれません。",
-        "vi": "Có thể mất giảm giá."
+        "vi": "Có thể tôi sẽ không còn được hưởng ưu đãi giảm giá nữa."
       },
       {
         "jp": "追加料金も含めて比べましょう。",
-        "vi": "So cả phí phát sinh."
+        "vi": "Chúng ta hãy so sánh cả những khoản phí có thể phát sinh."
       },
       {
         "jp": "説明を書面でもらいます。",
-        "vi": "Tôi xin giải thích bằng văn bản."
+        "vi": "Tôi sẽ yêu cầu họ giải thích bằng văn bản."
       },
       {
         "jp": "ほかの見積書も取ってみてください。",
-        "vi": "Thử xin báo giá khác nữa."
+        "vi": "Anh cũng thử lấy thêm báo giá từ những nơi khác nhé."
       },
       {
         "jp": "納得してから決めます。",
-        "vi": "Hiểu rõ rồi tôi quyết."
+        "vi": "Tôi sẽ quyết định sau khi hiểu rõ và thấy các điều kiện hợp lý."
       },
       {
         "jp": "そのほうが安心ですね。",
@@ -1070,11 +1070,11 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "定例会議をなくす案はどうですか。",
-        "vi": "Anh nghĩ sao về bỏ họp định kỳ?"
+        "vi": "Anh thấy thế nào về đề xuất bỏ cuộc họp định kỳ?"
       },
       {
         "jp": "賛成できないこともないですが、心配な点があります。",
-        "vi": "Tôi không hẳn là không tán thành, nhưng có một điểm khiến tôi lo lắng."
+        "vi": "Tôi không phải là không thể tán thành, nhưng vẫn có điểm khiến tôi lo lắng."
       },
       {
         "jp": "どの点でしょうか。",
@@ -1082,23 +1082,23 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "判断が必要な問題の扱いです。",
-        "vi": "Cách xử lý vấn đề cần quyết."
+        "vi": "Đó là cách xử lý những vấn đề cần đưa ra quyết định."
       },
       {
         "jp": "必要なときだけ会議を開きますか。",
-        "vi": "Chỉ họp lúc cần nhé?"
+        "vi": "Vậy chúng ta chỉ tổ chức họp khi cần thiết nhé?"
       },
       {
         "jp": "それなら試してもよいと思います。",
-        "vi": "Vậy tôi nghĩ thử được."
+        "vi": "Nếu vậy, tôi nghĩ chúng ta có thể thử nghiệm."
       },
       {
         "jp": "一か月後に結果を確認しましょう。",
-        "vi": "Một tháng sau xem kết quả."
+        "vi": "Sau một tháng, chúng ta hãy kiểm tra kết quả."
       },
       {
         "jp": "条件も先に決めましょう。",
-        "vi": "Thống nhất điều kiện trước."
+        "vi": "Chúng ta cũng nên thống nhất các điều kiện trước."
       }
     ]
   },
@@ -1116,23 +1116,23 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "今回は直前に仕様が変わりましたよ。",
-        "vi": "Lần này quy cách đổi sát hạn."
+        "vi": "Lần này thông số kỹ thuật đã thay đổi ngay trước thời điểm nộp tài liệu đấy."
       },
       {
         "jp": "念のため本人に聞きましょう。",
-        "vi": "Hỏi chính anh ấy cho chắc."
+        "vi": "Để chắc chắn, chúng ta hãy hỏi trực tiếp anh ấy."
       },
       {
         "jp": "確認済みの範囲も聞きます。",
-        "vi": "Tôi hỏi cả phạm vi đã xác nhận."
+        "vi": "Tôi sẽ hỏi cả phạm vi đã được xác nhận."
       },
       {
         "jp": "未確認の点は共有してください。",
-        "vi": "Điểm chưa xác nhận hãy chia sẻ."
+        "vi": "Anh hãy chia sẻ những điểm chưa được kiểm tra nhé."
       },
       {
         "jp": "送付前に整理します。",
-        "vi": "Tôi sắp xếp trước gửi."
+        "vi": "Tôi sẽ hệ thống lại trước khi gửi tài liệu."
       },
       {
         "jp": "お願いします。",
@@ -1150,19 +1150,19 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "もう同じ失敗はするまいと思っています。",
-        "vi": "Tôi quyết không mắc lỗi đó nữa."
+        "vi": "Tôi quyết tâm sẽ không bao giờ mắc lại sai lầm tương tự nữa."
       },
       {
         "jp": "次は何を変えますか。",
-        "vi": "Lần tới đổi gì?"
+        "vi": "Lần tới anh sẽ thay đổi điều gì?"
       },
       {
         "jp": "報告の基準を明確にします。",
-        "vi": "Làm rõ tiêu chí báo cáo."
+        "vi": "Tôi sẽ xác định rõ những trường hợp cần báo cáo."
       },
       {
         "jp": "迷った場合も相談してください。",
-        "vi": "Phân vân cũng trao đổi nhé."
+        "vi": "Ngay cả khi chưa biết nên quyết định thế nào, anh cũng hãy trao đổi nhé."
       },
       {
         "jp": "一人で抱え込むまいと決めました。",
@@ -1170,11 +1170,11 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "記録も残しましょう。",
-        "vi": "Lưu ghi chép nữa."
+        "vi": "Chúng ta cũng hãy lưu lại các ghi chép."
       },
       {
         "jp": "はい、そうします。",
-        "vi": "Vâng."
+        "vi": "Vâng, tôi sẽ làm như vậy."
       }
     ]
   },
@@ -1222,35 +1222,35 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "登録済みの人も割引されますか。",
-        "vi": "Người đã đăng ký cũng được giảm à?"
+        "vi": "Những người đã đăng ký trước đây cũng được giảm giá ạ?"
       },
       {
         "jp": "申し訳ありません。初回登録の方に限ります。",
-        "vi": "Xin lỗi, chỉ người đăng ký lần đầu."
+        "vi": "Xin lỗi, ưu đãi chỉ dành cho những người đăng ký lần đầu."
       },
       {
         "jp": "週末も対象ですか。",
-        "vi": "Cuối tuần áp dụng không?"
+        "vi": "Ưu đãi có áp dụng vào cuối tuần không ạ?"
       },
       {
         "jp": "平日の指定時間帯に限ります。",
-        "vi": "Chỉ khung giờ quy định ngày thường."
+        "vi": "Chỉ áp dụng vào những khung giờ quy định trong các ngày thường."
       },
       {
         "jp": "別の制度はありますか。",
-        "vi": "Có chương trình khác không?"
+        "vi": "Có chương trình sử dụng nào khác không ạ?"
       },
       {
         "jp": "月額の利用制度があります。",
-        "vi": "Có chế độ dùng theo tháng."
+        "vi": "Chúng tôi có gói sử dụng theo tháng."
       },
       {
         "jp": "条件を教えてください。",
-        "vi": "Cho biết điều kiện nhé."
+        "vi": "Xin hãy cho tôi biết các điều kiện sử dụng."
       },
       {
         "jp": "ご希望の時間もお聞かせください。",
-        "vi": "Cho biết cả giờ mong muốn."
+        "vi": "Xin anh cho biết cả khung giờ mình mong muốn."
       }
     ]
   },
@@ -1260,35 +1260,35 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "高齢者向けの案内を増やしますか。",
-        "vi": "Tăng hướng dẫn cao tuổi à?"
+        "vi": "Chúng ta có nên bổ sung hướng dẫn dành cho người cao tuổi không?"
       },
       {
         "jp": "高齢者に限らず困る人がいるようです。",
-        "vi": "Có vẻ không chỉ người cao tuổi gặp khó."
+        "vi": "Có vẻ không chỉ người cao tuổi mà những người khác cũng gặp khó khăn."
       },
       {
         "jp": "どこで操作が止まりますか。",
-        "vi": "Dừng thao tác chỗ nào?"
+        "vi": "Người sử dụng thường dừng lại ở bước thao tác nào?"
       },
       {
         "jp": "確認ボタンの意味が分かりにくいです。",
-        "vi": "Ý nghĩa nút xác nhận khó hiểu."
+        "vi": "Ý nghĩa của nút xác nhận chưa đủ dễ hiểu."
       },
       {
         "jp": "表示そのものを変えましょう。",
-        "vi": "Đổi chính hiển thị."
+        "vi": "Vậy chúng ta hãy thay đổi chính cách hiển thị nút đó."
       },
       {
         "jp": "初めての人にも試してもらいます。",
-        "vi": "Nhờ người mới thử."
+        "vi": "Tôi sẽ nhờ cả những người lần đầu sử dụng thử thao tác."
       },
       {
         "jp": "年齢だけで判断しないほうがいいですね。",
-        "vi": "Không nên chỉ dựa tuổi."
+        "vi": "Không nên đưa ra phán đoán chỉ dựa vào độ tuổi nhỉ."
       },
       {
         "jp": "実際の操作を見て改善します。",
-        "vi": "Xem thao tác thật rồi cải thiện."
+        "vi": "Tôi sẽ quan sát thao tác thực tế để cải tiến."
       }
     ]
   },
@@ -1306,11 +1306,11 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "住民全体の意見でしょうか。",
-        "vi": "Là ý kiến toàn cư dân à?"
+        "vi": "Liệu đó có phải là ý kiến của toàn thể cư dân không?"
       },
       {
         "jp": "未利用者の意見がありません。",
-        "vi": "Chưa có ý kiến người không dùng."
+        "vi": "Chúng ta chưa có ý kiến của những người chưa sử dụng dịch vụ."
       },
       {
         "jp": "調査対象を広げましょう。",
@@ -1318,11 +1318,11 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "回答者の属性も確認します。",
-        "vi": "Xác nhận đặc điểm người trả lời."
+        "vi": "Tôi cũng sẽ kiểm tra các đặc điểm của những người trả lời khảo sát."
       },
       {
         "jp": "結論には範囲を明記してください。",
-        "vi": "Ghi rõ phạm vi kết luận."
+        "vi": "Hãy ghi rõ phạm vi mà kết luận có thể áp dụng nhé."
       },
       {
         "jp": "承知しました。",
@@ -1336,31 +1336,31 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "新しいシステムに変えますか。",
-        "vi": "Đổi hệ thống mới à?"
+        "vi": "Chúng ta sẽ chuyển sang hệ thống mới ạ?"
       },
       {
         "jp": "変えるにしろ変えないにしろ、課題の整理が先です。",
-        "vi": "Dù đổi hay không thì sắp xếp vấn đề trước."
+        "vi": "Dù thay thế hay không, trước hết vẫn phải xác định rõ các vấn đề cần giải quyết."
       },
       {
         "jp": "今の不便な点を記録します。",
-        "vi": "Tôi ghi bất tiện hiện tại."
+        "vi": "Tôi sẽ ghi lại những điểm bất tiện của hệ thống hiện tại."
       },
       {
         "jp": "費用も比較しましょう。",
-        "vi": "So cả chi phí."
+        "vi": "Chúng ta cũng hãy so sánh các khoản chi phí."
       },
       {
         "jp": "移行の試験も必要ですね。",
-        "vi": "Cần thử chuyển dữ liệu nhỉ."
+        "vi": "Cũng cần thử nghiệm việc chuyển dữ liệu nhỉ."
       },
       {
         "jp": "導入するなら必要です。",
-        "vi": "Nếu triển khai thì cần."
+        "vi": "Nếu đưa hệ thống mới vào sử dụng thì việc đó là cần thiết."
       },
       {
         "jp": "利用者への説明は？",
-        "vi": "Giải thích người dùng?"
+        "vi": "Còn việc giải thích cho người sử dụng thì sao?"
       },
       {
         "jp": "どちらにしろ事前に知らせましょう。",
@@ -1412,7 +1412,7 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "長い間ありがとうございました。",
-        "vi": "Cảm ơn anh suốt thời gian dài."
+        "vi": "Cảm ơn anh vì đã giúp đỡ chúng tôi suốt thời gian qua."
       },
       {
         "jp": "皆さんの成長を見て、心強い限りです。",
@@ -1420,23 +1420,23 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "一緒に働けなくなるのは寂しい限りです。",
-        "vi": "Không còn làm cùng thật buồn."
+        "vi": "Tôi thật sự rất buồn vì từ nay không còn được làm việc cùng anh nữa."
       },
       {
         "jp": "残した資料は必要に応じて直してください。",
-        "vi": "Hãy sửa tài liệu tùy nhu cầu."
+        "vi": "Mọi người cứ chỉnh sửa những tài liệu tôi để lại tùy theo nhu cầu nhé."
       },
       {
         "jp": "大切に活用します。",
-        "vi": "Chúng tôi trân trọng dùng."
+        "vi": "Chúng tôi sẽ trân trọng và sử dụng hiệu quả những tài liệu ấy."
       },
       {
         "jp": "新しい経験も加えてくださいね。",
-        "vi": "Thêm cả kinh nghiệm mới nhé."
+        "vi": "Hãy bổ sung cả những kinh nghiệm mới nữa nhé."
       },
       {
         "jp": "次の人にも伝えます。",
-        "vi": "Chúng tôi truyền cho người sau."
+        "vi": "Chúng tôi cũng sẽ truyền lại cho những người tiếp theo."
       },
       {
         "jp": "それを聞けてうれしいです。",
@@ -1450,35 +1450,35 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "変更しても納期は同じですか。",
-        "vi": "Đổi mà hạn vẫn vậy à?"
+        "vi": "Ngay cả khi có thay đổi, thời hạn giao hàng vẫn giữ nguyên ạ?"
       },
       {
         "jp": "仕様が変わらない限りは対応できます。",
-        "vi": "Chừng nào quy cách không đổi thì đáp ứng được."
+        "vi": "Chừng nào thông số kỹ thuật không thay đổi thì chúng tôi vẫn có thể đáp ứng được."
       },
       {
         "jp": "今回は一部変わりますね。",
-        "vi": "Lần này đổi một phần."
+        "vi": "Nhưng lần này sẽ thay đổi một phần đấy."
       },
       {
         "jp": "影響を確認してから回答します。",
-        "vi": "Xác nhận tác động rồi trả lời."
+        "vi": "Tôi sẽ trả lời sau khi kiểm tra những ảnh hưởng của việc thay đổi."
       },
       {
         "jp": "今日中に見通しを教えてください。",
-        "vi": "Cho biết triển vọng trong hôm nay."
+        "vi": "Xin hãy cho tôi biết dự kiến trong ngày hôm nay."
       },
       {
         "jp": "材料の納期も調べます。",
-        "vi": "Tôi kiểm tra cả hạn vật liệu."
+        "vi": "Tôi cũng sẽ kiểm tra thời hạn cung ứng vật liệu."
       },
       {
         "jp": "変更条件は書面に残しましょう。",
-        "vi": "Lưu điều kiện đổi bằng văn bản."
+        "vi": "Hai bên hãy ghi lại các điều kiện thay đổi bằng văn bản."
       },
       {
         "jp": "はい、双方で確認します。",
-        "vi": "Vâng, hai bên xác nhận."
+        "vi": "Vâng, cả hai bên sẽ cùng xác nhận."
       }
     ]
   },
@@ -1488,11 +1488,11 @@ export const n2Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "新しい案件を引き受けようか迷っています。",
-        "vi": "Tôi phân vân nhận dự án mới."
+        "vi": "Tôi đang phân vân không biết có nên nhận dự án mới hay không."
       },
       {
         "jp": "今の仕事も忙しいですからね。",
-        "vi": "Việc hiện tại cũng bận."
+        "vi": "Công việc hiện tại của anh cũng đang bận rộn mà."
       },
       {
         "jp": "引き受けようか引き受けまいか、決められません。",
@@ -1500,23 +1500,23 @@ export const n2Conversations: ConversationLesson[] = [
       },
       {
         "jp": "一部だけ参加できないか相談しては？",
-        "vi": "Thử hỏi tham gia một phần?"
+        "vi": "Anh thử trao đổi xem có thể chỉ tham gia một phần dự án không?"
       },
       {
         "jp": "それなら時間を取れそうです。",
-        "vi": "Vậy có vẻ dành được thời gian."
+        "vi": "Nếu vậy thì có vẻ tôi sẽ thu xếp được thời gian."
       },
       {
         "jp": "担当範囲を確認しましょう。",
-        "vi": "Xác nhận phạm vi."
+        "vi": "Chúng ta hãy xác nhận rõ phạm vi công việc cần phụ trách."
       },
       {
         "jp": "上司に相談します。",
-        "vi": "Tôi trao đổi cấp trên."
+        "vi": "Tôi sẽ trao đổi với cấp trên."
       },
       {
         "jp": "無理のない条件を探しましょう。",
-        "vi": "Tìm điều kiện vừa sức."
+        "vi": "Hãy tìm những điều kiện phù hợp với khả năng của mình."
       }
     ]
   },
