@@ -2431,25 +2431,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "同僚たちが話していたことは何か。",
-        "a": "新しい制度と申請方法。"
+        "a": "新しい制度と申請方法。",
+        "questionVi": "Các đồng nghiệp đang nói về điều gì?",
+        "evidenceJp": "来月から申請方法が変わるんだって",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "新しい書類の提出期限。",
+            "vi": "Hạn nộp giấy tờ mới.",
+            "explanationVi": "Chưa có thông tin về thời hạn."
+          },
+          {
+            "jp": "制度を廃止する理由。",
+            "vi": "Lý do bãi bỏ chế độ.",
+            "explanationVi": "Chỉ có thông tin thay đổi, không nói bãi bỏ."
+          },
+          {
+            "jp": "新しい制度と申請方法。",
+            "vi": "Chế độ mới và cách nộp đơn.",
+            "explanationVi": "Lời trò chuyện nói cách nộp đơn sẽ đổi từ tháng sau."
+          },
+          {
+            "jp": "公式メールの送り方。",
+            "vi": "Cách gửi email chính thức.",
+            "explanationVi": "Email là nguồn tác giả kiểm tra sau đó."
+          }
+        ]
       },
       {
         "q": "同僚の会話だけで申請した場合、どのような間違いが起きる可能性があったか。",
-        "a": "提出の対象ではない人まで、新しい書類を提出しなければならないと思ってしまう可能性があった。"
+        "a": "対象外の人まで提出が必要だと思う。",
+        "questionVi": "Nếu làm thủ tục chỉ dựa vào lời đồng nghiệp, có thể xảy ra sai sót gì?",
+        "evidenceJp": "全員が新しい書類を提出するわけではなく、対象となる人が限られていた。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "対象外の人まで提出が必要だと思う。",
+            "vi": "Cả người ngoài đối tượng cũng tưởng phải nộp.",
+            "explanationVi": "Tin truyền miệng đã bỏ qua điều kiện về đối tượng."
+          },
+          {
+            "jp": "対象者が提出期限を一日間違える。",
+            "vi": "Người thuộc đối tượng nhầm hạn một ngày.",
+            "explanationVi": "Không có thông tin về ngày hết hạn."
+          },
+          {
+            "jp": "全員が旧制度を利用できなくなる。",
+            "vi": "Mọi người không còn dùng được chế độ cũ.",
+            "explanationVi": "Chưa có căn cứ kết luận về toàn bộ chế độ cũ."
+          },
+          {
+            "jp": "提出先が別の会社だと思う。",
+            "vi": "Tưởng nơi nộp là công ty khác.",
+            "explanationVi": "Hội thoại không đề cập nơi nộp."
+          }
+        ]
       },
       {
         "q": "公式の案内では何が分かったか。",
-        "a": "一部の制度だけが変わり、提出対象者が限られていた。"
+        "a": "制度の一部だけが変わり、提出対象者も限られていた。",
+        "questionVi": "Thông báo chính thức cho biết điều gì?",
+        "evidenceJp": "制度の一部が変わるだけだった。全員が新しい書類を提出するわけではなく、対象となる人が限られていた。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "制度全体が変わり、全員が提出する。",
+            "vi": "Toàn bộ chế độ đổi và mọi người phải nộp.",
+            "explanationVi": "Đây là sự khái quát sai phạm vi."
+          },
+          {
+            "jp": "制度は変わらないが、全員が提出する。",
+            "vi": "Chế độ không đổi nhưng mọi người phải nộp.",
+            "explanationVi": "Sai cả phạm vi thay đổi và đối tượng."
+          },
+          {
+            "jp": "変更は決まったが、対象者はまだ決まっていない。",
+            "vi": "Đã quyết định thay đổi nhưng chưa xác định đối tượng.",
+            "explanationVi": "Thông báo đã giới hạn đối tượng."
+          },
+          {
+            "jp": "制度の一部だけが変わり、提出対象者も限られていた。",
+            "vi": "Chỉ một phần chế độ thay đổi và đối tượng nộp có giới hạn.",
+            "explanationVi": "Đúng cả hai điều kiện trong email."
+          }
+        ]
       },
       {
         "q": "筆者が変更点を整理し、必要な人だけに手続き方法を伝えたのはなぜか。",
-        "a": "制度の一部だけが変わり、新しい書類を提出する必要がある人が限られていたから。"
+        "a": "変更の対象を確認し、不要な手続きを避けるため。",
+        "questionVi": "Vì sao tác giả tổng hợp thay đổi và chỉ hướng dẫn người cần làm thủ tục?",
+        "evidenceJp": "必要な人だけに具体的な手続き方法を伝えた。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "同僚の話を聞いた人だけが申請できるから。",
+            "vi": "Vì chỉ người nghe đồng nghiệp nói mới được nộp đơn.",
+            "explanationVi": "Điều kiện không phụ thuộc việc nghe hội thoại."
+          },
+          {
+            "jp": "変更の対象を確認し、不要な手続きを避けるため。",
+            "vi": "Để xác định đúng đối tượng và tránh thủ tục không cần thiết.",
+            "explanationVi": "Chỉ một số người phải nộp giấy mới."
+          },
+          {
+            "jp": "公式の案内を見せることが禁止されていたから。",
+            "vi": "Vì bị cấm cho xem thông báo chính thức.",
+            "explanationVi": "Tác giả đã cho đồng nghiệp xem."
+          },
+          {
+            "jp": "全員に異なる書類を作ってもらうため。",
+            "vi": "Để yêu cầu mỗi người làm một loại giấy khác nhau.",
+            "explanationVi": "Không có quy định này."
+          }
+        ]
       },
       {
         "q": "筆者が会話で得た情報について注意する点は何か。",
-        "a": "条件や情報源が省略されることがあるので元の案内を確認すること。"
+        "a": "行動する前に元の情報と適用条件を確認する。",
+        "questionVi": "Tác giả lưu ý điều gì về thông tin nghe được qua hội thoại?",
+        "evidenceJp": "聞いた情報を使って手続きを行うなら、元の案内に戻って確認する必要がある。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "短い会話は役に立たないので避ける。",
+            "vi": "Tránh hội thoại ngắn vì không hữu ích.",
+            "explanationVi": "Tác giả thừa nhận cách nói ngắn gọn tiện lợi."
+          },
+          {
+            "jp": "多くの同僚が同じことを言えば確認は不要だ。",
+            "vi": "Nhiều đồng nghiệp nói giống nhau thì không cần xác minh.",
+            "explanationVi": "Nhiều người nghe cùng một tin vẫn có thể sai."
+          },
+          {
+            "jp": "行動する前に元の情報と適用条件を確認する。",
+            "vi": "Trước khi hành động, kiểm tra nguồn gốc và điều kiện áp dụng.",
+            "explanationVi": "Đây là kết luận của tác giả."
+          },
+          {
+            "jp": "変更の情報は全員に同じ条件で伝える。",
+            "vi": "Truyền thông tin thay đổi với cùng điều kiện cho tất cả.",
+            "explanationVi": "Đối tượng áp dụng có giới hạn."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Ở công ty, các đồng nghiệp đang nói về chế độ mới. Tôi nghe những câu như: “Nghe nói tháng sau cách nộp đơn sẽ thay đổi” và “Giấy này nộp để làm gì ấy nhỉ?”. Tôi muốn biết nội dung thay đổi nhưng chỉ nghe hội thoại thì không biết chính xác các điều kiện. Khi kiểm tra email chính thức thông báo thay đổi, tôi thấy chỉ một phần chế độ thay đổi. Không phải mọi người đều phải nộp giấy tờ mới; đối tượng áp dụng có giới hạn. Một đồng nghiệp nói: “Tôi nghe nói tất cả đều phải nộp”, nên tôi cho người ấy xem thông báo chính thức. Hội thoại giúp truyền tin bằng cách nói ngắn gọn, nhưng thường lược bỏ nguồn tin hoặc điều kiện. Nếu dùng thông tin nghe được để làm thủ tục, cần trở lại kiểm tra thông báo gốc. Tôi tổng hợp những thay đổi và chỉ hướng dẫn cụ thể cách làm thủ tục cho những người cần thực hiện."
   },
   {
     "start": 96,
@@ -2459,25 +2585,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "最初にどんな情報が来たか。",
-        "a": "翌日の集合時間が変わるという情報。"
+        "a": "翌日の集合時間が変わるという話。",
+        "questionVi": "Thông tin ban đầu nhận được là gì?",
+        "evidenceJp": "明日の集合時間が変わるんだって",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "翌日の集合場所が変更されたという連絡。",
+            "vi": "Thông báo địa điểm ngày mai đã đổi.",
+            "explanationVi": "Địa điểm chỉ là suy đoán sau đó."
+          },
+          {
+            "jp": "翌日の集合時間が変わるという話。",
+            "vi": "Tin rằng giờ tập trung ngày hôm sau sẽ đổi.",
+            "explanationVi": "Đúng tin nhắn ban đầu, chưa phải sự thật được xác minh."
+          },
+          {
+            "jp": "来月の集まりが中止になるという話。",
+            "vi": "Tin buổi gặp tháng sau bị hủy.",
+            "explanationVi": "Không có tin hủy."
+          },
+          {
+            "jp": "主催者が新しい時間を発表したという連絡。",
+            "vi": "Thông báo ban tổ chức công bố giờ mới.",
+            "explanationVi": "Bạn gửi tin còn chưa biết giờ mới."
+          }
+        ]
       },
       {
         "q": "集合時間だけでなく場所も変わったという話を、そのまま信じるべきではなかったのはなぜか。",
-        "a": "場所の変更は友人が考えた可能性にすぎず、新しい時間さえ確認できていなかったから。"
+        "a": "友人が可能性を述べただけで、確認された情報ではなかったから。",
+        "questionVi": "Vì sao không nên tin ngay chuyện cả địa điểm cũng thay đổi?",
+        "evidenceJp": "もしかして場所も変わったりして",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "集合時間の変更だけは確実だったから。",
+            "vi": "Vì riêng việc đổi giờ đã chắc chắn.",
+            "explanationVi": "Giờ mới cũng chưa xác nhận được."
+          },
+          {
+            "jp": "主催者が場所を変更しないと事前に約束したから。",
+            "vi": "Vì ban tổ chức đã hứa trước không đổi chỗ.",
+            "explanationVi": "Chưa có lời hứa như vậy."
+          },
+          {
+            "jp": "友人が来月の案内を詳しく説明したから。",
+            "vi": "Vì bạn đã giải thích kỹ thông báo tháng sau.",
+            "explanationVi": "Bạn chỉ suy đoán địa điểm."
+          },
+          {
+            "jp": "友人が可能性を述べただけで、確認された情報ではなかったから。",
+            "vi": "Vì bạn chỉ nêu khả năng, chưa phải thông tin xác nhận.",
+            "explanationVi": "もしかして…たりして biểu thị suy đoán."
+          }
+        ]
       },
       {
         "q": "主催者に確認すると何が分かったか。",
-        "a": "翌日は予定どおりで、来月の変更と混同されていた。"
+        "a": "明日の予定は変わらず、来月の変更と混同されていた。",
+        "questionVi": "Xác minh với ban tổ chức cho biết điều gì?",
+        "evidenceJp": "明日は予定どおりです。来月の集まりの変更と混同されたようです",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "明日の予定は変わらず、来月の変更と混同されていた。",
+            "vi": "Lịch ngày mai không đổi, có vẻ bị nhầm với thay đổi tháng sau.",
+            "explanationVi": "Đúng giải thích của ban tổ chức."
+          },
+          {
+            "jp": "明日の時間だけが変わり、場所は同じだった。",
+            "vi": "Chỉ giờ ngày mai đổi, địa điểm giữ nguyên.",
+            "explanationVi": "Ngày mai vẫn theo kế hoạch."
+          },
+          {
+            "jp": "来月も明日も予定が変わっていなかった。",
+            "vi": "Cả tháng sau và ngày mai đều không đổi.",
+            "explanationVi": "Có thay đổi ở buổi gặp tháng sau."
+          },
+          {
+            "jp": "二つの集まりを同じ日にすることになった。",
+            "vi": "Hai buổi gặp được gộp cùng ngày.",
+            "explanationVi": "Không có thông tin gộp sự kiện."
+          }
+        ]
       },
       {
         "q": "友人が元の案内も送ってほしいと頼んだのはなぜだと考えられるか。",
-        "a": "どの行事に関する変更なのかを自分でも確認し、別の行事の情報と混同するのを防ぐため。"
+        "a": "どの行事の情報なのか自分でも確かめたいから。",
+        "questionVi": "Vì sao có thể suy ra người bạn muốn được gửi cả thông báo gốc?",
+        "evidenceJp": "次から元の案内も送ってちょうだい",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "今後は友人からの連絡を全て断りたいから。",
+            "vi": "Vì từ nay muốn từ chối mọi liên lạc của bạn.",
+            "explanationVi": "Bạn vẫn muốn nhận thông tin kèm nguồn."
+          },
+          {
+            "jp": "新しい集合時間を自分で決めたいから。",
+            "vi": "Vì muốn tự quyết định giờ tập trung mới.",
+            "explanationVi": "Ban tổ chức mới là nguồn xác nhận."
+          },
+          {
+            "jp": "どの行事の情報なのか自分でも確かめたいから。",
+            "vi": "Vì muốn tự xác minh thông tin thuộc sự kiện nào.",
+            "explanationVi": "Giúp tránh nhầm lẫn như lần này."
+          },
+          {
+            "jp": "メッセージを長くすること自体が目的だから。",
+            "vi": "Vì mục đích là làm tin nhắn dài.",
+            "explanationVi": "Điểm quan trọng là đủ thông tin."
+          }
+        ]
       },
       {
         "q": "筆者は誤解を防ぐため何が必要だと考えるか。",
-        "a": "対象の行事を区別し、必要な情報を省略せず確認すること。"
+        "a": "簡潔に伝えつつ、対象の行事や確認に必要な情報を残す。",
+        "questionVi": "Theo tác giả, cần làm gì để tránh hiểu nhầm?",
+        "evidenceJp": "短いメッセージの便利さを生かしながら、誤解を防ぐために必要な情報は省略しないようにしたい。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "短いメッセージは一切使わない。",
+            "vi": "Hoàn toàn không dùng tin nhắn ngắn.",
+            "explanationVi": "Tác giả vẫn muốn tận dụng sự tiện lợi."
+          },
+          {
+            "jp": "簡潔に伝えつつ、対象の行事や確認に必要な情報を残す。",
+            "vi": "Truyền đạt ngắn gọn nhưng giữ thông tin sự kiện và nội dung cần xác minh.",
+            "explanationVi": "Cân bằng tiện lợi và chính xác."
+          },
+          {
+            "jp": "変更の可能性だけを先に全員に伝える。",
+            "vi": "Trước tiên chỉ báo mọi người khả năng thay đổi.",
+            "explanationVi": "Cách đó có thể làm lan truyền suy đoán."
+          },
+          {
+            "jp": "行事の名前を省略し、時間だけを書く。",
+            "vi": "Bỏ tên sự kiện, chỉ ghi giờ.",
+            "explanationVi": "Chính việc nhầm sự kiện cần được phòng tránh."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Tôi nhận được tin nhắn của bạn: “Nghe nói giờ tập trung ngày mai thay đổi đấy”. Tôi hỏi lại: “Mấy giờ ấy nhỉ?”, nhưng bạn cũng không biết giờ mới. Một người bạn khác nói: “Có khi địa điểm cũng đổi chăng”. Nhiều thông tin thay đổi khiến tôi khó hiểu, nhưng nghĩ rằng không thể nào không xác minh được, tôi gọi điện cho ban tổ chức. Họ giải thích: “Ngày mai vẫn đúng kế hoạch. Có vẻ mọi người đã nhầm với thay đổi của buổi gặp tháng sau”. Tôi gửi nội dung đã xác nhận vào nhóm và nhắn: “Dù bận, hãy kiểm tra lại một lần những lịch quan trọng”. Bạn nhờ: “Lần sau gửi cả thông báo gốc nhé”. Khi tiếp nhận thông tin, cần phân biệt đó là sự kiện nào. Tôi muốn tận dụng sự tiện lợi của tin nhắn ngắn mà không lược bỏ thông tin cần thiết để tránh hiểu nhầm."
   },
   {
     "start": 101,
@@ -2487,25 +2739,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "先輩が新人に手順を説明させたことで、何を確かめることができたか。",
-        "a": "新人が説明をどこまで理解し、自分の言葉で言えるかを確かめることができた。"
+        "a": "新人が手順をどこまで理解しているか。",
+        "questionVi": "Việc yêu cầu nhân viên mới tự giải thích quy trình giúp xác nhận được điều gì?",
+        "evidenceJp": "新人はしばらく考えたが、途中で言葉が出なくなった。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "新人が説明を何回聞いたか。",
+            "vi": "Nhân viên mới đã nghe giải thích bao nhiêu lần.",
+            "explanationVi": "Tự giải thích không đo được số lần nghe."
+          },
+          {
+            "jp": "新人が他の人より速く作業できるか。",
+            "vi": "Nhân viên mới làm nhanh hơn người khác không.",
+            "explanationVi": "Chưa tiến hành đo tốc độ."
+          },
+          {
+            "jp": "資料が何ページあるか。",
+            "vi": "Tài liệu có bao nhiêu trang.",
+            "explanationVi": "Không phải mục đích kiểm tra."
+          },
+          {
+            "jp": "新人が手順をどこまで理解しているか。",
+            "vi": "Nhân viên mới hiểu quy trình đến đâu.",
+            "explanationVi": "Việc không thể giải thích tiếp giúp phát hiện giới hạn hiểu biết."
+          }
+        ]
       },
       {
         "q": "筆者が考えたことは何か。",
-        "a": "一度説明を聞いてもすぐ実行できるとは限らないこと。"
+        "a": "説明を聞いたことと実際にできることは別だ。",
+        "questionVi": "Tác giả đã nghĩ điều gì?",
+        "evidenceJp": "説明を一度聞いたからといって、すぐに実行できるとは限らない",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "説明を聞けばすぐに一人で作業できる。",
+            "vi": "Nghe giải thích thì lập tức tự làm được.",
+            "explanationVi": "Trái với とは限らない."
+          },
+          {
+            "jp": "説明を聞いたことと実際にできることは別だ。",
+            "vi": "Đã nghe giải thích và thực sự làm được là hai việc khác nhau.",
+            "explanationVi": "Đúng ý phủ định kết luận tất yếu."
+          },
+          {
+            "jp": "説明を何度聞いても理解できない。",
+            "vi": "Dù nghe nhiều lần cũng không thể hiểu.",
+            "explanationVi": "Tác giả không phủ nhận khả năng học."
+          },
+          {
+            "jp": "資料を読むよりすぐ作業するべきだ。",
+            "vi": "Nên làm ngay thay vì đọc tài liệu.",
+            "explanationVi": "Tác giả cùng làm rõ điểm chưa hiểu trước."
+          }
+        ]
       },
       {
         "q": "最初に一緒に何をしたか。",
-        "a": "不明な点を整理した。"
+        "a": "理解できていない部分を整理した。",
+        "questionVi": "Trước hết họ đã cùng nhau làm gì?",
+        "evidenceJp": "まず不明な点を一緒に整理した。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "理解できていない部分を整理した。",
+            "vi": "Sắp xếp những phần chưa hiểu.",
+            "explanationVi": "Đúng bước đầu tiên được nêu."
+          },
+          {
+            "jp": "全ての手順を暗記した。",
+            "vi": "Học thuộc toàn bộ quy trình.",
+            "explanationVi": "Không nói yêu cầu học thuộc."
+          },
+          {
+            "jp": "新人の代わりに作業を終えた。",
+            "vi": "Hoàn thành công việc thay nhân viên mới.",
+            "explanationVi": "Không có việc làm thay."
+          },
+          {
+            "jp": "先輩への質問を取り消した。",
+            "vi": "Hủy câu hỏi dành cho tiền bối.",
+            "explanationVi": "Họ đang tìm cách làm rõ thắc mắc."
+          }
+        ]
       },
       {
         "q": "筆者はなぜ答えを全て教えなかったか。",
-        "a": "本人が自分で考えられるようにするため。"
+        "a": "新人が自分で考える機会を作りたいから。",
+        "questionVi": "Vì sao tác giả không dạy hết câu trả lời?",
+        "evidenceJp": "本人が考えられる質問をするようにした。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "筆者も答えを全く知らなかったから。",
+            "vi": "Vì chính tác giả cũng hoàn toàn không biết đáp án.",
+            "explanationVi": "Không có căn cứ cho nhận định này."
+          },
+          {
+            "jp": "新人に質問させないため。",
+            "vi": "Để nhân viên mới không hỏi.",
+            "explanationVi": "Trái với phương pháp khuyến khích làm rõ thắc mắc."
+          },
+          {
+            "jp": "新人が自分で考える機会を作りたいから。",
+            "vi": "Vì muốn tạo cơ hội để nhân viên mới tự suy nghĩ.",
+            "explanationVi": "Đây là mục đích đặt câu hỏi."
+          },
+          {
+            "jp": "説明する時間を全て省くため。",
+            "vi": "Để bỏ hết thời gian giải thích.",
+            "explanationVi": "Tác giả vẫn hỗ trợ và đặt câu hỏi."
+          }
+        ]
       },
       {
         "q": "筆者が目指す指導と、答えを全部教える指導には、どんな違いがあるか。",
-        "a": "答えを覚えさせるだけでなく、新人が考える力を身につけ、次の課題にも自分で対応できるようにする点が違う。"
+        "a": "理解を確かめながら、次の課題にも対応できる力を育てる。",
+        "questionVi": "Cách hướng dẫn tác giả hướng đến khác cách dạy hết đáp án ở điểm nào?",
+        "evidenceJp": "次に同じような課題に出会ったとき、自分で考えられるようになることだ。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "指示を正確に繰り返すことだけを目標にする。",
+            "vi": "Chỉ đặt mục tiêu lặp lại chính xác chỉ thị.",
+            "explanationVi": "Bài nêu mục tiêu rộng hơn."
+          },
+          {
+            "jp": "分からない人を助けず、一人で作業させる。",
+            "vi": "Không giúp người chưa hiểu và để họ tự làm.",
+            "explanationVi": "Tác giả vẫn hỗ trợ bằng câu hỏi."
+          },
+          {
+            "jp": "問題のたびに指導者が代わりに答える。",
+            "vi": "Mỗi khi có vấn đề, người hướng dẫn trả lời thay.",
+            "explanationVi": "Cách đó không rèn năng lực tự xử lý."
+          },
+          {
+            "jp": "理解を確かめながら、次の課題にも対応できる力を育てる。",
+            "vi": "Kiểm tra mức hiểu và phát triển năng lực xử lý vấn đề tiếp theo.",
+            "explanationVi": "Không chỉ ghi nhớ chỉ thị mà còn phát triển khả năng tự suy nghĩ."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Một nhân viên mới đang nghe giải thích công việc, nhưng có nhiều thuật ngữ khó nên có vẻ có những phần chưa hiểu. Tiền bối nói: “Trước hết thử tự giải thích quy trình này xem. Nếu có chỗ không hiểu thì nói cho tôi nhé”. Nhân viên mới suy nghĩ một lúc nhưng giữa chừng không nói tiếp được. Tôi nghĩ chỉ nghe giải thích một lần không có nghĩa lập tức làm được. Vì vậy, thay vì bắt đầu làm mà không đọc tài liệu, trước hết chúng tôi cùng sắp xếp những điểm chưa rõ. Nhân viên mới nói: “Trước đây dù có chỗ không hiểu, tôi vẫn im lặng giả vờ đã hiểu”. Nhìn người ấy gặp khó khăn, tôi không thể không nhớ kinh nghiệm trước đây của mình. Tuy nhiên, thay vì đưa hết câu trả lời thay người ấy, tôi cố đặt câu hỏi để người ấy tự suy nghĩ. Mục đích hướng dẫn không chỉ là giúp nhân viên mới nhớ chỉ thị mà còn giúp họ tự suy nghĩ khi gặp vấn đề tương tự lần sau."
   },
   {
     "start": 106,
@@ -2515,25 +2893,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "最初に確認できた変化は何か。",
-        "a": "五人の作業時間が短くなった。"
+        "a": "試行に参加した五人の作業時間が短くなった。",
+        "questionVi": "Thay đổi nào được xác nhận ban đầu?",
+        "evidenceJp": "五人の作業時間が以前より短くなった。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "試行に参加した五人の作業時間が短くなった。",
+            "vi": "Thời gian làm việc của năm người tham gia thử giảm.",
+            "explanationVi": "Đây là kết quả đã quan sát được."
+          },
+          {
+            "jp": "新人を含む全員の作業時間が短くなった。",
+            "vi": "Thời gian của mọi người kể cả nhân viên mới giảm.",
+            "explanationVi": "Người chưa quen chưa tham gia."
+          },
+          {
+            "jp": "作業時間と修正時間がともに短くなった。",
+            "vi": "Cả thời gian làm và sửa đều giảm.",
+            "explanationVi": "Thời gian sửa chưa được xác minh."
+          },
+          {
+            "jp": "仕事全体の負担が確実に減った。",
+            "vi": "Gánh nặng tổng thể chắc chắn giảm.",
+            "explanationVi": "Đây là kết luận chưa đủ căn cứ."
+          }
+        ]
       },
       {
         "q": "なぜ仕事全体の改善とは断定できないか。",
-        "a": "修正の件数や参加者の条件を確認していないから。"
+        "a": "修正の負担や参加者の条件が十分に確かめられていないから。",
+        "questionVi": "Vì sao chưa thể khẳng định toàn bộ công việc đã cải thiện?",
+        "evidenceJp": "修正の件数が増えていれば、全体の負担は減っていないかもしれない。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "新しい方法を試した人の時間が長くなったから。",
+            "vi": "Vì thời gian người thử tăng.",
+            "explanationVi": "Thực tế thời gian giảm."
+          },
+          {
+            "jp": "五人の作業時間を測定できなかったから。",
+            "vi": "Vì không đo được thời gian năm người.",
+            "explanationVi": "Đã có kết quả so sánh."
+          },
+          {
+            "jp": "修正の負担や参加者の条件が十分に確かめられていないから。",
+            "vi": "Vì chưa xác minh đủ gánh nặng sửa và điều kiện người tham gia.",
+            "explanationVi": "Hai yếu tố có thể ảnh hưởng kết luận tổng thể."
+          },
+          {
+            "jp": "新しい方法は以前の方法と同じだったから。",
+            "vi": "Vì phương pháp mới giống cách cũ.",
+            "explanationVi": "Không có nhận định như vậy."
+          }
+        ]
       },
       {
         "q": "五人の作業時間が短くなったという結果から、何は言えて、何はまだ言えないか。",
-        "a": "試した五人の作業時間が短くなったとは言えるが、全社員や仕事全体にも同じ効果があるとはまだ言えない。"
+        "a": "一部でよい結果が出たが、全体への効果はまだ判断できない。",
+        "questionVi": "Từ kết quả thời gian của năm người giảm, điều gì có thể và chưa thể khẳng định?",
+        "evidenceJp": "今回の結果は五人の経験に過ぎない。だからといって、この方法が役に立たないわけではない。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "五人の結果から全員への効果が保証された。",
+            "vi": "Kết quả năm người bảo đảm hiệu quả cho tất cả.",
+            "explanationVi": "Phạm vi thử còn hạn chế."
+          },
+          {
+            "jp": "一部でよい結果が出たが、全体への効果はまだ判断できない。",
+            "vi": "Có kết quả tốt ở một nhóm, nhưng chưa thể đánh giá hiệu quả toàn bộ.",
+            "explanationVi": "Đúng phạm vi quan sát và giới hạn suy luận."
+          },
+          {
+            "jp": "参加者が少ないので結果には全く意味がない。",
+            "vi": "Ít người tham gia nên kết quả hoàn toàn vô nghĩa.",
+            "explanationVi": "Tác giả không phủ nhận khả năng hữu ích."
+          },
+          {
+            "jp": "修正件数は必ず増えたと判断できる。",
+            "vi": "Có thể kết luận số lần sửa chắc chắn tăng.",
+            "explanationVi": "Đây chỉ là khả năng cần kiểm tra."
+          }
+        ]
       },
       {
         "q": "次の試行で新人を含め、修正時間も記録するのはなぜか。",
-        "a": "方法に慣れていない人にも効果があるか、また修正を含めた全体の負担が減るかを調べるため。"
+        "a": "対象を広げ、修正を含む実際の負担を確かめるため。",
+        "questionVi": "Vì sao lần thử tới cần có nhân viên mới và ghi cả thời gian sửa?",
+        "evidenceJp": "次は新人も含めて試し、作業時間と修正時間の両方を記録することにした。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "前回よりよい数字だけを選ぶため。",
+            "vi": "Để chỉ chọn số liệu tốt hơn lần trước.",
+            "explanationVi": "Mục đích là kiểm tra đầy đủ hơn."
+          },
+          {
+            "jp": "新人に同じ速度で作業させるため。",
+            "vi": "Để bắt nhân viên mới làm với cùng tốc độ.",
+            "explanationVi": "Không có yêu cầu tốc độ như vậy."
+          },
+          {
+            "jp": "測定条件を変えて比較しにくくするため。",
+            "vi": "Để đổi điều kiện đo và làm khó so sánh.",
+            "explanationVi": "Tác giả muốn điều kiện tương đương."
+          },
+          {
+            "jp": "対象を広げ、修正を含む実際の負担を確かめるため。",
+            "vi": "Để mở rộng đối tượng và xác minh gánh nặng thực tế gồm cả sửa lỗi.",
+            "explanationVi": "Đúng hai điểm được bổ sung."
+          }
+        ]
       },
       {
         "q": "筆者の結論は何か。",
-        "a": "よい結果でも適用できる範囲や条件を確認すべきだということ。"
+        "a": "結果がよくても適用できる範囲や条件を確かめるべきだ。",
+        "questionVi": "Kết luận của tác giả là gì?",
+        "evidenceJp": "よい結果が出たときほど、その結果がどの範囲に当てはまるのか確認する必要がある。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "結果がよくても適用できる範囲や条件を確かめるべきだ。",
+            "vi": "Dù kết quả tốt vẫn cần xác minh phạm vi và điều kiện áp dụng.",
+            "explanationVi": "Đúng nguyên tắc đánh giá ở câu kết."
+          },
+          {
+            "jp": "新しい方法は全員に試すまで使ってはいけない。",
+            "vi": "Không được dùng phương pháp mới đến khi thử với tất cả.",
+            "explanationVi": "Bài không đưa ra lệnh cấm tuyệt đối."
+          },
+          {
+            "jp": "一つの指標が改善すれば成功と判断してよい。",
+            "vi": "Một chỉ số cải thiện là đủ kết luận thành công.",
+            "explanationVi": "Trái lập luận xét cả thời gian sửa."
+          },
+          {
+            "jp": "悪い結果が出たときだけ条件を調べればよい。",
+            "vi": "Chỉ khi kết quả xấu mới cần kiểm tra điều kiện.",
+            "explanationVi": "Tác giả nhấn mạnh cả khi kết quả tốt."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Khi nhóm thử phương pháp làm việc mới, thời gian làm việc của năm người ngắn hơn trước. Người phụ trách có vẻ cho rằng đã thành công, nhưng tôi không muốn giả vờ hiểu khi chưa xác minh kết quả. Thời gian ngắn hơn không có nghĩa toàn bộ công việc đã cải thiện. Nếu số trường hợp phải sửa tăng thì có thể gánh nặng tổng thể chưa giảm. Ngoài ra, chúng tôi cũng nhận ra người chưa quen phương pháp mới không tham gia thử. Kết quả lần này chỉ là trải nghiệm của năm người. Tuy nhiên điều đó cũng không có nghĩa phương pháp này vô ích. Lần sau chúng tôi quyết định thử cả với nhân viên mới, ghi cả thời gian làm và thời gian sửa. Nếu đo trong cùng điều kiện như trước thì sẽ dễ so sánh hơn. Càng khi có kết quả tốt, càng cần kiểm tra kết quả ấy áp dụng được trong phạm vi nào."
   },
   {
     "start": 111,
