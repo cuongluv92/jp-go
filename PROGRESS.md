@@ -313,3 +313,6 @@
 ## Batch 37 — N2 high-frequency residuals
 - Batch 36 7fb8fe3 confirmed production alias READY, 130/130 tests, TS/build PASS. N2 32413 positions (636 context + 29219 lexical = 29855), 2558 residual/827 forms; 385/385 checked readings; zero missing/invalid/overlap/renderMismatch. N5–N3 unchanged.
 - Reviewed top 300 residual forms (1682 positions) and checked actual contexts around homographs and compounds. Added 308 lexical entries plus compound glosses; context distinctions ～にかかわらず, ～にせよ/しろ, ～にすぎない, ～にほかならない, ～上で, ～た上で, 耳を傾ける, ～をはじめ. Correct split 仕入先, 申込み, 聴き手, 学芸員 and specific reading 道 (みち), 大勢 (おおぜい), 土 (つち), 方 (かた), 上 (うえ). Diagnostic uncapped for residual next batch. Three regression tests. Await gate and actual alias; no preview, DB or corpus changes, physical device UI NOT RUN.
+
+## Batch 37b — fix malformed mixed-script gloss
+- Batch 37 6f7f6bb stopped in module initialization: やり直し missing explicit reading. Production remained batch 36. Correct to やりなおし; checked all 1146 N2 exact forms for normalized hiragana and duplicate keys, zero invalid/duplicates. No gate bypass. Await full tests and production alias.
