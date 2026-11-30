@@ -49,3 +49,10 @@
 - Vị trí sửa (bài:cặp, 1-based): 36:1, 36:3, 36:5, 37:2, 37:3, 37:4, 37:5, 38:1, 38:2, 38:4, 38:5, 39:1, 39:3, 39:4, 39:5, 40:1, 40:2, 40:3, 40:4, 41:1, 41:3, 42:1, 42:3, 42:5, 43:1, 43:3, 43:4, 44:1, 44:4, 44:5, 45:1, 45:4, 45:5, 46:1, 46:2, 46:4, 47:1, 47:4, 47:5, 48:1, 48:4, 48:5, 49:1, 49:3, 49:5, 50:1, 50:3.
 - Lũy kế 163 trường vi sửa trong bốn batch; đã đọc đầy đủ 250 cặp dịch thuộc 50 bài N2 đầu tiên. Chưa kiểm hội thoại, furigana thực tế, UI, test cục bộ. Mục 1 IN PROGRESS.
 - Checkpoint mới: N2 bài dịch 51 trở đi. Xác minh Production READY của batch này; không quay lại bài 1–50 trừ khi phát hiện lỗi cụ thể. Sau N2 dịch, kiểm hội thoại và các cấp độ còn lại theo QUALITY.md.
+
+## Batch 5 — N2 bài dịch 51–65 (2026-11-30 JST)
+- Batch 4 a715061 xác minh READY tại alias Production; không Preview.
+- Đối chiếu 75 cặp JP–VI ở 15 bài N2 số 51–65, sửa 51 trường vi. Giữ nguyên JP, metadata, ID, thứ tự, 112 bài/592 cặp. Hậu kiểm parse và diff trước commit đạt.
+- Vị trí sửa (bài:cặp, 1-based): 51:1, 51:2, 51:3, 51:4, 51:5, 52:1, 52:3, 52:4, 52:5, 53:1, 53:3, 53:4, 54:1, 54:3, 54:4, 54:5, 55:1, 55:3, 55:5, 56:1, 56:4, 56:5, 57:1, 57:3, 57:5, 58:1, 58:3, 58:4, 59:2, 59:3, 59:4, 59:5, 60:1, 60:3, 60:5, 61:1, 61:3, 61:4, 61:5, 62:1, 62:4, 62:5, 63:1, 63:3, 64:1, 64:3, 64:4, 65:1, 65:2, 65:4, 65:5.
+- Lũy kế 214 lượt sửa trường vi trong năm batch; đã đọc đầy đủ 325 cặp dịch thuộc 65 bài N2 đầu tiên. Chưa kiểm hội thoại, furigana thực tế, UI, test cục bộ. Mục 1 IN PROGRESS.
+- Checkpoint mới: N2 bài dịch 66 trở đi. Xác minh Production READY của batch này; không quay lại bài 1–65 trừ khi phát hiện lỗi cụ thể. Sau N2 dịch, kiểm hội thoại và các cấp độ còn lại theo QUALITY.md.
