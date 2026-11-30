@@ -1588,9 +1588,13 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
     if(/(?:取れ|決まり|届き|分かり|出|確認でき)$/u.test(before))return c("Ngay khi việc nêu trước hoàn tất (～次第).");
     if(/(?:使い方|仕方|条件|天候|対応)$/u.test(before))return c("Tùy thuộc vào điều kiện nêu trước (～次第で).");
   }
-  if(is("得:え")&&before.endsWith("ざるを")&&after.startsWith("ない"))return c("Buộc phải, không còn lựa chọn khác (～ざるを得ない).");
-  if(is("得る:うる 得る:える")&&before.endsWith("起こり"))return c("Có khả năng xảy ra (起こり得る).");
-  if(is("得:え")&&before.endsWith("起こり")&&after.startsWith("ない"))return c("Không thể xảy ra (起こり得ない).");
+  if(before.endsWith("ざるを")&&(is("得ない:えない")||is("得:え")&&after.startsWith("ない")))return c("Buộc phải, không còn lựa chọn khác (～ざるを得ない).");
+  if(is("得る:うる 得る:える")){
+    if(before.endsWith("起こり"))return c("Có khả năng xảy ra (起こり得る).");
+    if(/(?:影響し|発生し|あり|両立し|つながり)$/u.test(before))return c("Có khả năng thực hiện hoặc xảy ra việc vừa nêu (Vます + 得る).");
+    if(reading==="える"&&/(?:何|合意|許可|意見|利益)を$/u.test(before))return c("Nhận được, đạt được điều vừa nêu (động từ 得る, không phải mẫu khả năng).");
+  }
+  if(/(?:起こり|影響し|発生し|あり|両立し|つながり)$/u.test(before)&&(is("得ない:えない")||is("得:え")&&after.startsWith("ない")))return c("Không thể xảy ra hoặc thực hiện việc vừa nêu (Vます + 得ない).");
   if(is("限り:かぎり")){
     if(/(?:心強い|寂しい|残念な|うれしい|光栄な)$/u.test(before))return c("Vô cùng, hết sức (biểu thị cảm xúc).");
     if(/(?:見る|聞く|知る|調べた|見た|聞いた)$/u.test(before))return c("Trong phạm vi những gì đã biết/quan sát (～限りでは).");
@@ -1625,9 +1629,9 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   if(is("かね:かね")&&after.startsWith("ない")&&!before.endsWith("何と"))return c("Có nguy cơ xảy ra điều không tốt (～かねない).");
   if(is("かね:かね")&&after.startsWith("ます"))return c("Khó/không thể thực hiện (～かねます, từ chối lịch sự).");
   if(is("つつ:つつ")){
-    if(after.startsWith("ある"))return c("Đang dần thay đổi (～つつある).");
-    if(/(?:理解し|知り|分かり)$/u.test(before))return c("Dù biết/hiểu nhưng vẫn… (～つつ).");
-    if(/(?:守り|確認し|考え|取り入れ)$/u.test(before))return c("Vừa thực hiện việc nêu trước vừa làm việc khác (～つつ).");
+    if(/^(?:ある|あります)/u.test(after))return c("Đang dần thay đổi (～つつある／あります).");
+    if(/(?:理解し|知り|分かり)$/u.test(before)&&after.startsWith("も"))return c("Dù biết/hiểu nhưng vẫn… (～つつも).");
+    if(/(?:守り|確認し|考え|取り入れ|残し|確保し|維持し|明確にし|避け|続け)$/u.test(before))return c("Vừa thực hiện việc nêu trước vừa làm việc khác (～つつ).");
   }
   if(is("どころ:どころ")){
     if(after.startsWith("か"))return c("Đâu những không… mà trái lại/còn hơn (～どころか).");

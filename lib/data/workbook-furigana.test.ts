@@ -602,3 +602,32 @@ describe("N2 corpus contrasts for につき and 際",()=>{
     expect(reviewedN2Gloss("際","際",-1,"さい")).toBeUndefined();
   });
 });
+
+describe("Batch 44: N2 potential vs lexical gain and parallel/progressive つつ",()=>{
+  const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+  it("separates the actual Vます＋得る occurrences from 得る meaning acquire",()=>{
+    for(const s of ["通学にも影響し得る。","発生し得る。","天気が急変することはあり得るよ。","両立し得ること。","誤った判断につながり得る。"]){
+      expect(g(s,"得る","うる")).toMatchObject({kind:"context",meaning:expect.stringContaining("Có khả năng")});
+    }
+    for(const s of ["何を得るかわりに何を失うのか。","合意を得るには不十分だ。","上司の許可を得ること。","住民全体の意見を得るには。"]){
+      expect(g(s,"得る","える")).toMatchObject({kind:"context",meaning:expect.stringContaining("Nhận được")});
+    }
+    expect(g("延期せざるを得ない。","得ない","えない")?.meaning).toContain("Buộc phải");
+    expect(g("起こり得ない。","得ない","えない")?.meaning).toContain("Không thể");
+  });
+  it("handles polite progressive つつあります, concurrent actions and explicit concession",()=>{
+    expect(g("連絡方法が変わりつつあります。","つつ","つつ")?.meaning).toContain("Đang dần");
+    expect(g("利用状況は改善しつつある。","つつ","つつ")?.meaning).toContain("Đang dần");
+    expect(g("日常の活動場所を残しつつ一部を催しにも使える。","つつ","つつ")?.meaning).toContain("Vừa thực hiện");
+    expect(g("従来の作業を続けつつ新しい方法も試す。","つつ","つつ")?.meaning).toContain("Vừa thực hiện");
+    expect(g("その懸念を理解しつつも、方法を変えた。","つつ","つつ")?.meaning).toContain("Dù biết");
+    expect(g("説明を理解しつつメモを取る。","つつ","つつ")?.kind).toBe("lexical");
+  });
+});
+it("N3 distinguishes following a plan from a light remaining on",()=>{
+  const g=(s:string,w:string,r:string)=>reviewedN3Gloss(s,w,s.indexOf(w),r);
+  expect(g("計画についていけなくなった。","ついて","ついて")?.meaning).toContain("Theo kịp");
+  expect(g("計画についていけなくなった。","ついていけ","ついていけ")?.meaning).toContain("Theo kịp");
+  expect(g("昨日、リビングの電気が朝までついてたよ。","ついて","ついて")?.meaning).toContain("Đèn vẫn bật");
+  expect(g("駅までついてきた。","ついて","ついて")?.kind).toBe("lexical");
+});

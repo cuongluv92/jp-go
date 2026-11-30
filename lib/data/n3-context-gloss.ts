@@ -1858,7 +1858,8 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   if(is("かも:かも")&&before.endsWith("いい")&&after.startsWith("紹介"))return c("Gồm か (câu hỏi gián tiếp) và も (cũng), không phải ～かもしれない.");
   if(is("かも:かも")&&after.startsWith("しれ"))return c("Có thể, có lẽ (～かもしれない).");
   if(is("方:かた")&&before.endsWith("来たばかりの")&&after.startsWith("向け"))return c("Người mới đến Nhật (cách gọi lịch sự).");
-  if(is("ついて:ついて")&&before.endsWith("まで"))return c("Đèn vẫn bật (電気がついていた).");
+  if(is("ついて:ついて")&&/電気が朝まで$/u.test(before)&&/^た/u.test(after))return c("Đèn vẫn bật (電気が朝までついていた).");
+  if(before.endsWith("計画に")&&(is("ついて:ついて")&&after.startsWith("いけなく")||is("ついていけ:ついていけ")&&after.startsWith("なく")))return c("Theo kịp kế hoạch (ついていく); trong câu này: không theo kịp nữa.");
   if(is("しょうが:しょうが")&&before.endsWith("気になって"))return c("Rất bận tâm, không thể không để ý (～てしょうがない).");
   if(is("ところ:ところ")&&before.endsWith("お忙しい"))return c("Trong lúc quý vị đang bận (lời mở đầu lịch sự).");
   if(is("たんだ:たんだ")&&before.endsWith("待って"))return c("Đã đợi đấy (～ていたんだ rút gọn trong hội thoại).");
