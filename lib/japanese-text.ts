@@ -46,7 +46,7 @@ const KURU_SUFFIX_READINGS: Record<string, string> = {
   "来れば": "くれば",
 };
 
-const KANJI_LIKE_RE = /[一-鿿々〆ヵヶ]/u;
+const KANJI_LIKE_RE = /[\p{Script=Han}々〆ヵヶ]/u;
 
 function hasKanji(value: string): boolean {
   return KANJI_LIKE_RE.test(value);

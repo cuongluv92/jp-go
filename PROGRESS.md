@@ -190,3 +190,6 @@
 
 ## Batch 17b — sửa môi trường component test
 - Batch 17 289a7f7: 64/65 test đạt; react-test-renderer act không có trong môi trường build Production. Sửa launcher Vitest đặt NODE_ENV=test chỉ cho tiến trình con, hỗ trợ Windows/Linux; giữ toàn bộ 7 file test và gate, không đổi môi trường next build. Cần kiểm lại thực tế. Production 30f3a5b vẫn READY.
+
+## Batch 17c — đồng nhất nhận diện chữ Hán giữa furigana và màn hình
+- Batch 17b d6bda83: 65/65 test và TypeScript đạt; gate mới chặn build N4 vì 3/1365 văn bản khác nhau giữa bộ hiển thị và bộ in. N3/N2 renderMismatch=0. Kiểm mã nguồn phát hiện 〇 trong hai lượt số phòng bài 92 N4 (và đoạn ghép) thuộc Script=Han nhưng nằm ngoài [一-鿿]. Thay regex màn hình bằng Unicode Script=Han, giữ các ký tự đặc biệt cũ. Thêm test cho 〇 và log ví dụ renderMismatch. Không hạ gate. Cần xác minh lại Production, cả bốn cấp và 66 test.

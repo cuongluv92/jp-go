@@ -63,4 +63,9 @@ describe("workbook runtime safeguards",()=>{
   it("fails the static release gate rather than serving missing kanji readings",()=>{
     expect(()=>makeWorkbookFurigana({tokenize:()=>[]} as never,["東京"],"N5")).toThrow("release gate failed");
   });
+  it("renders the ideographic zero in room numbers consistently with print",()=>{
+    expect(workbookRenderMatches("三〇五号室",[
+      {surface:"三",reading:"さん",start:0},{surface:"〇",reading:"れい",start:1},{surface:"五",reading:"ご",start:2},{surface:"号室",reading:"ごうしつ",start:3},
+    ])).toBe(true);
+  });
 });
