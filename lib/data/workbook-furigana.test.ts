@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, reviewedN4Overrides, readingAt } from "./workbook-furigana";
+import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, reviewedN4Overrides, reviewedN5Overrides, readingAt } from "./workbook-furigana";
 
 describe("workbook furigana audit", () => {
   it("adds reviewed compounds with longest match first", () => {
@@ -82,5 +82,12 @@ describe("workbook furigana audit", () => {
       ["一箱","ひとはこ"],["二日間","ふつかかん"],["何分","なんぷん"],["お土産","おみやげ"],["市場","いちば"],["一日","いちにち"],
     ]);
     expect(reviewedN4Overrides("金融市場。五月一日。十一箱。")).toEqual([]);
+  });
+  it("checks N5 dates and counters with context and longest matches", () => {
+    const s="今日は五月十日。六月五日。楽しい一日。四時。九時。二十五分。三本。六個。三階。魚市場。";
+    expect(reviewedN5Overrides(s).map(t=>[t.surface,t.reading])).toEqual([
+      ["今日","きょう"],["五月","ごがつ"],["十日","とおか"],["六月","ろくがつ"],["五日","いつか"],["一日","いちにち"],["四時","よじ"],["九時","くじ"],["二十五分","にじゅうごふん"],["三本","さんぼん"],["六個","ろっこ"],["三階","さんがい"],["魚市場","うおいちば"],
+    ]);
+    expect(reviewedN5Overrides("四月一日。十一回。金融市場。五日間。")).toEqual([]);
   });
 });

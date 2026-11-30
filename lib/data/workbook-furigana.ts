@@ -108,6 +108,32 @@ export function reviewedN4Overrides(text: string): FuriganaToken[] {
     }).map(m=>({surface:m[0],reading:N4_READINGS[m[0]],start:m.index!}));
 }
 
+// N5 fixed corpus: elementary date, time and counter readings.
+const N5_READINGS: Record<string,string> = {
+  "今日":"きょう","明日":"あした","昨日":"きのう","今年":"ことし","来年":"らいねん",
+  "一週間":"いっしゅうかん","一か月":"いっかげつ","一年":"いちねん","三年":"さんねん",
+  "何月":"なんがつ","何日":"なんにち","何時":"なんじ","何曜日":"なんようび",
+  "五月":"ごがつ","六月":"ろくがつ","五日":"いつか","十日":"とおか","十二日":"じゅうににち","十五日":"じゅうごにち",
+  "一日":"いちにち","二時":"にじ","三時":"さんじ","四時":"よじ","五時":"ごじ","六時":"ろくじ","七時":"しちじ","八時":"はちじ","九時":"くじ","十時":"じゅうじ","十二時":"じゅうにじ",
+  "五分":"ごふん","十五分":"じゅうごふん","二十分":"にじゅっぷん","二十五分":"にじゅうごふん","三十分":"さんじゅっぷん",
+  "三人":"さんにん","二本":"にほん","三本":"さんぼん","何本":"なんぼん",
+  "二個":"にこ","六個":"ろっこ","十個":"じゅっこ","一回":"いっかい","二回":"にかい","三回":"さんかい","二枚":"にまい",
+  "二階":"にかい","三階":"さんがい","何階":"なんがい","上手":"じょうず","魚市場":"うおいちば","市場":"いちば",
+};
+export function reviewedN5Overrides(text: string): FuriganaToken[] {
+  return Array.from(text.matchAll(/魚市場|市場|今日|明日|昨日|今年|来年|一週間|一か月|一年|三年|何月|何日|何時|何曜日|五月|六月|十二日|十五日|五日|十日|一日(?!中)|十二時|二時|三時|四時|五時|六時|七時|八時|九時|十時|二十五分|十五分|二十分|三十分|五分|三人|二本|三本|何本|二個|六個|十個|一回|二回|三回|二枚|二階|三階|何階|上手/gu))
+    .filter(m=>{
+      const start=m.index!, before=text.slice(0,start), after=text.slice(start+m[0].length);
+      if(start>0 && NUM.test(text[start-1])) return false;
+      if(m[0]==="市場") return before.endsWith("ぜひ") && after.startsWith("を案内");
+      if(m[0]==="一日") return before.endsWith("楽しい");
+      if(["五日","十日","十二日","十五日"].includes(m[0])) return before.endsWith("月");
+      if(m[0]==="何日") return before.endsWith("何月");
+      if(m[0]==="明日" && after.startsWith("日")) return false;
+      return true;
+    }).map(m=>({surface:m[0],reading:N5_READINGS[m[0]],start:m.index!}));
+}
+
 // Compare the final token map to reviewed readings. A boundary crossing is
 // unresolved, not evidence that the pronunciation is wrong.
 export function readingAt(tokens: FuriganaToken[], start: number, surface: string): string | undefined {
@@ -135,6 +161,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
       checks.push({surface:"十分",reading:"じゅうぶん",start});
     }
   }
+  if (level === "N5") checks.push(...reviewedN5Overrides(text));
   if (level === "N4") checks.push(...reviewedN4Overrides(text));
   if (level === "N3") checks.push(...reviewedN3Overrides(text));
   if (level === "N2") {
@@ -220,7 +247,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(...group.tokens);
       overrides++;
     }
-    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : [])]) {
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : []), ...(level === "N5" ? reviewedN5Overrides(text) : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
