@@ -217,9 +217,11 @@ export function PrintReview({ review, answers, tokens, furigana, level, format =
   </section>;
 }
 
-type ReadingReviewProps = {level:WorkbookLevel;review:Review;tokens:N5FuriganaMap;format:ReadingFormat;onFormatChange:(format:ReadingFormat)=>void};
+type ReadingReviewProps = {level:WorkbookLevel;review:Review;tokens:N5FuriganaMap;format:ReadingFormat;onFormatChange:(format:ReadingFormat)=>void;timed?:boolean;onTimedChange?:(timed:boolean)=>void};
 export function ReadingReview(props:ReadingReviewProps){
-  const [timed,setTimed]=useState(false);
+  const [localTimed,setLocalTimed]=useState(false);
+  const timed=props.timed??localTimed;
+  const setTimed=props.onTimedChange??setLocalTimed;
   return <div className="mt-4"><div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={!timed} onClick={()=>setTimed(false)}>Đọc hiểu luyện tập</button>{hasReadingChoices(props.review)&&<button type="button" className={control} aria-pressed={timed} onClick={()=>setTimed(true)}>Thi thử tính giờ</button>}</div>
     {timed?<TimedReadingPractice key={props.level+":"+props.review.start} review={props.review} tokens={props.tokens} level={props.level}/>:<ReadingReviewStudy {...props}/>}
   </div>;
@@ -286,6 +288,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const [printKind, setPrintKind] = useState<PrintKind>("questions");
   const [printFurigana, setPrintFurigana] = useState(true);
   const [readingFormat,setReadingFormat] = useState<ReadingFormat>("choice");
+  const [timedReading,setTimedReading]=useState(false);
   const [tokens, setTokens] = useState<N5FuriganaMap>(cachedTokens[level] ?? emptyTokens);
   const [tokenError, setTokenError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -301,6 +304,10 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const printable = scope === "all" ? lessons : scope === "group" ? lessons.slice(groupStart(lesson.number) - 1, groupEnd(lesson.number,level)) : [lesson];
   const review = reviews.find(r => groupEnd(r.start,level) === lesson.number);
   const answerModes = printKind === "both" ? [false, true] : [printKind === "answers"];
+  // Isolate the timed exercise from the workbook hints and the A4 answer portal.
+  if(timedReading&&review)return <section className="rounded-2xl border border-border bg-surface p-4">
+    <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={true} onTimedChange={setTimedReading}/>
+  </section>;
   return <section className="rounded-2xl border border-border bg-surface p-4">
     <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
     <ReadJapanese text={lesson.titleJp} tokens={tokens} compact className="text-sm text-muted"/>
@@ -327,7 +334,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     </div>)}
     <button type="button" className={control + " mt-3 font-semibold text-accent"} onClick={() => setShowAnswers(v => !v)}>{showAnswers ? "Ẩn đáp án" : "Hiện đáp án tham khảo"}</button>
     {showAnswers && <p className="mt-2 text-xs text-muted">Tự đối chiếu ý nghĩa, trợ từ, cách chia và mẫu trọng tâm. Không chấm sai chỉ vì khác câu mẫu; chưa có chấm tự động.</p>}
-    {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat}/>}
+    {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={timedReading} onTimedChange={setTimedReading}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
     <div className="mt-5 border-t border-border pt-4">

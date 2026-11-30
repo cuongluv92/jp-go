@@ -393,3 +393,7 @@
 - Production đã xác minh READY tại 72c3a49 (mục 4). Nhánh validation 8dc8af0 chạy GitHub Actions 46433700633: TypeScript PASS, 172/173 Vitest PASS, build skipped. Log xác nhận bản dịch đa dòng hiển thị sau nộp bài; test cũ so chuỗi JSON escape newline với văn bản gốc nên thất bại. Kiểm trực tiếp nội dung node lang=vi ở cả trước, sau nộp và làm lại; không bỏ kiểm thử hoặc nới tiêu chí.
 - Checkpoint 415f5e9 sửa phân trang sổ từ 30 xuống 20 để mỗi phiên có thể ôn toàn bộ mục trên trang; chưa xác minh CI. Không thay nội dung bài học hoặc hai module điện.
 - Chạy CI trên nhánh chatgpt/jlpt-lookup-validation có vercel.json git.deploymentEnabled=false. Chờ kết quả test/build mới; chưa kiểm thiết bị thật, quyền micro, giọng Nhật, lưu tiến độ. Không cập nhật main hay deploy.
+
+## Mục 5 — tách chế độ đọc tính giờ khỏi bản in (2026-11-30 JST)
+- CI b69f787 run 46434723597: TypeScript và workbook tests đã PASS theo job steps; build đang chạy lúc ghi. Phát hiện đường in A4 đáp án vẫn tồn tại khi làm bài tính giờ. Tách chế độ tính giờ thành màn hình riêng trong workbook, không mount portal in hoặc gợi ý luyện dịch khi ở chế độ này; trở lại luyện tập khôi phục A4. Thêm regression test kiểm portal và nút in, bắt đầu/navigating lại. Không coi đây là cơ chế chống gian lận bảo mật; bài tập tự học phía client.
+- Kiểm lại TypeScript, Vitest và build trên checkpoint mới; chưa nghiệm thu iOS. Không cập nhật main, không Preview, không DB/module điện.

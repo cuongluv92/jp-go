@@ -2,11 +2,14 @@ import { createElement } from "react";
 import { createRequire } from "node:module";
 import { describe,it,expect,vi } from "vitest";
 import { SpeakingWorkshop } from "./speaking-workshop";
+import { N5TranslationPractice } from "./n5-translation-practice";
+import { n5TranslationLessons } from "@/lib/data/n5-translation-lessons";
 import { TimedReadingPractice,remainingSeconds } from "./timed-reading-practice";
 import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 vi.mock("@/lib/data/vocabulary-context",()=>({useVocabulary:()=>({words:[],toggleFavorite:vi.fn()})}));
 vi.mock("next/link",()=>({default:({children,href}:{children:unknown;href:string})=>createElement("a",{href},children as never)}));
+vi.mock("react-dom",async importOriginal=>({...await importOriginal<typeof import("react-dom")>(),createPortal:(children:unknown)=>children}));
 type Node={children:unknown[];props:Record<string,unknown>};
 const label=(n:Node):string=>n.children.map(c=>typeof c==="string"?c:label(c as Node)).join("");
 const click=async(n:Node)=>act(async()=>{(n.props.onClick as ()=>void)();});
@@ -69,5 +72,31 @@ describe("advanced learning modes",()=>{
       expect(view.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio")).toHaveLength(0);
       await act(async()=>view.unmount());
     }finally{vi.useRealTimers();vi.unstubAllGlobals();}
+  });
+});
+
+
+describe("timed workbook isolation",()=>{
+  it("removes the A4 answer portal and workbook hints until exiting the timed exercise",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    vi.stubGlobal("document",{body:{},addEventListener:vi.fn(),removeEventListener:vi.fn()});
+    vi.stubGlobal("fetch",vi.fn(()=>Promise.reject(new Error("offline fixture"))));
+    let view:ReturnType<typeof create>|undefined;
+    try{
+      await act(async()=>{view=create(createElement(N5TranslationPractice,{lesson:n5TranslationLessons[4],level:"N5",workbook:true}));});
+      const button=(t:string)=>view!.root.findAllByType("button").find((n:Node)=>label(n)===t);
+      expect(button("In A4 / Lưu PDF")).toBeDefined();
+      expect(view!.root.findAllByProps({id:"n5-print-root"})).toHaveLength(1);
+      await click(button("Thi thử tính giờ")!);
+      expect(button("In A4 / Lưu PDF")).toBeUndefined();
+      expect(button("Hiện đáp án tham khảo")).toBeUndefined();
+      expect(view!.root.findAllByProps({id:"n5-print-root"})).toHaveLength(0);
+      expect(button("Bắt đầu tính giờ")).toBeDefined();
+      await click(button("Bắt đầu tính giờ")!);
+      expect(view!.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio")).toHaveLength(8);
+      await click(button("Đọc hiểu luyện tập")!);
+      expect(button("In A4 / Lưu PDF")).toBeDefined();
+      expect(view!.root.findAllByProps({id:"n5-print-root"})).toHaveLength(1);
+    }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
   });
 });
