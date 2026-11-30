@@ -401,3 +401,23 @@
 ## Mục 5 — release gate (2026-11-30 JST)
 - Checkpoint 08143499b3f5de663e72de6fbb3e10e031c9f91d: CI 46435149751 completed success; 174/174 Vitest, TypeScript, build 31/31 pages, 79113/79113 lookup positions, 2656/2656 targeted readings; zero missing/invalid/overlap/renderMismatch in full corpus. Physical iOS microphone, audio and interaction NOT RUN.
 - Người dùng đã xác nhận phát hành Production một lần. Giữ nguyên mã runtime/test của checkpoint, bỏ hai file cấu hình chỉ dành cho nhánh validation. Không sửa DB hoặc hai module điện. Production READY phải xác minh sau cập nhật main.
+
+## N5 — luyện viết từ vựng A4 và nhập đáp án (2026-11-30 JST)
+- User duyệt N5 trước, bật/tắt độc lập từng cột từ Nhật/kana/nghĩa Việt; 2–5 ô viết, xem trước, A4 dọc (2–3) hoặc ngang (4–5), không cắt từ dài. Dùng đúng bài trong kho (20 từ tối đa, loại từ ẩn), không dùng danh sách giả. Nhập dạng chữ, kana, nghĩa Việt (tự đối chiếu), tổng kết và ôn lại từ sai. Kết quả trong phiên, không thay DB/API, không ảnh/nhận diện chữ viết. Chưa kiểm thử thiết bị/máy in. CI riêng tắt deploy; không thay main, không sửa module điện.
+
+- Hậu kiểm logic: mặc định bài viết Nhật chỉ hiện nghĩa; cho bật gợi ý cách đọc, tự bỏ gợi ý nếu trùng đáp án (từ thuần kana). Chế độ cách đọc cũng không hiện mặt chữ khi giống đáp án. Thêm test tương tác chấm điểm/ôn riêng từ sai và test chống lộ đáp án.
+
+- User yêu cầu không giới hạn 20 từ khi in một bài. Chế độ luyện viết cho chọn toàn bộ bài gốc theo lessonNo (mặc định bài gốc của từ đầu tiên ở bài app hiện tại), hoặc nhóm 20 từ theo app; nhóm riêng từ chưa có lessonNo, không bỏ sót. Phiếu in và luyện nhập cùng danh sách, bảng tự phân trang theo chiều cao, lặp header, giữ nguyên STT; thêm test 21 và 38 từ. Kiểm máy in/iOS thật NOT RUN.
+
+- User ưu tiên bố trí gọn 1 trang A4. Thêm mặc định Gọn (ước tính chiều cao, dòng tối thiểu 6,2 mm, chữ 9,5 pt, lề 8 mm), tự chọn A4 dọc cho bài dài và ngang cho bài ít từ nhiều cột, cho đổi hướng giấy và chế độ Thoáng. Không hứa mọi bài vừa một trang vì từ dài có thể xuống dòng; luôn đủ từ và tự phân trang. Thêm test layout. Chưa kiểm bản in thực tế.
+
+- CI 46439987662 lỗi TypeScript ở test union có mục không khai báo lessonNo. Thêm ràng buộc id chung cho generic sourceWritingGroups, giữ nguyên runtime, không loại từ chưa phân bài. Cần xác minh CI mới.
+
+## N5–N2 — mở rộng luyện viết đồng bộ (2026-11-30 JST)
+- CI 46440473512 của 8537311 PASS: 183/183 test, TypeScript, build 31/31. Mở rộng chung N5–N2 (chỉ kho current, không N1 hoặc hai module điện), giữ bài gốc nếu có metadata và cho chọn mọi bài app 20 từ, kể cả nhóm cuối chưa đủ 20; không gom cả kho thiếu metadata vào một phiếu khổng lồ. Không sửa dữ liệu. Thêm kiểm thử chọn bài/level và kiểm in PDF trên Chromium với dữ liệu fixture 21/38/55 từ; chưa kiểm máy in/iPhone thật. Không deploy trước gate.
+
+- CI 46441541011: TypeScript PASS, 185/185 Vitest PASS; Chrome 21/3 và 38/3 in 1 trang, 21/5 tràn 2 trang, 55 chưa chạy, build skipped. Tăng vùng dự phòng chiều cao (34 mm ngang/26 mm dọc), chuẩn hóa line-height. Không hạ chiều cao tối thiểu 6,2 mm. Bắt buộc pdfinfo/pdftotext và kiểm đúng một marker mỗi dòng, cài công cụ PDF/font trong CI riêng. Chờ CI mới, không deploy.
+
+## Phát hành luyện viết N5–N2 (2026-11-30 JST)
+- CI 46442136341 tại 62434c6 completed success: TypeScript, 185/185 Vitest, build 31/31. Chromium PDF A4 21 từ/3 cột=1 trang, 38/3=1, 21/5=1, 55/3=2; tất cả marker từng dòng xuất hiện đúng một lần. Fixture, không phải kiểm từng bài thực tế; chưa nghiệm thu iPhone/máy in thật.
+- Người dùng xác nhận một lần triển khai Production. Giữ nguyên runtime/test của checkpoint, bỏ cấu hình CI-only (vercel.json và workflow riêng) khỏi bản phát hành. Không thay DB/module điện. Xác minh READY sau cập nhật main; không Preview.
