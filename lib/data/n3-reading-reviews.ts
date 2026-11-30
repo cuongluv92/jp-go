@@ -3047,25 +3047,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "最初に挙げられた原因は何か。",
-        "a": "担当者が足りないこと。"
+        "a": "仕事を担当する人が少ないこと。",
+        "questionVi": "Nguyên nhân được nêu ban đầu là gì?",
+        "evidenceJp": "担当者が足りないに違いない",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "新しい依頼が急に減ったこと。",
+            "vi": "Số yêu cầu mới đột ngột giảm.",
+            "explanationVi": "Yêu cầu thực tế tăng."
+          },
+          {
+            "jp": "資料の内容が全部間違っていたこと。",
+            "vi": "Nội dung toàn bộ tài liệu sai.",
+            "explanationVi": "Không có phát hiện về nội dung sai."
+          },
+          {
+            "jp": "仕事を担当する人が少ないこと。",
+            "vi": "Thiếu người phụ trách công việc.",
+            "explanationVi": "Đây là giả thuyết ban đầu."
+          },
+          {
+            "jp": "新人が仕事を全くしていなかったこと。",
+            "vi": "Nhân viên mới hoàn toàn không làm việc.",
+            "explanationVi": "Không có nhận định này."
+          }
+        ]
       },
       {
         "q": "調査で分かった別の原因は何か。",
-        "a": "同じ依頼を複数人が確認し、新人は資料の場所も分からなかったこと。"
+        "a": "確認作業が重複し、必要な資料も探しにくかったこと。",
+        "questionVi": "Nguyên nhân khác được phát hiện qua tìm hiểu là gì?",
+        "evidenceJp": "同じ依頼を複数の人が確認していることも分かった。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "確認作業が重複し、必要な資料も探しにくかったこと。",
+            "vi": "Việc kiểm tra trùng lặp, tài liệu cần thiết cũng khó tìm.",
+            "explanationVi": "Hai vấn đề được nêu qua việc kiểm tra yêu cầu và tình trạng nhân viên mới."
+          },
+          {
+            "jp": "依頼が全て新人に集中していたこと。",
+            "vi": "Toàn bộ yêu cầu dồn vào nhân viên mới.",
+            "explanationVi": "Không có thông tin phân công như vậy."
+          },
+          {
+            "jp": "確認作業をする人がいなかったこと。",
+            "vi": "Không có người thực hiện kiểm tra.",
+            "explanationVi": "Thực tế nhiều người cùng kiểm tra."
+          },
+          {
+            "jp": "保存場所を統一したことで作業が遅れたこと。",
+            "vi": "Việc thống nhất nơi lưu làm chậm công việc.",
+            "explanationVi": "Đây là biện pháp được đưa ra sau điều tra."
+          }
+        ]
       },
       {
         "q": "もし担当者を増やしても以前と同じ仕組みで仕事を続けたら、どんな問題が残るか。",
-        "a": "同じ依頼を何人も確認したり、資料を探すために時間がかかったりする問題が残る。"
+        "a": "同じ確認を繰り返し、資料探しにも時間がかかること。",
+        "questionVi": "Nếu tăng người nhưng vẫn giữ cơ chế cũ, vấn đề gì sẽ còn tồn tại?",
+        "evidenceJp": "単に人数を増やすだけで全てが解決するはずがないと班長は判断した。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "依頼の数が必ず減ってしまうこと。",
+            "vi": "Số yêu cầu chắc chắn giảm.",
+            "explanationVi": "Không thể suy ra số yêu cầu từ việc tăng người."
+          },
+          {
+            "jp": "全員が資料をすぐ見つけられること。",
+            "vi": "Mọi người tìm được tài liệu ngay.",
+            "explanationVi": "Cơ chế lưu chưa thay đổi nên chưa có căn cứ."
+          },
+          {
+            "jp": "一人の担当者に全ての依頼が集中すること。",
+            "vi": "Mọi yêu cầu dồn vào một người.",
+            "explanationVi": "Đây không phải tình trạng cũ được mô tả."
+          },
+          {
+            "jp": "同じ確認を繰り返し、資料探しにも時間がかかること。",
+            "vi": "Vẫn lặp lại kiểm tra và tốn thời gian tìm tài liệu.",
+            "explanationVi": "Tăng nhân lực không trực tiếp giải quyết hai lỗi quy trình."
+          }
+        ]
       },
       {
         "q": "どのような対策を取ったか。",
-        "a": "担当者を決め、資料の保存場所を統一した。"
+        "a": "依頼ごとに担当を決め、資料の場所を統一した。",
+        "questionVi": "Nhóm đã thực hiện những biện pháp gì?",
+        "evidenceJp": "まず、依頼の担当者を一人に決め、資料の保存場所をそろえることにした。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "担当者全員で同じ依頼を確認するようにした。",
+            "vi": "Yêu cầu mọi người cùng kiểm tra một yêu cầu.",
+            "explanationVi": "Đây là lỗi muốn khắc phục."
+          },
+          {
+            "jp": "依頼ごとに担当を決め、資料の場所を統一した。",
+            "vi": "Chỉ định người phụ trách từng yêu cầu và thống nhất nơi lưu tài liệu.",
+            "explanationVi": "Hai biện pháp tác động trực tiếp nguyên nhân đã phát hiện."
+          },
+          {
+            "jp": "資料を新人だけが使えるようにした。",
+            "vi": "Chỉ cho nhân viên mới sử dụng tài liệu.",
+            "explanationVi": "Bài nói thống nhất nơi lưu, không hạn chế người dùng."
+          },
+          {
+            "jp": "人員が増えるまで作業を中止した。",
+            "vi": "Dừng công việc đến khi tăng người.",
+            "explanationVi": "Đã thực hiện biện pháp ngay."
+          }
+        ]
       },
       {
         "q": "未処理の件数が減り始めたのに、今後も処理時間を確認するのはなぜだと考えられるか。",
-        "a": "改善が一時的なものではないか、仕事の種類によってまだ問題が残っていないかを確認するため。"
+        "a": "改善が続くか、仕事の種類によって残る課題がないか確かめるため。",
+        "questionVi": "Vì sao có thể suy ra nhóm vẫn theo dõi thời gian xử lý dù số việc tồn đọng bắt đầu giảm?",
+        "evidenceJp": "今後も仕事の種類ごとに処理時間を確認する予定だ。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "件数が減ったという事実を否定するため。",
+            "vi": "Để phủ nhận việc số tồn đọng giảm.",
+            "explanationVi": "Tác giả thừa nhận kết quả ban đầu."
+          },
+          {
+            "jp": "全ての仕事を同じ時間で処理するため。",
+            "vi": "Để mọi việc được xử lý trong cùng thời gian.",
+            "explanationVi": "Theo dõi từng loại không có nghĩa ép cùng thời lượng."
+          },
+          {
+            "jp": "改善が続くか、仕事の種類によって残る課題がないか確かめるため。",
+            "vi": "Để xác minh cải thiện có duy trì và còn vấn đề theo từng loại việc không.",
+            "explanationVi": "Phù hợp việc tiếp tục đo theo từng loại công việc."
+          },
+          {
+            "jp": "未処理の件数だけを評価するため。",
+            "vi": "Để chỉ đánh giá số việc tồn đọng.",
+            "explanationVi": "Nhóm còn xét thời gian xử lý."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Ở công ty, yêu cầu mới tăng mỗi tuần, công việc chưa xử lý cứ tăng mãi. Có người nói: “Chắc chắn là thiếu người phụ trách”. Quả thật nhân lực ít, nhưng khi tìm hiểu thì cũng phát hiện nhiều người cùng kiểm tra một yêu cầu. Chính vì thế việc xử lý mất thời gian. Hơn nữa, nhân viên mới thậm chí không biết tài liệu ở đâu, mỗi lần đều hỏi người khác. Trưởng nhóm nhận định không thể giải quyết tất cả chỉ bằng cách tăng người. Trước tiên, nhóm quyết định phân một người phụ trách mỗi yêu cầu và thống nhất nơi lưu tài liệu. Những việc có thể tiến hành chỉ cần tìm được thông tin cần thiết cũng được giao cho nhân viên mới. Sau hai tuần, số việc chưa xử lý bắt đầu giảm, nhưng nhóm vẫn định theo dõi thời gian xử lý theo từng loại công việc. Điều quan trọng là không quy kết nguyên nhân về một điểm duy nhất mà tìm cụ thể những điểm có thể cải thiện."
   },
   {
     "start": 116,
@@ -3075,25 +3201,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "父は休日によく何をしてくれたか。",
-        "a": "公園へ連れて行ってくれた。"
+        "a": "忙しくても公園へ連れて行ってくれた。",
+        "questionVi": "Bố thường làm gì cho tác giả vào ngày nghỉ?",
+        "evidenceJp": "父は仕事が忙しくても休日にはよく公園へ連れて行ってくれたものだ。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "休日には仕事を手伝わせてくれた。",
+            "vi": "Cho tác giả giúp việc vào ngày nghỉ.",
+            "explanationVi": "Không nói giúp việc."
+          },
+          {
+            "jp": "忙しくても公園へ連れて行ってくれた。",
+            "vi": "Dù bận vẫn đưa tác giả đến công viên.",
+            "explanationVi": "ものだ gợi lại thói quen thời quá khứ."
+          },
+          {
+            "jp": "毎週遠くへ旅行に連れて行ってくれた。",
+            "vi": "Đưa đi du lịch xa mỗi tuần.",
+            "explanationVi": "Bài chỉ nêu thường đi công viên."
+          },
+          {
+            "jp": "公園へ行く代わりに家で勉強を教えてくれた。",
+            "vi": "Dạy học ở nhà thay vì đi công viên.",
+            "explanationVi": "Không có chi tiết này."
+          }
+        ]
       },
       {
         "q": "先週なぜ出かけられなかったか。",
-        "a": "急な仕事の依頼が入ったから。"
+        "a": "急な仕事の依頼があったから。",
+        "questionVi": "Vì sao tuần trước không đi chơi được?",
+        "evidenceJp": "先週も急な依頼が入ったものだから、日曜日に出かけられなくなった。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "子どもが最初から行きたくなかったから。",
+            "vi": "Vì con ngay từ đầu không muốn đi.",
+            "explanationVi": "Con giận sau khi không thực hiện lời hứa."
+          },
+          {
+            "jp": "別の日に行くことが先に決まっていたから。",
+            "vi": "Vì đã quyết định đi ngày khác trước đó.",
+            "explanationVi": "Tác giả tiếc vì chưa định ngày thay thế."
+          },
+          {
+            "jp": "公園まで行く時間が二時間以上かかるから。",
+            "vi": "Vì đi đến công viên mất hơn hai giờ.",
+            "explanationVi": "Không có thông tin về thời gian di chuyển như vậy."
+          },
+          {
+            "jp": "急な仕事の依頼があったから。",
+            "vi": "Vì phát sinh yêu cầu công việc gấp.",
+            "explanationVi": "ものだから giải thích nguyên nhân."
+          }
+        ]
       },
       {
         "q": "仕事の事情を説明しただけでは、なぜ子どもの気持ちを変えられなかったと考えられるか。",
-        "a": "子どもは約束していた外出を楽しみにしていたのに、別の日に出かける約束などがなかったから。"
+        "a": "楽しみにしていた約束がなくなり、次の具体的な予定もなかったから。",
+        "questionVi": "Vì sao chỉ giải thích hoàn cảnh công việc vẫn không làm thay đổi tâm trạng của con?",
+        "evidenceJp": "約束を守れない場合には早く知らせ、別の日を決めるべきだったと反省した。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "楽しみにしていた約束がなくなり、次の具体的な予定もなかったから。",
+            "vi": "Vì lời hứa mong chờ không thực hiện được và chưa có kế hoạch thay thế cụ thể.",
+            "explanationVi": "Phù hợp với việc tác giả hối tiếc vì không báo sớm và định ngày khác."
+          },
+          {
+            "jp": "仕事の事情を全く説明しなかったから。",
+            "vi": "Vì hoàn toàn không giải thích công việc.",
+            "explanationVi": "Tác giả đã giải thích nhưng chưa đủ."
+          },
+          {
+            "jp": "子どもは公園へ行くこと自体が嫌いだったから。",
+            "vi": "Vì bản thân con ghét đi công viên.",
+            "explanationVi": "Không có căn cứ; phản ứng xuất hiện sau khi hủy hẹn."
+          },
+          {
+            "jp": "別の日に出かける約束を子どもが忘れたから。",
+            "vi": "Vì con quên lời hứa đi ngày khác.",
+            "explanationVi": "Chưa có ngày khác được xác định."
+          }
+        ]
       },
       {
         "q": "筆者が遠くへ出かける計画ではなく、近所の公園を選んだのはなぜか。",
-        "a": "短い時間でも子どもと一緒に過ごせる、無理なく実行できる計画にするため。"
+        "a": "限られた時間でも実行できる約束にするため。",
+        "questionVi": "Vì sao tác giả chọn công viên gần nhà thay vì đi xa?",
+        "evidenceJp": "午後の二時間さえ確保できれば近所の公園へ行こうと考えた。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "遠くへ行くことには価値がないと考えたから。",
+            "vi": "Vì nghĩ đi xa không có giá trị.",
+            "explanationVi": "Chỉ nói không cần đi xa trong hoàn cảnh hiện tại."
+          },
+          {
+            "jp": "子どもに予定を決めさせないため。",
+            "vi": "Để không cho con quyết định kế hoạch.",
+            "explanationVi": "Tác giả muốn nghe mong muốn của con."
+          },
+          {
+            "jp": "限られた時間でも実行できる約束にするため。",
+            "vi": "Để có lời hứa thực hiện được dù thời gian hạn chế.",
+            "explanationVi": "Hai giờ buổi chiều có thể đủ để đi gần."
+          },
+          {
+            "jp": "仕事が完全になくなるまで待つため。",
+            "vi": "Để đợi đến khi hết hẳn công việc.",
+            "explanationVi": "Tác giả muốn tận dụng khoảng thời gian có thể bố trí."
+          }
+        ]
       },
       {
         "q": "筆者の考えの中心は何か。",
-        "a": "仕事と家族の両方を大切にできる現実的な方法を考えること。"
+        "a": "仕事と家族の両方を大切にできる方法を考えること。",
+        "questionVi": "Trọng tâm suy nghĩ của tác giả là gì?",
+        "evidenceJp": "仕事も家族も大切だからこそ、どちらか一方を理由にもう一方を無視せず、現実的な方法を考えたい。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "仕事が忙しい場合には家族との約束をしないこと。",
+            "vi": "Khi bận thì không hứa với gia đình.",
+            "explanationVi": "Tác giả muốn lập kế hoạch thực tế, không tránh hứa hoàn toàn."
+          },
+          {
+            "jp": "仕事と家族の両方を大切にできる方法を考えること。",
+            "vi": "Tìm cách coi trọng cả công việc và gia đình.",
+            "explanationVi": "Đúng chủ trương cân bằng ở cuối bài."
+          },
+          {
+            "jp": "家族との時間のために仕事の依頼を全て断ること。",
+            "vi": "Từ chối mọi yêu cầu công việc vì thời gian gia đình.",
+            "explanationVi": "Công việc cũng được coi trọng."
+          },
+          {
+            "jp": "約束を守れなくても事情を説明すれば十分だということ。",
+            "vi": "Không giữ được lời hứa thì giải thích lý do là đủ.",
+            "explanationVi": "Trải nghiệm của tác giả cho thấy giải thích thôi chưa đủ."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Khi tôi còn nhỏ, dù công việc bận, bố vẫn thường đưa tôi đến công viên vào ngày nghỉ. Giờ đây đôi khi tôi trì hoãn lời hứa với con vì lý do công việc bận. Tuần trước cũng có yêu cầu gấp nên tôi không thể đi chơi vào Chủ nhật. Con giận nói: “Con chẳng đi cùng nữa đâu!”. Tôi giải thích hoàn cảnh công việc, nhưng chỉ như vậy không làm thay đổi tâm trạng của con. Tôi tự rút kinh nghiệm rằng nếu không giữ được lời hứa thì đáng lẽ phải báo sớm và quyết định ngày khác. Vì vậy tuần tiếp theo tôi nghĩ chỉ cần bố trí được hai giờ buổi chiều là sẽ đến công viên gần nhà. Không cần đi xa. Tôi quyết định cố gắng nghe mong muốn của con và tạo thời gian ở bên nhau. Chính vì công việc và gia đình đều quan trọng, tôi muốn nghĩ ra cách thực tế, không dùng bên này làm lý do bỏ qua bên kia."
   },
   {
     "start": 121,
@@ -3103,25 +3355,151 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "説明書にどんな問題があったか。",
-        "a": "説明が多く、最初の操作が分かりにくかった。"
+        "a": "情報が多く、最初に必要な操作を見つけにくかった。",
+        "questionVi": "Bản hướng dẫn có vấn đề gì?",
+        "evidenceJp": "説明が多すぎて最初に何をすればいいか分からないという意見が届いた。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "必要な操作の説明が全く書かれていなかった。",
+            "vi": "Hoàn toàn không có giải thích thao tác cần thiết.",
+            "explanationVi": "Các bước quan trọng có viết nhưng bị chìm trong giải thích."
+          },
+          {
+            "jp": "詳細な説明が別の製品について書かれていた。",
+            "vi": "Giải thích chi tiết viết về sản phẩm khác.",
+            "explanationVi": "Không có lỗi nhầm sản phẩm."
+          },
+          {
+            "jp": "利用者が説明書を読む時間が長すぎるようになった。",
+            "vi": "Thời gian người dùng đọc hướng dẫn trở nên quá dài.",
+            "explanationVi": "Bài nói người dùng hiếm khi đọc lâu."
+          },
+          {
+            "jp": "情報が多く、最初に必要な操作を見つけにくかった。",
+            "vi": "Thông tin nhiều nên khó tìm thao tác cần thiết đầu tiên.",
+            "explanationVi": "Đây là phản ánh cụ thể của khách hàng."
+          }
+        ]
       },
       {
         "q": "どんな問題が起こる可能性があったか。",
-        "a": "必要な情報を見つけられず誤った操作をすること。"
+        "a": "必要な手順を確認できず、誤った操作をすること。",
+        "questionVi": "Vấn đề gì có thể xảy ra?",
+        "evidenceJp": "正しい操作方法を確認しないまま製品を使い続ければ、問題が起こりかねない。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "製品の説明を詳しく読みすぎて必ず故障させること。",
+            "vi": "Đọc quá kỹ hướng dẫn nên chắc chắn làm hỏng sản phẩm.",
+            "explanationVi": "Nguy cơ đến từ việc chưa xác nhận thao tác đúng, không phải đọc kỹ."
+          },
+          {
+            "jp": "必要な手順を確認できず、誤った操作をすること。",
+            "vi": "Không xác nhận được bước cần thiết và thao tác sai.",
+            "explanationVi": "かねない diễn tả nguy cơ kết quả xấu."
+          },
+          {
+            "jp": "全ての利用者が製品を返品すること。",
+            "vi": "Tất cả người dùng trả lại sản phẩm.",
+            "explanationVi": "Không có kết luận về trả hàng."
+          },
+          {
+            "jp": "担当者が説明書を読めなくなること。",
+            "vi": "Người phụ trách không còn đọc được hướng dẫn.",
+            "explanationVi": "Bài nói vấn đề ở người dùng thực tế."
+          }
+        ]
       },
       {
         "q": "初めて使う人の立場で読み直したことで、担当者は何に気づいたか。",
-        "a": "最初に必要な重要な手順が長い説明の中に埋もれていて、見つけにくくなっていたこと。"
+        "a": "必要な手順が長い説明の中で目立たなくなっていた。",
+        "questionVi": "Đọc lại từ góc nhìn người dùng lần đầu giúp người phụ trách nhận ra gì?",
+        "evidenceJp": "重要な手順が長い説明の中に埋もれていたことが分かり",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "必要な手順が長い説明の中で目立たなくなっていた。",
+            "vi": "Các bước cần thiết không nổi bật trong phần giải thích dài.",
+            "explanationVi": "Đúng vấn đề tổ chức thông tin."
+          },
+          {
+            "jp": "利用者には最初の手順だけでなく全ての詳細が不要だった。",
+            "vi": "Người dùng không cần cả bước đầu lẫn mọi chi tiết.",
+            "explanationVi": "Chi tiết vẫn có ích khi cần tham khảo."
+          },
+          {
+            "jp": "最初にする操作は人によって自由に決められた。",
+            "vi": "Mỗi người được tự quyết thao tác đầu tiên.",
+            "explanationVi": "Bài hướng đến việc chỉ rõ bước đầu cần thiết."
+          },
+          {
+            "jp": "製品の使い方を全く変える必要があった。",
+            "vi": "Cần thay đổi hoàn toàn cách dùng sản phẩm.",
+            "explanationVi": "Thay đổi được nêu là cách viết hướng dẫn."
+          }
+        ]
       },
       {
         "q": "修正内容は何か。",
-        "a": "最初の手順を短く示し、詳細は別にまとめた。"
+        "a": "最初の手順を簡潔に示し、詳しい情報は別にまとめた。",
+        "questionVi": "Nội dung sửa đổi là gì?",
+        "evidenceJp": "最初に必要な操作を短く示すように変更した。その後、詳細な情報は別の項目にまとめ",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "最初の手順を削除して詳細だけを残した。",
+            "vi": "Xóa bước đầu, chỉ giữ chi tiết.",
+            "explanationVi": "Ngược với cách sửa."
+          },
+          {
+            "jp": "同じ説明を全ての項目に繰り返し書いた。",
+            "vi": "Lặp lại cùng giải thích ở mọi mục.",
+            "explanationVi": "Không giải quyết vấn đề khó tìm."
+          },
+          {
+            "jp": "最初の手順を簡潔に示し、詳しい情報は別にまとめた。",
+            "vi": "Chỉ rõ ngắn gọn bước đầu và tập hợp chi tiết ở mục riêng.",
+            "explanationVi": "Đúng cả hai thay đổi."
+          },
+          {
+            "jp": "実際の利用者に説明書を書き直すよう任せた。",
+            "vi": "Giao người dùng viết lại hướng dẫn.",
+            "explanationVi": "Người dùng được nhờ thử, không được giao viết."
+          }
+        ]
       },
       {
         "q": "詳細な説明を削除せず別の項目にまとめた理由は何か。",
-        "a": "初めに必要な操作を見つけやすくしながら、詳しい情報も必要になったときに読めるようにするため。"
+        "a": "最初の操作を見つけやすくしつつ、必要なとき詳しい情報も読めるようにするため。",
+        "questionVi": "Vì sao đưa phần giải thích chi tiết vào mục riêng thay vì xóa?",
+        "evidenceJp": "読み手が必要に応じて参照できるようにした。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "説明書のページ数を増やすことが目標だったから。",
+            "vi": "Vì mục tiêu là tăng số trang hướng dẫn.",
+            "explanationVi": "Kết luận coi trọng tìm đúng thông tin, không phải số lượng."
+          },
+          {
+            "jp": "詳しい情報は利用者に見せないため。",
+            "vi": "Để không cho người dùng xem thông tin chi tiết.",
+            "explanationVi": "Thông tin vẫn được giữ để tham khảo."
+          },
+          {
+            "jp": "全ての利用者に長い説明を先に読ませるため。",
+            "vi": "Để bắt mọi người đọc giải thích dài trước.",
+            "explanationVi": "Cách sửa ưu tiên thao tác đầu tiên ngắn gọn."
+          },
+          {
+            "jp": "最初の操作を見つけやすくしつつ、必要なとき詳しい情報も読めるようにするため。",
+            "vi": "Để dễ tìm thao tác đầu tiên mà vẫn đọc được chi tiết khi cần.",
+            "explanationVi": "Đúng cách cân bằng khả năng tìm kiếm và độ đầy đủ."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Khi làm hướng dẫn cho sản phẩm mới, người phụ trách cố viết càng chi tiết càng tốt. Tuy nhiên, người dùng thực tế hiếm khi đọc hướng dẫn trong thời gian dài. Có trường hợp không tìm được thông tin cần thiết và thao tác sai. Một khách hàng phản ánh rằng giải thích quá nhiều nên không biết trước hết cần làm gì. Nếu tiếp tục dùng sản phẩm khi chưa xác nhận cách thao tác đúng, có nguy cơ phát sinh vấn đề. Vì vậy người phụ trách đọc lại hướng dẫn với tâm thế của người lần đầu sử dụng sản phẩm. Họ nhận ra các bước quan trọng bị chìm trong phần giải thích dài, nên thay đổi để chỉ ra ngắn gọn thao tác cần làm đầu tiên. Sau đó thông tin chi tiết được tập hợp ở mục riêng để người đọc tham khảo khi cần. Họ cũng nhờ người dùng thực tế thử và ghi lại những chỗ khiến họ bối rối. Họ hiểu rằng điều quan trọng không phải tăng lượng thông tin mà là tìm được thông tin thích hợp đúng lúc."
   },
   {
     "start": 126,
@@ -3131,24 +3509,150 @@ export const n3ReadingReviews = [
     "questions": [
       {
         "q": "筆者は最近どんな状態だったか。",
-        "a": "寝不足気味で朝の集中力が落ちていた。"
+        "a": "寝不足気味で、朝の説明を理解するのに時間がかかっていた。",
+        "questionVi": "Gần đây tác giả ở tình trạng thế nào?",
+        "evidenceJp": "朝の会議では、以前ならすぐ理解できた説明にも時間がかかるようになった。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "寝不足気味で、朝の説明を理解するのに時間がかかっていた。",
+            "vi": "Hơi thiếu ngủ và mất nhiều thời gian hiểu giải thích buổi sáng.",
+            "explanationVi": "Kết hợp tình trạng thiếu ngủ và thay đổi trong cuộc họp."
+          },
+          {
+            "jp": "十分に眠っていたが夜の勉強をやめていた。",
+            "vi": "Ngủ đầy đủ nhưng đã bỏ học buổi tối.",
+            "explanationVi": "Tác giả học tới khuya và hơi thiếu ngủ."
+          },
+          {
+            "jp": "朝の会議では以前より説明を速く理解できた。",
+            "vi": "Hiểu giải thích trong cuộc họp sáng nhanh hơn trước.",
+            "explanationVi": "Trái thay đổi được kể."
+          },
+          {
+            "jp": "仕事が減って毎日時間に余裕があった。",
+            "vi": "Công việc giảm và ngày nào cũng rảnh.",
+            "explanationVi": "Tác giả nói đang thời kỳ bận."
+          }
+        ]
       },
       {
         "q": "仕事が忙しい時期だから仕方がないという考えを、筆者が改めたのはなぜか。",
-        "a": "今の仕事を長く続けるためには、寝不足や集中力の低下を放置せず、生活を見直す必要があると考えたから。"
+        "a": "仕事を長く続けるためにも生活を見直す必要があると考えたから。",
+        "questionVi": "Vì sao tác giả thay đổi suy nghĩ rằng bận nên đành chịu?",
+        "evidenceJp": "仕事を続けたいからこそ、生活を見直す必要があると考え直した。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "忙しい時期が終わったので何も改善する必要がないから。",
+            "vi": "Vì hết mùa bận nên không cần cải thiện gì.",
+            "explanationVi": "Không nói đã hết bận."
+          },
+          {
+            "jp": "同僚に勉強することを禁止されたから。",
+            "vi": "Vì đồng nghiệp cấm học.",
+            "explanationVi": "Đồng nghiệp chỉ hỏi về dấu hiệu hay quên."
+          },
+          {
+            "jp": "仕事を長く続けるためにも生活を見直す必要があると考えたから。",
+            "vi": "Vì nghĩ để duy trì công việc lâu dài cũng cần xem xét lối sống.",
+            "explanationVi": "Chính mong muốn tiếp tục công việc thúc đẩy thay đổi."
+          },
+          {
+            "jp": "仕事より勉強だけを優先したいと思ったから。",
+            "vi": "Vì muốn chỉ ưu tiên việc học hơn công việc.",
+            "explanationVi": "Tác giả rút ngắn giờ học để giữ giờ ngủ."
+          }
+        ]
       },
       {
         "q": "最初に何を変更したか。",
-        "a": "勉強時間を短くし睡眠時間を確保した。"
+        "a": "勉強時間を減らして睡眠時間を取った。",
+        "questionVi": "Đầu tiên tác giả đã thay đổi điều gì?",
+        "evidenceJp": "まず勉強時間を短くし、睡眠時間を確保した。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "仕事を辞めて勉強に集中した。",
+            "vi": "Nghỉ việc để tập trung học.",
+            "explanationVi": "Tác giả muốn tiếp tục công việc."
+          },
+          {
+            "jp": "勉強時間を減らして睡眠時間を取った。",
+            "vi": "Giảm thời gian học để bảo đảm thời gian ngủ.",
+            "explanationVi": "Đúng hai hành động đầu tiên."
+          },
+          {
+            "jp": "睡眠時間を減らして朝も勉強した。",
+            "vi": "Giảm giờ ngủ để học thêm buổi sáng.",
+            "explanationVi": "Ngược với biện pháp được chọn."
+          },
+          {
+            "jp": "朝の会議に参加しないようにした。",
+            "vi": "Không tham dự cuộc họp sáng nữa.",
+            "explanationVi": "Không có thay đổi lịch họp."
+          }
+        ]
       },
       {
         "q": "集中力が戻ったように感じても、なぜ睡眠時間以外のことも記録するのか。",
-        "a": "数日間の変化だけでは原因が睡眠不足だけだったと断定できず、仕事量や体調との関係も確認する必要があるから。"
+        "a": "数日だけでは原因を一つに特定できず、他の条件との関係も確かめたいから。",
+        "questionVi": "Dù cảm thấy tập trung trở lại, vì sao tác giả còn ghi chép những yếu tố ngoài giờ ngủ?",
+        "evidenceJp": "たった数日の変化だけで原因が完全に分かったとは言えない。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "睡眠時間と集中力には絶対に関係がないと分かったから。",
+            "vi": "Vì đã biết giờ ngủ tuyệt đối không liên quan tập trung.",
+            "explanationVi": "Chưa thể kết luận như vậy."
+          },
+          {
+            "jp": "数日の結果だけで原因が確定したから。",
+            "vi": "Vì kết quả vài ngày đã xác định nguyên nhân.",
+            "explanationVi": "Trái câu dẫn chứng."
+          },
+          {
+            "jp": "仕事量を記録すれば必ず仕事が減るから。",
+            "vi": "Vì ghi khối lượng công việc chắc chắn làm việc giảm.",
+            "explanationVi": "Ghi chép để hiểu và điều chỉnh, không tự động giảm việc."
+          },
+          {
+            "jp": "数日だけでは原因を一つに特定できず、他の条件との関係も確かめたいから。",
+            "vi": "Vì vài ngày chưa đủ xác định một nguyên nhân duy nhất và muốn kiểm tra liên hệ với yếu tố khác.",
+            "explanationVi": "Tác giả còn theo dõi khối lượng công việc và sức khỏe."
+          }
+        ]
       },
       {
         "q": "筆者は今後どうするつもりか。",
-        "a": "仕事量、睡眠時間、体調を記録し、無理のない範囲で調整する。"
+        "a": "複数の条件を記録し、生活に合うよう計画を調整する。",
+        "questionVi": "Tác giả dự định làm gì từ nay?",
+        "evidenceJp": "仕事の量や睡眠時間、体調を記録し、無理のない範囲で計画を調整することにした。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "複数の条件を記録し、生活に合うよう計画を調整する。",
+            "vi": "Ghi nhiều điều kiện và điều chỉnh kế hoạch phù hợp đời sống.",
+            "explanationVi": "Đúng phương pháp duy trì lâu dài."
+          },
+          {
+            "jp": "少し調子が戻ったので元の生活にすぐ戻る。",
+            "vi": "Vì khá hơn chút nên lập tức trở lại lối sống cũ.",
+            "explanationVi": "Tác giả muốn tiếp tục kiểm tra và điều chỉnh."
+          },
+          {
+            "jp": "小さな変化は問題にならないので全て無視する。",
+            "vi": "Bỏ qua mọi thay đổi nhỏ vì không gây vấn đề.",
+            "explanationVi": "Bài nhấn mạnh không bỏ qua thay đổi."
+          },
+          {
+            "jp": "毎日同じ勉強時間を無理に守る。",
+            "vi": "Cố giữ cùng giờ học mỗi ngày dù quá sức.",
+            "explanationVi": "Trái với 無理のない範囲."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Gần đây, tôi vẫn học đến khuya sau giờ làm và hơi thiếu ngủ. Trong cuộc họp buổi sáng, ngay cả lời giải thích trước kia hiểu ngay thì giờ cũng mất thời gian mới hiểu. Đồng nghiệp hỏi: “Dạo này bạn có hay quên hơn không?”. Tôi từng nghĩ vì đang mùa bận nên đành chịu, nhưng chính vì muốn tiếp tục công việc, tôi suy nghĩ lại rằng cần xem xét lối sống. Trước tiên tôi rút ngắn thời gian học và bảo đảm giờ ngủ. Sau vài ngày, tôi cảm thấy khả năng tập trung buổi sáng có vẻ trở lại, nhưng chỉ dựa vào thay đổi vài ngày thì chưa thể nói đã hiểu hoàn toàn nguyên nhân. Vì vậy tôi quyết định ghi lại khối lượng công việc, giờ ngủ và tình trạng sức khỏe, điều chỉnh kế hoạch trong phạm vi không quá sức. Nhận ra thay đổi nhỏ không nhất thiết có nghĩa là có vấn đề lớn. Tuy nhiên, tôi nghĩ việc không bỏ qua mà kiểm tra thay đổi, rồi lựa chọn lại cách phù hợp với mình sẽ giúp duy trì lâu dài."
   }
 ];
