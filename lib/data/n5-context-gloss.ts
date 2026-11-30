@@ -668,6 +668,48 @@ add("懐かしい:なつかしい","Gợi nỗi nhớ, hoài niệm.");
 add("久しぶり:ひさしぶり","Đã lâu không…");
 add("間:あいだ","Khoảng giữa, khoảng thời gian.");
 
+
+add("いい","Tốt, hay, được.");
+add("どう","Thế nào, ra sao.");
+add("ええ","Vâng, ừ (đáp lời).");
+add("うん","Ừ (thân mật).");
+add("そう","Như vậy, đúng vậy.");
+add("そこで","Ở đó; vì vậy (tùy ngữ cảnh).");
+add("ですから","Vì vậy.");
+add("今度:こんど","Lần này, lần tới (tùy câu).");
+add("話:はなし","Câu chuyện, lời nói.");
+add("思う:おもう 思い:おもい 思っ:おもっ","Nghĩ, cho rằng.");
+add("あなた","Bạn, anh/chị.");
+add("楽しみ:たのしみ","Niềm vui, điều mong đợi.");
+add("お願い:おねがい","Lời nhờ, lời đề nghị.");
+add("お客:おきゃく","Khách.");
+add("田中:たなか","Tanaka (họ người Nhật).");
+add("ミン","Minh (tên người).");
+add("リン","Linh (tên người).");
+add("ナム","Nam (tên người).");
+add("日:ひ","Ngày.");
+add("晩:ばん","Buổi tối.");
+add("室:しつ","Phòng (trong từ ghép).");
+add("機:き","Máy (trong từ ghép).");
+add("側:がわ","Phía, bên (trong từ ghép).");
+add("語:ご","Tiếng, ngôn ngữ (trong từ ghép).");
+add("人:じん","Người thuộc một nước/nhóm (hậu tố).");
+add("日本語学校:にほんごがっこう","Trường dạy tiếng Nhật.");
+add("日本語教室:にほんごきょうしつ","Lớp học tiếng Nhật.");
+add("誕生:たんじょう","Sự ra đời.");
+add("日:び","Ngày (hậu tố trong từ ghép).");
+add("自分:じぶん","Bản thân mình.");
+add("嫌い:きらい","Không thích, ghét.");
+add("足りる:たりる 足り:たり","Đủ.");
+add("汚い:きたない 汚かっ:きたなかっ","Bẩn.");
+add("着替える:きがえる 着替え:きがえ","Thay quần áo.");
+add("渡す:わたす 渡し:わたし","Đưa, trao.");
+add("一階:いっかい","Tầng một.");
+add("四階:よんかい","Tầng bốn.");
+add("一時間:いちじかん","Một giờ đồng hồ.");
+add("予定どおり:よていどおり","Đúng theo kế hoạch.");
+add("泊まる:とまる 泊まり:とまり","Ở lại, trọ qua đêm.");
+
 export function reviewedN5Gloss(text:string,surface:string,start:number,reading:string):Gloss|undefined {
   if(text.slice(start,start+surface.length)!==surface)return;
   const before=text.slice(0,start),after=text.slice(start+surface.length);
@@ -740,6 +782,22 @@ export function reviewedN5Gloss(text:string,surface:string,start:number,reading:
   if(is("きれい:きれい")&&/(?:部屋は|部屋も)$/u.test(before))return c("Sạch sẽ, gọn gàng.");
   if(is("苦手:にがて")&&before.endsWith("寒いのが"))return c("Không chịu được lạnh.");
   if(is("難しい:むずかしい")&&before.endsWith("ちょっと")&&after.startsWith("けど"))return c("Khó sắp xếp thời gian, không tiện (từ chối nhẹ).");
+  if(is("いい:いい")){
+    if(/(?:ても|なくても|だけで)$/u.test(before))return c("Được, không sao (cho phép hoặc không cần thiết).");
+    if(before.endsWith("天気が"))return c("Đẹp (thời tiết tốt).");
+    if(/^ですね/u.test(after))return c("Hay đấy, tốt nhỉ.");
+  }
+  if(is("なる:なる なり:なり なっ:なっ")){
+    if(before.endsWith("なければ"))return c("Trong ～なければならない: phải làm…, bắt buộc.");
+    if(/(?:く|に)$/u.test(before))return c("Trở nên, chuyển sang trạng thái mới.");
+  }
+  if(is("あっ:あっ")&&after.startsWith("た")&&/(?:時間が|言葉が|ものが)$/u.test(before))return c("Có, tồn tại.");
+  if(is("ない:ない")&&/(?:時間が|予定は|お金が|鍵が|財布が)$/u.test(before))return c("Không có.");
+  if(is("やっ:やっ")&&before.endsWith("どう")&&after.startsWith("て"))return c("Trong どうやって: bằng cách nào.");
+  if(is("する:する")&&before.endsWith("何"))return c("Làm gì (何する).");
+  if(is("する:する")&&before.endsWith("予定"))return c("Dự định làm.");
+  if(is("見:み 見る:みる")&&after.startsWith("た部屋"))return c("Xem căn phòng (để thuê).");
+  if(is("誕生日:たんじょうび")||is("誕生日会:たんじょうびかい"))return c(surface==="誕生日"?"Sinh nhật.":"Tiệc sinh nhật.");
   const meaning=lexical.get(surface+":"+reading);
   return meaning?{meaning,kind:"lexical"}:undefined;
 }

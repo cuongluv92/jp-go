@@ -163,6 +163,26 @@ export function readingAt(tokens: FuriganaToken[], start: number, surface: strin
   return cursor === end ? reading : undefined;
 }
 
+// N5 corpus review: compounds need one clickable token, not isolated suffixes.
+export function reviewedN5AdditionalOverrides(text:string):FuriganaToken[]{
+  const readings:Record<string,string>={
+    "誕生日会":"たんじょうびかい","誕生日":"たんじょうび","会議室":"かいぎしつ","休憩室":"きゅうけいしつ",
+    "洗濯機":"せんたくき","目覚まし時計":"めざましどけい","日本語学校":"にほんごがっこう","日本語教室":"にほんごきょうしつ",
+    "日本語":"にほんご","日本人":"にほんじん","ベトナム人":"べとなむじん","ベトナム語":"べとなむご",
+    "東京駅":"とうきょうえき","新宿駅":"しんじゅくえき","朝ご飯":"あさごはん","昼ご飯":"ひるごはん","晩ご飯":"ばんごはん",
+    "お客さん":"おきゃくさん","通路側":"つうろがわ","窓側":"まどがわ",
+  };
+  const result=Array.from(text.matchAll(/誕生日会|誕生日|会議室|休憩室|洗濯機|目覚まし時計|日本語学校|日本語教室|日本語|日本人|ベトナム人|ベトナム語|東京駅|新宿駅|朝ご飯|昼ご飯|晩ご飯|お客さん|通路側|窓側/gu),m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
+  // All reviewed occurrences are movement (行く), not conducting (行う).
+  // Do not rewrite a generic 行った, e.g. 調査を行った.
+  for(const m of text.matchAll(/行っ(?=[たて])/gu)){
+    const before=text.slice(0,m.index!),after=text.slice(m.index!+2);
+    if(/(?:旅行に|二回|北海道へ|店[へに]|家族と|一度)$/u.test(before)||
+       before.endsWith("まだ")&&after.startsWith("たことが"))result.push({surface:"行っ",reading:"いっ",start:m.index!});
+  }
+  return result.sort((a,b)=>a.start-b.start);
+}
+
 function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
   const checks = [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...reviewedCompoundOverrides(text)];
   for (const m of text.matchAll(/十分/gu)) {
@@ -175,7 +195,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
       checks.push({surface:"十分",reading:"じゅうぶん",start});
     }
   }
-  if (level === "N5") checks.push(...reviewedN5Overrides(text));
+  if (level === "N5") checks.push(...reviewedN5Overrides(text),...reviewedN5AdditionalOverrides(text));
   if (level === "N4") checks.push(...reviewedN4Overrides(text));
   if (level === "N3") checks.push(...reviewedN3Overrides(text));
   if (level === "N2") {
@@ -246,6 +266,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
   const result: N5FuriganaMap = {};
   let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0, kanaLookupTokens = 0, lookupPositions = 0, contextGlossPositions = 0, lessonGlossPositions = 0;
   const lessonGlossForms = new Set<string>();
+  let n5GoChecks=0,n5GoWrongBefore=0,n5GoBoundaryBefore=0;
   const unresolvedGlosses = new Map<string,{count:number;example:string}>();
   const examples = new Set<string>();
   const renderExamples = new Set<string>();
@@ -287,7 +308,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(...group.tokens);
       overrides++;
     }
-    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : []), ...(level === "N5" ? reviewedN5Overrides(text) : [])]) {
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : []), ...(level === "N5" ? [...reviewedN5Overrides(text),...reviewedN5AdditionalOverrides(text)] : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
@@ -331,6 +352,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       reviewedChecks++;
       const actual = readingAt(tokens,check.start!,check.surface);
       const before = readingAt(original,check.start!,check.surface);
+      if(level==="N5"&&check.surface==="行っ") {n5GoChecks++;if(before===undefined)n5GoBoundaryBefore++;else if(before!==check.reading)n5GoWrongBefore++;}
       const context = text.slice(Math.max(0,check.start!-10),check.start!+check.surface.length+12);
       if (actual === check.reading) reviewedMatch++;
       else {
@@ -352,7 +374,11 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossTop:[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count).slice(0,35),missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossForms:unresolvedGlosses.size,n5GoChecks,n5GoWrongBefore,n5GoBoundaryBefore,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  if(level==="N5"){
+    const ranked=[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count);
+    for(let i=0;i<Math.min(80,ranked.length);i+=10) console.info("[N5_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));
+  }
   if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
     throw new Error("Workbook furigana release gate failed: "+level);
   }

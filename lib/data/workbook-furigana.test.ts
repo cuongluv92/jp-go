@@ -164,6 +164,7 @@ describe("corpus polysemy and question counters",()=>{
 });
 
 import { reviewedN5Gloss } from "./n5-context-gloss";
+import { reviewedN5AdditionalOverrides } from "./workbook-furigana";
 describe("N5 exact lexical and contextual annotation",()=>{
   const gloss=(s:string,w:string,r:string)=>reviewedN5Gloss(s,w,s.indexOf(w),r);
   it("distinguishes hearing news from asking a station employee",()=>{
@@ -205,5 +206,30 @@ describe("N5 exact lexical and contextual annotation",()=>{
     expect(n4.every(t=>!t.lessonMeaning&&!t.contextMeaning)).toBe(true);
     expect(n5.map(({lessonMeaning,...t})=>t)).toEqual(n4);
     expect(auditFuriganaCoverage(text,[{surface:"東京",reading:"とうきょう",start:0,lessonMeaning:"",contextMeaning:"Tokyo."}]).invalid).toBe(1);
+  });
+});
+
+describe("N5 compound and movement reading regression",()=>{
+  it("distinguishes N5 movement from conducting an investigation",()=>{
+    const s="北海道へ行ったことがありますか。先に店へ行って。調査を行った。";
+    expect(reviewedN5AdditionalOverrides(s)).toEqual([
+      {surface:"行っ",reading:"いっ",start:s.indexOf("行っ")},
+      {surface:"行っ",reading:"いっ",start:s.indexOf("行っ",s.indexOf("行っ")+2)},
+    ]);
+  });
+  it("merges birthday, language school and meeting room without splitting suffixes",()=>{
+    expect(reviewedN5AdditionalOverrides("誕生日会。日本語学校。会議室。").map(t=>[t.surface,t.reading])).toEqual([["誕生日会","たんじょうびかい"],["日本語学校","にほんごがっこう"],["会議室","かいぎしつ"]]);
+    const text="誕生日。";
+    const tokenizer={tokenize:()=>[{surface_form:"誕生",reading:"タンジョウ"},{surface_form:"日",reading:"ビ"},{surface_form:"。",reading:"*"}]};
+    expect(makeWorkbookFurigana(tokenizer as never,[text],"N5")[text]).toEqual([{surface:"誕生日",reading:"たんじょうび",start:0,contextMeaning:"Sinh nhật."}]);
+  });
+  it("separates obligation, change, permission, weather and existence",()=>{
+    for(const [s,w,r,m] of [
+      ["早く起きなければなりません。","なり","なり","bắt buộc"],
+      ["安全になったね。","なっ","なっ","Trở nên"],
+      ["窓を開けてもいいですか。","いい","いい","Được"],
+      ["天気がいいですね。","いい","いい","Đẹp"],
+      ["時間があったら。","あっ","あっ","Có"],
+    ])expect(reviewedN5Gloss(s,w,s.indexOf(w),r)?.meaning).toContain(m);
   });
 });

@@ -250,3 +250,9 @@
 
 ## Batch 24b — sửa test vị trí 本
 - Build 08da01b chặn 1/99 test tại fixture 日本料理の本 do helper indexOf lấy 本 thuộc 日本, không phải occurrence của sách. Thêm test tách cả hai vị trí; không hạ gate, không thay dữ liệu. Production cũ cf9cfef vẫn READY. Chờ 99 test, TypeScript, gate và alias mới.
+
+## Batch 25 — N5: compound click boundaries and movement reading
+- Batch 24b 9a30051 verified Production READY, 99/99 Vitest, TypeScript/build đạt; N5 6759 lookup, 349 context + 5814 lexical (6163/6759), 674 lexical forms khớp thực, 596 chưa có gloss tự soạn (có thể có nghĩa DB). Đọc thêm 40 câu/160 lựa chọn và đáp án N5. Log top bị Vercel cắt 2KB; tách thành các dòng nhỏ.
+- Log thấy 行っ:おこなっ 6 vị trí. Đối chiếu 18 occurrences ở toàn bộ 1259 texts N5 (gồm lặp đoạn/câu), tất cả 行く. Thêm override theo ngữ cảnh du lịch/đi tới nơi, không sửa 調査を行った. Đo số sai trước/ranh giới trước và gate sau.
+- Gộp 20 compound đã xuất hiện thực tế (誕生日会/誕生日, 会議室/休憩室, 洗濯機, 目覚まし時計, tên ngôn ngữ/ga, bữa ăn, お客さん, 通路側/窓側) để bấm nguyên từ, giữ ruby và kiểm overlap. Bổ sung 47 cặp lexical, thêm quy tắc いい, なる (bắt buộc/thay đổi), ある, ない, どうやって; tổng 990 form khai báo. Chưa coi là audit toàn bộ từng nghĩa/cách đọc.
+- 3 test mới, giữ gate cũ; chờ Vitest/TypeScript/build/alias. Không sửa DB/corpus, không Preview. Mục 3 vẫn IN PROGRESS; đọc residual N5 rồi tiếp tục ưu tiên N4 khi đủ căn cứ.
