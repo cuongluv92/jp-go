@@ -837,7 +837,8 @@ export function reviewedN5Gloss(text:string,surface:string,start:number,reading:
   }
   if(is("聞く:きく 聞き:きき 聞い:きい 聞か:きか")){
     if(/(?:ニュースを(?:よく)?|音楽を|話も|話を|毎朝)$/u.test(before))return c("Nghe (tin tức, nhạc hoặc câu chuyện).");
-    if(/(?:人に|友達に|駅員に|先生に|電話で|家族に|誰に|人から|私に|道を)$/u.test(before)||/^(?:ました|きました)/u.test(after)&&before.endsWith("と")||before.endsWith("？」と"))return c("Hỏi, hỏi thông tin.");
+    if(before.endsWith("人から"))return c("Nghe, tiếp nhận thông tin từ người khác.");
+    if(/(?:人に|友達に|駅員に|先生に|電話で|家族に|誰に|私に|道を)$/u.test(before)||/[？?」]と$/u.test(before)&&/[？?]/u.test(before.slice(-40)))return c("Hỏi, hỏi thông tin.");
   }
   if(is("入れる:いれる 入れ:いれ")){
     if(before.endsWith("お茶を"))return c("Pha trà.");
@@ -863,6 +864,7 @@ export function reviewedN5Gloss(text:string,surface:string,start:number,reading:
     if(/(?:日本|の|好きな)$/u.test(before)||/^(の写真|はとても|が好き)/u.test(after))return c("Món ăn, ẩm thực.");
   }
   if(is("荷物:にもつ")){
+    if(text==="荷物を運ぶ手伝い")return c("Đồ đạc, hành lý cần vận chuyển.");
     if(/^(は今日送|を送|が届|を届け|の締め切り)/u.test(after)||before.endsWith("郵便局で"))return c("Bưu kiện, đồ cần gửi.");
     if(/^(の準備|を確認|が多い|が重い|を入れ|はどこ|を運)/u.test(after)||before.endsWith("旅行の"))return c("Hành lý, đồ mang theo.");
   }

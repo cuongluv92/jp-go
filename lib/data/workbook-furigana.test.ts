@@ -506,3 +506,28 @@ describe("N2 final residual vocabulary",()=>{
     expect(g("適用範囲を見極める。","見極める","みきわめる")).toMatchObject({kind:"lexical",sourceLevel:"N2"});
   });
 });
+
+describe("Independent contextual audit: same reading, different meaning",()=>{
+  const g=(fn:typeof reviewedN2Gloss,s:string,w:string,r:string)=>fn(s,w,s.indexOf(w),r)?.meaning;
+  it("N4 distinguishes permission, honorific copula, and ordinary receiving help",()=>{
+    expect(g(reviewedN4Gloss,"三時に早退させていただけませんか。","いただけ","いただけ")).toContain("Xin phép");
+    expect(g(reviewedN4Gloss,"この部分を見ていただけませんか。","いただけ","いただけ")).toContain("làm giúp");
+    expect(g(reviewedN4Gloss,"ご予約のお客様でいらっしゃいますか。","いらっしゃい","いらっしゃい")).toContain("Là");
+    expect(g(reviewedN4Gloss,"田中さんはいらっしゃいますか。","いらっしゃい","いらっしゃい")).toContain("Có mặt");
+    expect(g(reviewedN4Gloss,"受付の方が教えてくださいました。","方","かた")).toContain("người");
+    expect(g(reviewedN4Gloss,"書き方が分からない。","方","かた")).toContain("Cách thức");
+  });
+  it("N3 and N2 distinguish aspectual ていれば from existential いれば",()=>{
+    for(const fn of [reviewedN3Gloss,reviewedN2Gloss]){
+      expect(g(fn,"修正の件数が増えていれば。","いれ","いれ")).toContain("trạng thái");
+      expect(g(fn,"参加したい人もいれば。","いれ","いれ")).toContain("có người");
+    }
+  });
+  it("N2 distinguishes restriction and recommendation, plus polite negative uncertainty",()=>{
+    expect(g(reviewedN2Gloss,"平日の指定時間帯に限る。","限る","かぎる")).toContain("Chỉ giới hạn");
+    expect(g(reviewedN2Gloss,"現状維持か廃止かという二択に限る必要はない。","限る","かぎる")).toContain("Chỉ giới hạn");
+    expect(g(reviewedN2Gloss,"正式な窓口に直接確認するに限る。","限る","かぎる")).toContain("Tốt nhất");
+    expect(g(reviewedN2Gloss,"製品が悪いとは限りませんね。","限り","かぎり")).toContain("Không nhất thiết");
+    expect(g(reviewedN2Gloss,"一緒に働けなくなるのは寂しい限りです。","限り","かぎり")).toContain("Vô cùng");
+  });
+});

@@ -1074,6 +1074,8 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
     if(/(?:か|ことが|ご意見も|お名前を|希望も)$/u.test(before)||after.startsWith("たい"))return c("Hỏi, xin được hỏi (khiêm nhường ngữ).");
   }
   if(is("いただく:いただく いただき:いただき いただい:いただい いただけ:いただけ")){
+    if(/(?:させて|早退させて|休ませて|再開させて|相談させて)$/u.test(before))return c("Xin phép / được phép làm việc đó (～させていただく, khiêm nhường).");
+    if(before.endsWith("ご利用"))return c("Quý khách có thể sử dụng (cách nói lịch sự).");
     if(/(?:て|で)$/u.test(before))return c("Được ai đó làm giúp (～ていただく, khiêm nhường).");
     if(/(?:手紙を|資料を|お時間を|時間を|許可を|上司から|先日|前回)$/u.test(before))return c("Nhận (khiêm nhường ngữ của もらう).");
   }
@@ -1082,13 +1084,15 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
     if(/(?:野菜を|お米を|カードを|方が)$/u.test(before))return c("Cho, tặng mình (kính ngữ của くれる).");
   }
   if(is("方:かた")){
-    if(/(?:受付の|隣の|取引先の|その|担当の)$/u.test(before)||after.startsWith("が"))return c("Vị, người (cách gọi lịch sự).");
     if(/(?:書き|読み|行き|使い|進め|作り|歩き)$/u.test(before))return c("Cách thức, cách làm (～方).");
+    if(before.endsWith("仕")&&after.startsWith("がない"))return c("Không còn cách nào khác (仕方がない).");
+    if(/(?:受付の|隣の|取引先の|その|担当の|来られる)$/u.test(before))return c("Vị, người (cách gọi lịch sự).");
   }
   if(is("掛け:かけ 掛ける:かける")&&before.endsWith("お")&&after.startsWith("ください"))return c("Xin mời ngồi (お掛けください).");
   if(is("申す:もうす 申し:もうし")&&before.endsWith("と"))return c("Tên tôi là… (cách tự giới thiệu khiêm nhường).");
   if(is("いらっしゃる:いらっしゃる いらっしゃい:いらっしゃい いらっしゃっ:いらっしゃっ")){
-    if(/(?:弊社に|入口に|入り口に|お客様が|社長が|何時に)$/u.test(before))return c("Đến, tới (kính ngữ của 来る).");
+    if(/(?:お客様で|ご希望で)$/u.test(before))return c("Là (でいらっしゃる, kính ngữ của だ／です).");
+    if(/(?:弊社に|入口に|入り口に|お客様が|社長が|何時に|約束の十分ほど前に)$/u.test(before))return c("Đến, tới (kính ngữ của 来る).");
     if(/(?:田中さんは|方は)$/u.test(before))return c("Có mặt, ở (kính ngữ của いる).");
   }
   if(is("取る:とる 取り:とり 取ろ:とろ 取ら:とら")){
@@ -1122,7 +1126,7 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
   if(is("聞く:きく 聞き:きき 聞い:きい")){
     if(/(?:音声を|ニュースを|音楽を|説明を|話を|声を)$/u.test(before))return c("Nghe.");
     if(/(?:合格したと|結果を|知らせを|自己紹介を)$/u.test(before))return c("Nghe, tiếp nhận thông tin.");
-    if(/(?:駅員さんに|友達に|先生に|人に|同僚に|電話で|か|と)$/u.test(before))return c("Hỏi thông tin.");
+    if(/(?:駅員さんに|友達に|先生に|人に|同僚に|電話で|か|かどうか|か、とも|か」と|か」とも)$/u.test(before))return c("Hỏi thông tin.");
   }
   if(is("話せる:はなせる 話せ:はなせ"))return c("Có thể nói, giao tiếp được (thể khả năng của 話す).");
   if(is("読める:よめる 読め:よめ"))return c("Có thể đọc (thể khả năng của 読む).");
@@ -1170,7 +1174,7 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
   if(is("ござい:ござい")&&before.endsWith("で"))return c("Là (～でございます, trang trọng).");
   if(is("ござい:ござい"))return c("Có (ございます, lịch sự).");
   if(is("来ら:こら")){
-    if(after.startsWith("れな"))return c("Không thể đến (来られない, thể khả năng).");
+    if(/^(?:れな|れなく)/u.test(after))return c("Không thể đến (来られない, thể khả năng).");
     if(/(?:先生|取引先の方)/u.test(before.slice(-30)))return c("Đến (kính ngữ của 来る).");
   }
   if(is("つけ:つけ")&&before.endsWith("気を"))return c("Chú ý, cẩn thận (気をつける).");

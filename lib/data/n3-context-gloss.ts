@@ -1837,7 +1837,10 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   if(is("切れ:きれ")&&before.endsWith("電池が"))return c("Hết pin.");
   if(is("上げる:あげる")&&/(?:効率|質|点数|速度)を$/u.test(before))return c("Nâng cao mức độ, chất lượng.");
   if(is("がち:がち")&&/(?:抜き|し|忘れ)$/u.test(before))return c("Hay có xu hướng làm điều vừa nêu (thường không tốt).");
-  if(is("いれ:いれ")&&after.startsWith("ば"))return c("Nếu có người… (いる ở thể điều kiện).");
+  if(is("いれ:いれ")&&after.startsWith("ば")){
+    if(/[てで]$/u.test(before))return c("Nếu đang/đã ở trạng thái nêu trước (～ていれば, thể điều kiện).");
+    if(/(?:人も|人が|人は)$/u.test(before))return c("Nếu có người…; có người thì… (いる ở thể điều kiện).");
+  }
   if(is("別に:べつに")&&after.startsWith("整理"))return c("Phân loại, sắp xếp riêng.");
   if(is("訳:やく")&&after.startsWith("を見ず"))return c("Bản dịch.");
   if(is("割い:さい")&&before.endsWith("時間を"))return c("Dành thời gian.");

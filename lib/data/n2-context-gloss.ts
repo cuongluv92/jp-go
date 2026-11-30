@@ -1592,19 +1592,22 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   if(is("得る:うる 得る:える")&&before.endsWith("起こり"))return c("Có khả năng xảy ra (起こり得る).");
   if(is("得:え")&&before.endsWith("起こり")&&after.startsWith("ない"))return c("Không thể xảy ra (起こり得ない).");
   if(is("限り:かぎり")){
-    if(/(?:心強い|残念な|うれしい|光栄な)$/u.test(before))return c("Vô cùng, hết sức (biểu thị cảm xúc).");
+    if(/(?:心強い|寂しい|残念な|うれしい|光栄な)$/u.test(before))return c("Vô cùng, hết sức (biểu thị cảm xúc).");
     if(/(?:見る|聞く|知る|調べた|見た|聞いた)$/u.test(before))return c("Trong phạm vi những gì đã biết/quan sát (～限りでは).");
-    if(/(?:変わらない|ない|続く|できる)$/u.test(before))return c("Chừng nào điều kiện nêu trước còn đúng (～限り).");
+    if(/(?:変わらない|ない|続く|できる|安定している)$/u.test(before))return c("Chừng nào điều kiện nêu trước còn đúng (～限り).");
   }
-  if(is("限る:かぎる")&&before.endsWith("に"))return c("Tốt nhất là (～に限る).");
+  if(is("限る:かぎる 限り:かぎり")&&before.endsWith("に")){
+    if(/(?:確認する|散歩する|直接聞く)に$/u.test(before))return c("Tốt nhất là (～に限る).");
+    if(/(?:指定時間帯|登録者|登録の方|登録する人|利用経験者|二択)に$/u.test(before))return c("Chỉ giới hạn ở đối tượng hoặc phạm vi nêu trước (～に限る).");
+  }
   if(is("限っ:かぎっ")&&before.endsWith("に")&&after.startsWith("て"))return c("Riêng, chỉ đúng vào đối tượng/thời điểm nêu trước (～に限って).");
   if(is("限ら:かぎら")&&before.endsWith("に")&&/^(?:ない|ず)/u.test(after))return c("Không giới hạn ở đối tượng nêu trước (～に限らない／ず).");
-  if(is("限ら:かぎら")&&/(?:とは|とも)$/u.test(before)&&after.startsWith("ない"))return c("Không nhất thiết (～とは限らない).");
+  if(is("限ら:かぎら 限り:かぎり")&&/(?:とは|とも)$/u.test(before)&&/^(?:ない|なかった|ません)/u.test(after))return c("Không nhất thiết (～とは限らない).");
   if(is("末:すえ")&&/(?:重ねた|協議の|考えた|迷った)$/u.test(before))return c("Sau một quá trình dài cân nhắc hoặc thảo luận (～末に).");
   if(is("際:さい")&&/(?:する|返却する|利用する|参加する|申請する|際の)$/u.test(before))return c("Khi thực hiện việc nêu trước (～際に).");
   if(is("あまり:あまり")&&/(?:不安の|心配の|緊張の|うれしさの)$/u.test(before))return c("Vì quá lo lắng/xúc động… nên (～のあまり).");
   if(is("あげく:あげく"))return c("Cuối cùng sau quá trình kéo dài, thường là kết quả không mong muốn (～あげく).");
-  if(is("かね:かね")&&after.startsWith("ない"))return c("Có nguy cơ xảy ra điều không tốt (～かねない).");
+  if(is("かね:かね")&&after.startsWith("ない")&&!before.endsWith("何と"))return c("Có nguy cơ xảy ra điều không tốt (～かねない).");
   if(is("かね:かね")&&after.startsWith("ます"))return c("Khó/không thể thực hiện (～かねます, từ chối lịch sự).");
   if(is("つつ:つつ")){
     if(after.startsWith("ある"))return c("Đang dần thay đổi (～つつある).");
@@ -1654,7 +1657,10 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   }
   if(is("かかわら:かかわら")&&before.endsWith("に")&&after.startsWith("ず"))return c("Bất kể, không phụ thuộc vào (～にかかわらず).");
   if(is("しろ:しろ せよ:せよ")&&before.endsWith("に"))return c("Dù là, cho dù (～にしろ／にせよ).");
-  if(is("いれ:いれ")&&after.startsWith("ば"))return c("Nếu có người… (dạng điều kiện của いる).");
+  if(is("いれ:いれ")&&after.startsWith("ば")){
+    if(/[てで]$/u.test(before))return c("Nếu đang/đã ở trạng thái nêu trước (～ていれば, thể điều kiện).");
+    if(/(?:人も|人が|人は)$/u.test(before))return c("Nếu có người…; có người thì… (dạng điều kiện của いる).");
+  }
   if(is("いか:いか")&&before.endsWith("わけには")&&/^(?:ない|ず)/u.test(after))return c("Không thể làm vì trách nhiệm/hoàn cảnh.");
   if(is("すぎ:すぎ")&&before.endsWith("に")&&after.startsWith("ない"))return c("Chỉ là, không hơn (～にすぎない).");
   if(is("ほかなら:ほかなら")&&before.endsWith("に")&&after.startsWith("ない"))return c("Chính là, không gì khác ngoài (～にほかならない).");
