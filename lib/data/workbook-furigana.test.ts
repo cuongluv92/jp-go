@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { auditFuriganaCoverage, durationOverrides } from "./workbook-furigana";
+import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides } from "./workbook-furigana";
 
 describe("workbook furigana audit", () => {
+  it("adds reviewed compounds with longest match first", () => {
+    expect(reviewedCompoundOverrides("試着室で試着する。二択だ。")).toEqual([
+      {surface:"試着室",reading:"しちゃくしつ",start:0},
+      {surface:"試着",reading:"しちゃく",start:4},
+      {surface:"二択",reading:"にたく",start:9},
+    ]);
+  });
   it("detects a missing kanji even when the token list is not empty", () => {
     const r = auditFuriganaCoverage("東京駅", [{surface:"東京",reading:"とうきょう",start:0}]);
     expect(r.total).toBe(3);

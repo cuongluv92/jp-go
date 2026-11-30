@@ -17,6 +17,12 @@ export function durationOverrides(text: string): FuriganaToken[] {
   return tokens;
 }
 
+// Reviewed compounds omitted by the tokenizer in N4/N2.
+export function reviewedCompoundOverrides(text: string): FuriganaToken[] {
+  const readings: Record<string,string> = { "試着室": "しちゃくしつ", "試着": "しちゃく", "二択": "にたく" };
+  return Array.from(text.matchAll(/試着室|試着|二択/gu), m => ({surface:m[0],reading:readings[m[0]],start:m.index!}));
+}
+
 export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
   const covered = new Uint8Array(text.length);
   let invalid = 0;
@@ -60,7 +66,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (!/^[ぁ-ゖー]+$/u.test(reading)) continue;
       tokens.push({surface, reading, start});
     }
-    for (const override of durationOverrides(text)) {
+    for (const override of [...durationOverrides(text), ...reviewedCompoundOverrides(text)]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
