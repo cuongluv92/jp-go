@@ -53,7 +53,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "昨夜は遅くまで働いて、終電に乗り遅れました。"
       },
       {
-        "vi": "Tôi không biết khu vực quanh ga nên hỏi nhân viên.",
+        "vi": "Vì không rành khu vực quanh ga nên tôi hỏi nhân viên nhà ga.",
         "jp": "駅の周りがよく分からなかったので、駅員さんに聞きました。"
       },
       {
@@ -72,8 +72,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "0e00dbf9-5f33-4c3b-83a1-9fe0c9155c27",
-    "pattern": "Vる/Vた/Vない/Aい/A/Nな + んです",
-    "meaning": "Giải thích lý do, mào đầu, làm mềm câu",
+    "pattern": "V・Aい (thể thường) / Aな・N + な + んです",
+    "meaning": "Giải thích hoàn cảnh, lý do hoặc làm mềm lời hỏi/đề nghị.",
     "number": 3,
     "title": "Đổi giờ hẹn",
     "titleJp": "予約の変更",
@@ -100,7 +100,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "B：では、金曜日の午後はいかがですか。"
       },
       {
-        "vi": "A: Vâng, hôm đó tôi được nghỉ nên rất tiện.",
+        "vi": "A: Vâng, hôm đó tôi được nghỉ. May quá, cảm ơn anh.",
         "jp": "A：はい、その日は休みなんです。助かります。"
       }
     ]
@@ -158,7 +158,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "来週、同僚と発表します。"
       },
       {
-        "vi": "Tài liệu thì tôi có thể làm, nhưng nói trước nhiều người thì tôi không làm tốt.",
+        "vi": "Tôi có thể làm tài liệu, nhưng lại không nói tốt trước đám đông.",
         "jp": "私は資料は作れますが、人前ではうまく話せません。"
       },
       {
@@ -177,8 +177,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "cc6ef598-1afe-463d-931d-d156b4853140",
-    "pattern": "Nができます。/ Vることができます。",
-    "meaning": "Có thể làm / Hoàn thành",
+    "pattern": "Nができます／Vることができます",
+    "meaning": "N được hình thành/hoàn thành; có thể làm V (khả năng hoặc điều kiện cho phép).",
     "number": 6,
     "title": "Một trung tâm cộng đồng",
     "titleJp": "地域の交流センター",
@@ -232,7 +232,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "前は電車の中で携帯電話を見ているだけでした。"
       },
       {
-        "vi": "Bây giờ tôi học từ mới trong lúc nghe âm thanh tiếng Nhật.",
+        "vi": "Bây giờ tôi vừa nghe các đoạn ghi âm tiếng Nhật vừa học từ vựng.",
         "jp": "今は日本語の音声を聞きながら、単語を覚えています。"
       },
       {
@@ -310,7 +310,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "妻は特に明るい台所が気に入りました。"
       },
       {
-        "vi": "Chúng tôi quyết định đăng ký thuê căn hộ này.",
+        "vi": "Chúng tôi quyết định thuê căn hộ này.",
         "jp": "私たちはこの部屋を借りることにしました。"
       }
     ]
@@ -411,7 +411,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "でも、弟は知らなくて、半分食べてしまいました。"
       },
       {
-        "vi": "Em ấy xin lỗi và đề nghị đi mua chiếc bánh khác.",
+        "vi": "Em ấy xin lỗi và nói sẽ đi mua một chiếc bánh khác.",
         "jp": "弟は謝って、別のケーキを買いに行くと言いました。"
       },
       {
@@ -458,7 +458,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   {
     "id": "3bf46128-b422-45e6-96e2-87cdd36e3646",
     "pattern": "[Địa điểm]にNがVてあります",
-    "meaning": "Ở ~ có cái gì đang ~",
+    "meaning": "Ở một nơi có N đã được ai đó chủ động làm/chuẩn bị sẵn; dùng với ngoại động từ.",
     "number": 14,
     "title": "Phòng họp đã chuẩn bị",
     "titleJp": "会議室の準備",
@@ -477,7 +477,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "部屋に入ると、机の上に資料が置いてありました。"
       },
       {
-        "vi": "Ở phía trước đã xếp sẵn ghế cho khách.",
+        "vi": "Ở phía trước, ghế dành cho khách đã được xếp sẵn.",
         "jp": "前のほうにお客さんの椅子が並べてあります。"
       },
       {
@@ -493,7 +493,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   {
     "id": "5f19e512-bcdf-4259-8869-a8f22216c62e",
     "pattern": "Nは[địa điểm]にVてあります",
-    "meaning": "Cái gì đó đang ở đâu",
+    "meaning": "N đã được chủ động đặt, cất hoặc chuẩn bị sẵn ở một nơi.",
     "number": 15,
     "title": "Tìm tài liệu đã chuẩn bị",
     "titleJp": "用意してある資料",
@@ -527,8 +527,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "982c3474-5685-493e-a82b-e00709033c00",
-    "pattern": "もうVてあります＝もうVました",
-    "meaning": "Đã làm gì trước, đã làm sẵn",
+    "pattern": "もうVてあります",
+    "meaning": "Đã chuẩn bị xong và trạng thái kết quả vẫn còn (không hoàn toàn đồng nghĩa với もうVました).",
     "number": 16,
     "title": "Trước khi khách đến",
     "titleJp": "お客さんが来る前",
@@ -543,7 +543,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：あと三十分ぐらいで友達が来るよ。"
       },
       {
-        "vi": "B: Phòng khách đã dọn sẵn rồi.",
+        "vi": "B: Phòng khách đã được dọn sạch rồi.",
         "jp": "B：居間はもう掃除してあるよ。"
       },
       {
@@ -680,7 +680,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "一時間前に料理の配達を注文しました。",
-        "vi": "Chúng tôi đã đặt đồ ăn giao tận nhà cách đây một tiếng."
+        "vi": "Một tiếng trước tôi đã đặt đồ ăn giao tận nhà."
       },
       {
         "vi": "Nhưng đồ ăn vẫn chưa đến.",
@@ -784,7 +784,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Tết năm nay tôi sẽ được nghỉ một tuần.",
+        "vi": "Dịp Tết Dương lịch năm nay tôi được nghỉ một tuần.",
         "jp": "今年のお正月は一週間休めます。"
       },
       {
@@ -858,7 +858,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Tuần sau tôi có kế hoạch đi công tác Osaka hai ngày.",
+        "vi": "Tuần sau tôi dự định đi công tác ở Osaka hai ngày.",
         "jp": "来週、二日間大阪へ出張する予定です。"
       },
       {
@@ -910,7 +910,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "A：明日話せなかったら、同僚に代わりに発表してもらわなければなりません。",
-        "vi": "A: Nếu ngày mai tôi không nói được thì tôi sẽ phải nhờ đồng nghiệp thuyết trình thay."
+        "vi": "A: Nếu ngày mai không thể nói được, tôi sẽ phải nhờ đồng nghiệp thuyết trình thay."
       },
       {
         "vi": "B: Nhưng anh không nên cố nói quá nhiều.",
@@ -924,8 +924,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "4eb8d331-dca6-488c-b573-7574fc26ebec",
-    "pattern": "Vる/ない、Aな/Nじゃない、Aい/Aくない ＋ でしょう",
-    "meaning": "Có lẽ/ hẳn là/ chắc là ~ (dự đoán)",
+    "pattern": "V・Aい (thể thường) / Aな・N (không dùng だ ở khẳng định hiện tại) + でしょう",
+    "meaning": "Có lẽ ~; dự đoán, không khẳng định chắc chắn.",
     "number": 27,
     "title": "Dự báo cho ngày hội",
     "titleJp": "お祭りの日の天気",
@@ -952,7 +952,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "vi": "Vì là ngày nghỉ nên có lẽ sẽ có nhiều người đến."
       },
       {
-        "vi": "Ban tổ chức thông báo một số gian hàng sẽ có mái che.",
+        "vi": "Theo ban tổ chức, nghe nói một số gian hàng có mái che.",
         "jp": "主催者によると、いくつかの店には屋根があるそうです。"
       },
       {
@@ -963,8 +963,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "4d58ed1b-49a1-470f-9aa0-2c3f3906e99e",
-    "pattern": "Vる/Vない、Aな/N、Aい/Aくない ＋ かもしれません",
-    "meaning": "Không khéo mà lại ~/khả năng là ~/có lẽ là ~",
+    "pattern": "V・Aい (thể thường) / Aな・N (không dùng だ ở khẳng định hiện tại) + かもしれません",
+    "meaning": "Có thể ~; khả năng chưa chắc chắn.",
     "number": 28,
     "title": "Kiện hàng chưa đến",
     "titleJp": "届かない荷物",
@@ -983,7 +983,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "もう夜ですが、まだ荷物が届いていません。"
       },
       {
-        "vi": "Có lẽ xe giao hàng bị chậm vì đường đông.",
+        "vi": "Có thể việc giao hàng bị chậm do đường đông.",
         "jp": "道が混んで、配達が遅れているのかもしれません。"
       },
       {
@@ -1041,8 +1041,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "1f83aafa-6b81-40ec-9053-91cec31ec163",
-    "pattern": "Vます＋なさい",
-    "meaning": "Cách nói mệnh lệnh",
+    "pattern": "Vます (bỏ ます) + なさい",
+    "meaning": "Mệnh lệnh của người có vị thế cao hơn, ví dụ cha mẹ với con.",
     "number": 30,
     "title": "Chuẩn bị đi học",
     "titleJp": "学校へ行く前",
@@ -1112,7 +1112,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：十分ぐらいの遅れなら、まだ約束の時間に間に合いそうですね。"
       },
       {
-        "vi": "A: Tôi hiểu rồi, chúng ta hãy kiểm tra tuyến khác nhé.",
+        "vi": "A: Tôi hiểu rồi. Chúng ta hãy kiểm tra tuyến đường sắt khác nhé.",
         "jp": "A：分かりました。別の路線を確認しましょう。"
       }
     ]
@@ -1147,7 +1147,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "それで、パソコンを準備しておきます。"
       },
       {
-        "vi": "Tôi cũng sẽ kiểm tra đường truyền để khách có thể nghe rõ.",
+        "vi": "Tôi cũng sẽ kiểm tra đường truyền để khách hàng có thể nghe rõ.",
         "jp": "お客さんによく聞こえるように、通信の状態も確認しておきます。"
       },
       {
@@ -1158,8 +1158,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "fbd18589-8f92-4ae2-a26c-7a23573e1e55",
-    "pattern": "[Câu văn/thể thường] と伝えていただけませんか",
-    "meaning": "Truyền đạt lại lời nhắn",
+    "pattern": "Câu thể thường + と伝えていただけませんか",
+    "meaning": "Nhờ người nghe chuyển lời một cách lịch sự.",
     "number": 33,
     "title": "Nhờ chuyển lời",
     "titleJp": "電話の伝言",
@@ -1229,7 +1229,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "家族は全部食べてくれましたが、子どもは次はもっと薄い味がいいと言いました。"
       },
       {
-        "vi": "Lần sau tôi sẽ đo gia vị đúng như công thức.",
+        "vi": "Lần sau tôi sẽ đong gia vị đúng theo công thức.",
         "jp": "次はレシピのとおりに調味料を量ります。"
       }
     ]
@@ -1412,7 +1412,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：どうすればいいですか。"
       },
       {
-        "vi": "B: Trước tiên, hãy kiểm tra xem máy có điện không.",
+        "vi": "B: Trước tiên, hãy kiểm tra xem máy đã bật nguồn chưa.",
         "jp": "B：まず、電源が入っているか確認してください。"
       },
       {
@@ -1459,7 +1459,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "B：家賃を安くしたいなら、都心から少し離れた場所を探すといいですよ。"
       },
       {
-        "vi": "B: Ngoài tiền thuê, cậu cũng nên tính cả thời gian đi làm hằng ngày.",
+        "vi": "B: Ngoài tiền thuê nhà, anh cũng nên tính cả thời gian đi làm hằng ngày.",
         "jp": "B：家賃だけでなく、毎日の通勤時間も考えたほうがいいですよ。"
       },
       {
@@ -1470,8 +1470,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "2219d632-3152-4726-91cc-9384307804e3",
-    "pattern": "Vる／Aい／Aな (thể điều kiện) ＋ Vる／Aい／A ＋ ほど",
-    "meaning": "Càng ~ càng ~",
+    "pattern": "Vば＋Vるほど／Aければ＋Aいほど／Aななら＋Aなほど",
+    "meaning": "Càng ~ càng ~.",
     "number": 41,
     "title": "Càng luyện tập càng tự tin",
     "titleJp": "練習すればするほど",
@@ -1494,7 +1494,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "発音を練習すればするほど、自分の間違いに気づきます。"
       },
       {
-        "vi": "Những điểm sai đó giúp tôi biết cần học gì tiếp theo.",
+        "vi": "Nhờ nhận ra những lỗi đó, tôi biết mình cần học gì tiếp theo.",
         "jp": "その間違いのおかげで、次に何を勉強すればいいか分かります。"
       },
       {
@@ -1568,7 +1568,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "会社の近くに引っ越してから、早く帰れるようになりました。"
       },
       {
-        "vi": "Tôi cũng không còn dậy lúc năm giờ sáng nữa.",
+        "vi": "Tôi không còn phải dậy lúc năm giờ sáng nữa.",
         "jp": "朝五時に起きなくなりました。"
       },
       {
@@ -1654,7 +1654,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "試験中は携帯電話の電源を切るようにしてください。"
       },
       {
-        "vi": "Nếu có điều gì không rõ, hãy hỏi giám thị trước khi bắt đầu làm bài.",
+        "vi": "Nếu có điều gì chưa rõ, hãy hỏi người phụ trách trước khi kỳ thi bắt đầu.",
         "jp": "分からないことがあれば、試験が始まる前に係の人に聞くようにしてください。"
       },
       {
@@ -1693,7 +1693,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "謝って、電車の状況を説明しました。"
       },
       {
-        "vi": "Đồng nghiệp đã giúp tôi chuẩn bị tài liệu trong lúc tôi chưa đến.",
+        "vi": "Trước khi tôi đến, đồng nghiệp đã giúp chuẩn bị sẵn tài liệu.",
         "jp": "私が来るまでに、同僚が資料を準備してくれていました。"
       },
       {
@@ -1763,7 +1763,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "昨日、絵の展覧会を見に行きました。"
       },
       {
-        "vi": "Bức tranh ở lối vào được vẽ bởi một họa sĩ địa phương.",
+        "vi": "Bức tranh ở lối vào là tác phẩm do một họa sĩ địa phương vẽ.",
         "jp": "入り口の絵は地元の画家によって描かれたものです。"
       },
       {
@@ -1822,7 +1822,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "でも、忙しい日は水をやるのを忘れることがあります。"
       },
       {
-        "vi": "Có lần tôi tưới quá nhiều nước khiến một cây bị héo.",
+        "vi": "Có lần tôi tưới quá nhiều nước khiến một cây con bị chết.",
         "jp": "一度、水をやりすぎて、一つの苗を枯らしてしまいました。"
       },
       {
@@ -1869,15 +1869,15 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "vi": "Ngay khi nghe tin, tôi gửi lời chúc mừng và nhận được tin nhắn cảm ơn từ bạn."
       },
       {
-        "vi": "Tôi sẽ mời bạn ăn tối vào cuối tuần.",
+        "vi": "Tôi định mời bạn đi ăn vào cuối tuần.",
         "jp": "週末に友達を食事に誘おうと思います。"
       }
     ]
   },
   {
     "id": "fd349e0e-797e-43cd-9292-d5e7ec75702f",
-    "pattern": "V/Aい/Aな/N (thể thông thường)＋ので",
-    "meaning": "Vì ~ (mẫu câu dùng để biểu thị quan hệ nguyên nhân – kết quả)",
+    "pattern": "V・Aい (thể thường) / Aな・N + な + ので",
+    "meaning": "Vì ~ nên ~; nêu lý do, thường mềm hơn から.",
     "number": 51,
     "title": "Xin nghỉ buổi học",
     "titleJp": "授業を休む連絡",
@@ -1908,7 +1908,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "先生に宿題を教えていただけないか聞きました。"
       },
       {
-        "vi": "Giáo viên đã gửi tài liệu và bảo tôi không cần vội làm bài khi còn mệt.",
+        "vi": "Giáo viên đã gửi tài liệu và dặn tôi không cần cố làm bài tập khi vẫn còn mệt.",
         "jp": "先生は資料を送ってくださり、体調が悪いうちは無理に宿題をしなくてもいいと言ってくださいました。"
       },
       {
@@ -1939,7 +1939,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "でも、会社へ行く途中で、自転車が急に壊れました。"
       },
       {
-        "vi": "Tôi thử kiểm tra bánh xe và phát hiện có một vật nhỏ đâm vào lốp.",
+        "vi": "Khi kiểm tra lốp xe, tôi phát hiện có một vật nhỏ đâm vào lốp.",
         "jp": "タイヤを確認してみると、小さな物が刺さっていることに気づきました。"
       },
       {
@@ -1962,8 +1962,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "707f3596-b576-4b7c-b7fd-56eaf8b5b014",
-    "pattern": "Nghi vấn từ ＋ Aい／Aな／Nか ＋ Động từ",
-    "meaning": "Có biết, có nhớ... là (bao nhiêu, ở đâu...) không?",
+    "pattern": "Mệnh đề nghi vấn (疑問詞 + thể thường) + か + V; bỏ だ ở N・Aな khẳng định hiện tại",
+    "meaning": "Câu hỏi gián tiếp: biết/hỏi/nhớ ai, ở đâu, bao nhiêu, làm thế nào…",
     "number": 53,
     "title": "Hẹn gặp ở nơi chưa biết",
     "titleJp": "初めて行く店",
@@ -1982,7 +1982,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "そのレストランがどこにあるか、まだ知りません。"
       },
       {
-        "vi": "Có hai nhà hàng cùng tên gần ga nên tôi không chắc phải đến nhà hàng nào.",
+        "vi": "Có hai quán cùng tên gần ga nên tôi không biết nên đến quán nào.",
         "jp": "駅の近くに同じ名前の店が二つあるので、どちらに行けばいいか分かりません。"
       },
       {
@@ -2201,7 +2201,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "vi": "Ban đầu tôi không quen ai trong khu phố, nên nghĩ rằng sẽ mất thời gian mới thích nghi được."
       },
       {
-        "vi": "Con của họ còn tặng con tôi một quyển sách tranh.",
+        "vi": "Con của bác ấy còn tặng con tôi một quyển sách tranh.",
         "jp": "その方のお子さんも、うちの子に絵本をくれました。"
       },
       {
@@ -2220,8 +2220,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "02004a84-aee7-41ab-8666-63043678f338",
-    "pattern": "人に何かをVて＋さしあげます／あげます／やります",
-    "meaning": "N1 làm V cho N2 (ban ơn, giúp đỡ)",
+    "pattern": "人に Vてあげます／Vて差し上げます／Vてやります",
+    "meaning": "Làm V giúp người khác; chú ý quan hệ, không dùng cách nói ban ơn với cấp trên.",
     "number": 59,
     "title": "Giúp đỡ trong ngày chuyển nhà",
     "titleJp": "引っ越しの手伝い",
@@ -2287,7 +2287,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "友達は自己紹介が長すぎると言い、大切な点だけ話すように勧めてくれました。"
       },
       {
-        "vi": "Tôi cũng nhờ giáo viên sửa những cách diễn đạt không tự nhiên.",
+        "vi": "Tôi đã được giáo viên sửa giúp những cách diễn đạt thiếu tự nhiên.",
         "jp": "先生に不自然な表現を直していただきました。"
       },
       {
@@ -2322,7 +2322,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "昨日、初めて一人で日本の病院へ行きました。"
       },
       {
-        "vi": "Tôi không hiểu cách điền phiếu nên nhân viên đã hướng dẫn cho tôi.",
+        "vi": "Vì không biết cách điền phiếu nên tôi đã được nhân viên lễ tân hướng dẫn.",
         "jp": "用紙の書き方が分からなくて、受付の方が教えてくださいました。"
       },
       {
@@ -2412,7 +2412,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "転職するために、日本語をもっと勉強しています。"
       },
       {
-        "vi": "Nhiều thông báo tuyển dụng yêu cầu người ứng tuyển đọc và viết được tiếng Nhật.",
+        "vi": "Khi xem các thông báo tuyển dụng, tôi thấy nhiều công việc yêu cầu khả năng đọc và viết tiếng Nhật.",
         "jp": "求人のお知らせを見ると、日本語の読み書きが必要な仕事がたくさんあります。"
       },
       {
@@ -2510,7 +2510,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "名物を食べたいので、もう少しお金を持って行きます。"
       },
       {
-        "vi": "Chúng tôi cũng tính đến một khoản dự phòng nếu lịch trình thay đổi.",
+        "vi": "Chúng tôi cũng chuẩn bị thêm một ít tiền phòng khi lịch trình thay đổi.",
         "jp": "予定が変わった場合のために、少し余分なお金も用意しておきます。"
       },
       {
@@ -2564,8 +2564,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "cf26310a-21ab-405e-bdf4-fd46616117e6",
-    "pattern": "Vます／Aい／Aな＋すぎます",
-    "meaning": "Quá nhiều...",
+    "pattern": "Vます (bỏ ます)／Aい (bỏ い)／Aな (bỏ な) + すぎます",
+    "meaning": "Làm quá mức hoặc có tính chất quá mức.",
     "number": 67,
     "title": "Chuẩn bị quá nhiều thức ăn",
     "titleJp": "料理を作りすぎた",
@@ -2588,7 +2588,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "初めは六人の予定でしたが、二人は急用ができて来られなくなりました。"
       },
       {
-        "vi": "Món súp cũng hơi quá mặn vì tôi cho quá nhiều muối.",
+        "vi": "Vì tôi cho quá nhiều muối nên món súp hơi mặn mất rồi.",
         "jp": "スープは塩を入れすぎて、少ししょっぱくなってしまいました。"
       },
       {
@@ -2639,7 +2639,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "娘はゆっくりでしたが諦めず、最後には一人でできるようになりました。"
       },
       {
-        "vi": "Tôi khen con vì đã làm món ăn trông rất đẹp.",
+        "vi": "Tôi khen con vì con đã trình bày món ăn rất đẹp.",
         "jp": "料理をきれいに盛り付けたので、娘をほめました。"
       },
       {
@@ -2729,7 +2729,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "再発行が必要な場合は、申込書に記入しなければなりません。"
       },
       {
-        "vi": "Trong thời gian chờ thẻ mới, nhân viên lễ tân sẽ cấp một thẻ tạm thời để có thể tiếp tục làm việc.",
+        "vi": "Trong thời gian chờ thẻ mới, có thể mượn thẻ tạm thời tại quầy lễ tân để tiếp tục làm việc.",
         "jp": "新しいカードができるまでの間、仕事を続けられるように受付で一時的なカードを貸してもらえます。"
       },
       {
@@ -2823,7 +2823,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "困ったときは、指導してくれる人に相談しています。"
       },
       {
-        "vi": "Người hướng dẫn nói rằng không cần cố nhớ mọi thứ cùng lúc mà nên ghi nhớ qua công việc thực tế.",
+        "vi": "Người hướng dẫn nói tôi đừng cố nhớ hết mọi thứ cùng một lúc mà cứ vừa làm việc thực tế vừa ghi nhớ.",
         "jp": "指導してくれる人は、一度に全部覚えようとしないで、実際に仕事をしながら覚えればいいと言いました。"
       },
       {
@@ -2834,8 +2834,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "e74ac172-f2e4-46cf-a2f9-fd24a18cf6a3",
-    "pattern": "Vます／Aい／Aな＋そうです",
-    "meaning": "Suy đoán bằng mắt: sắp xảy ra / trông có vẻ ~",
+    "pattern": "Vます (bỏ ます)／Aい (bỏ い)／Aな (bỏ な) + そうです",
+    "meaning": "Trông có vẻ/sắp ~; suy đoán từ dấu hiệu quan sát được. いい→よさそう、ない→なさそう.",
     "number": 73,
     "title": "Mưa sắp đến",
     "titleJp": "雨が降りそうな午後",
@@ -2874,7 +2874,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "別の日に天気がよければ、もっと長く遊べるよと子どもに話しました。"
       },
       {
-        "vi": "Tôi đề nghị hai bố con làm bánh ở nhà thay vì ra ngoài.",
+        "vi": "Thay vì ra ngoài, tôi rủ con cùng làm bánh ở nhà.",
         "jp": "出かける代わりに、家で一緒にお菓子を作ろうと誘いました。"
       }
     ]
@@ -2882,7 +2882,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   {
     "id": "6dc03016-0c3b-4d72-9fde-8d26eb8de0f5",
     "pattern": "Vて来ます",
-    "meaning": "Đi làm gì đó rồi quay về / Đã dần trở nên ~",
+    "meaning": "Đi làm V rồi quay về. Vてくる còn có cách dùng khác biểu thị sự thay đổi đến hiện tại.",
     "number": 74,
     "title": "Ra ngoài mua một chút đồ",
     "titleJp": "ちょっと買って来る",
@@ -2909,7 +2909,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "もう一度店へ行かなくて済むように、出かける前に冷蔵庫を確認しました。"
       },
       {
-        "vi": "Con nhờ tôi mua thêm trứng.",
+        "vi": "Con nói: “Bố mua cả trứng mang về nhé.”",
         "jp": "子どもは「卵も買って来て」と言いました。"
       },
       {
@@ -2956,7 +2956,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "それに、各章の最後には難しい言葉についての短い説明も付いています。"
       },
       {
-        "vi": "Ngược lại, quyển kia có nhiều chữ nhỏ nên khó đọc.",
+        "vi": "Ngược lại, quyển sách kia có chữ in nhỏ nên khó đọc.",
         "jp": "一方、あの本は字が小さくて読みにくいです。"
       },
       {
@@ -2999,8 +2999,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "一回目は晩ご飯を作るところでした。"
       },
       {
-        "vi": "Tôi nhờ mẹ đợi một chút vì vừa mới chuẩn bị nguyên liệu và chưa bật bếp.",
-        "jp": "材料を用意したばかりで、まだ火をつけていなかったので、少し待ってもらいました。"
+        "vi": "Vì tôi vẫn chưa bật bếp nên tôi nói với mẹ rằng lát nữa sẽ gọi lại.",
+        "jp": "まだ火をつけていなかったので、あとでかけ直すと母に伝えました。"
       },
       {
         "vi": "Lần thứ hai là lúc tôi đang ăn cơm với gia đình.",
@@ -3022,8 +3022,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "6ffab807-1edd-4bd6-bc62-b08e5e862373",
-    "pattern": "V（普通形）／Aい／Aな／Nの＋はずです",
-    "meaning": "Chắc chắn là ~ (suy luận có căn cứ)",
+    "pattern": "V・Aい (thể thường)／Aな＋な／N＋の + はずです",
+    "meaning": "Đáng lẽ/ theo căn cứ thì ~; suy luận có cơ sở, không phải sự chắc chắn tuyệt đối.",
     "number": 77,
     "title": "Bạn chưa đến nơi hẹn",
     "titleJp": "友達がまだ来ない",
@@ -3046,8 +3046,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "昨日のメッセージによると、友達は十時前に着くはずです。"
       },
       {
-        "vi": "Bây giờ đã mười giờ mười phút mà tôi vẫn chưa thấy bạn.",
-        "jp": "今は十時十分ですが、まだ友達が見えません。"
+        "vi": "Bây giờ đã mười giờ mười phút mà bạn tôi vẫn chưa đến.",
+        "jp": "今は十時十分ですが、友達はまだ来ていません。"
       },
       {
         "vi": "Tôi kiểm tra thông tin vận hành trên điện thoại nhưng không thấy có thông báo chậm tàu.",
@@ -3101,7 +3101,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "vi": "Nghe nói bánh mì do chủ tiệm làm rất được người dân địa phương đánh giá cao."
       },
       {
-        "vi": "Theo tờ quảng cáo, ngày đầu tiên có một loại bánh giới hạn.",
+        "vi": "Theo tờ quảng cáo, ngày khai trương có loại bánh chỉ bán với số lượng hoặc trong thời gian giới hạn.",
         "jp": "チラシによると、初日は限定のパンがあるそうです。"
       },
       {
@@ -3116,8 +3116,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "e3673d1b-72e3-4112-a5de-f601fbb23ecc",
-    "pattern": "V（普通形）／Aな（だ）／N（だ）＋ようです",
-    "meaning": "Hình như, dường như ~ (phán đoán dựa trên căn cứ/giác quan quan sát được)",
+    "pattern": "V・Aい (thể thường)／Aな＋な／N＋の + ようです",
+    "meaning": "Hình như/dường như ~; suy đoán dựa trên căn cứ quan sát.",
     "number": 79,
     "title": "Có vẻ nhà bên cạnh đang chuyển đi",
     "titleJp": "隣の家の様子",
@@ -3156,15 +3156,15 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "以前、職場の近くに引っ越すかもしれないと話していたことを思い出しましたが、いつかは聞いていませんでした。"
       },
       {
-        "vi": "Tôi sẽ sang chào họ nếu họ thực sự chuyển đi.",
+        "vi": "Nếu đúng là họ chuyển đi, tôi định sang chào hỏi.",
         "jp": "本当に引っ越すなら、挨拶に行こうと思います。"
       }
     ]
   },
   {
     "id": "776ef381-7b4c-47c0-9dad-d23d68287d7c",
-    "pattern": "V（普通形）／Aい／Aな（だ）／N＋みたいです",
-    "meaning": "Hình như, dường như ~ (khẩu ngữ của ようです)",
+    "pattern": "V・Aい (thể thường)／Aな・N (không thêm だ ở khẳng định hiện tại) + みたいです",
+    "meaning": "Hình như/dường như ~; cách nói khẩu ngữ.",
     "number": 80,
     "title": "Quán cà phê đóng cửa hôm nay?",
     "titleJp": "今日は休みみたい",
@@ -3289,7 +3289,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "上司に「今日は早退させていただけませんか」とお願いしました。"
       },
       {
-        "vi": "Tôi cũng xin phép được tiếp tục phần công việc còn lại vào sáng mai.",
+        "vi": "Tôi cũng hỏi xin phép được tiếp tục phần công việc còn lại vào sáng mai.",
         "jp": "残りの仕事は明日の朝に再開させていただけませんか、とも聞きました。"
       },
       {
@@ -3375,7 +3375,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "最近は子どもに自分で着たい服を選ばせています。"
       },
       {
-        "vi": "Nếu con chọn quần áo không phù hợp với thời tiết, tôi giải thích lý do thay vì lập tức đổi cho con.",
+        "vi": "Khi con chọn quần áo không phù hợp với thời tiết, tôi giải thích lý do trước thay vì bắt con thay ngay.",
         "jp": "天気に合わない服を選んだときは、すぐ着替えさせず、まず理由を説明します。"
       },
       {
@@ -3426,7 +3426,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "同僚によると、社長は道をご存じで、約束の十分ほど前にいらっしゃるそうです。"
       },
       {
-        "vi": "Khi ông đến, tôi hỏi ông có dùng trà không ạ.",
+        "vi": "Khi giám đốc đến, tôi sẽ hỏi xem ông có dùng trà không.",
         "jp": "社長がいらっしゃったら、お茶を召し上がるか伺います。"
       },
       {
@@ -3461,8 +3461,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "明日、別の大学の先生が私たちの学校に来られます。"
       },
       {
-        "vi": "Vì nhiều sinh viên quan tâm đến lĩnh vực nghiên cứu của giáo sư, hội trường dự kiến sẽ rất đông.",
-        "jp": "先生の研究分野に興味を持つ学生が多いので、会場はかなり混む予定です。"
+        "vi": "Vì nhiều sinh viên quan tâm đến lĩnh vực nghiên cứu của giáo sư, hội trường có lẽ sẽ rất đông.",
+        "jp": "先生の研究分野に興味を持つ学生が多いので、会場はかなり混むでしょう。"
       },
       {
         "vi": "Buổi sáng giáo sư sẽ tham quan phòng nghiên cứu.",
@@ -3492,8 +3492,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "7d6a625d-0ac6-4a1c-aa0e-596b4d50ff67",
-    "pattern": "お＋Vます＋になります",
-    "meaning": "Kính ngữ theo công thức お + gốc Vます + になります",
+    "pattern": "お＋Vます (bỏ ます)＋になります",
+    "meaning": "Kính ngữ お＋gốc động từ＋になる.",
     "number": 87,
     "title": "Hướng dẫn khách tại phòng triển lãm",
     "titleJp": "展示会での案内",
@@ -3539,8 +3539,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "88c3e97c-214d-43d3-8591-4a14f399d7a5",
-    "pattern": "お＋Vます＋ください",
-    "meaning": "Kính ngữ mệnh lệnh lịch sự: xin vui lòng ~",
+    "pattern": "お＋Vます (bỏ ます)＋ください",
+    "meaning": "Xin vui lòng ~; lời yêu cầu lịch sự.",
     "number": 88,
     "title": "Tiếp khách ở phòng chờ",
     "titleJp": "待合室での案内",
@@ -3567,7 +3567,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "お待たせすることをおわびして、お飲み物が必要かどうか伺いました。"
       },
       {
-        "vi": "Tôi nói: Xin quý khách ngồi lên ghế này ạ.",
+        "vi": "Tôi thưa: “Xin quý khách ngồi vào chiếc ghế này ạ.”",
         "jp": "「こちらの椅子にお掛けください」と申し上げました。"
       },
       {
@@ -3586,8 +3586,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "bb2ab841-f229-401b-bdf5-6491e0055084",
-    "pattern": "ご＋Vます＋ください",
-    "meaning": "Kính ngữ mệnh lệnh lịch sự (dùng cho động từ Hán-Nhật gốc する): xin vui lòng ~",
+    "pattern": "ご＋danh từ Hán–Nhật của động từ する＋ください",
+    "meaning": "Xin vui lòng ~ (ご記入ください、ご確認ください…).",
     "number": 89,
     "title": "Hướng dẫn thủ tục đăng ký",
     "titleJp": "申込手続きの案内",
@@ -3611,7 +3611,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "B：では、こちらの申込書にお名前、ご住所、学習期間をご記入ください。",
-        "vi": "B: Vậy xin quý khách điền tên, địa chỉ và thời gian đã học vào đơn này."
+        "vi": "B: Vậy xin quý khách điền họ tên, địa chỉ và thời gian đã học tiếng Nhật vào mẫu đăng ký này."
       },
       {
         "vi": "B: Sau đó xin vui lòng kiểm tra lại nội dung.",
@@ -3633,8 +3633,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "22fb3545-5c9d-41a7-a5d3-4579a9668271",
-    "pattern": "お＋Vます＋ですか",
-    "meaning": "Kính ngữ hỏi trạng thái/sở hữu một cách lịch sự",
+    "pattern": "お＋Vます (bỏ ます)＋ですか",
+    "meaning": "Hỏi lịch sự về hành động/trạng thái của người được kính trọng.",
     "number": 90,
     "title": "Nhân viên cửa hàng hỏi khách",
     "titleJp": "店員とお客様",
@@ -3727,8 +3727,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "05b9d7ea-6105-4955-b6f6-26f1de7bc3eb",
-    "pattern": "です／あります＋Thể lịch sự đặc biệt（でございます／ございます）",
-    "meaning": "です chuyển thành でいらっしゃいます (kính ngữ hỏi người khác) hoặc でございます (lịch sự trung tính); あります chuyển thành ございます",
+    "pattern": "です→でございます／あります→ございます",
+    "meaning": "Cách nói lịch sự trang trọng; でいらっしゃいます là tôn kính ngữ, khác với でございます.",
     "number": 92,
     "title": "Tại quầy lễ tân khách sạn",
     "titleJp": "ホテルの受付",
@@ -3767,7 +3767,7 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：朝食は十時まででございますので、それまでに会場へお越しください。"
       },
       {
-        "vi": "B: Cảm ơn, trong khách sạn có chỗ giặt đồ không ạ?",
+        "vi": "B: Cảm ơn. Trong khách sạn có nơi giặt quần áo không ạ?",
         "jp": "B：ありがとうございます。館内に洗濯できる場所はございますか。"
       }
     ]
