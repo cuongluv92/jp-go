@@ -58,7 +58,7 @@ export function JapaneseSentence({
 
   const conjugation = selected ? getConjugation(selected) : null;
 
-  function renderSegmentText(segmentText: string, word: (typeof segments)[number]["word"], verifiedReading?: string) {
+  function renderSegmentText(segmentText: string, verifiedReading?: string) {
     if (showFurigana && verifiedReading) {
       return (
         <ruby>
@@ -67,18 +67,8 @@ export function JapaneseSentence({
         </ruby>
       );
     }
-    if (!word) return segmentText;
-    const dictionaryForm = normalizeDictionaryForm(word.dictionaryForm || word.word);
-    const reading = normalizeDictionaryForm(word.reading);
-    const canShowReading = showFurigana && segmentText === dictionaryForm && /[一-鿿]/u.test(segmentText) && reading;
-    return canShowReading ? (
-      <ruby>
-        {segmentText}
-        <rt className="text-[0.65em] font-medium text-muted">{reading}</rt>
-      </ruby>
-    ) : (
-      segmentText
-    );
+    // Do not reintroduce an ambiguous reading rejected by segmentation.
+    return segmentText;
   }
 
   return (
@@ -94,11 +84,11 @@ export function JapaneseSentence({
                 onClick={() => setSelectedId(segment.word!.id)}
                 className={`rounded px-0.5 underline decoration-dotted underline-offset-4 ${active ? "bg-amber-200 dark:bg-amber-500/20" : "hover:bg-accent-soft"}`}
               >
-                {renderSegmentText(segment.text, segment.word, segment.reading)}
+                {renderSegmentText(segment.text, segment.reading)}
               </button>
             ) : (
               <span key={`${segment.start}-${index}`} className={active ? "rounded bg-amber-200 dark:bg-amber-500/20" : ""}>
-                {renderSegmentText(segment.text, null, segment.reading)}
+                {renderSegmentText(segment.text, segment.reading)}
               </span>
             );
           })}

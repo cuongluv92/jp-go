@@ -296,3 +296,16 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
   console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overlaps,overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   return result;
 }
+
+/** Check all required response keys and token coverage before enabling print. */
+export function validateWorkbookFurigana(data: unknown, texts: Iterable<string>): data is N5FuriganaMap {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+  const map = data as N5FuriganaMap;
+  for (const text of new Set(texts)) {
+    const tokens = map[text];
+    if (!Array.isArray(tokens) || tokens.some(t=>!t || typeof t.surface!=="string" || typeof t.reading!=="string")) return false;
+    const audit = auditFuriganaCoverage(text,tokens);
+    if (audit.invalid || audit.overlaps || audit.missing.length) return false;
+  }
+  return true;
+}

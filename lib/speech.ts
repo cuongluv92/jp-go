@@ -8,17 +8,24 @@ export interface JapaneseSpeechOptions {
 
 /** Phát âm bằng Web Speech API; trả về hàm dừng để component dọn dẹp an toàn. */
 export function speakJapanese(text: string, options: JapaneseSpeechOptions = {}): () => void {
-  if (typeof window === "undefined") return () => undefined;
-  const synth = window.speechSynthesis;
-  if (!synth) return () => undefined;
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "ja-JP";
-  utterance.rate = options.rate ?? 1;
-  utterance.onboundary = (event) => options.onBoundary?.(event.charIndex, event.charLength || 1);
-  utterance.onend = () => options.onEnd?.();
-  utterance.onerror = () => options.onEnd?.();
-  synth.cancel();
-  synth.speak(utterance);
-  return () => synth.cancel();
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
+  if (!synth || typeof SpeechSynthesisUtterance === "undefined") {
+    options.onEnd?.();
+    return () => undefined;
+  }
+  let active = true;
+  const finish = () => { if(active) { active=false; options.onEnd?.(); } };
+  try {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "ja-JP";
+    utterance.rate = options.rate ?? 1;
+    utterance.onboundary = event => { if(active) options.onBoundary?.(event.charIndex,event.charLength || 1); };
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    synth.cancel();
+    synth.speak(utterance);
+  } catch {
+    finish();
+  }
+  return () => { if(active) { active=false; synth.cancel(); } };
 }

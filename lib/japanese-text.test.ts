@@ -183,4 +183,21 @@ describe("segmentJapaneseText", () => {
     expect(reviewed.find((part) => part.text === "一日")).toMatchObject({ reading: "いちにち", start: 0 });
   });
 
+  it("links the reading-matched homograph instead of the first dictionary entry", () => {
+    const date=readableWord("date","一日","ついたち","noun"), duration=readableWord("duration","一日","いちにち","noun");
+    const text="一日休みます。";
+    expect(segmentJapaneseText(text,[date,duration],[{surface:"一日",reading:"いちにち",start:0}])[0]).toMatchObject({reading:"いちにち",word:{id:"duration"}});
+    expect(segmentJapaneseText(text,[date],[{surface:"一日",reading:"いちにち",start:0}])[0].word).toBeNull();
+  });
+  it("keeps positioned single-kanji tokens and blocks longer conflicting words", () => {
+    const words=[readableWord("long","東京駅","とうきょうえき","noun")];
+    const parts=segmentJapaneseText("東京駅",words,[{surface:"東京",reading:"とうきょう",start:0},{surface:"駅",reading:"えき",start:2}]);
+    expect(parts.map(p=>[p.text,p.reading])).toEqual([["東京","とうきょう"],["駅","えき"]]);
+    expect(parts.map(p=>p.text).join("")).toBe("東京駅");
+  });
+  it("keeps a compatible inflected word link on its positioned stem", () => {
+    const words=[readableWord("verb","書く","かく","verb","godan")];
+    const parts=segmentJapaneseText("書きます。",words,[{surface:"書き",reading:"かき",start:0}]);
+    expect(parts[0]).toMatchObject({text:"書き",reading:"かき",word:{id:"verb"}});
+  });
 });

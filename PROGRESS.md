@@ -171,3 +171,9 @@
 - Build 15b c6a4c48: TypeScript thành công, N5 6911 Kanji, 0 thiếu/invalid/overlap, 376/389 kiểm đọc đạt, 13 boundary chưa kết luận (八時 4, 七時 3, 一年 4, 四時 2). N4 122/122, N3 226/226, N2 121/121, không lỗi cấu trúc furigana.
 - Kiểm nguyên cụm 八時半／七時半／四時半／一年生 thay vì một phần token; thêm test. Chưa kết luận kết quả batch 15c trước khi đọc build. Không Preview.
 - Checkpoint: xác minh log 15c và alias Production. Nếu đạt, hoàn thành lượt rà soát nội dung 948 bài N5–N2; vẫn còn nghiệm thu kỹ thuật mục 1 (UI/audio/print/lookup và Vitest) trước khi coi PASS toàn mục.
+
+## Batch 16 — nghiệm thu kỹ thuật mục 1
+- Xác minh e1bedc0 Production READY; log N5 389/389, N4 122/122, N3 226/226, N2 121/121; tổng 858/858 kiểm ngữ cảnh chọn lọc, 93857 vị trí Kanji, 0 missing/invalid/overlap.
+- Phát hiện khi kiểm mã nguồn: token có vị trí có thể bị từ vựng dài hơn chiếm hoặc bị mất do chặn Kanji đơn; nghĩa đồng hình bị chọn theo thứ tự DB; fallback component có thể hiện reading đã bị loại; loadFurigana bỏ qua title/q/a và token rỗng; audio không hỗ trợ có thể kẹt trạng thái. Sửa các lỗi này, không tạo dịch nghĩa khi không có khớp reading. Cùng cách đọc nhưng khác nghĩa vẫn cần mục 3. Kiểm tra in ruby không làm mất chữ; chưa kiểm phân trang vật lý.
+- Thêm test:workbook và prebuild để chạy 6 file Vitest trong build Production hiện có (không tạo Preview, không thêm workflow hoặc dịch vụ tốn phí). Test toàn repo chưa chạy. Trình duyệt connector báo thiếu originating browser context; container DNS lỗi với GitHub và Production; web không mở được API. Không đổi quyền truy cập, không dùng sandbox tính phí.
+- Checkpoint: xác minh kết quả Vitest, build và alias SHA batch 16; nếu fail sửa nguyên nhân. UI/mobile/in A4/audio thiết bị thật/tra nghĩa dữ liệu thật chưa chạy, giữ mục 1 IN PROGRESS nếu còn thiếu gate.

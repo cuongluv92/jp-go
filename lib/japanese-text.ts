@@ -289,6 +289,8 @@ function computeWordCandidates(word: VocabWord): SegmentCandidate[] {
 function candidateMatchesAt(text: string, index: number, candidate: SegmentCandidate): boolean {
   if (candidate.exactStart !== undefined && candidate.exactStart !== index) return false;
   if (!text.startsWith(candidate.surface, index)) return false;
+  // Explicit positions from the workbook tokenizer define the actual boundary.
+  if (candidate.readingPriority === 3 && candidate.exactStart !== undefined) return true;
 
   const previous = index > 0 ? text[index - 1] : "";
   const next = text[index + candidate.surface.length] ?? "";
@@ -344,11 +346,12 @@ export function segmentJapaneseText(
     );
   }
 
-  // Token kiểm tra tay luôn thắng reading suy ra nếu cùng một bề mặt.
+  // Preserve positioned tokenizer boundaries and link only compatible readings.
+  const positioned = new Map<number, SegmentCandidate>();
   for (const token of furiganaTokens) {
     const surface = token.surface.trim();
     const reading = token.reading.trim();
-    if (!surface || !reading || !hasKanji(surface)) continue;
+    if (!surface || !/^[ぁ-ゖー]+$/u.test(reading) || !hasKanji(surface)) continue;
 
     let exactStart: number | undefined;
     if (token.start !== undefined) {
@@ -358,8 +361,23 @@ export function segmentJapaneseText(
       exactStart = token.start;
     }
 
-    const matchingWord = words.find((word) => normalizeDictionaryForm(word.dictionaryForm || word.word) === surface) ?? null;
-    addCandidate(byFirst, { surface, word: matchingWord, reading, exactStart, readingPriority: 3 });
+    const sameSurface = automaticCandidates.filter(c=>c.surface===surface && c.word);
+    const matchingWord = sameSurface.find(c=>c.reading===reading)?.word ??
+      (exactStart === undefined && sameSurface.length === 1 ? sameSurface[0].word : null);
+    const candidate: SegmentCandidate = { surface, word: matchingWord, reading, exactStart, readingPriority: 3 };
+    if (exactStart !== undefined) {
+      // A conjugated vocabulary form may have a kana-only ending beyond
+      // the token. It can link the same word without changing the ruby.
+      if (!candidate.word) {
+        const longer = (byFirst.get(surface[0]) ?? []).find(c =>
+          c.word && c.surface.startsWith(surface) &&
+          c.surface.length > surface.length && /^[ぁ-ゖー]+$/u.test(c.surface.slice(surface.length)) &&
+          c.reading === reading + c.surface.slice(surface.length) &&
+          text.startsWith(c.surface, exactStart));
+        if (longer) candidate.word = longer.word;
+      }
+      positioned.set(exactStart, candidate);
+    } else addCandidate(byFirst, candidate);
   }
 
   for (const candidates of byFirst.values()) {
@@ -379,7 +397,12 @@ export function segmentJapaneseText(
 
   while (index < text.length) {
     const candidates = byFirst.get(text[index]) ?? [];
-    const match = candidates.find((candidate) => candidateMatchesAt(text, index, candidate));
+    const match = positioned.get(index) ?? candidates.find(candidate => {
+      if (!candidateMatchesAt(text,index,candidate)) return false;
+      // An automatic word must never swallow a later positioned reading.
+      for (let i=index+1; i<index+candidate.surface.length; i++) if (positioned.has(i)) return false;
+      return true;
+    });
     if (match) {
       flushPlain();
       segments.push({ text: match.surface, start: index, word: match.word, reading: match.reading });

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { passageText, reviewText, rubyParts, type N5FuriganaMap } from "@/lib/data/n5-reading-text";
 import { createPortal } from "react-dom";
+import { validateWorkbookFurigana } from "@/lib/data/workbook-furigana";
 import { n5TranslationLessons, type N5TranslationLesson } from "@/lib/data/n5-translation-lessons";
 import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
 import { n4TranslationLessons } from "@/lib/data/n4-translation-lessons";
@@ -36,7 +37,12 @@ function loadFurigana(level:WorkbookLevel) {
   if (!pendingTokens[level]) pendingTokens[level] = fetch(`/api/grammar/${level.toLowerCase()}-furigana`).then(async response => {
     if (!response.ok) throw new Error("Không tải được furigana.");
     const data = await response.json() as N5FuriganaMap;
-    if (!data || !lessons.every(l => Array.isArray(data[passageText(l,true)]) && l.pairs.every(p => Array.isArray(data[p.jp]))) || !reviews.every(r => Array.isArray(data[reviewText(r.passage)])) || !conversations.every(c => c.turns.every(t => Array.isArray(data[t.jp])))) throw new Error("Dữ liệu furigana chưa đầy đủ.");
+    const texts = [
+      ...lessons.flatMap(l=>[l.titleJp,passageText(l,true),...l.pairs.map(p=>p.jp)]),
+      ...reviews.flatMap(r=>[r.titleJp,reviewText(r.passage),...r.questions.flatMap(q=>[q.q,q.a])]),
+      ...conversations.flatMap(c=>c.turns.map(t=>t.jp)),
+    ];
+    if (!validateWorkbookFurigana(data,texts)) throw new Error("Dữ liệu furigana chưa đầy đủ hoặc token không hợp lệ.");
     cachedTokens[level] = data;
     return data;
   }).finally(() => { delete pendingTokens[level]; });

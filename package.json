@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "exam:import": "tsx scripts/exam-import.ts"
+    "exam:import": "tsx scripts/exam-import.ts",
+    "test:workbook": "vitest run lib/data/n5-translation-lessons.test.ts lib/data/n4-translation-lessons.test.ts lib/data/grammar-conversations.test.ts lib/data/workbook-furigana.test.ts lib/data/workbook-runtime.test.ts lib/japanese-text.test.ts",
+    "prebuild": "npm run test:workbook"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.5",
