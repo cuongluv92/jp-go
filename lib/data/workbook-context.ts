@@ -19,6 +19,37 @@ export function reviewedOpeningOverrides(text: string): FuriganaToken[] {
   return out;
 }
 
+
+// Reviewed after comparing actual workbook occurrences with the polyphonic
+// dictionary entries. Keep compounds intact; no global single-kanji reading.
+// Daijisen: https://kotobank.jp/word/抱く-432913
+// Daijisen: https://kotobank.jp/word/解く-582394
+export function reviewedPolysemyOverrides(text:string): FuriganaToken[] {
+  const out:FuriganaToken[]=[];
+  for(const m of text.matchAll(/抱きしめ|抱[くい]|解[くいけ]|(?<![\p{Script=Han}])(?:空|表|間|便)(?![\p{Script=Han}])/gu)){
+    const start=m.index!,surface=m[0],before=text.slice(0,start),after=text.slice(start+surface.length);
+    let reading:string|undefined;
+    if(surface==="抱きしめ"&&before.endsWith("兄を"))reading="だきしめ";
+    else if(surface==="抱い"&&before.endsWith("胸に"))reading="だい";
+    else if(/^抱[くい]$/u.test(surface)&&before.endsWith("不安を"))reading="いだ"+surface[1];
+    else if(/^解[くいけ]$/u.test(surface)&&(/問題[をが]$/u.test(before)||/^た問題/u.test(after)||surface==="解け"&&before.endsWith("全部")))reading="と"+surface[1];
+    else if(surface==="空"&&/^(を見る|の様子|の色|が(?:急に暗く|暗く|晴れ))/u.test(after))reading="そら";
+    else if(surface==="表"&&/^(に(?:まとめ|記録)|だった|をどう使|は全て完了)/u.test(after))reading="ひょう";
+    else if(surface==="間"&&!after.startsWith("に合")&&/(?:までの|お待ちの|ている|離れていた|不在の|昼休みの|休憩の|伝わる|帰省と帰省の|家族の|可能性の|ビルの)$/u.test(before))reading="あいだ";
+    else if(surface==="便"&&/(?:全ての|別の)$/u.test(before))reading="びん";
+    if(reading)out.push({surface,reading,start});
+  }
+  const counters:Record<string,string>={"何か月":"なんかげつ","何度":"なんど","何回":"なんかい","何年":"なんねん","何軒":"なんげん","何枠":"なんわく"};
+  for(const m of text.matchAll(/何か月|何度|何回|何年|何軒|何枠|何でも|何より|何も|何か(?!ら)|何(?=を|が|に|から|の|です|でしょう)/gu)){
+    const surface=m[0],start=m.index!,after=text.slice(start+surface.length);
+    // Keep a longer compound, such as 何もかも, out of this narrow rule.
+    if(surface==="何も"&&after.startsWith("かも"))continue;
+    const reading=counters[surface]??({"何でも":"なんでも","何より":"なにより","何も":"なにも","何か":"なにか"} as Record<string,string>)[surface]??(/^(の|です|でしょう)/u.test(after)?"なん":"なに");
+    out.push({surface,reading,start});
+  }
+  return out;
+}
+
 const fixed: Record<string,string> = {
   "一日:ついたち":"Ngày mùng một.",
   "一日:いちにち":"Một ngày (không phải ngày mùng một).",
@@ -37,11 +68,33 @@ const fixed: Record<string,string> = {
   "人気:にんき":"Sự được yêu thích, mức độ nổi tiếng.",
   "上手:じょうず":"Giỏi, khéo.",
   "下手:へた":"Kém, không khéo.",
+  "何度:なんど":"Bao nhiêu lần; nhiều lần khi đi với も.",
+  "何回:なんかい":"Bao nhiêu lần.",
+  "何年:なんねん":"Bao nhiêu năm; nhiều năm khi đi với も.",
+  "何か月:なんかげつ":"Bao nhiêu tháng; nhiều tháng khi đi với も.",
+  "何軒:なんげん":"Bao nhiêu căn/tiệm (đếm nhà, cửa hàng).",
+  "何枠:なんわく":"Bao nhiêu suất hoặc khung thời gian.",
+  "何でも:なんでも":"Bất cứ điều gì, cái gì cũng…",
+  "何も:なにも":"Gì cả; đi cùng phủ định: không … gì.",
+  "何より:なにより":"Hơn hết, trên hết.",
 };
 export function workbookContextMeaning(text: string, surface: string, start: number, reading: string): string | undefined {
   const before=text.slice(0,start), after=text.slice(start+surface.length);
+  if(surface==="一日"&&reading==="ついたち"&&!/(?:月|日付は|誕生日は)$/u.test(before))return undefined;
   const exact=fixed[surface+":"+reading];
   if(exact) return exact;
+  if(surface==="何か"&&reading==="なにか")return /^[。！？?」]/u.test(after)||!after?"Điều gì? (câu hỏi).":"Điều gì đó; một thứ gì đó.";
+  if(surface==="何"&&/^(なに|なん)$/u.test(reading)&&reviewedPolysemyOverrides(text).some(t=>t.start===start&&t.surface===surface&&t.reading===reading))return "Gì, điều gì.";
+  if(reviewedPolysemyOverrides(text).some(t=>t.start===start&&t.surface===surface&&t.reading===reading)){
+    if(surface==="抱きしめ")return "Ôm chặt vào lòng.";
+    if(surface.startsWith("抱")&&reading.startsWith("いだ"))return "Mang, cảm thấy (nỗi bất an trong câu).";
+    if(surface.startsWith("抱")&&reading.startsWith("だ"))return "Ôm, giữ sát vào ngực.";
+    if(surface.startsWith("解"))return "Giải bài tập, tìm ra đáp án.";
+    if(surface==="空")return "Bầu trời.";
+    if(surface==="表")return "Bảng biểu, bảng tổng hợp dữ liệu.";
+    if(surface==="間")return "Khoảng giữa; trong khoảng thời gian được nêu.";
+    if(surface==="便")return "Chuyến xe/chuyến vận chuyển theo lịch.";
+  }
   if(surface==="以上" && reading==="いじょう") {
     if (/(?:引き受けた|判断する|少ない|起きた)$/u.test(before)) return "Một khi đã… / vì đã… (nêu tiền đề và trách nhiệm/hệ quả).";
     if (/(?:予想|思った|予定|必要)$/u.test(before)) return "Vượt quá mức dự đoán, dự kiến hoặc cần thiết được nói ngay trước đó.";

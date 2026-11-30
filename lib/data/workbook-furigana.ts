@@ -1,7 +1,7 @@
 import type { KuromojiTokenizer } from "@/lib/exam/kuromoji-tokenizer";
 import { rubyParts, type N5FuriganaMap } from "./n5-reading-text";
 import { segmentWorkbookJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
-import { reviewedOpeningOverrides } from "./workbook-context";
+import { reviewedOpeningOverrides, reviewedPolysemyOverrides, workbookContextMeaning } from "./workbook-context";
 
 const KANJI = /[\p{Script=Han}々〆]/u;
 const NUM = /[一二三四五六七八九十百千万億〇零0-9０-９]/u;
@@ -113,7 +113,7 @@ export function reviewedN4Overrides(text: string): FuriganaToken[] {
       const start=m.index!, before=text.slice(0,start), after=text.slice(start+m[0].length);
       if(start>0 && NUM.test(text[start-1])) return false;
       if(m[0]==="市場") return before.endsWith("特に") && after.startsWith("の絵") || before.endsWith("町の") && after.startsWith("を思い出");
-      if(m[0]==="一日") return /^(に十分な水分|にしたい|一ページ)/u.test(after);
+      if(m[0]==="一日") return /^(に十分な水分|にしたい|一ページ)/u.test(after) || /(?:携帯を見ない|ついていない|展覧会での)$/u.test(before);
       if(m[0]==="何日") return after.startsWith("から");
       if(m[0]==="何時") return /^(から|に)/u.test(after);
       return true;
@@ -139,7 +139,7 @@ export function reviewedN5Overrides(text: string): FuriganaToken[] {
       const start=m.index!, before=text.slice(0,start), after=text.slice(start+m[0].length);
       if(start>0 && NUM.test(text[start-1])) return false;
       if(m[0]==="市場") return before.endsWith("ぜひ") && after.startsWith("を案内");
-      if(m[0]==="一日") return before.endsWith("楽しい");
+      if(m[0]==="一日") return /(?:楽しい|いつもと違う)$/u.test(before);
       if(["五日","十日","十二日","十五日"].includes(m[0])) return before.endsWith("月");
       if(m[0]==="何日") return before.endsWith("何月");
       if(m[0]==="明日" && after.startsWith("日")) return false;
@@ -163,7 +163,7 @@ export function readingAt(tokens: FuriganaToken[], start: number, surface: strin
 }
 
 function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
-  const checks = [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedOpeningOverrides(text)];
+  const checks = [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...reviewedCompoundOverrides(text)];
   for (const m of text.matchAll(/十分/gu)) {
     const start = m.index!;
     if (start > 0 && (NUM.test(text[start-1]) || text[start-1] === "不")) continue;
@@ -240,7 +240,7 @@ export function workbookRenderMatches(text: string, tokens: FuriganaToken[]): bo
 
 export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterable<string>, level: string): N5FuriganaMap {
   const result: N5FuriganaMap = {};
-  let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0, kanaLookupTokens = 0;
+  let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0, kanaLookupTokens = 0, lookupPositions = 0, contextGlossPositions = 0;
   const examples = new Set<string>();
   const renderExamples = new Set<string>();
   let overlaps = 0, reviewedChecks = 0, reviewedMatch = 0, reviewedMismatch = 0, reviewedUnresolved = 0, overrideSkipped = 0;
@@ -281,7 +281,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(...group.tokens);
       overrides++;
     }
-    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...reviewedOpeningOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : []), ...(level === "N5" ? reviewedN5Overrides(text) : [])]) {
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...reviewedOpeningOverrides(text), ...reviewedPolysemyOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : []), ...(level === "N5" ? reviewedN5Overrides(text) : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
@@ -299,6 +299,8 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
     }
     tokens.sort((a,b)=>a.start!-b.start!);
     result[text] = tokens;
+    lookupPositions+=tokens.length;
+    contextGlossPositions+=tokens.filter(t=>workbookContextMeaning(text,t.surface,t.start!,t.reading)).length;
     const audit = auditFuriganaCoverage(text,tokens);
     kanji += audit.total;
     missingCount += audit.missing.length;
@@ -330,7 +332,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
     throw new Error("Workbook furigana release gate failed: "+level);
   }

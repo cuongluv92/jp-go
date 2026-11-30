@@ -106,7 +106,7 @@ describe("workbook furigana audit", () => {
   });
 });
 
-import { reviewedOpeningOverrides, workbookContextMeaning } from "./workbook-context";
+import { reviewedOpeningOverrides, reviewedPolysemyOverrides, workbookContextMeaning } from "./workbook-context";
 describe("reviewed context readings and kana lookup",()=>{
   it("distinguishes opening a door, organizing an event and a vacant seat",()=>{
     expect(reviewedOpeningOverrides("ドアが開くか開かないか。会議を開く。空いている席。").map(t=>[t.surface,t.reading])).toEqual([["開く","あく"],["開か","あか"],["開く","ひらく"],["空い","あい"]]);
@@ -133,5 +133,32 @@ describe("reviewed context readings and kana lookup",()=>{
     const tokens=makeWorkbookFurigana(tokenizer as never,[text],"N5")[text];
     expect(tokens).toEqual([{surface:"ゆっくり",reading:"ゆっくり",start:0,lookupOnly:true,baseForm:"ゆっくり"},{surface:"書い",reading:"かい",start:4}]);
     expect(auditFuriganaCoverage(text,tokens).missing).toEqual([]);
+  });
+});
+
+describe("corpus polysemy and question counters",()=>{
+  it("checks physical holding versus abstract emotion, solving problems, table and sky",()=>{
+    const s="胸に抱いて歩いた。不安を抱く。兄を抱きしめた。問題を解く。以前に解いた問題。空を見る。表にまとめる。お待ちの間に。別の便もない。";
+    expect(reviewedPolysemyOverrides(s).map(t=>[t.surface,t.reading])).toEqual([
+      ["抱い","だい"],["抱く","いだく"],["抱きしめ","だきしめ"],["解く","とく"],["解い","とい"],["空","そら"],["表","ひょう"],["間","あいだ"],["便","びん"],
+    ]);
+    expect(reviewedPolysemyOverrides("紐を解く。空箱。表面。時間。便利。")).toEqual([]);
+  });
+  it("recognizes actual interrogative contexts without consuming unrelated particles or larger compounds",()=>{
+    const s="何か月。何度も。何回。何年。何軒。何枠。何かある。何から始める。何でも。何もない。何ですか。何をする。何のため。何より大切。";
+    expect(reviewedPolysemyOverrides(s).map(t=>[t.surface,t.reading])).toEqual([
+      ["何か月","なんかげつ"],["何度","なんど"],["何回","なんかい"],["何年","なんねん"],["何軒","なんげん"],["何枠","なんわく"],["何か","なにか"],["何","なに"],["何でも","なんでも"],["何も","なにも"],["何","なん"],["何","なに"],["何","なん"],["何より","なにより"],
+    ]);
+    expect(reviewedPolysemyOverrides("何もかも。何で食べる。何時。")).toEqual([]);
+  });
+  it("does not label a guessed calendar reading as verified without a date context",()=>{
+    expect(workbookContextMeaning("楽しい一日","一日",3,"ついたち")).toBeUndefined();
+    expect(workbookContextMeaning("五月一日","一日",2,"ついたち")).toContain("mùng một");
+    expect(workbookContextMeaning("理由は何か。","何か",3,"なにか")).toContain("câu hỏi");
+    expect(workbookContextMeaning("何か買う。","何か",0,"なにか")).toContain("gì đó");
+  });
+  it("covers the previously omitted N5 and N4 day titles",()=>{
+    expect(reviewedN5Overrides("いつもと違う一日")).toEqual([{surface:"一日",reading:"いちにち",start:6}]);
+    expect(reviewedN4Overrides("携帯を見ない一日")).toEqual([{surface:"一日",reading:"いちにち",start:6}]);
   });
 });
