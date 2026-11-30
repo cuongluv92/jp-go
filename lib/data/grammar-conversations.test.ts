@@ -59,3 +59,31 @@ describe("N2 workbook", () => {
     for(let i=1;i<stages.length;i++) expect(avg(stages[i])).toBeGreaterThan(avg(stages[i-1]));
   });
 });
+
+describe("workbook content integrity", () => {
+  for (const [level, lessons, conversations] of [
+    ["N5", n5TranslationLessons, n5Conversations],
+    ["N4", n4TranslationLessons, n4Conversations],
+    ["N3", n3TranslationLessons, n3Conversations],
+    ["N2", n2TranslationLessons, n2Conversations],
+  ] as const) {
+    it(level + " has complete bilingual units and distinct passages", () => {
+      expect(lessons.every(l => l.title.trim() && l.titleJp.trim() && l.pattern.trim() && l.pairs.every(p => p.jp.trim() && p.vi.trim()))).toBe(true);
+      expect(lessons.map(l => l.number)).toEqual(Array.from({length:lessons.length},(_,i)=>i+1));
+      expect(new Set(lessons.map(l => l.id)).size).toBe(lessons.length);
+      expect(new Set(lessons.map(l => l.pairs.map(p => p.jp).join(""))).size).toBe(lessons.length);
+      expect(new Set(conversations.map(c => c.turns.map(t => t.jp).join(""))).size).toBe(conversations.length);
+    });
+  }
+  it("N3 repaired quoted speech has Vietnamese translations", () => {
+    for(const n of [93,95,97,98,99,100,101,103,118]) {
+      expect(n3TranslationLessons[n-1].pairs.every(p => !/「[^」]+」/.test(p.vi))).toBe(true);
+    }
+  });
+  it("N2 lesson 85 distinguishes noun + 次第 from other constructions", () => {
+    const lesson=n2TranslationLessons[84];
+    expect(lesson.pairs.map(p=>p.jp).join("")).toContain("使い方次第で");
+    expect(lesson.pairs.map(p=>p.jp).join("")).toContain("確認の仕方次第では");
+    expect(n2Conversations[84].turns.map(p=>p.jp).join("")).not.toContain("次第です");
+  });
+});

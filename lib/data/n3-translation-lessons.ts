@@ -2127,7 +2127,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "駅の近くにできた共同作業スペースを利用したいと思った。案内にはオンラインで予約できると書いてあった。"
       },
       {
-        "vi": "Tuy nhiên, phải hoàn tất đăng ký và xác minh danh tính trước thì mới có thể đặt chỗ. Nếu chưa đọc điều khoản sử dụng thì cũng không thể tiến hành đăng ký.",
+        "vi": "Tuy nhiên, phải hoàn tất đăng ký và xác minh danh tính thì mới có thể đặt chỗ. Nếu chưa đọc và đồng ý với điều khoản sử dụng thì cũng không thể tiếp tục đăng ký.",
         "jp": "ただし、登録と本人確認を済ませてからでなければ予約できない。利用規約を読んで同意してからでないと、登録も進められない。"
       },
       {
@@ -3171,7 +3171,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "会社での会話の中で、習ったことのない言葉を同僚が使っていた。文の残りは理解できたが、何について話しているのか正確には分からなかった。"
       },
       {
-        "vi": "Tôi hỏi lại bằng cách nói thân mật đã nghe từ những người khác: 「段取りって、どういう意味ですか」。 Đồng nghiệp giải thích đó là việc chuẩn bị và sắp xếp trước để công việc tiến hành thuận lợi.",
+        "vi": "Tôi hỏi lại bằng cách nói mà những người khác đã dùng: “段取り (dandori) nghĩa là gì ạ?”. Đồng nghiệp giải thích rằng đó là việc chuẩn bị và sắp xếp trình tự để công việc tiến hành thuận lợi.",
         "jp": "ほかの人が使っていた話し方で、「段取りって、どういう意味ですか」と聞き返した。同僚は、仕事が順調に進むよう準備や順序を考えることだと説明した。"
       },
       {
@@ -3243,7 +3243,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "同僚と新製品の紹介資料を準備していた。下書きを読むと、冒頭には読み手がまだ必要としない情報が多すぎると感じた。"
       },
       {
-        "vi": "Trong cuộc trao đổi, đồng nghiệp hỏi tôi nghĩ thế nào và tôi nói: 「説明をもう少し短くしたほうがいいって思う」。 Tôi giải thích lý do để ý kiến không bị hiểu như lời chê chung chung.",
+        "vi": "Khi được hỏi ý kiến trong cuộc họp, tôi trả lời: “Tôi nghĩ nên rút ngắn phần giải thích thêm một chút”. Tôi cũng trình bày lý do mình nghĩ như vậy để lời nhận xét không chỉ mang tính phê bình.",
         "jp": "打ち合わせで意見を求められ、「説明をもう少し短くしたほうがいいって思う」と答えた。単なる批判にならないように、そう考えた理由も説明した。"
       },
       {
@@ -3315,7 +3315,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "友人は外国語を学びたいが、毎日忙しくて始められないと言った。私も一時間まとまった時間が取れないと勉強をやめていたので、その気持ちは分かる。"
       },
       {
-        "vi": "Tôi kể rằng ngay cả khi không có nhiều thời gian, vẫn có thể nghe đoạn ngắn hoặc ôn vài từ. Bạn cười và nói: 「十分だって、毎日なら意味があるね」。",
+        "vi": "Tôi nói rằng dù không có nhiều thời gian, vẫn có thể nghe một đoạn ghi âm ngắn hoặc ôn một ít từ vựng. Bạn tôi cười và nói: “Dù chỉ mười phút thôi, nếu ngày nào cũng học thì vẫn có ý nghĩa nhỉ”.",
         "jp": "長い時間がなくても、短い音声を聞いたり、単語を少し復習したりできると話した。友人は笑って「たった十分だって、毎日なら意味があるね」と言った。"
       },
       {
@@ -3351,7 +3351,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "私の班では週に何度も会議があり、顧客の都合で時間を変えることも多い。そのため、決めた時間についてメンバーの記憶が違うことがある。"
       },
       {
-        "vi": "Một hôm đồng nghiệp hỏi 「明日の会議って、何時からだっけ」。 Tôi cũng không nhớ chắc và thay vì trả lời theo trí nhớ, chúng tôi xem lịch chung.",
+        "vi": "Một hôm, đồng nghiệp hỏi: “Cuộc họp ngày mai bắt đầu lúc mấy giờ ấy nhỉ?”. Tôi cũng không nhớ chính xác nên thay vì trả lời theo trí nhớ, chúng tôi kiểm tra lịch làm việc chung.",
         "jp": "ある日、同僚が「明日の会議って、何時からだっけ」と聞いた。私も正確には覚えていなかったので、記憶で答えず、共有の予定表を確認した。"
       },
       {
@@ -3399,7 +3399,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "読んだ記事も記録し、前の週と比較した。最後まで読めた記事が増えていると分かり、次の目標をより具体的に決められるようになった。"
       },
       {
-        "vi": "Tôi nghĩ nói 「できっこない」 đôi khi phản ánh sự lo lắng hơn là giới hạn thực tế. Chia mục tiêu thành các bước nhỏ giúp kiểm tra khả năng dựa trên kết quả thay vì cảm giác.",
+        "vi": "Tôi nghĩ câu “Chắc chắn không làm nổi đâu” đôi khi thể hiện sự bất an hơn là giới hạn thực sự của bản thân. Nếu chia mục tiêu thành các bước nhỏ, chúng ta có thể kiểm chứng năng lực dựa trên kết quả thay vì cảm giác.",
         "jp": "「できっこない」という言葉は、実際の限界より不安を表していることもあると思う。目標を小さな段階に分ければ、感覚ではなく結果で力を確かめられる。"
       }
     ]
@@ -3423,7 +3423,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "週末、友人が遊びに来る約束をしていたが、時間になっても姿が見えなかった。メッセージを送ってしばらく待ったが、返事もなかった。"
       },
       {
-        "vi": "Vợ tôi nói đùa 「もしかして日にちを間違えたりして」。 Tôi nghĩ khả năng đó cũng có thể xảy ra vì lần trước hai người từng nhầm ngày.",
+        "vi": "Vợ tôi nói đùa: “Không chừng chúng mình nhầm ngày rồi cũng nên”. Vì trước đây hai vợ chồng từng nhầm ngày nên tôi nghĩ khả năng đó cũng có thể xảy ra.",
         "jp": "妻は冗談っぽく「もしかして日にちを間違えたりして」と言った。前にも二人で日付を間違えたことがあったので、その可能性もあると思った。"
       },
       {
@@ -3459,7 +3459,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "家族の間では、物を取ったり食卓を片付けたりする小さな頼み事が多い。親しい相手には短い言い方が自然な場合もあるが、口調が強いと不快にさせることもある。"
       },
       {
-        "vi": "Một hôm mẹ bảo con 「テーブルを拭いてちょうだい」 khi đang nấu ăn. Con vui vẻ lau bàn và còn hỏi có cần giúp việc gì khác không.",
+        "vi": "Một hôm, khi đang nấu ăn, người mẹ nhờ con: “Con lau bàn giúp mẹ nhé”. Đứa trẻ vui vẻ lau bàn rồi hỏi còn việc gì cần giúp không.",
         "jp": "ある日、母親が料理をしながら子どもに「テーブルを拭いてちょうだい」と頼んだ。子どもは気持ちよくテーブルを拭き、ほかに何か手伝うことがあるかと聞いた。"
       },
       {
@@ -3531,7 +3531,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "子どもが自転車の練習をしていたが、何度もバランスを取れなかった。軽く転んだあと、また失敗するのが怖くて、もうやりたくないと言った。"
       },
       {
-        "vi": "Tôi không ép con phải đi được ngay mà nói 「まず足で地面を押してごらん」。 Khi con làm được bước đơn giản đó, tôi khuyến khích con thử đi thêm một đoạn ngắn.",
+        "vi": "Tôi không ép con phải đi xe được ngay mà động viên: “Trước hết, con thử dùng chân đẩy xuống đất xem”. Khi con thực hiện được động tác đơn giản ấy, tôi khuyến khích con thử đi thêm một chút.",
         "jp": "すぐに乗れるように無理をさせず、「まず足で地面を押してごらん」と声をかけた。その簡単な動作ができると、もう少し進んでみるよう励ました。"
       },
       {
@@ -4071,7 +4071,7 @@ export const n3TranslationLessons: N5TranslationLesson[] = [
         "jp": "インターネットで商品を買ったが、届いた物は紹介写真と違っていた。返品について店に問い合わせた。"
       },
       {
-        "vi": "Ban đầu câu trả lời không rõ ràng khiến tôi rất khó chịu và nghĩ: 「もうこの店で買うものか」。 Tuy nhiên, tôi không muốn gửi lời khiếu nại trong lúc đang tức giận.",
+        "vi": "Câu trả lời ban đầu mơ hồ khiến tôi bực mình và nghĩ: “Có mà tôi quay lại mua hàng ở cửa hàng này nữa!”. Tuy nhiên, tôi muốn tránh gửi lời khiếu nại trong lúc đang tức giận.",
         "jp": "最初の回答が曖昧で腹が立ち、「もうこの店で買うものか」と思った。しかし、怒ったまま苦情を送るのは避けたかった。"
       },
       {

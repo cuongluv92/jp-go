@@ -3763,8 +3763,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：朝食会場は一階のレストランでございます。七時からご利用いただけます。"
       },
       {
-        "vi": "A: Nhà hàng phục vụ bữa sáng đến mười giờ ạ, xin quý khách lưu ý.",
-        "jp": "A：朝食会場は十時まででございますので、時間にお気をつけください。"
+        "vi": "A: Bữa sáng được phục vụ đến mười giờ ạ, xin quý khách đến nhà hàng trước giờ đó.",
+        "jp": "A：朝食は十時まででございますので、それまでに会場へお越しください。"
       },
       {
         "vi": "B: Cảm ơn, trong khách sạn có chỗ giặt đồ không ạ?",

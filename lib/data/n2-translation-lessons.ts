@@ -168,7 +168,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "一緒にいた友人は、せっかく遠くまで来たのだから少し待てばよいと言った。しかし、今後の天候について確かな見通しは得られなかった。",
-        "vi": "Bạn đi cùng bảo đã đi xa tới đây thì nên đợi chút. Nhưng không có triển vọng chắc chắn về thời tiết tiếp theo."
+        "vi": "Người bạn đi cùng nói rằng đã mất công đến tận đây thì chỉ cần đợi một lát là được. Tuy nhiên, chúng tôi không có thông tin đáng tin cậy về diễn biến thời tiết sắp tới."
       },
       {
         "jp": "安全な場所に戻ってから最新の情報を確認すると、周辺には激しい雨が予想されていた。早めに引き返した判断は妥当だったと思う。",
@@ -304,7 +304,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "工房を訪れると、職人が木材のわずかな違いを見極めながら家具を作っていた。三十年以上この仕事を続けてきただけあって、仕上がりは実に美しかった。",
-        "vi": "Khi đến xưởng, người thợ làm đồ nội thất đồng thời nhận ra khác biệt rất nhỏ của gỗ. Quả nhiên làm nghề hơn ba mươi năm, thành phẩm thật đẹp."
+        "vi": "Khi đến thăm xưởng, tôi thấy người thợ đang làm đồ nội thất, vừa làm vừa phân biệt những khác biệt rất nhỏ giữa các loại gỗ. Quả là người đã theo nghề hơn ba mươi năm, thành phẩm của ông thực sự rất đẹp."
       },
       {
         "jp": "私は、同じ道具と材料を使えば誰でも同じものが作れるのではないかと思っていた。しかし、実際には材料ごとに力の加え方を変える必要があるという。",
@@ -316,11 +316,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "技術を言葉にするのは容易ではないが、記録を残せば、次の世代が試行錯誤する際の手がかりになる。実際の作業経験と組み合わせることが重要である。",
-        "vi": "Diễn đạt kỹ thuật bằng lời không dễ, nhưng lưu hồ sơ sẽ thành manh mối cho thế hệ sau thử nghiệm. Quan trọng là kết hợp kinh nghiệm thực hành."
+        "vi": "Diễn đạt kỹ thuật bằng lời không dễ, nhưng nếu lưu lại ghi chép, thế hệ sau sẽ có cơ sở để thử nghiệm, rút kinh nghiệm và tìm ra cách làm phù hợp. Quan trọng là kết hợp những ghi chép ấy với kinh nghiệm thực hành."
       },
       {
         "jp": "優れた技術は長年の経験によって支えられている。しかし、その技術が将来も残るかどうかは、経験を共有する仕組みにも左右されると感じた。",
-        "vi": "Kỹ thuật xuất sắc được hỗ trợ bởi kinh nghiệm lâu năm. Nhưng việc kỹ thuật có lưu lại tương lai không còn phụ thuộc cơ chế chia sẻ kinh nghiệm."
+        "vi": "Tay nghề xuất sắc được xây dựng trên kinh nghiệm nhiều năm. Tuy nhiên, tôi nhận ra rằng kỹ thuật ấy có được lưu truyền đến tương lai hay không còn phụ thuộc vào cơ chế chia sẻ kinh nghiệm."
       }
     ]
   },
@@ -340,7 +340,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "先日、小さなホールで開かれた演奏会を聴きに行った。有名な演奏家が出演するわけではなく、会場の設備も決して豪華ではなかった。",
-        "vi": "Hôm trước tôi đi nghe hòa nhạc ở hội trường nhỏ. Không có nghệ sĩ nổi tiếng và thiết bị không hề sang trọng."
+        "vi": "Hôm trước tôi đến nghe một buổi hòa nhạc được tổ chức tại một hội trường nhỏ. Buổi diễn không có nghệ sĩ nổi tiếng tham gia, cơ sở vật chất của hội trường cũng không hề sang trọng."
       },
       {
         "jp": "それでも、演奏者が一つ一つの音を大切にしていることが伝わってきた。特に最後の曲には、言葉では説明しきれない心を打つものがあった。",
@@ -761,34 +761,34 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pattern": "Vない／Aいくない／Aな・Nでない ＋ ことには",
     "meaning": "Nếu không...thì... (điều kiện tiên quyết bắt buộc phải có trước)",
     "number": 22,
-    "title": "Điều kiện để đánh giá",
-    "titleJp": "評価に必要な条件",
+    "title": "Ngắm sao cùng cha",
+    "titleJp": "父と見上げる星空",
     "vocab": [
-      "難易度（なんいど）: độ khó",
-      "測定（そくてい）: đo lường",
-      "比較（ひかく）: so sánh",
-      "検証（けんしょう）: kiểm chứng"
+      "天体（てんたい）: thiên thể",
+      "観測（かんそく）: quan sát",
+      "光害（こうがい）: ô nhiễm ánh sáng",
+      "肉眼（にくがん）: mắt thường"
     ],
     "pairs": [
       {
-        "jp": "新しい設備の導入によって作業時間が短くなるか調べることになった。担当者は初日の結果を示し、効率が大幅に上がったと述べた。",
-        "vi": "Nhóm kiểm tra thiết bị mới có giảm giờ làm không. Người phụ trách đưa kết quả ngày đầu và nói hiệu suất tăng mạnh."
+        "jp": "父が使っていた古い望遠鏡を物置で見つけた。子どもに土星の輪を見せてやりたいと思い、久しぶりに庭に持ち出した。",
+        "vi": "Tôi tìm thấy chiếc kính thiên văn cũ của cha trong nhà kho. Muốn cho con xem vành đai sao Thổ, tôi mang kính ra vườn sau nhiều năm không sử dụng."
       },
       {
-        "jp": "しかし、作業量や難易度が分からないことには結果を評価できない。時間が短かったのは、作業がもともと簡単だったからかもしれない。",
-        "vi": "Nhưng không biết khối lượng và độ khó thì không đánh giá được. Thời gian ngắn có thể do việc vốn đơn giản."
+        "jp": "ところが、どの方角に土星があるのか分からないことには、望遠鏡をどこに向ければよいのかも分からない。昔と違って、周囲には明るい建物が増えていた。",
+        "vi": "Thế nhưng nếu chưa biết sao Thổ ở hướng nào thì tôi cũng chẳng biết phải hướng kính về đâu. Khác với ngày xưa, xung quanh đã có thêm nhiều tòa nhà sáng đèn."
       },
       {
-        "jp": "班では同程度の作業を選び、準備、確認、修正にかかった時間も記録することにした。開始から終了まで同じ条件で比較するためだ。",
-        "vi": "Nhóm chọn việc tương đương, ghi cả giờ chuẩn bị, kiểm tra, sửa. Nhằm so từ đầu đến cuối cùng điều kiện."
+        "jp": "星の位置を示す資料を調べると、その晩は土星が低い位置にあり、隣の建物に隠れてしまうことが分かった。子どもは残念そうだったが、月なら肉眼でも見えた。",
+        "vi": "Khi tra tài liệu về vị trí các ngôi sao, tôi biết tối đó sao Thổ ở vị trí thấp và bị tòa nhà bên cạnh che khuất. Con có vẻ thất vọng, nhưng vẫn nhìn thấy Mặt Trăng bằng mắt thường."
       },
       {
-        "jp": "データはまだ十分ではなかったが、追加で調べるべき工程は分かった。評価基準を決めておかないことには、都合のよい結果だけを選びかねない。",
-        "vi": "Dữ liệu chưa đủ nhưng đã biết công đoạn cần khảo sát. Nếu không đặt tiêu chí trước, có thể chỉ chọn kết quả thuận lợi."
+        "jp": "そこで、望遠鏡を月に向けた。子どもは表面の凹凸を見て、月が平らな円盤ではないことに驚いた。私も、初めて父に月を見せてもらった夜のことを思い出した。",
+        "vi": "Vì vậy, tôi hướng kính về Mặt Trăng. Nhìn những chỗ lồi lõm trên bề mặt, con ngạc nhiên khi biết Mặt Trăng không phải một chiếc đĩa phẳng. Tôi cũng nhớ lại đêm đầu tiên cha cho tôi ngắm trăng."
       },
       {
-        "jp": "測定は数値が得られた背景を説明できてこそ意味を持つ。成功を報告する前に、試験条件とまだ分かっていない点を示すべきである。",
-        "vi": "Đo lường có ý nghĩa khi giải thích được bối cảnh số liệu. Trước báo thành công nên nêu điều kiện thử và điểm chưa rõ."
+        "jp": "次の休日には近くの天文台へ行くことにした。土星を観測できるかどうかは天候次第だが、何が見えるかを一緒に調べる時間も、子どもには楽しみの一つになった。",
+        "vi": "Chúng tôi quyết định đến đài thiên văn gần nhà vào ngày nghỉ tiếp theo. Có quan sát được sao Thổ hay không còn tùy thời tiết, nhưng việc cùng nhau tìm hiểu có thể nhìn thấy gì cũng trở thành một niềm vui của con."
       }
     ]
   },
@@ -1625,34 +1625,34 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pattern": "N ＋ に基づいて",
     "meaning": "Dựa theo.../Dựa trên... (căn cứ vào cơ sở/nguồn thông tin đã nêu)",
     "number": 46,
-    "title": "Lập kế hoạch dựa vào thực tế",
-    "titleJp": "実績に基づく計画",
+    "title": "Dấu vết của một làng cổ",
+    "titleJp": "古い村の姿を探る",
     "vocab": [
-      "実績（じっせき）: kết quả thực tế",
-      "工程（こうてい）: công đoạn",
-      "見積もり（みつもり）: ước tính",
-      "仮定（かてい）: giả định"
+      "発掘（はっくつ）: khai quật",
+      "出土（しゅつど）: được khai quật",
+      "住居跡（じゅうきょあと）: di tích nơi ở",
+      "復元（ふくげん）: phục dựng"
     ],
     "pairs": [
       {
-        "jp": "新しい案件の計画を立てる際、班は前回の所要日数を参考にした。しかし前回には、顧客からの情報を長期間待っていた工程が含まれていた。",
-        "vi": "Khi lập kế hoạch dự án mới, nhóm tham khảo số ngày lần trước. Nhưng lần trước có công đoạn chờ thông tin khách rất lâu."
+        "jp": "郷土資料館を訪ねると、数百年前の村を描いた模型が展示されていた。家の屋根の形や畑の位置まで細かく作られていたが、当時の村を写した写真は存在しないという。",
+        "vi": "Khi đến bảo tàng địa phương, tôi thấy một mô hình tái hiện ngôi làng cách đây vài trăm năm. Mái nhà và vị trí ruộng vườn được làm rất chi tiết, nhưng nghe nói không hề có ảnh chụp ngôi làng thời đó."
       },
       {
-        "jp": "合計日数だけでは実作業と待ち時間を区別できない。そこで工程別の記録を確認し、同程度の業務の実績に基づいて見積もりを作り直した。",
-        "vi": "Chỉ tổng ngày không phân biệt giờ làm và chờ. Nhóm kiểm tra hồ sơ từng công đoạn, lập lại ước tính dựa kết quả việc tương đương."
+        "jp": "学芸員によれば、模型の配置は発掘調査の結果に基づいて決めたものだそうだ。住居跡から見つかった柱の穴や、昔の地図に記された道の位置を照合したという。",
+        "vi": "Theo nhân viên phụ trách bảo tàng, cách bố trí mô hình được xác định dựa trên kết quả khai quật. Họ đối chiếu các hố cột tìm thấy ở di tích nhà ở với vị trí đường được ghi trên bản đồ cũ."
       },
       {
-        "jp": "経験のない作業は別に扱い、必要な情報がいつ届くかという仮定も明記した。前提が変わった場合には計画を見直す時期を決めておいた。",
-        "vi": "Việc chưa có kinh nghiệm xử lý riêng, ghi rõ giả định khi thông tin đến. Họ quyết trước thời điểm xem lại nếu tiền đề đổi."
+        "jp": "一方、屋根の色については直接の証拠が残っていなかった。そのため同じ時代の近隣の村の記録を参考にしており、確定できない部分は説明板で区別されていた。",
+        "vi": "Mặt khác, không còn bằng chứng trực tiếp về màu mái nhà. Vì vậy, họ tham khảo ghi chép của các làng lân cận cùng thời và phân biệt phần chưa xác định được trên bảng thuyết minh."
       },
       {
-        "jp": "開始後は確認済みの進捗に基づいて計画を更新したが、顧客と合意した期限は勝手に変更しなかった。遅延のおそれがあれば早く協議した。",
-        "vi": "Sau bắt đầu cập nhật kế hoạch dựa tiến độ xác nhận, không tự đổi hạn đã thỏa thuận. Có nguy cơ chậm thì trao đổi sớm."
+        "jp": "見学者の一人が、当時の人々が毎日何を食べていたのか尋ねた。学芸員は出土した種や道具を紹介したものの、それだけで食事の内容をすべて復元できるわけではないと答えた。",
+        "vi": "Một khách tham quan hỏi người thời đó ăn gì hằng ngày. Nhân viên giới thiệu các hạt giống và dụng cụ khai quật được, nhưng trả lời rằng chỉ bằng chúng thì không thể phục dựng toàn bộ thực đơn."
       },
       {
-        "jp": "過去のデータを利用することは、過去と同じ結果を前提にすることではない。データが得られた条件を理解してこそ、異なる案件に適切に応用できる。",
-        "vi": "Dùng dữ liệu quá khứ không phải giả định kết quả giống quá khứ. Hiểu điều kiện tạo dữ liệu mới vận dụng thích hợp vào dự án khác."
+        "jp": "展示の出口には新しい発見があれば模型を修正する予定だと書いてあった。帰り道、私は完成された模型よりも、まだ分かっていない部分を知ることのほうが面白いと感じていた。",
+        "vi": "Ở lối ra có ghi rằng nếu có phát hiện mới thì họ dự định sửa mô hình. Trên đường về, tôi cảm thấy việc biết được những phần còn chưa sáng tỏ thú vị hơn cả mô hình đã hoàn thành."
       }
     ]
   },
@@ -1769,34 +1769,34 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pattern": "N／普通形(Aな／Nである) ＋ にもかかわらず",
     "meaning": "Mặc dù.../Cho dù.../Không quan... (kết quả trái ngược với điều kiện đã nêu)",
     "number": 50,
-    "title": "Khi quy định không được thực hiện",
-    "titleJp": "規則が守られない理由",
+    "title": "Khu vườn giữa những tòa nhà",
+    "titleJp": "ビルの間の小さな庭",
     "vocab": [
-      "遵守（じゅんしゅ）: tuân thủ",
-      "実態（じったい）: thực trạng",
-      "欠落（けつらく）: thiếu sót",
-      "端末（たんまつ）: thiết bị đầu cuối"
+      "花壇（かだん）: bồn hoa",
+      "日照（にっしょう）: ánh nắng chiếu",
+      "土壌（どじょう）: đất trồng",
+      "芽（め）: mầm cây"
     ],
     "pairs": [
       {
-        "jp": "会社は作業終了前に確認結果を記録するよう社員に求めていた。規則は何度も説明されていたが、一部の記録は繰り返し欠けていた。",
-        "vi": "Công ty yêu cầu ghi kết quả kiểm tra trước kết thúc. Quy định giải thích nhiều lần nhưng vẫn thiếu hồ sơ."
+        "jp": "近所の空き地を花壇に変える活動に参加した。春には色とりどりの苗を植え、住民が交代で水をやることになった。",
+        "vi": "Tôi tham gia hoạt động biến khu đất trống gần nhà thành bồn hoa. Mùa xuân, chúng tôi trồng cây con nhiều màu sắc và phân phiên tưới nước."
       },
       {
-        "jp": "全員が規則を知っているにもかかわらず、状況は改善しなかった。当初、管理者は意識の不足だと考えたが、実際の作業を観察すると端末が遠かった。",
-        "vi": "Dù mọi người biết quy định, tình hình không cải thiện. Quản lý nghĩ thiếu ý thức, nhưng quan sát thấy thiết bị nhập ở xa."
+        "jp": "水やりを欠かさなかったにもかかわらず、北側の花だけは元気がなかった。南側に植えた同じ種類の花は、すでにいくつもつぼみを付けていた。",
+        "vi": "Mặc dù không bỏ sót lần tưới nào, riêng hoa phía bắc vẫn yếu ớt. Cùng loại hoa ở phía nam đã có nhiều nụ."
       },
       {
-        "jp": "さらに担当者は確認直後に別の業務へ移ることがあった。そこで端末を近くに設置し、記録する時間も手順に含めた。",
-        "vi": "Hơn nữa có lúc người phụ trách chuyển việc ngay sau kiểm tra. Họ đặt thiết bị gần và thêm thời gian ghi vào trình tự."
+        "jp": "園芸に詳しい住民に聞くと、植物によって必要な日照時間が異なるという。さらに、以前建物があった場所には水がたまりやすい土壌が残っていた。",
+        "vi": "Hỏi một cư dân am hiểu làm vườn, tôi biết mỗi loại cây cần lượng ánh sáng khác nhau. Hơn nữa, vị trí từng có tòa nhà vẫn còn lớp đất dễ đọng nước."
       },
       {
-        "jp": "変更後に欠落は減ったものの、急な依頼が入った場合には未完了になることもあった。記録の要求をなくさず、例外時の扱いを検討した。",
-        "vi": "Sau đổi số thiếu giảm nhưng việc đột xuất vẫn có lúc khiến chưa xong. Họ không bỏ yêu cầu ghi mà xem cách xử lý ngoại lệ."
+        "jp": "日陰に強い植物に植え替え、土の状態も改善した。しばらくすると、それまで花の少なかった場所にも新しい芽が出てきた。",
+        "vi": "Chúng tôi thay bằng cây chịu bóng râm và cải thiện tình trạng đất. Một thời gian sau, cả nơi trước kia ít hoa cũng mọc mầm mới."
       },
       {
-        "jp": "規則が知られているにもかかわらず実行されないなら、態度だけでなく実際の条件も調べるべきだ。適切な設計は遵守を助けることができる。",
-        "vi": "Biết quy định mà không thực hiện thì nên xét cả điều kiện thực tế chứ không chỉ thái độ. Thiết kế hợp lý giúp tuân thủ."
+        "jp": "夏の夕方、小さな花壇の前で足を止める人が増えた。水やりを担当していた子どもは、咲いた花の名前を覚え、通りかかった人に得意そうに教えていた。",
+        "vi": "Vào những chiều hè, ngày càng nhiều người dừng chân trước bồn hoa nhỏ. Một em nhỏ phụ trách tưới nước đã nhớ tên các bông hoa nở và tự hào giới thiệu cho người đi qua."
       }
     ]
   },
@@ -2093,34 +2093,34 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pattern": "普通形(Aな／Nである) ＋ にしても",
     "meaning": "Giả sử, cho dù là...thì... (nhượng bộ, khẳng định vế sau vẫn đúng)",
     "number": 59,
-    "title": "Ngay cả khi kết quả tốt",
-    "titleJp": "結果がよかったにしても",
+    "title": "Một bản nhạc và hai cách hiểu",
+    "titleJp": "一つの曲、二つの解釈",
     "vocab": [
-      "再現性（さいげんせい）: khả năng tái lập",
-      "偶然（ぐうぜん）: ngẫu nhiên",
-      "試行（しこう）: thử",
-      "確証（かくしょう）: bằng chứng chắc chắn"
+      "解釈（かいしゃく）: cách diễn giải",
+      "楽譜（がくふ）: bản nhạc",
+      "抑揚（よくよう）: lên xuống âm điệu",
+      "余韻（よいん）: dư âm"
     ],
     "pairs": [
       {
-        "jp": "学習者のグループが新しい勉強法を試し、週末のテストで以前より高い点を取った。すぐ全ての学習にこの方法を取り入れたいという人もいた。",
-        "vi": "Nhóm học thử cách mới đạt điểm cuối tuần cao hơn. Có người muốn áp dụng ngay mọi nội dung."
+        "jp": "ピアノを習っている私は、コンクールで優勝した演奏を繰り返し聴いていた。自分もその演奏に近づけば、同じように聴く人を感動させられると思ったからだ。",
+        "vi": "Tôi đang học piano và nghe đi nghe lại phần biểu diễn đoạt giải nhất trong một cuộc thi. Tôi nghĩ nếu chơi gần giống người ấy thì cũng có thể khiến người nghe xúc động."
       },
       {
-        "jp": "今回の結果がよかったにしても、別の内容に効果があるかは分からない。偶然、得意な話題がテストに多く含まれていた可能性もある。",
-        "vi": "Dù kết quả lần này tốt, chưa biết hiệu quả nội dung khác. Có thể đề tình cờ nhiều chủ đề sở trường."
+        "jp": "先生は録音を聴き、音の強さや速度を細かくまねできていると認めた。しかし、技術的にはよくできているにしても、この曲を自分がどう解釈したのかが伝わってこないと言った。",
+        "vi": "Giáo viên nghe bản ghi và công nhận tôi bắt chước khá chính xác cường độ âm thanh và tốc độ. Tuy nhiên, dù xét về kỹ thuật làm tốt, thầy nói người nghe chưa cảm nhận được cách tôi hiểu bản nhạc."
       },
       {
-        "jp": "難易度の近い課題を選び、学習時間や各問題形式に触れた回数を記録した。数週間試してから比較することにした。",
-        "vi": "Họ chọn bài độ khó gần, ghi thời gian học và số lần gặp dạng. Thử nhiều tuần rồi so."
+        "jp": "私は楽譜を読み直し、同じ旋律が二度現れる箇所に注目した。一度目は期待に満ちた感じで、二度目は少し寂しさを残すように弾いてみた。",
+        "vi": "Tôi đọc lại bản nhạc, chú ý chỗ cùng một giai điệu xuất hiện hai lần. Tôi thử chơi lần đầu với cảm giác đầy kỳ vọng, lần thứ hai để lại chút buồn."
       },
       {
-        "jp": "試行期間中に以前の方法を全て捨てる必要はないという意見も出た。目的は実験そのものではなく学習だから、必要な部分は残した。",
-        "vi": "Có ý kiến không cần bỏ hết cách cũ khi thử. Vì mục tiêu là học chứ không phải thí nghiệm, giữ phần cần."
+        "jp": "発表会では、以前の録音とは違う演奏になった。聴いてくれた友人は最後の部分に余韻があって好きだと言ったが、別の友人はもっと力強い演奏が好みだと話した。",
+        "vi": "Tại buổi biểu diễn, cách chơi của tôi khác với bản ghi trước. Một người bạn nói thích dư âm ở đoạn cuối, còn người khác lại thích cách chơi mạnh mẽ hơn."
       },
       {
-        "jp": "結果が励みになるにしても、最終的な証拠ではなく追加検証の根拠として扱うべきだ。結論への確信は、情報の質に見合っていなければならない。",
-        "vi": "Dù kết quả khích lệ, nên coi là căn cứ kiểm chứng thêm, không phải bằng chứng cuối. Độ tin kết luận phải tương ứng chất lượng thông tin."
+        "jp": "二人の意見は一致しなかった。それでも、自分の演奏について具体的な感想を聞けたことがうれしかった。次に弾くときには、今度はどんな音に出会えるだろう。",
+        "vi": "Ý kiến hai người không giống nhau. Dù vậy, tôi vui vì được nghe nhận xét cụ thể về phần trình diễn của mình. Lần tới khi chơi, không biết tôi sẽ gặp được âm thanh như thế nào."
       }
     ]
   },
@@ -2561,34 +2561,34 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pattern": "普通形 ＋ ということだ",
     "meaning": "Có nghĩa là, tóm lại là, tức là... (kết luận/diễn giải lại ý nghĩa của 1 sự việc)",
     "number": 72,
-    "title": "Ý nghĩa của số liệu",
-    "titleJp": "数字が示す意味",
+    "title": "Giữ ấm hộp cơm trưa",
+    "titleJp": "弁当を温かく保つ工夫",
     "vocab": [
-      "内訳（うちわけ）: chi tiết thành phần",
-      "集計（しゅうけい）: tổng hợp",
-      "指標（しひょう）: chỉ số",
-      "解釈（かいしゃく）: diễn giải"
+      "保温（ほおん）: giữ nhiệt",
+      "容器（ようき）: hộp đựng",
+      "温度差（おんどさ）: chênh nhiệt độ",
+      "冷ます（さます）: làm nguội"
     ],
     "pairs": [
       {
-        "jp": "施設は今月の利用回数が先月の二倍になったと発表した。職員の一人は利用者の人数も二倍になったのだろうと考えたが、報告書を詳しく見ると事情が違った。",
-        "vi": "Cơ sở công bố lượt dùng tháng gấp đôi. Một nhân viên nghĩ số người cũng gấp đôi nhưng xem báo cáo kỹ thì khác."
+        "jp": "冬になると職場に持っていく弁当が昼にはすっかり冷たくなっていた。温かい食事が恋しくなり、保温できるという容器を買った。",
+        "vi": "Vào mùa đông, hộp cơm tôi mang tới chỗ làm đã nguội hẳn khi đến trưa. Nhớ bữa ăn nóng, tôi mua hộp được giới thiệu là có thể giữ nhiệt."
       },
       {
-        "jp": "登録者数はわずかに増えただけで、既存の利用者が頻繁に来ていた。つまり、利用回数が増えても二倍の人数にサービスが届いたとは限らないということだ。",
-        "vi": "Số đăng ký chỉ tăng nhẹ, người cũ đến thường hơn. Tức tăng lượt chưa chắc tiếp cận gấp đôi người."
+        "jp": "説明書には、食べ物を入れる前に容器を温めておくようにと書かれていた。つまり、冷たい容器に温かい物を入れるだけでは十分に保温できないということだ。",
+        "vi": "Hướng dẫn ghi rằng cần làm ấm hộp trước khi cho thức ăn vào. Nói cách khác, chỉ cho thức ăn nóng vào hộp lạnh thì chưa thể giữ nhiệt đủ tốt."
       },
       {
-        "jp": "二つの数字はそれぞれ意味があるが示す側面が異なる。未利用者に機会を広げることが目的なら、利用回数より新規利用者数のほうが重要になる。",
-        "vi": "Hai số đều có nghĩa nhưng phản ánh mặt khác. Nếu mở cơ hội người chưa dùng, số người mới quan trọng hơn lượt."
+        "jp": "翌朝、説明書どおりに準備してみた。昼になってふたを開けると、前の日より温かかったが、朝と同じ温度が保たれているわけではなかった。",
+        "vi": "Sáng hôm sau tôi chuẩn bị đúng hướng dẫn. Đến trưa mở nắp ra, thức ăn ấm hơn hôm trước nhưng không còn giữ nguyên nhiệt độ buổi sáng."
       },
       {
-        "jp": "施設は人数と回数の両方を報告し、未利用者が来ない理由も調べることにした。以前の結果は書き換えず、集計方法について説明を加えた。",
-        "vi": "Cơ sở báo cả số người và lượt, tìm lý do người chưa dùng không đến. Không viết lại kết quả cũ mà thêm giải thích cách tổng hợp."
+        "jp": "同僚に話すと、容器ごとに保温性能や適した使い方が違うそうだ。私は説明書の条件を読み直し、何時間後にどの程度の温度が想定されているか確かめた。",
+        "vi": "Kể cho đồng nghiệp, tôi được biết mỗi hộp có khả năng giữ nhiệt và cách sử dụng phù hợp khác nhau. Tôi đọc lại điều kiện trong hướng dẫn, xem sau bao nhiêu giờ thì nhiệt độ dự kiến là bao nhiêu."
       },
       {
-        "jp": "数値を解釈する際は、結論の前に単位と集計範囲を確認すべきだ。明確な説明によって、何が分かり何が分からないのかを読み手に伝えられる。",
-        "vi": "Diễn giải số cần xem đơn vị và phạm vi trước kết luận. Giải thích rõ giúp truyền biết gì và chưa biết gì."
+        "jp": "それからは温かい昼食を楽しめる日が増えた。休憩室で湯気の立つ弁当を開けるたびに、寒い朝に台所で準備してくれた家族のことを思い出した。",
+        "vi": "Từ đó tôi có thêm nhiều ngày được thưởng thức bữa trưa ấm. Mỗi lần mở hộp cơm bốc hơi trong phòng nghỉ, tôi lại nhớ người thân đã chuẩn bị bữa ăn trong bếp vào buổi sáng lạnh."
       }
     ]
   },
@@ -3067,8 +3067,8 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
         "vi": "Nhóm dùng tìm tài liệu liên quan, quyết quan trọng phải đối chiếu gốc. Không tìm căn cứ thì ghi chưa xác nhận."
       },
       {
-        "jp": "条件の抜けた要約が見つかったため利用方法を見直し、追加の研修を行うことになった次第です、と担当者は説明した。",
-        "vi": "Phụ trách giải thích vì thấy tóm tắt thiếu điều kiện nên xem lại cách dùng và tổ chức đào tạo bổ sung."
+        "jp": "担当者は、要約に含まれない条件もあると説明し、利用者に原文を確かめる習慣をつけてもらうことにした。確認の仕方次第では、同じ情報から全く違う結論を導いてしまうことがあるからだ。",
+        "vi": "Người phụ trách giải thích rằng có những điều kiện không xuất hiện trong bản tóm tắt và quyết định giúp người dùng tạo thói quen kiểm tra văn bản gốc. Bởi vì tùy cách xác nhận thông tin, cùng một thông tin có thể dẫn đến những kết luận hoàn toàn khác nhau."
       },
       {
         "jp": "研修後は検索時間だけでなく正しい出所を見つけられた割合も確かめた。速さが増しても正確さが下がるなら方法を見直す必要がある。",
@@ -3405,38 +3405,38 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pattern": "Vます／Aな・であり／N・Nであり ＋ ながら(も)",
     "meaning": "Mặc dù...nhưng... (nghịch với thực tế/trạng thái đã nêu)",
     "number": 94,
-    "title": "Biết nhưng vẫn trì hoãn",
-    "titleJp": "必要だと知りながら",
+    "title": "Lời hứa với con",
+    "titleJp": "子どもとの約束",
     "vocab": [
-      "先延ばし（さきのばし）: trì hoãn",
-      "負担感（ふたんかん）: cảm giác gánh nặng",
-      "着手（ちゃくしゅ）: bắt đầu",
-      "習慣化（しゅうかんか）: tạo thói quen"
+      "発表会（はっぴょうかい）: buổi biểu diễn",
+      "客席（きゃくせき）: ghế khán giả",
+      "後ろめたい（うしろめたい）: áy náy",
+      "埋め合わせ（うめあわせ）: bù đắp"
     ],
     "pairs": [
       {
-        "jp": "同僚は記録が重要だと理解していた。しかし複数の依頼を同時に処理するときは、記録を一日の終わりまで後回しにすることが多かった。",
-        "vi": "Đồng nghiệp hiểu ghi chép quan trọng. Nhưng xử nhiều yêu cầu cùng lúc thường để ghi đến cuối ngày."
+        "jp": "娘の学校で音楽の発表会が開かれることになった。私は当日の予定を確認して、必ず見に行くと約束した。娘は毎晩、家でも歌の練習をしていた。",
+        "vi": "Trường con gái tôi sắp tổ chức buổi biểu diễn âm nhạc. Tôi kiểm tra lịch và hứa nhất định sẽ tới xem. Tối nào con cũng tập hát ở nhà."
       },
       {
-        "jp": "作業直後に記録する必要があると知りながらも先延ばしを繰り返した。夕方には詳細を思い出さなければならず、正確な時刻が分からないこともあった。",
-        "vi": "Biết cần ghi ngay mà vẫn trì hoãn. Chiều phải nhớ lại chi tiết, có lúc không rõ giờ chính xác."
+        "jp": "ところが当日の朝、急ぎの仕事を頼まれた。娘が楽しみにしていると知りながらも、私は発表会に間に合うかどうかを確認せず、その仕事を引き受けてしまった。",
+        "vi": "Thế nhưng sáng hôm đó, tôi được nhờ làm việc gấp. Dù biết con đang mong chờ, tôi vẫn nhận việc mà không xác nhận mình có kịp tới buổi biểu diễn hay không."
       },
       {
-        "jp": "記録を省く場面を観察すると、普通の業務では数項目で足りるのに様式には多数の入力欄があることが分かった。",
-        "vi": "Quan sát lúc bỏ ghi thấy việc thường chỉ cần vài mục mà biểu mẫu nhiều ô."
+        "jp": "客席に着いたときには、娘の出番は終わっていた。周りの子どもが家族と話す中、娘は黙って荷物を片付けていた。私はその姿を見て後ろめたい気持ちになった。",
+        "vi": "Khi tôi đến ghế khán giả, tiết mục của con đã kết thúc. Trong lúc các bạn xung quanh nói chuyện với gia đình, con lặng lẽ thu dọn đồ. Thấy vậy, tôi cảm thấy áy náy."
       },
       {
-        "jp": "様式を簡潔にし、必要な場合だけ追加項目を表示した。同僚も次の依頼に移る前に記録する習慣を作るようにした。",
-        "vi": "Đơn giản mẫu, chỉ hiện mục thêm khi cần. Anh tạo thói quen ghi trước chuyển yêu cầu khác."
+        "jp": "帰りに何か買ってあげようとしたが、娘は何もいらないと言った。欲しかったのは物ではなく、練習してきた歌を聴いてもらうことだったのだろう。",
+        "vi": "Trên đường về, tôi định mua cho con thứ gì đó nhưng con nói không cần gì. Có lẽ điều con muốn không phải đồ vật, mà là được tôi nghe bài hát con đã luyện tập."
       },
       {
-        "jp": "一か月後、欠落は減ったがなくなったわけではない。残った事例には直ちに緊急業務に移らなければならない場合もあった。",
-        "vi": "Một tháng sau thiếu giảm nhưng chưa hết. Trường hợp còn gồm khi phải chuyển việc khẩn ngay."
+        "jp": "家に着いてから、約束を守れなかったことを謝った。娘はしばらく黙っていたが、夕食のあとで、発表会で歌った曲をもう一度歌ってくれた。",
+        "vi": "Về tới nhà, tôi xin lỗi vì không giữ lời hứa. Con im lặng một lúc, nhưng sau bữa tối đã hát lại cho tôi bài hát ở buổi biểu diễn."
       },
       {
-        "jp": "重要性を理解していながら行動できない場合がある。知識を行動に変えるには、実際の障害を調べて適切な時期に着手しやすい方法を設計する必要がある。",
-        "vi": "Hiểu tầm quan trọng vẫn có lúc không làm được. Biến hiểu thành hành động cần khảo sát cản trở và thiết kế cách dễ bắt đầu đúng lúc."
+        "jp": "次の学校行事については仕事の予定と重ならないよう、早めに職場で相談した。発表会の日のことは、物を買って埋め合わせるよりも、約束を守るために行動することの大切さを教えてくれた。",
+        "vi": "Với sự kiện tiếp theo của trường, tôi trao đổi sớm ở chỗ làm để không trùng lịch công việc. Chuyện hôm biểu diễn giúp tôi hiểu rằng hành động để giữ lời hứa quan trọng hơn việc mua đồ để bù đắp."
       }
     ]
   },
