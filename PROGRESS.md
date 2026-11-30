@@ -181,3 +181,9 @@
 ## Batch 16b — sửa test phát hiện sai điều kiện
 - Build 5d86936 chạy thật Vitest: 60/61 test đạt; 5/6 file đạt. Test N2 bài 85 cấm toàn bộ 次第です, trong khi 効果は使い方次第です là đúng mẫu N＋次第だ ở thể lịch sự. Đối chiếu https://j-nihongo.com/shidaide/ và https://nihongokyoin-planet.com/oshiekata/manabou-4/29. Sửa assertion xác nhận hai ngữ cảnh đúng và không cho xuất hiện 次第 ngoài hai ngữ cảnh đã rà; sửa meaning bài 85 để tách N＋次第だ/で với V＋次第です và Vます＋次第. Không xóa test hay hạ gate. Production cũ e1bedc0 vẫn READY khi build fail.
 - Checkpoint: xem Vitest và TypeScript/build batch 16b; giữ UI/audio thật/in A4/lookup thực tế NOT RUN. Không Preview.
+
+## Batch 17 — mục 1 hậu kiểm tự động bổ sung
+- Batch 16b 30f3a5b đã có 61/61 Vitest, TypeScript/build đạt, alias Production READY. Không dùng sandbox tính phí/Preview.
+- Sửa lỗi audio dùng chung hàng đợi: câu mới kết thúc UI câu cũ, hàm stop cũ không hủy câu đang phát. Sửa workbook dùng meaning đã audit thay vì ghi đè bởi dữ liệu lý thuyết cũ; giữ prop tương thích. Thêm nhãn truy cập và min-width cho câu Nhật.
+- So sánh toàn bộ corpus trong lúc tạo API tĩnh: chữ gốc và từng vị trí ruby của bộ tách câu màn hình (không có từ vựng) và bộ in. Nếu thiếu/invalid/overlap/mismatch/unresolved/renderMismatch, build không được coi đạt. Thêm test hồi quy và test component React mô phỏng bấm từ đồng hình, nghĩa, lưu từ, bật/tắt ruby và đóng nghĩa. Đây là test component, không phải trình duyệt thật hay dữ liệu Supabase thật.
+- Checkpoint: xác minh build 17, 7 file test, log renderMismatch cả bốn cấp và alias Production. Sau khi đạt, chuyển mục 2; giữ nghiệm thu thực tế mobile/A4/audio thiết bị/lookup DB và toàn bộ ngữ nghĩa furigana là NOT RUN, không PASS toàn mục. Không lặp lại lượt audit 948 bài.

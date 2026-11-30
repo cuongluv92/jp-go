@@ -35,7 +35,7 @@ export function JapaneseSentence({
   const segments = useMemo(() => segmentJapaneseText(text, segmentWords, furiganaTokens), [text, segmentWords, furiganaTokens]);
   const selected = selectedId ? (words.find((word) => word.id === selectedId) ?? null) : null;
 
-  useEffect(() => () => stopRef.current?.(), []);
+  useEffect(() => () => stopRef.current?.(), [text]);
 
   function toggleSpeech() {
     if (speaking) {
@@ -74,7 +74,7 @@ export function JapaneseSentence({
   return (
     <div>
       <div className="flex flex-wrap items-start gap-2">
-        <p className={`font-jp flex-1 leading-relaxed ${className}`}>
+        <p lang="ja" className={`font-jp min-w-0 flex-1 leading-relaxed ${className}`}>
           {segments.map((segment, index) => {
             const active = activeRange && segment.start < activeRange[1] && segment.start + segment.text.length > activeRange[0];
             return segment.word ? (
@@ -93,7 +93,7 @@ export function JapaneseSentence({
             );
           })}
         </p>
-        <button type="button" onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
+        <button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
           {speaking ? "■" : "🔊"}
         </button>
         <button
@@ -130,7 +130,7 @@ export function JapaneseSentence({
               )}
               <p className="mt-0.5">{selected.meaningVi}</p>
             </div>
-            <button type="button" onClick={() => setSelectedId(null)} className="text-xs text-muted">
+            <button type="button" aria-label="Đóng nghĩa từ" onClick={() => setSelectedId(null)} className="text-xs text-muted">
               ✕
             </button>
           </div>

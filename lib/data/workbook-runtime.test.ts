@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { validateWorkbookFurigana } from "./workbook-furigana";
+import { validateWorkbookFurigana, workbookRenderMatches, makeWorkbookFurigana } from "./workbook-furigana";
 import { rubyParts } from "./n5-reading-text";
 import { speakJapanese } from "@/lib/speech";
 describe("workbook runtime safeguards",()=>{
@@ -33,8 +33,34 @@ describe("workbook runtime safeguards",()=>{
       utterance?.onboundary?.({charIndex:0,charLength:2});
       expect(onBoundary).toHaveBeenCalledWith(0,2);
       stop(); utterance?.onend?.();
-      expect(onEnd).not.toHaveBeenCalled();
+      expect(onEnd).toHaveBeenCalledTimes(1);
+      expect(cancel).toHaveBeenCalledTimes(1);
+    } finally {vi.unstubAllGlobals();}
+  });
+  it("finishes the previous player and prevents a stale stop from cancelling the current player",()=>{
+    const firstEnd=vi.fn(),secondEnd=vi.fn(),cancel=vi.fn(),speak=vi.fn();
+    vi.stubGlobal("window",{speechSynthesis:{speak,cancel}});
+    vi.stubGlobal("SpeechSynthesisUtterance",class {lang="";rate=1;constructor(public text:string){}});
+    try {
+      const stopFirst=speakJapanese("一人",{onEnd:firstEnd});
+      const stopSecond=speakJapanese("二人",{onEnd:secondEnd});
+      expect(firstEnd).toHaveBeenCalledTimes(1);
+      expect(speak).toHaveBeenCalledTimes(2);
+      expect(cancel).toHaveBeenCalledTimes(1);
+      stopFirst();
+      expect(cancel).toHaveBeenCalledTimes(1);
+      expect(secondEnd).not.toHaveBeenCalled();
+      stopSecond();
+      expect(secondEnd).toHaveBeenCalledTimes(1);
       expect(cancel).toHaveBeenCalledTimes(2);
     } finally {vi.unstubAllGlobals();}
+  });
+  it("compares screen and print ruby at consecutive kanji boundaries",()=>{
+    const tokens=[{surface:"東京",reading:"とうきょう",start:0},{surface:"駅",reading:"えき",start:2}];
+    expect(workbookRenderMatches("東京駅。",tokens)).toBe(true);
+    expect(workbookRenderMatches("東京駅。",[{...tokens[0],start:1}])).toBe(false);
+  });
+  it("fails the static release gate rather than serving missing kanji readings",()=>{
+    expect(()=>makeWorkbookFurigana({tokenize:()=>[]} as never,["東京"],"N5")).toThrow("release gate failed");
   });
 });

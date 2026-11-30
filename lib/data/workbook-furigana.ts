@@ -1,6 +1,6 @@
 import type { KuromojiTokenizer } from "@/lib/exam/kuromoji-tokenizer";
-import type { N5FuriganaMap } from "./n5-reading-text";
-import type { FuriganaToken } from "@/lib/japanese-text";
+import { rubyParts, type N5FuriganaMap } from "./n5-reading-text";
+import { segmentJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
 
 const KANJI = /[\p{Script=Han}々〆]/u;
 const NUM = /[一二三四五六七八九十百千万億〇零0-9０-９]/u;
@@ -213,9 +213,20 @@ export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
   return { total, missing, invalid, overlaps };
 }
 
+/** Compare exact ruby output from the screen and print paths without a browser. */
+export function workbookRenderMatches(text: string, tokens: FuriganaToken[]): boolean {
+  const expected = tokens.map(t=>[t.start,t.surface,t.reading]);
+  for (const parts of [rubyParts(text,tokens), segmentJapaneseText(text,[],tokens)]) {
+    if (parts.map(p=>p.text).join("")!==text) return false;
+    const rendered=parts.filter(p=>p.reading).map(p=>[p.start,p.text,p.reading]);
+    if (JSON.stringify(rendered)!==JSON.stringify(expected)) return false;
+  }
+  return true;
+}
+
 export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterable<string>, level: string): N5FuriganaMap {
   const result: N5FuriganaMap = {};
-  let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0;
+  let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0;
   const examples = new Set<string>();
   let overlaps = 0, reviewedChecks = 0, reviewedMatch = 0, reviewedMismatch = 0, reviewedUnresolved = 0, overrideSkipped = 0;
   const readingExamples = new Set<string>();
@@ -268,6 +279,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
     missingCount += audit.missing.length;
     invalid += audit.invalid;
     overlaps += audit.overlaps;
+    if (!workbookRenderMatches(text,tokens)) renderMismatch++;
     for (const check of checks) {
       reviewedChecks++;
       const actual = readingAt(tokens,check.start!,check.surface);
@@ -293,7 +305,10 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overlaps,overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
+    throw new Error("Workbook furigana release gate failed: "+level);
+  }
   return result;
 }
 

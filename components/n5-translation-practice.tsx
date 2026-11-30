@@ -205,7 +205,7 @@ function ReadingReview({ review, tokens, level }: { level: WorkbookLevel; review
   </section>;
 }
 
-export function N5TranslationPractice({ lesson, meaning, workbook = false, level = "N5" }: { lesson: N5TranslationLesson; meaning?: string; workbook?: boolean; level?: WorkbookLevel }) {
+export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }: { lesson: N5TranslationLesson; meaning?: string; workbook?: boolean; level?: WorkbookLevel }) {
   const { lessons, reviews, conversations } = curriculum[level];
   const conversation = conversations.find(c=>c.id===lesson.id);
   const [mode, setMode] = useState<Mode>("write");
@@ -247,7 +247,7 @@ export function N5TranslationPractice({ lesson, meaning, workbook = false, level
       <label className="flex gap-2 items-center text-sm"><input type="checkbox" checked={vocab} onChange={e => setVocab(e.target.checked)} /> Từ vựng gợi ý</label>
       {vocab && <ul className="grid gap-1 sm:grid-cols-2 text-sm">{lesson.vocab.map(v => <li key={v}>{v}</li>)}</ul>}
       <label className="flex gap-2 items-center text-sm"><input type="checkbox" checked={grammar} onChange={e => setGrammar(e.target.checked)} /> Ngữ pháp trọng tâm</label>
-      {grammar && <p className="text-sm"><span className="font-jp font-semibold">{lesson.pattern}</span><span> · {meaning ?? lesson.meaning}</span></p>}
+      {grammar && <p className="text-sm"><span className="font-jp font-semibold">{lesson.pattern}</span><span> · {lesson.meaning}</span></p>}
     </div>
     <h4 className="mt-5 text-sm font-semibold">Bài dịch của bạn</h4>
     {lesson.pairs.map((p,i) => <div key={i} className="mt-2">
