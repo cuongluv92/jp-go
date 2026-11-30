@@ -372,3 +372,20 @@ describe("N3 context-specific glossary and readings",()=>{
     expect(auditFuriganaCoverage(s,tokens).invalid).toBe(0);
   });
 });
+
+import { reviewedN3LexicalCompounds } from "./workbook-furigana";
+describe("N3 residual lexical boundaries and market reading",()=>{
+  it("distinguishes a market from a municipality, and preserves compounds",()=>{
+    expect(reviewedN3AdditionalOverrides("小さな市を見に行かない？").map(t=>[t.surface,t.reading])).toEqual([["市","いち"]]);
+    expect(reviewedN3AdditionalOverrides("横浜市を見に行く。")).toEqual([]);
+    expect(reviewedN3LexicalCompounds("商店街の文化祭。最新版の議事録。").map(t=>[t.surface,t.reading])).toEqual([["商店街","しょうてんがい"],["文化祭","ぶんかさい"],["最新版","さいしんばん"],["議事録","ぎじろく"]]);
+  });
+  it("recognizes remaining contextual uses and does not teach the incorrect market reading",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN3Gloss(s,w,s.indexOf(w),r);
+    expect(g("小さな市を見に行く。","市","いち")?.meaning).toContain("chợ");
+    expect(g("小さな市を見に行く。","市","し")).toBeUndefined();
+    expect(g("電池が切れて。","切れ","きれ")?.meaning).toContain("Hết pin");
+    expect(g("本日中の提出はいたしかねます。","いたし","いたし")?.meaning).toContain("từ chối");
+    expect(reviewedN3AdditionalOverrides("早く気づけるように。").map(t=>[t.surface,t.reading])).toEqual([["気づける","きづける"]]);
+  });
+});

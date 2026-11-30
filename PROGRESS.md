@@ -293,3 +293,7 @@
 ## Batch 32 — N3 real-corpus gate correction and high-frequency residuals
 - 868b9f9: 120/120 tests, TS passed; actual N3 gate blocked because 今すぐ降りる was targeted as partial 降り. 539/540 checks; no coverage/overlap/invalid/render mismatch. Diagnostic 29015 lookup positions, 759 context + 22100 lexical = 22859, 6156 residual/1088 forms; top 240 accounted for 4264 positions. Old batch 30 production unaffected.
 - Correct full 降りる token, review 長い間眺めて and 自分で気づける; add 241 explicit N3 lexical forms (1025 declared) from residual list, plus disambiguation of ～がする, ～かもしれない, ～というより, ～といっても, ～といえば, ノートを取る, 気をつける, 身につく. No gloss for known bad token づける. Regression tests on exact strings. Await gate and alias; N3 not complete.
+
+## Batch 33 — N3 second residual pass
+- Batch 32 a5e605a verified live alias READY, 120/120 tests, TS/build PASS; N3 29013 positions (1001 context + 26116 lexical), 1896 unresolved/849 forms; 544/544 reading checks. N5/N4 unchanged.
+- Reviewed top 240 residual forms (868 occurrences); add 239 lexical entries plus whole compound glossary entries; distinguish ～わけにはいかず, ～いたしかねます, 電池が切れる, 玉ねぎ抜き and related cases. Correct 市 (market いち, not municipal し) in 小さな市 contexts, and 気づける. Keep full compounds including 商店街/議事録/最新版/文化祭. Do not gloss malformed づける/ちなん/たっ as standalone words; remaining boundary work pending. Increase diagnostic cap to 600. Two new regression tests. Await actual gate and alias. No Preview/DB/corpus changes.
