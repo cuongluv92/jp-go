@@ -3043,7 +3043,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
   {
     "id": "4f49a964-abea-05a7-1137-473df9cd11bd",
     "pattern": "N ＋ 次第だ／で／では",
-    "meaning": "① Tùy vào (kết quả quyết định bởi yếu tố đã nêu)　② Thế nên là... (giải thích lý do/sự tình dẫn đến kết quả hiện tại)",
+    "meaning": "Tùy vào N; kết quả phụ thuộc vào yếu tố N. N＋次第です là dạng lịch sự của N＋次第だ. Phân biệt với V (thể thường)＋次第です giải thích sự tình và Vます (bỏ ます)＋次第 chỉ hành động ngay sau khi hoàn tất.",
     "number": 85,
     "title": "Hiệu quả tùy cách dùng",
     "titleJp": "使い方次第で変わる効果",

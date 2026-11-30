@@ -84,6 +84,11 @@ describe("workbook content integrity", () => {
     const lesson=n2TranslationLessons[84];
     expect(lesson.pairs.map(p=>p.jp).join("")).toContain("使い方次第で");
     expect(lesson.pairs.map(p=>p.jp).join("")).toContain("確認の仕方次第では");
-    expect(n2Conversations[84].turns.map(p=>p.jp).join("")).not.toContain("次第です");
+    const dialogue=n2Conversations[84].turns.map(p=>p.jp).join("");
+    // N + 次第です is the polite form of N + 次第だ, not the
+    // separate explanatory V + 次第です construction.
+    expect(dialogue).toContain("効果は使い方次第です。");
+    expect(dialogue).toContain("確認の仕方次第では");
+    expect(dialogue.replace("使い方次第です","").replace("確認の仕方次第では","")).not.toContain("次第");
   });
 });
