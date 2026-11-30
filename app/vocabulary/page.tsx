@@ -7,6 +7,7 @@ import { Suspense, useMemo, useState } from "react";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
 import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
+import { sourceWritingGroups } from "@/lib/vocabulary-writing";
 import { LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
 import { filterWords, type VocabularyFilter } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -88,7 +89,7 @@ function VocabularyPageContent() {
   });
   const [viewMode, setViewMode] = useState<VocabularyViewMode>("lesson");
   const [selectedLesson, setSelectedLesson] = useState(1);
-  const [writingLesson,setWritingLesson]=useState<{number:number;words:VocabWord[]}|null>(null);
+  const [writingLesson,setWritingLesson]=useState<string|null>(null);
   const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState<PartOfSpeechSelection>("all");
 
   const collectionFixedLevel = useMemo(() => {
@@ -147,7 +148,17 @@ function VocabularyPageContent() {
 
   const headerScope = effectiveLevel ? `${effectiveLevel} · ${levelWords.length} từ` : `${visibleWords.length} từ`;
 
-  if(writingLesson)return <VocabularyWritingPractice key={writingLesson.number} lesson={writingLesson.number} words={writingLesson.words} onExit={()=>setWritingLesson(null)}/>;
+  const writingGroups=sourceWritingGroups(lessonOrderedWords);
+  const writingOptions=[...writingGroups,{id:"app",label:"Bài trong app "+selectedLesson,words:lessonWords}];
+  const writingGroup=writingOptions.find(group=>group.id===writingLesson);
+  if(writingLesson&&writingGroup)return <div className="space-y-3">
+    <label className="block rounded-xl border border-border p-3 text-sm font-semibold">Chọn bài để luyện viết và in toàn bộ
+      <select className="mt-2 block w-full rounded-lg border border-border bg-surface p-2" value={writingLesson} onChange={e=>setWritingLesson(e.target.value)}>
+        {writingOptions.map(group=><option key={group.id} value={group.id}>{group.label} · {group.words.length} từ</option>)}
+      </select>
+    </label>
+    <VocabularyWritingPractice key={writingGroup.id} lesson={selectedLesson} lessonLabel={writingGroup.label} words={writingGroup.words} onExit={()=>setWritingLesson(null)}/>
+  </div>;
 
   return (
     <div className="flex flex-col gap-4">
@@ -241,7 +252,7 @@ function VocabularyPageContent() {
         />
       )}
 
-      {collection==="current"&&effectiveLevel==="N5"&&viewMode==="lesson"&&!queryActive&&lessonWords.length>0&&<button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson({number:selectedLesson,words:lessonWords})}>✎ Luyện viết & in A4 · Bài {selectedLesson} ({lessonWords.length} từ)<span className="mt-1 block text-xs font-normal text-muted">Toàn bộ từ trong bài, không phụ thuộc bộ lọc trạng thái.</span></button>}
+      {collection==="current"&&effectiveLevel==="N5"&&viewMode==="lesson"&&!queryActive&&lessonWords.length>0&&<button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson(writingGroups.find(group=>group.words.some(w=>w.id===lessonWords[0].id))?.id??"app")}>✎ Luyện viết & in A4<span className="mt-1 block text-xs font-normal text-muted">Chọn bài gốc hoặc bài trong app; in toàn bộ từ, không giới hạn 20 từ.</span></button>}
 
       {viewMode === "lesson" && !queryActive && !effectiveLevel && (
         <p className="rounded-xl border border-dashed border-border bg-slate-50 dark:bg-surface-muted p-4 text-sm text-muted">

@@ -37,3 +37,19 @@ export function writingExpected(word:WritingWord,mode:WritingMode){
   return mode==="word"?spellingAnswer(word):word[mode];
 }
 export function writingPageOrientation(count:number){return count>=4?"landscape":"portrait";}
+
+/** Keep each original textbook lesson complete; preserve the existing ordered vocabulary list. */
+export function sourceWritingGroups<T extends {lessonNo?:number|null}>(words:readonly T[]){
+  const groups=new Map<number|null,T[]>();
+  for(const word of words){
+    const n=word.lessonNo;
+    const key=typeof n==="number"&&Number.isInteger(n)&&n>0?n:null;
+    const group=groups.get(key);
+    if(group)group.push(word);else groups.set(key,[word]);
+  }
+  return [...groups.entries()].sort(([a],[b])=>(a??Infinity)-(b??Infinity)).map(([number,words])=>({
+    id:number===null?"unassigned":"source-"+number,
+    label:number===null?"Từ chưa phân bài gốc":"Bài gốc "+number,
+    words,
+  }));
+}

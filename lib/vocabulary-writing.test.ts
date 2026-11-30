@@ -2,7 +2,7 @@ import {describe,it,expect,vi} from "vitest";
 import {createRequire} from "node:module";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups} from "@/lib/vocabulary-writing";
 import {VocabularyWritingSheet,VocabularyWritingPractice} from "@/components/vocabulary-writing-practice";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 type Node={children:unknown[];props:Record<string,unknown>};
@@ -64,4 +64,24 @@ describe("writing recall interaction",()=>{
      await click("Ôn lại từ sai");expect(JSON.stringify(view!.toJSON())).toContain("học sinh");expect(JSON.stringify(view!.toJSON())).not.toContain("giáo viên");
    }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
  });
+});
+
+describe("complete original lesson printing",()=>{
+  it("preserves every word in an original lesson including words 21 and 38, and unassigned entries",()=>{
+    const words=Array.from({length:38},(_,i)=>({...word,id:"one-"+i,word:"語"+(i+1),lessonNo:1}));
+    const all=[...words,{...word,id:"two",lessonNo:2},{...word,id:"unassigned"}];
+    const groups=sourceWritingGroups(all);
+    expect(groups.map(g=>g.words.length)).toEqual([38,1,1]);
+    expect(groups.flatMap(g=>g.words.map(w=>w.id))).toEqual(all.map(w=>w.id));
+    const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:groups[0].words,lesson:1,lessonLabel:groups[0].label,visible:{word:true,reading:true,meaningVi:true},count:3}));
+    expect(html).toContain("Bài gốc 1");
+    expect(html).toContain("38 từ");
+    expect(html).toContain("語21");
+    expect(html).toContain("語38");
+    expect(html.match(/class="vw-blank"/g)).toHaveLength(38*3);
+    expect(html.match(/<tr>/g)).toHaveLength(39);
+    const twentyOne=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:words.slice(0,21),lesson:1,visible:{word:true,reading:true,meaningVi:true},count:2}));
+    expect(twentyOne.match(/<tr>/g)).toHaveLength(22);
+    expect(twentyOne).toContain("語21");
+  });
 });
