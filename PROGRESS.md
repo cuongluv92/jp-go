@@ -187,3 +187,6 @@
 - Sửa lỗi audio dùng chung hàng đợi: câu mới kết thúc UI câu cũ, hàm stop cũ không hủy câu đang phát. Sửa workbook dùng meaning đã audit thay vì ghi đè bởi dữ liệu lý thuyết cũ; giữ prop tương thích. Thêm nhãn truy cập và min-width cho câu Nhật.
 - So sánh toàn bộ corpus trong lúc tạo API tĩnh: chữ gốc và từng vị trí ruby của bộ tách câu màn hình (không có từ vựng) và bộ in. Nếu thiếu/invalid/overlap/mismatch/unresolved/renderMismatch, build không được coi đạt. Thêm test hồi quy và test component React mô phỏng bấm từ đồng hình, nghĩa, lưu từ, bật/tắt ruby và đóng nghĩa. Đây là test component, không phải trình duyệt thật hay dữ liệu Supabase thật.
 - Checkpoint: xác minh build 17, 7 file test, log renderMismatch cả bốn cấp và alias Production. Sau khi đạt, chuyển mục 2; giữ nghiệm thu thực tế mobile/A4/audio thiết bị/lookup DB và toàn bộ ngữ nghĩa furigana là NOT RUN, không PASS toàn mục. Không lặp lại lượt audit 948 bài.
+
+## Batch 17b — sửa môi trường component test
+- Batch 17 289a7f7: 64/65 test đạt; react-test-renderer act không có trong môi trường build Production. Sửa launcher Vitest đặt NODE_ENV=test chỉ cho tiến trình con, hỗ trợ Windows/Linux; giữ toàn bộ 7 file test và gate, không đổi môi trường next build. Cần kiểm lại thực tế. Production 30f3a5b vẫn READY.
