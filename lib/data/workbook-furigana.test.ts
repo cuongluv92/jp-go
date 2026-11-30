@@ -294,3 +294,26 @@ describe("N4 separate lexical evidence and contextual honorifics",()=>{
     expect(g("段ボールを運ぶ。","段ボール","だんぼーろ")).toBeUndefined();
   });
 });
+
+import { reviewedN4AdditionalOverrides } from "./workbook-furigana";
+describe("N4 residual reading and lexical meaning",()=>{
+  it("corrects 来ら, rain, polite 方 and preserves conducting a meeting action",()=>{
+    expect(reviewedN4AdditionalOverrides("先生は学校に来られます。雨が降りそうです。隣の方が来ました。病院へ行って。会議で行ったこと。").map(t=>[t.surface,t.reading])).toEqual([["来ら","こら"],["降り","ふり"],["方","かた"],["行っ","いっ"],["行っ","おこなっ"]]);
+    expect(reviewedN4AdditionalOverrides("階段を降りる。東の方。調査を行う。")).toEqual([]);
+  });
+  it("keeps complete lexical compounds and correct offsets",()=>{
+    const s="応募書類と契約書を担当者に提出。間に合わなかった。";
+    const tokens=reviewedN4AdditionalOverrides(s);
+    expect(tokens.map(t=>[t.surface,t.reading])).toEqual([["応募書類","おうぼしょるい"],["契約書","けいやくしょ"],["担当者","たんとうしゃ"],["間に合わ","まにあわ"]]);
+    expect(tokens.every(t=>s.slice(t.start!,t.start!+t.surface.length)===t.surface)).toBe(true);
+  });
+  it("does not confuse grammar fragments, reported news, and fever",()=>{
+    for(const [s,w,r,m] of [
+      ["かもしれない。","しれ","しれ","Có thể"],
+      ["お読みになる。","なる","なる","kính ngữ"],
+      ["合格したと聞いて安心した。","聞い","きい","tiếp nhận"],
+      ["熱を出した。","出し","だし","Bị sốt"],
+      ["引き継ぎを受けました。","受け","うけ","bàn giao"],
+    ])expect(reviewedN4Gloss(s,w,s.indexOf(w),r)?.meaning).toContain(m);
+  });
+});
