@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import { CustomReviewPicker } from "@/components/custom-review-picker";
 import { GrammarReviewSession } from "@/components/grammar-review-session";
@@ -246,6 +247,7 @@ export default function ReviewPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-bold">Ôn tập</h1>
+        <Link href="/study-tools" className="mt-2 inline-block text-sm font-semibold text-accent">Sổ từ cá nhân và điểm yếu →</Link>
         <p className="mt-1 text-sm text-muted">
           SRS cá nhân đưa từ sai hoặc khó quay lại sớm; lịch 1-5-15 của lộ trình vẫn được gộp vào cùng buổi ôn. Bạn cũng có thể tự chọn nội dung bất cứ lúc nào.
         </p>

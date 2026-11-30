@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
+import { SpeakingWorkshop } from "@/components/speaking-workshop";
+import { TimedReadingPractice } from "@/components/timed-reading-practice";
 import { passageText, reviewText, rubyParts, readingReviewTexts, type N5FuriganaMap } from "@/lib/data/n5-reading-text";
 import { createPortal } from "react-dom";
 import { validateWorkbookFurigana } from "@/lib/data/workbook-furigana";
@@ -160,6 +162,7 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
   const [showTranslation,setShowTranslation] = useState(false);
   const [rate,setRate] = useState<JapaneseSpeechRate>(1);
   const [playing,setPlaying] = useState(false);
+  const [workshop,setWorkshop] = useState(false);
   const stop = useRef<(() => void) | null>(null);
   useEffect(()=>()=>{stop.current?.();},[]);
   function playAll() {
@@ -170,6 +173,8 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
   }
   return <div className="space-y-3">
     <h4 className="font-semibold text-sm">会話 · Hội thoại thực tế</h4>
+    <div className="flex gap-2 flex-wrap"><button type="button" className={control} aria-pressed={!workshop} onClick={()=>setWorkshop(false)}>Học hội thoại</button><button type="button" className={control} aria-pressed={workshop} onClick={()=>{stop.current?.();setWorkshop(true);}}>Shadowing & đóng vai</button></div>
+    {workshop?<SpeakingWorkshop conversation={conversation} tokens={tokens}/>:<>
     <p className="text-xs text-muted">Cùng chủ đề và mẫu ngữ pháp của bài, nhưng là tình huống nói chuyện riêng. Nghe từng lượt, đọc theo và thử đóng vai A hoặc B.</p>
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" className={control+" font-semibold text-accent"} onClick={playAll}>{playing?"■ Dừng":"🔊 Nghe toàn bộ"}</button>
@@ -184,6 +189,7 @@ function ConversationPractice({ conversation, tokens, lesson }: { conversation: 
       </div>
     </div>)}
     <p className="text-sm"><span className="font-semibold">Ngữ pháp trọng tâm: </span><span className="font-jp">{lesson.pattern}</span> · {lesson.meaning}</p>
+    </>}
   </div>;
 }
 
@@ -211,7 +217,14 @@ export function PrintReview({ review, answers, tokens, furigana, level, format =
   </section>;
 }
 
-export function ReadingReview({ review, tokens, level, format, onFormatChange }: { level: WorkbookLevel; review: Review; tokens: N5FuriganaMap; format: ReadingFormat; onFormatChange:(format:ReadingFormat)=>void }) {
+type ReadingReviewProps = {level:WorkbookLevel;review:Review;tokens:N5FuriganaMap;format:ReadingFormat;onFormatChange:(format:ReadingFormat)=>void};
+export function ReadingReview(props:ReadingReviewProps){
+  const [timed,setTimed]=useState(false);
+  return <div className="mt-4"><div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={!timed} onClick={()=>setTimed(false)}>Đọc hiểu luyện tập</button>{hasReadingChoices(props.review)&&<button type="button" className={control} aria-pressed={timed} onClick={()=>setTimed(true)}>Thi thử tính giờ</button>}</div>
+    {timed?<TimedReadingPractice key={props.level+":"+props.review.start} review={props.review} tokens={props.tokens} level={props.level}/>:<ReadingReviewStudy {...props}/>}
+  </div>;
+}
+function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingReviewProps){
   const [show, setShow] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [selected,setSelected] = useState<Record<number,number>>({});
