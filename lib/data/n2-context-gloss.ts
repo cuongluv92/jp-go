@@ -1574,7 +1574,7 @@ add("見過ごさ:みすごさ","Bỏ qua, làm ngơ (dạng chia).");
 add("見極める:みきわめる","Xác định, đánh giá kỹ để phân biệt.");
 
 export function reviewedN2Gloss(text:string,surface:string,start:number,reading:string):Gloss|undefined{
-  if(text.slice(start,start+surface.length)!==surface)return;
+  if(!Number.isInteger(start)||start<0||text.slice(start,start+surface.length)!==surface)return;
   const before=text.slice(0,start),after=text.slice(start+surface.length);
   const is=(forms:string)=>forms.split(" ").includes(surface+":"+reading);
   const c=(meaning:string):Gloss=>({kind:"context",meaning});
@@ -1615,7 +1615,11 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   if(is("限ら:かぎら")&&before.endsWith("に")&&/^(?:ない|ず)/u.test(after))return c("Không giới hạn ở đối tượng nêu trước (～に限らない／ず).");
   if(is("限ら:かぎら 限り:かぎり")&&/(?:とは|とも)$/u.test(before)&&/^(?:ない|なかった|ません)/u.test(after))return c("Không nhất thiết (～とは限らない).");
   if(is("末:すえ")&&/(?:重ねた|協議の|考えた|迷った)$/u.test(before))return c("Sau một quá trình dài cân nhắc hoặc thảo luận (～末に).");
-  if(is("際:さい")&&/(?:する|返却する|利用する|参加する|申請する|際の)$/u.test(before))return c("Khi thực hiện việc nêu trước (～際に).");
+  if(is("際:さい")){
+    if(/(?:利用する|初回登録|実施|計画の策定|新サービスの利用)に$/u.test(before)&&after.startsWith("して"))return c("Nhân dịp, khi tiến hành việc vừa nêu (～に際して, trang trọng).");
+    if(before.endsWith("その")&&/^(?:は|に|の|、)/u.test(after))return c("Vào lúc đó, trong dịp đó (その際).");
+    if(/(?:する|受ける|困った|知らせる|示す|比べる|伝える|借りる|預かる|扱う|考える|送った|直面した|持ち出す|返却の|受け渡しの)$/u.test(before)&&/^(?:に|は|の|、)/u.test(after))return c("Khi thực hiện hoặc vào lúc xảy ra việc nêu trước (～際に／は／の).");
+  }
   if(is("あまり:あまり")&&/(?:不安の|心配の|緊張の|うれしさの)$/u.test(before))return c("Vì quá lo lắng/xúc động… nên (～のあまり).");
   if(is("あげく:あげく"))return c("Cuối cùng sau quá trình kéo dài, thường là kết quả không mong muốn (～あげく).");
   if(is("かね:かね")&&after.startsWith("ない")&&!before.endsWith("何と"))return c("Có nguy cơ xảy ra điều không tốt (～かねない).");
@@ -1690,7 +1694,12 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   if(is("耳:みみ")&&after.startsWith("を傾け"))return c("Lắng nghe (耳を傾ける).");
   if(is("はじめ:はじめ")&&before.endsWith("を"))return c("Đứng đầu/tiêu biểu là… (～をはじめ).");
   if(is("はじめて:はじめて")&&/[てで]$/u.test(before))return c("Chỉ sau khi làm việc đó mới… (～てはじめて).");
-  if(is("つき:つき")&&before.endsWith("点検に"))return c("Do việc kiểm tra thiết bị (lý do trong thông báo).");
+  if(is("つき:つき")){
+    if(/(?:設備点検|夜間の混雑)に$/u.test(before)&&/^[、，]?(?:来週|休館)/u.test(after))return c("Do, vì lý do vừa nêu (～につき, dùng trong thông báo trang trọng).");
+    if(before.endsWith("一団体に")&&/^(?:一日二枠|何枠)/u.test(after))return c("Tính cho mỗi nhóm hoặc đoàn (～につき, định mức).");
+    if(before.endsWith("一時間に")&&after.startsWith("一定の金額"))return c("Tính cho mỗi giờ (～につき, đơn vị tính phí).");
+    if(before.endsWith("一人に")&&after.startsWith("一席"))return c("Tính cho mỗi người (～につき, định mức một chỗ mỗi người).");
+  }
   if(is("つい:つい")&&before.endsWith("ため息を"))return c("Thở dài (ため息をつく).");
   if(is("もとより:もとより")&&before.endsWith("は"))return c("Không chỉ… mà cả (～はもとより).");
   if(is("やっ:やっ")&&before.endsWith("水を"))return c("Tưới nước cho cây.");

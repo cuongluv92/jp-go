@@ -580,3 +580,25 @@ describe("Independent contrast and production gloss gate",()=>{
     expect(makeWorkbookFurigana(valid as never,["誕生日"],"N5",true)["誕生日"][0].contextMeaning).toBe("Sinh nhật.");
   });
 });
+
+describe("N2 corpus contrasts for につき and 際",()=>{
+  const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+  it("distinguishes formal reasons from per-group, per-hour and per-person limits",()=>{
+    expect(g("設備点検につき、来週水曜日は休館いたします。","つき","つき")?.meaning).toContain("Do, vì");
+    expect(g("夜間の混雑につき、来週から別室も開放いたします。","つき","つき")?.meaning).toContain("Do, vì");
+    expect(g("一団体につき一日二枠まで。","つき","つき")?.meaning).toContain("mỗi nhóm");
+    expect(g("一団体につき何枠までですか。","つき","つき")?.meaning).toContain("mỗi nhóm");
+    expect(g("一時間につき一定の金額がかかる。","つき","つき")?.meaning).toContain("mỗi giờ");
+    expect(g("一人につき一席という条件。","つき","つき")?.meaning).toContain("mỗi người");
+    expect(g("事情につき検討する。","つき","つき")?.kind).toBe("lexical");
+  });
+  it("distinguishes formal occasion, that occasion and the actual action",()=>{
+    expect(g("初回登録に際して何が必要ですか。","際","さい")?.meaning).toContain("trang trọng");
+    expect(g("その際は再発防止を約束していた。","際","さい")?.meaning).toContain("Vào lúc đó");
+    for(const s of ["困った際に早く報告した。","機器を借りる際に職員と状態を確認する。","返却の際には申告する。","作品を預かる際には状態を確認する。","実物を扱う際の条件は何か。","最終回答を送った際には変更点も説明した。"]){
+      expect(g(s,"際","さい")).toMatchObject({kind:"context",meaning:expect.stringContaining("Khi thực hiện")});
+    }
+    expect(g("窓際に座る。","際","さい")?.kind).toBe("lexical");
+    expect(reviewedN2Gloss("際","際",-1,"さい")).toBeUndefined();
+  });
+});

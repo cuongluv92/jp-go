@@ -341,3 +341,8 @@
 - Xác minh Production trước sửa: main f84e51b, alias jp-goo.vercel.app READY cùng SHA. Batch 41 đã đặt strict gloss release gate; chỉ số trước batch: 79113/79113 vị trí có gloss, 2656/2656 reading checks được chọn, không có lỗi coverage/overlap/render trong log gần nhất.
 - Đối chiếu corpus N2 thực tế: đăng ký mới に限り割引 áp dụng giới hạn; thời gian cao điểm に限って mở phòng khác là giới hạn thời gian; 今日/提出する日/試験の日 に限って gặp trục trặc là tình huống trớ trêu. Giữ riêng lời khuyên ～に限る và mệnh đề điều kiện ～限り; không suy luận nghĩa cụ thể khi câu chưa được rà.
 - Sửa bảng tra nghĩa ngữ cảnh tại lib/data/n2-context-gloss.ts và thêm 2 regression tests tại lib/data/workbook-furigana.test.ts; không đổi giáo trình, ID, database, API, schema hay giao diện. Không Preview. Các số liệu test/build, deploy và nghiệm thu máy thật của batch này phải xác minh sau commit, không được tự coi PASS.
+
+## Batch 43 — N2: phân biệt につき và 際 (2026-11-30 JST)
+- Đối chiếu main và Production cùng 44ec1d1 READY; batch 42 có 145/145 Vitest theo hậu kiểm trước, 79113/79113 vị trí chú giải và 2656/2656 cách đọc trọng điểm. Không đồng nhất coverage với độ chính xác toàn bộ.
+- Đọc ngữ cảnh thực tế trong 3 nguồn N2: dịch, hội thoại, đọc hiểu/câu hỏi. Tách につき chỉ lý do (設備点検／夜間の混雑) và định mức (一団体、一時間、一人), giữ nghĩa tham khảo nếu không khớp các câu đã kiểm. Bổ sung ngữ cảnh ～際に／は／の、に際して、その際; không tự áp dụng quy tắc với mọi chữ 際. Chặn vị trí âm hoặc không nguyên. Đối chiếu N5 よく聞く, N3 までついて và N4 をもとに: những câu thực tế trích được phù hợp nghĩa hiện tại, không sửa vô cớ.
+- Hai regression tests cho các nhóm trên, không sửa bài học, DB, API, UI hoặc chạy Preview. Chờ kết quả test/TypeScript/gate/Production; thiết bị thật/audio/in A4 chưa nghiệm thu. Mục 3 vẫn IN PROGRESS.
