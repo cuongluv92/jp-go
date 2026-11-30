@@ -107,13 +107,16 @@ export function reviewedN3Overrides(text: string): FuriganaToken[] {
 // substituting readings for homographs.
 export function reviewedN3AdditionalOverrides(text:string):FuriganaToken[]{
   const out:FuriganaToken[]=[];
-  for(const m of text.matchAll(/降[りっるら]|来ら(?=れ)|行っ(?=[たて])|生(?=の玉ねぎ)|辛く|開く(?=という知らせ)|開い(?=たからね)/gu)){
+  for(const m of text.matchAll(/降りる|降[りっるら]|来ら(?=れ)|行っ(?=[たて])|生(?=の玉ねぎ)|辛く|開く(?=という知らせ)|開い(?=たからね)|気づける|間(?=眺めて)/gu)){
     const start=m.index!,surface=m[0],before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface.startsWith("降")){
       if(before.endsWith("雨が"))reading="ふ"+surface[1];
-      else if(surface==="降り"&&(/(?:慌てて|今すぐ|閉まって、)$/u.test(before)))reading="おり";
+      else if(surface==="降り"&&(/(?:慌てて|閉まって、)$/u.test(before)))reading="おり";
+      else if(surface==="降りる"&&before.endsWith("今すぐ"))reading="おりる";
     }
+    if(surface==="気づける"&&before.endsWith("自分で"))reading="きづける";
+    if(surface==="間"&&before.endsWith("長い"))reading="あいだ";
     if(surface==="来ら")reading="こら";
     if(surface==="行っ"){
       if(/(?:手続きは私が|調査を|アンケートを)$/u.test(before))reading="おこなっ";

@@ -289,3 +289,7 @@
 
 ## Batch 31b — grammar regression correction
 - afb3e50 stopped at 119/120 tests, before build: ～とは限らない rule mistakenly required と immediately before 限ら. Production stayed at batch 30. Fix exact とは/とも + negative and add negative control. Narrow regex anchors. No bypass of release gate.
+
+## Batch 32 — N3 real-corpus gate correction and high-frequency residuals
+- 868b9f9: 120/120 tests, TS passed; actual N3 gate blocked because 今すぐ降りる was targeted as partial 降り. 539/540 checks; no coverage/overlap/invalid/render mismatch. Diagnostic 29015 lookup positions, 759 context + 22100 lexical = 22859, 6156 residual/1088 forms; top 240 accounted for 4264 positions. Old batch 30 production unaffected.
+- Correct full 降りる token, review 長い間眺めて and 自分で気づける; add 241 explicit N3 lexical forms (1025 declared) from residual list, plus disambiguation of ～がする, ～かもしれない, ～というより, ～といっても, ～といえば, ノートを取る, 気をつける, 身につく. No gloss for known bad token づける. Regression tests on exact strings. Await gate and alias; N3 not complete.

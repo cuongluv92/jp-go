@@ -361,6 +361,8 @@ describe("N3 context-specific glossary and readings",()=>{
     const s="雨が降りそう。慌てて降りた。神社へ行った。調査を行った。来られる。生の玉ねぎ。";
     expect(reviewedN3AdditionalOverrides(s).map(t=>[t.surface,t.reading])).toEqual([["降り","ふり"],["降り","おり"],["行っ","いっ"],["行っ","おこなっ"],["来ら","こら"],["生","なま"]]);
     expect(reviewedN3AdditionalOverrides("人生の話。辛くつらい経験。")).toEqual([]);
+    expect(reviewedN3AdditionalOverrides("えっ、本当？今すぐ降りるね。ありがとう。").map(t=>[t.surface,t.reading])).toEqual([["降りる","おりる"]]);
+    expect(reviewedN3AdditionalOverrides("長い間眺めていた。自分で気づけるように。").map(t=>[t.surface,t.reading])).toEqual([["間","あいだ"],["気づける","きづける"]]);
   });
   it("passes the new provenance through the generator without changing the displayed surface",()=>{
     const s="商店街";
