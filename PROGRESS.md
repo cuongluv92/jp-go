@@ -65,3 +65,10 @@
 ## Batch 6b — N2 bài dịch 81–95
 - Đối chiếu 90 cặp JP–VI, sửa 56 trường vi. Giữ nguyên JP, metadata, ID, thứ tự, 112 bài/592 cặp; kiểm parse và diff đạt. Vị trí (bài:cặp, 1-based): 81:1, 81:3, 81:4, 81:6, 82:1, 82:4, 82:5, 82:6, 83:3, 83:4, 83:5, 83:6, 84:1, 84:3, 84:4, 84:6, 85:1, 85:3, 85:5, 85:6, 86:1, 86:3, 86:4, 86:5, 87:1, 87:2, 87:3, 87:5, 87:6, 88:1, 88:4, 88:5, 88:6, 89:1, 89:3, 89:4, 89:6, 90:1, 90:3, 90:4, 90:5, 91:3, 91:4, 91:6, 92:1, 92:3, 92:5, 92:6, 93:1, 93:4, 93:5, 93:6, 94:3, 95:3, 95:5, 95:6.
 - Lũy kế 312 lượt sửa; 490 cặp thuộc 95 bài đã đọc đối chiếu. Checkpoint bài 96. Chưa cập nhật main; tiếp tục gộp các bài cuối.
+
+## Batch 6c — N2 bài dịch 96–112 (2026-11-30 JST)
+- Đối chiếu 102 cặp JP–VI, sửa 62 trường vi. Vị trí (bài:cặp, 1-based): 96:1, 96:4, 96:6, 97:1, 97:3, 97:5, 97:6, 98:1, 98:4, 98:6, 99:1, 99:3, 99:4, 99:6, 100:1, 100:4, 100:6, 101:1, 101:4, 101:6, 102:1, 102:4, 102:5, 102:6, 103:1, 103:5, 103:6, 104:1, 104:3, 104:4, 104:6, 105:1, 105:3, 105:5, 105:6, 106:1, 106:3, 106:4, 106:5, 107:1, 107:3, 107:5, 107:6, 108:1, 108:3, 108:5, 108:6, 109:1, 109:3, 109:4, 109:6, 110:1, 110:3, 110:5, 110:6, 111:1, 111:5, 111:6, 112:1, 112:3, 112:4, 112:5.
+- Batch 6a–c: 160 trường vi thay đổi trong 47 bài cuối; 267 cặp đã đọc đối chiếu. Hậu kiểm tổng hợp với main gốc: 112 bài, 592 cặp, toàn bộ JP, ID, thứ tự, metadata giữ nguyên; không có bản dịch rỗng. Chỉ một lần cập nhật main cho ba commit, không tạo Preview.
+- Lũy kế 374 lượt sửa trường vi qua các batch (không phải số trường duy nhất vì có thể sửa lại). Đã đọc đối chiếu bản dịch N2 112/112 bài, 592/592 cặp. Hoàn tất lượt rà soát ngôn ngữ bản dịch, chưa chốt toàn bộ chất lượng N2.
+- Còn 112 hội thoại N2/960 lượt thoại, 23 bài đọc N2/115 câu hỏi, kiểm ngữ pháp mục tiêu, furigana theo ngữ cảnh, chức năng click từ, UI và các cấp độ N5–N3. Test cục bộ chưa chạy. Mục 1 IN PROGRESS.
+- Checkpoint mới: xác minh Production của commit cuối batch 6, tiếp tục rà soát hội thoại N2 từ bài 1. Ưu tiên gom các sửa thành một lần cập nhật main cho mỗi phạm vi lớn, không chạy Preview. Không lặp lại audit bản dịch N2 1–112 nếu không có lỗi cụ thể.
