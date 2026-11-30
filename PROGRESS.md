@@ -404,3 +404,5 @@
 
 ## N5 — luyện viết từ vựng A4 và nhập đáp án (2026-11-30 JST)
 - User duyệt N5 trước, bật/tắt độc lập từng cột từ Nhật/kana/nghĩa Việt; 2–5 ô viết, xem trước, A4 dọc (2–3) hoặc ngang (4–5), không cắt từ dài. Dùng đúng bài trong kho (20 từ tối đa, loại từ ẩn), không dùng danh sách giả. Nhập dạng chữ, kana, nghĩa Việt (tự đối chiếu), tổng kết và ôn lại từ sai. Kết quả trong phiên, không thay DB/API, không ảnh/nhận diện chữ viết. Chưa kiểm thử thiết bị/máy in. CI riêng tắt deploy; không thay main, không sửa module điện.
+
+- Hậu kiểm logic: mặc định bài viết Nhật chỉ hiện nghĩa; cho bật gợi ý cách đọc, tự bỏ gợi ý nếu trùng đáp án (từ thuần kana). Chế độ cách đọc cũng không hiện mặt chữ khi giống đáp án. Thêm test tương tác chấm điểm/ôn riêng từ sai và test chống lộ đáp án.

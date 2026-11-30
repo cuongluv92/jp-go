@@ -1,8 +1,12 @@
-import {describe,it,expect} from "vitest";
+import {describe,it,expect,vi} from "vitest";
+import {createRequire} from "node:module";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts} from "@/lib/vocabulary-writing";
-import {VocabularyWritingSheet} from "@/components/vocabulary-writing-practice";
+import {VocabularyWritingSheet,VocabularyWritingPractice} from "@/components/vocabulary-writing-practice";
+const {create,act}=createRequire(import.meta.url)("react-test-renderer");
+type Node={children:unknown[];props:Record<string,unknown>};
+const label=(n:Node):string=>n.children.map(c=>typeof c==="string"?c:label(c as Node)).join("");
 const word={id:"1",word:"先生",reading:"せんせい",meaningVi:"giáo viên"};
 describe("N5 vocabulary writing",()=>{
  it("requires correct spelling rather than kana in spelling mode",()=>{
@@ -32,5 +36,32 @@ describe("N5 vocabulary writing",()=>{
   const empty=renderToStaticMarkup(createElement(VocabularyWritingSheet,{...props,visible:{word:false,reading:false,meaningVi:false},count:2}));
   expect(empty).not.toContain("giáo viên");expect(empty.match(/class="vw-blank"/g)).toHaveLength(4);
   expect(writingPageOrientation(3)).toBe("portrait");
+ });
+});
+
+describe("writing recall interaction",()=>{
+ it("does not reveal kana-only answers even when hints are enabled",()=>{
+   const kana={id:"2",word:"コーヒー",reading:"コーヒー",meaningVi:"cà phê"};
+   expect(writingPrompts(kana,"word",true).map(p=>p.value)).toEqual(["cà phê"]);
+   expect(writingPrompts(kana,"reading").map(p=>p.value)).toEqual(["cà phê"]);
+   expect(writingPrompts(word,"word").map(p=>p.value)).toEqual(["giáo viên"]);
+   expect(writingPrompts(word,"word",true).map(p=>p.value)).toContain("せんせい");
+ });
+ it("grades written recall and retries only the incorrect words",async()=>{
+   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+   let view:ReturnType<typeof create>|undefined;
+   try{
+     await act(async()=>{view=create(createElement(VocabularyWritingPractice,{words:[word,{id:"2",word:"学生",reading:"がくせい",meaningVi:"học sinh"}],lesson:1,onExit:vi.fn()}));});
+     const button=(t:string)=>view!.root.findAllByType("button").find((n:Node)=>label(n)===t)!;
+     const click=async(t:string)=>act(async()=>{(button(t).props.onClick as ()=>void)();});
+     await click("Luyện nhập");
+     expect(JSON.stringify(view!.toJSON())).not.toContain("先生");
+     const enter=async(value:string)=>act(async()=>{(view!.root.findByProps({"aria-label":"Nhập đáp án"}).props.onChange as (e:unknown)=>void)({target:{value}});});
+     const submit=async()=>act(async()=>{(view!.root.findByType("form").props.onSubmit as (e:unknown)=>void)({preventDefault:()=>{}});});
+     await enter("先生");await submit();expect(label(view!.root.findByProps({role:"status"}))).toBe("Chính xác");
+     await click("Từ tiếp theo →");await enter("がくせい");await submit();expect(label(view!.root.findByProps({role:"status"}))).toBe("Cần ôn lại");
+     await click("Xem kết quả");expect(label(view!.root.findByProps({role:"status"}))).toBe("Kết quả: 1/2 đúng · 1 cần ôn");
+     await click("Ôn lại từ sai");expect(JSON.stringify(view!.toJSON())).toContain("học sinh");expect(JSON.stringify(view!.toJSON())).not.toContain("giáo viên");
+   }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
  });
 });

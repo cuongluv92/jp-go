@@ -28,9 +28,9 @@ export function checkWritingAnswer(word:WritingWord,mode:WritingMode,input:strin
   const allowed=variant?[canonical,variant[1],variant[2]]:[canonical];
   return allowed.some(v=>normalizedJapanese(v)===normalizedJapanese(input));
 }
-export function writingPrompts(word:WritingWord,mode:WritingMode):{label:string;value:string}[]{
-  if(mode==="word")return [{label:"Nghĩa",value:word.meaningVi},{label:"Cách đọc",value:word.reading}];
-  if(mode==="reading")return [{label:"Từ tiếng Nhật",value:word.word},{label:"Nghĩa",value:word.meaningVi}];
+export function writingPrompts(word:WritingWord,mode:WritingMode,showReading=false):{label:string;value:string}[]{
+  if(mode==="word")return [{label:"Nghĩa",value:word.meaningVi},...(showReading&&kanaAnswer(spellingAnswer(word))!==kanaAnswer(word.reading)?[{label:"Cách đọc",value:word.reading}]:[])];
+  if(mode==="reading")return [...(kanaAnswer(spellingAnswer(word))!==kanaAnswer(word.reading)?[{label:"Từ tiếng Nhật",value:word.word}]:[]),{label:"Nghĩa",value:word.meaningVi}];
   return [{label:"Từ tiếng Nhật",value:word.word},{label:"Cách đọc",value:word.reading}];
 }
 export function writingExpected(word:WritingWord,mode:WritingMode){

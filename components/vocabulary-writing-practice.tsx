@@ -43,6 +43,7 @@ export function VocabularyWritingPractice({words,lesson,onExit}:{words:WritingWo
  const [visible,setVisible]=useState(defaultVisible);
  const [count,setCount]=useState(3);
  const [mode,setMode]=useState<WritingMode>("word");
+ const [showReading,setShowReading]=useState(false);
  const [session,setSession]=useState<WritingWord[]>(()=>words.slice());
  const [index,setIndex]=useState(0);
  const [answer,setAnswer]=useState("");
@@ -72,10 +73,11 @@ export function VocabularyWritingPractice({words,lesson,onExit}:{words:WritingWo
     {typeof document!=="undefined"&&createPortal(<div id={printId}><VocabularyWritingSheet {...sheetProps}/></div>,document.body)}
   </section>:<section className="space-y-3 rounded-xl border border-border p-3">
     <div className="flex flex-wrap gap-2">{modes.map(m=><button key={m.key} type="button" className={control} aria-pressed={mode===m.key} onClick={()=>{if(mode!==m.key){setMode(m.key);reset();}}}>{m.label}</button>)}</div>
-    <p className="text-xs text-muted">{mode==="word"?"Nhìn nghĩa và kana, nhập đúng dạng chữ trong kho.":mode==="reading"?"Nhập kana; chấp nhận Hiragana/Katakana tương đương.":"Nhập nghĩa rồi tự đối chiếu; không tự chấm sai từ đồng nghĩa."} Kết quả chỉ lưu trong phiên này, không đồng bộ máy chủ.</p>
+    <p className="text-xs text-muted">{mode==="word"?"Nhìn nghĩa, nhập đúng dạng chữ trong kho; có thể bật gợi ý kana.":mode==="reading"?"Nhập kana; chấp nhận Hiragana/Katakana tương đương.":"Nhập nghĩa rồi tự đối chiếu; không tự chấm sai từ đồng nghĩa."} Kết quả chỉ lưu trong phiên này, không đồng bộ máy chủ.</p>
+    {mode==="word"&&!finished&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showReading} onChange={e=>setShowReading(e.target.checked)}/>Gợi ý cách đọc (nếu khác đáp án)</label>}
     {finished?<div className="space-y-2"><p role="status">Kết quả: {session.length-wrong.length}/{session.length} đúng · {wrong.length} cần ôn</p><button type="button" className={control} disabled={!wrong.length} onClick={()=>reset(wrong)}>Ôn lại từ sai</button><button type="button" className={control} onClick={()=>reset()}>Làm lại cả bài</button></div>:<>
       <p className="text-sm text-muted">Câu {index+1}/{session.length}</p>
-      {writingPrompts(word,mode).map(p=><div key={p.label}><p className="text-xs text-muted">{p.label}</p><p className="text-lg font-semibold whitespace-pre-line">{p.value}</p></div>)}
+      {writingPrompts(word,mode,showReading).map(p=><div key={p.label}><p className="text-xs text-muted">{p.label}</p><p className="text-lg font-semibold whitespace-pre-line">{p.value}</p></div>)}
       <form onSubmit={e=>{e.preventDefault();if(!composing.current)check();}} className="space-y-2">
        <input aria-label="Nhập đáp án" lang={mode==="meaningVi"?"vi":"ja"} autoComplete="off" spellCheck={false} autoCapitalize="off" className="w-full rounded-lg border border-border bg-surface p-3 text-lg" value={answer} disabled={!!result} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={()=>{composing.current=false;}} onChange={e=>setAnswer(e.target.value)} placeholder="Nhập đáp án…"/>
        <button type="submit" disabled={!answer.trim()||!!result} className={control}>Kiểm tra</button>
