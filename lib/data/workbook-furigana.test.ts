@@ -496,3 +496,13 @@ describe("N2 low-frequency reading and boundary regressions",()=>{
     expect(groups.every(g=>g.tokens.every(t=>text.slice(t.start!,t.start!+t.surface.length)===t.surface))).toBe(true);
   });
 });
+
+describe("N2 final residual vocabulary",()=>{
+  it("separates preparatory おける, negative おらず and moving 越してきた",()=>{
+    const g=(s:string,w:string,r:string)=>reviewedN2Gloss(s,w,s.indexOf(w),r);
+    expect(g("対応できるようにしておける。","おける","おける")?.meaning).toContain("chuẩn bị");
+    expect(g("知り合いもおらず。","おら","おら")?.meaning).toContain("Không có người quen");
+    expect(g("新しい家族が越してきた。","越し","こし")?.meaning).toContain("Chuyển đến");
+    expect(g("適用範囲を見極める。","見極める","みきわめる")).toMatchObject({kind:"lexical",sourceLevel:"N2"});
+  });
+});

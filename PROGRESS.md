@@ -320,3 +320,7 @@
 ## Batch 38 — N2 low-frequency residual review
 - Batch 37b dc46191 confirmed Production READY, 133/133 tests, TS/build PASS. N2 32260 positions (765 context + 30612 lexical = 31377), 883 residual/530 forms; 562/562 reading checks; zero missing/invalid/overlap/render mismatch.
 - Reviewed remaining diagnostic examples (520 retrieved, 10 entries not recovered by timestamp boundary); added 509 explicit lexical forms, with corrected readings for 内見, 土, 値, 語, 正しく, 気づけ, 弾き方, 出口, etc. Fix full compound boundaries, separate 混雑状況＋や and いつ＋いただけ. Context glosses for ～にほかなりません, ～てはいられない, ～にわたって, 身につく. No claim all 883 positions resolved until measured. Two new regressions. No preview/DB/corpus modifications; physical UI NOT RUN.
+
+## Batch 39 — N2 final residual forms
+- Batch 38 7dec377 verified live alias READY, 135/135 tests, TS/build PASS, N2 32239 positions (787 context + 31422 lexical = 32209), 30 remaining/19 forms, 615/615 reading checks and zero missing/invalid/overlap/renderMismatch.
+- Reviewed all 19 residual forms, add exact lexical entries and distinguish しておける, 知り合いもおらず, 家族が越してきた. All 1674 declared N2 forms checked normalized kana/duplicate keys. One regression test. Await actual gate/alias; annotation coverage is not exhaustive semantic or physical-device validation. No Preview, DB/corpus changes. Keep item 3 IN PROGRESS for independent context/physical UI verification until justified.

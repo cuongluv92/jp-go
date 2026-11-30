@@ -1553,6 +1553,26 @@ add("ホーム","Sân ga (trong ngữ cảnh đường sắt).");
 add("いつ","Khi nào.");
 add("いただけ","Có thể nhận, được làm giúp (khiêm nhường).");
 
+add("なくなれ:なくなれ","Không còn (dạng điều kiện trước ば).");
+add("良好:りょうこう","Tốt đẹp, thuận lợi (tình trạng hoặc quan hệ).");
+add("おける:おける","Có thể đặt, để sẵn; trong ～ておける: có thể làm trước để chuẩn bị.");
+add("断念:だんねん","Từ bỏ ý định, không tiếp tục.");
+add("低く:ひくく","Thấp (dạng trạng từ).");
+add("多数:たすう","Số đông, rất nhiều.");
+add("大半:たいはん","Phần lớn.");
+add("劣っ:おとっ","Kém hơn (dạng chia).");
+add("見直せる:みなおせる","Có thể xem xét lại.");
+add("遵守:じゅんしゅ","Tuân thủ.");
+add("浪費:ろうひ","Lãng phí.");
+add("おら:おら","Có mặt, tồn tại (dạng phủ định của おる trước ず／ない).");
+add("越し:こし","Chuyển đến, vượt qua (dạng chia của 越す).");
+add("延ばせる:のばせる","Có thể kéo dài, gia hạn.");
+add("処分:しょぶん","Xử lý, thải bỏ; xử phạt tùy ngữ cảnh.");
+add("含ん:ふくん","Bao gồm, chứa đựng (dạng chia).");
+add("読み上げる:よみあげる","Đọc thành tiếng cho người khác nghe.");
+add("見過ごさ:みすごさ","Bỏ qua, làm ngơ (dạng chia).");
+add("見極める:みきわめる","Xác định, đánh giá kỹ để phân biệt.");
+
 export function reviewedN2Gloss(text:string,surface:string,start:number,reading:string):Gloss|undefined{
   if(text.slice(start,start+surface.length)!==surface)return;
   const before=text.slice(0,start),after=text.slice(start+surface.length);
@@ -1665,6 +1685,9 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
   if(is("かなう:かなう")&&before.endsWith("彼に"))return c("Sánh bằng anh ấy.");
   if(is("語:ご")&&before.endsWith("知らない"))return c("Từ chưa biết.");
   if(is("たっ:たっ")&&before.endsWith("年")&&after.startsWith("て"))return c("Số năm vừa nêu đã trôi qua.");
+  if(is("おける:おける")&&before.endsWith("して"))return c("Có thể làm sẵn để chuẩn bị cho việc sau (～ておける).");
+  if(is("おら:おら")&&before.endsWith("知り合いも")&&after.startsWith("ず"))return c("Không có người quen (おらず là dạng phủ định của おる).");
+  if(is("越し:こし")&&before.endsWith("家族が")&&after.startsWith("てきた"))return c("Chuyển đến nơi đang nói tới.");
   const meaning=lexical.get(surface+":"+reading);
   if(meaning)return {kind:"lexical",meaning,sourceLevel:"N2"};
   // Lower-level evidence remains a lexical reference, never a contextual rule.
