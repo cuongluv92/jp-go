@@ -483,7 +483,7 @@ export const n4ReadingReviews = [
     "start": 26,
     "title": "Ngày hội dưới trời mưa",
     "titleJp": "雨の日のお祭り",
-    "passage": "明日は町のお祭りです。天気予報では午後から雨が降るでしょう。風も強くなるかもしれません。主催者は傘を持って来たほうがいいと言っています。会場の看板には「川に近づくな」と書いてあります。母は子どもに「人が多いから、私のそばにいなさい」と言いました。午前中に出かけて、風が強くなったら早く帰るつもりです。",
+    "passage": "明日は町のお祭りです。天気予報では午後から雨が降るでしょう。風も強くなるかもしれません。主催者は傘を持って来たほうがいいと言っています。今日、会場で見た看板には「川に近づくな」と書いてあります。母は子どもに「人が多いから、私のそばにいなさい」と言いました。午前中に出かけて、風が強くなったら早く帰るつもりです。",
     "questions": [
       {
         "q": "明日の天気について正しいものはどれですか。",
@@ -518,7 +518,7 @@ export const n4ReadingReviews = [
         "q": "会場でしてはいけないことは何ですか。",
         "a": "川に近づくこと。",
         "questionVi": "Tại lễ hội không được làm gì?",
-        "evidenceJp": "会場の看板には「川に近づくな」と書いてあります。",
+        "evidenceJp": "今日、会場で見た看板には「川に近づくな」と書いてあります。",
         "correctIndex": 3,
         "choices": [
           {
@@ -573,7 +573,7 @@ export const n4ReadingReviews = [
         ]
       }
     ],
-    "translationVi": "Ngày mai là lễ hội của thị trấn. Dự báo thời tiết cho biết có lẽ trời sẽ mưa từ chiều và gió cũng có thể mạnh lên. Ban tổ chức khuyên nên mang ô. Biển ở địa điểm tổ chức ghi: “Không được đến gần sông”. Mẹ nói với con: “Đông người nên hãy ở bên mẹ”. Họ định đi vào buổi sáng và nếu gió mạnh lên thì về sớm."
+    "translationVi": "Ngày mai là lễ hội của thị trấn. Dự báo thời tiết cho biết có lẽ trời sẽ mưa từ chiều và gió cũng có thể mạnh lên. Ban tổ chức khuyên nên mang ô. Tấm biển nhìn thấy hôm nay tại địa điểm tổ chức ghi: “Không được đến gần sông”. Mẹ nói với con: “Đông người nên hãy ở bên mẹ”. Họ định đi vào buổi sáng và nếu gió mạnh lên thì về sớm."
   },
   {
     "start": 31,
@@ -1132,9 +1132,9 @@ export const n4ReadingReviews = [
             "explanationVi": "Đảo người cho trà; ảnh gửi cho bạn."
           },
           {
-            "jp": "私は先生にカードをもらってもらった。",
-            "vi": "Tôi nhờ giáo viên nhận thiệp.",
-            "explanationVi": "Không diễn đạt đúng việc tặng trà và nhận thiệp."
+            "jp": "先生に写真を渡し、カードをもらった。",
+            "vi": "Tặng ảnh cho giáo viên và nhận thiệp.",
+            "explanationVi": "Người kể nhận thiệp từ giáo viên nhưng quà biếu giáo viên là trà, không phải ảnh."
           },
           {
             "jp": "先生からお茶と写真をもらった。",
@@ -1867,7 +1867,7 @@ export const n4ReadingReviews = [
     "start": 86,
     "title": "Tiếp khách tại triển lãm",
     "titleJp": "展示会のお客様",
-    "passage": "明日は取引先の方が展示会に来られます。お客様が入り口にいらっしゃったら、受付で「こちらにお名前をご記入ください」とお願いします。そのあと展示室へご案内します。説明の前に資料をお読みになるか伺います。展示室には撮影できない製品もございますので、その場合は係員からご説明します。ご質問があれば担当者がお答えします。展示室では大きな荷物を持って歩けませんので、受付でお預かりします。お帰りの際は、荷物や忘れ物がないか確認します。",
+    "passage": "明日は取引先の方が展示会に来られます。お客様が入り口にいらっしゃったら、受付で「こちらにお名前をご記入ください」とお願いします。そのあと展示室へご案内します。説明の前に資料をお読みになるか伺います。展示室には撮影できない製品もございますので、その場合は係員からご説明します。ご質問があれば担当者がお答えします。展示室では大きな荷物を持って歩けませんので、受付でお預かりします。お帰りの際は、お預かりした荷物をお返しし、忘れ物がないか確認します。",
     "questions": [
       {
         "q": "明日来られる方は誰ですか。",
@@ -1986,7 +1986,7 @@ export const n4ReadingReviews = [
         ]
       }
     ],
-    "translationVi": "Ngày mai khách hàng đối tác sẽ đến triển lãm. Khi quý khách đến lối vào, tại quầy lễ tân chúng tôi sẽ đề nghị: “Xin quý khách điền tên vào đây”. Sau đó chúng tôi hướng dẫn khách đến phòng trưng bày. Trước khi giải thích, chúng tôi sẽ hỏi khách có muốn đọc tài liệu không. Trong phòng có cả sản phẩm không được chụp ảnh, trong trường hợp đó nhân viên sẽ giải thích. Nếu có câu hỏi, người phụ trách sẽ trả lời. Vì không thể mang hành lý lớn đi trong phòng trưng bày nên quầy lễ tân sẽ giữ giúp. Khi khách ra về, chúng tôi sẽ kiểm tra để khách không bỏ quên hành lý hoặc đồ dùng."
+    "translationVi": "Ngày mai khách hàng đối tác sẽ đến triển lãm. Khi quý khách đến lối vào, tại quầy lễ tân chúng tôi sẽ đề nghị: “Xin quý khách điền tên vào đây”. Sau đó chúng tôi hướng dẫn khách đến phòng trưng bày. Trước khi giải thích, chúng tôi sẽ hỏi khách có muốn đọc tài liệu không. Trong phòng có cả sản phẩm không được chụp ảnh, trong trường hợp đó nhân viên sẽ giải thích. Nếu có câu hỏi, người phụ trách sẽ trả lời. Vì không thể mang hành lý lớn đi trong phòng trưng bày nên quầy lễ tân sẽ giữ giúp. Khi khách ra về, chúng tôi sẽ trả lại hành lý đã giữ và kiểm tra xem khách có bỏ quên đồ không."
   },
   {
     "start": 91,
@@ -2095,7 +2095,7 @@ export const n4ReadingReviews = [
           },
           {
             "jp": "今日の午後までに、修正にかかる時間を確認して連絡する。",
-            "vi": "Xác nhận thời gian cần sửa và liên lạc chậm nhất chiều nay.",
+            "vi": "Xác nhận thời gian cần sửa rồi liên lạc muộn nhất vào buổi chiều hôm nay.",
             "explanationVi": "Đúng kế hoạch sau khi về công ty."
           },
           {

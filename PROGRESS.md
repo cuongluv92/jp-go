@@ -202,3 +202,9 @@
 
 ## Batch 18b — hậu kiểm phương án N5
 - Batch 18 d983b59: 72/72 test và TypeScript đạt, gate chặn build N5 vì 九時半 bị token gộp, 426/427 kiểm ngữ cảnh đạt, 0 missing/invalid/overlap/renderMismatch. N4–N2 giữ nguyên kết quả. Bổ sung 九時半=くじはん và test; không hạ gate. Cần xác minh build và alias mới.
+
+## Batch 19 — mục 2: 19 bài đọc hiểu N4
+- Batch 18b 3bae621 Production READY, 72/72 test. N5 20 bài, 40 câu giữ nguyên.
+- N4 19/19 bài, 67 câu (9 nhóm x 3, 10 nhóm x 4), 268 phương án JP/VI/giải thích riêng; dịch toàn văn, câu hỏi, dẫn chứng đúng vị trí trong bài. Giữ start, ID nhóm và số câu. Văn bản 150–228 ký tự, tăng so với N5, luyện so sánh, điều kiện, vai trao nhận, trình tự và suy luận thời gian. Vị trí đáp án A/B/C/D lần lượt 16/16/18/17. Đã chỉnh một số câu để tránh mơ hồ; không tuyên bố đối chiếu từng từ với danh sách JLPT chính thức.
+- Dùng UI/schema/API chung đã có; bổ sung hai test N4, cập nhật test tương thích N3–N2 49 bài còn tự luận. Không sửa nội dung cấp khác. Chưa kiểm thiết bị thật/in phân trang/audio/DB tra từ, chưa xác nhận mọi âm theo ngữ cảnh.
+- Checkpoint: kiểm Vitest, TypeScript, log furigana và Production batch 19; sửa lỗi thực tế nếu có. Không Preview. Sau khi đạt chuyển 26 bài N3.

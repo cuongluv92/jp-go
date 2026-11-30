@@ -39,11 +39,37 @@ describe("enriched N5 reading reviews",()=>{
     expect(readingScore(r,{0:r.questions[0].correctIndex,1:r.questions[1].correctIndex})).toBe(2);
     expect(readingScore(r,{0:(r.questions[0].correctIndex+1)%4,1:r.questions[1].correctIndex})).toBe(1);
   });
-  it("preserves legacy reading mode for the other 68 reviews",()=>{
-    const older=[...n4ReadingReviews,...n3ReadingReviews,...n2ReadingReviews];
-    expect(older).toHaveLength(68);
+  it("preserves legacy reading mode for the other 49 reviews",()=>{
+    const older=[...n3ReadingReviews,...n2ReadingReviews];
+    expect(older).toHaveLength(49);
     expect(older.some(hasReadingChoices)).toBe(false);
     for(const r of older) expect(readingReviewTexts(r)).toHaveLength(2+r.questions.length*2);
     expect(isChoiceQuestion({q:"質問",a:"答え"})).toBe(false);
+  });
+});
+
+describe("enriched N4 reading reviews",()=>{
+  it("preserves all groups and 67 questions with 268 explained options",()=>{
+    expect(n4ReadingReviews.map(r=>r.start)).toEqual(Array.from({length:19},(_,i)=>i*5+1));
+    expect(n4ReadingReviews.every(hasReadingChoices)).toBe(true);
+    expect(n4ReadingReviews.map(r=>r.questions.length)).toEqual([...Array(9).fill(3),...Array(10).fill(4)]);
+    const questions=n4ReadingReviews.flatMap(r=>r.questions);
+    expect(questions).toHaveLength(67);
+    expect(questions.flatMap(q=>q.choices)).toHaveLength(268);
+    for(const r of n4ReadingReviews){
+      expect(r.translationVi.trim()).not.toBe("");
+      const texts=readingReviewTexts(r);
+      for(const q of r.questions){
+        expect(r.passage).toContain(q.evidenceJp);
+        expect(q.a).toBe(q.choices[q.correctIndex].jp);
+        expect(new Set(q.choices.map(c=>c.jp)).size).toBe(4);
+        expect(new Set(q.choices.map(c=>c.explanationVi)).size).toBe(4);
+        expect(texts).toContain(q.evidenceJp);
+        for(const c of q.choices) expect(texts).toContain(c.jp);
+      }
+      const selections=Object.fromEntries(r.questions.map((q,i)=>[i,q.correctIndex]));
+      expect(readingScore(r,selections)).toBe(r.questions.length);
+    }
+    for(let i=0;i<4;i++)expect(questions.filter(q=>q.correctIndex===i).length).toBeGreaterThanOrEqual(15);
   });
 });

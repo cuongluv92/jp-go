@@ -5,6 +5,7 @@ import { describe,it,expect,vi } from "vitest";
 import { ReadingReview, PrintReview } from "./n5-translation-practice";
 import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
 import { n4ReadingReviews } from "@/lib/data/n4-reading-reviews";
+import { n3ReadingReviews } from "@/lib/data/n3-reading-reviews";
 import type { ReadingFormat } from "@/lib/data/reading-review-types";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 vi.mock("@/lib/data/vocabulary-context",()=>({useVocabulary:()=>({words:[],toggleFavorite:vi.fn()})}));
@@ -63,8 +64,36 @@ describe("reading review interaction and print",()=>{
     const written=renderToStaticMarkup(createElement(PrintReview,{...props,format:"written",answers:false}));
     expect(written).toContain("n5-line");
     expect(written).not.toContain("n5-review-choice");
-    const legacy=renderToStaticMarkup(createElement(PrintReview,{...props,review:n4ReadingReviews[0],level:"N4",answers:false}));
+    const legacy=renderToStaticMarkup(createElement(PrintReview,{...props,review:n3ReadingReviews[0],level:"N3",answers:false}));
     expect(legacy).toContain("n5-line");
     expect(legacy).not.toContain("n5-review-choice");
+  });
+});
+
+describe("N4 four-question review",()=>{
+  it("scores all four answers and prints sixteen independent explanations",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    let view:ReturnType<typeof create>;
+    const r=n4ReadingReviews[9];
+    try{
+      await act(async()=>{view=create(createElement(ReadingReview,{review:r,tokens:{},level:"N4",format:"choice",onFormatChange:vi.fn()}));});
+      const radios=()=>view.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio");
+      const button=(str:string)=>view.root.findAllByType("button").find((n:Node)=>label(n)===str)!;
+      expect(radios()).toHaveLength(16);
+      for(const [i,q] of r.questions.entries()){
+        await act(async()=>{(radios()[i*4+q.correctIndex].props.onChange as ()=>void)();});
+      }
+      await act(async()=>{(button("Kiểm tra đáp án").props.onClick as ()=>void)();});
+      expect(label(view.root.findByProps({role:"status"}))).toBe("Kết quả: 4/4 câu đúng");
+      await act(async()=>view.unmount());
+      const props={review:r,tokens:{},level:"N4" as const,furigana:false,format:"choice" as const};
+      const exam=renderToStaticMarkup(createElement(PrintReview,{...props,answers:false}));
+      const key=renderToStaticMarkup(createElement(PrintReview,{...props,answers:true}));
+      for(const q of r.questions)for(const c of q.choices){
+        expect(exam).toContain(c.jp);
+        expect(exam).not.toContain(c.explanationVi);
+        expect(key).toContain(c.explanationVi);
+      }
+    }finally{vi.unstubAllGlobals();}
   });
 });
