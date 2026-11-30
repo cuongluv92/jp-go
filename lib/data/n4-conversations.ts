@@ -1281,20 +1281,20 @@ export const n4Conversations: ConversationLesson[] = [
     "number": 59,
     "turns": [
       {
-        "jp": "引っ越しの準備は進んでいますか。",
-        "vi": "Chuẩn bị chuyển nhà tiến triển không?"
+        "jp": "引っ越しの準備、進んでる？",
+        "vi": "Cậu chuẩn bị chuyển nhà đến đâu rồi?"
       },
       {
-        "jp": "まだ重い机を運ぶ人がいなくて困っています。",
-        "vi": "Tôi đang gặp khó khăn vì chưa có ai giúp khiêng chiếc bàn nặng."
+        "jp": "まだ重い机を運ぶ人がいなくて困ってるんだ。",
+        "vi": "Tớ đang gặp khó khăn vì vẫn chưa có ai giúp khiêng chiếc bàn nặng."
       },
       {
-        "jp": "土曜日なら空いていますから、弟と二人で運びましょうか。",
-        "vi": "Thứ Bảy tôi rảnh, tôi và em trai đến khiêng giúp anh nhé?"
+        "jp": "土曜日なら空いてるから、弟と二人で運んであげるよ。",
+        "vi": "Thứ Bảy tớ rảnh, tớ và em trai sẽ đến khiêng giúp cậu nhé."
       },
       {
-        "jp": "本当ですか。助かります。昼ご飯は私が用意しますね。",
-        "vi": "Thật à. May quá. Tôi chuẩn bị bữa trưa nhé."
+        "jp": "本当？助かるよ。昼ご飯は私が用意するね。",
+        "vi": "Thật à? May quá. Tớ sẽ chuẩn bị bữa trưa nhé."
       }
     ]
   },
@@ -1715,8 +1715,8 @@ export const n4Conversations: ConversationLesson[] = [
         "vi": "Vậy lát gọi lại nhé."
       },
       {
-        "jp": "うん、もうすぐ料理ができるから、八時ごろなら大丈夫。",
-        "vi": "Ừ, sắp nấu xong rồi, khoảng tám giờ thì tớ nói chuyện được."
+        "jp": "うん、料理が終わったらすぐ食べるから、八時ごろなら大丈夫。",
+        "vi": "Ừ, nấu xong tớ sẽ ăn ngay nên khoảng tám giờ thì nói chuyện được."
       },
       {
         "jp": "もしもし、もう食事は終わった？",

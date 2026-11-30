@@ -87,6 +87,27 @@ export function reviewedN3Overrides(text: string): FuriganaToken[] {
     .map(m=>({surface:m[0],reading:N3_READINGS[m[0]],start:m.index!}));
 }
 
+// Readings checked against the N4 workbook contexts, not a universal dictionary.
+const N4_READINGS: Record<string,string> = {
+  "一時間":"いちじかん","二時間":"にじかん","一週間":"いっしゅうかん",
+  "二日間":"ふつかかん","一日":"いちにち","三十分":"さんじゅっぷん","十五分":"じゅうごふん",
+  "何分":"なんぷん","何時":"なんじ","何日":"なんにち","何人":"なんにん",
+  "一足":"いっそく","一箱":"ひとはこ","一食":"いっしょく","一軒":"いっけん","二泊":"にはく",
+  "お土産":"おみやげ","市場":"いちば","人気":"にんき","大人":"おとな","上手":"じょうず","一時的":"いちじてき",
+};
+export function reviewedN4Overrides(text: string): FuriganaToken[] {
+  return Array.from(text.matchAll(/一時間|二時間|一週間|二日間|一日(?!中)|三十分|十五分|何分|何時|何日|何人|一足|一箱|一食|一軒|二泊|お土産|市場|人気|大人|上手|一時的/gu))
+    .filter(m=>{
+      const start=m.index!, before=text.slice(0,start), after=text.slice(start+m[0].length);
+      if(start>0 && NUM.test(text[start-1])) return false;
+      if(m[0]==="市場") return before.endsWith("特に") && after.startsWith("の絵") || before.endsWith("町の") && after.startsWith("を思い出");
+      if(m[0]==="一日") return /^(に十分な水分|にしたい|一ページ)/u.test(after);
+      if(m[0]==="何日") return after.startsWith("から");
+      if(m[0]==="何時") return /^(から|に)/u.test(after);
+      return true;
+    }).map(m=>({surface:m[0],reading:N4_READINGS[m[0]],start:m.index!}));
+}
+
 // Compare the final token map to reviewed readings. A boundary crossing is
 // unresolved, not evidence that the pronunciation is wrong.
 export function readingAt(tokens: FuriganaToken[], start: number, surface: string): string | undefined {
@@ -114,6 +135,7 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
       checks.push({surface:"十分",reading:"じゅうぶん",start});
     }
   }
+  if (level === "N4") checks.push(...reviewedN4Overrides(text));
   if (level === "N3") checks.push(...reviewedN3Overrides(text));
   if (level === "N2") {
     const readings: Record<string,string> = {"一日":"いちにち","土星":"どせい","水車":"すいしゃ","大人":"おとな","上手":"じょうず"};
@@ -198,7 +220,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(...group.tokens);
       overrides++;
     }
-    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : [])]) {
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : []), ...(level === "N3" ? reviewedN3Overrides(text) : []), ...(level === "N4" ? reviewedN4Overrides(text) : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.

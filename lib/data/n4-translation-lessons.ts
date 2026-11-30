@@ -2999,8 +2999,8 @@ export const n4TranslationLessons: N5TranslationLesson[] = [
         "jp": "一回目は晩ご飯を作るところでした。"
       },
       {
-        "vi": "Vì tôi vẫn chưa bật bếp nên tôi nói với mẹ rằng lát nữa sẽ gọi lại.",
-        "jp": "まだ火をつけていなかったので、あとでかけ直すと母に伝えました。"
+        "vi": "Vì sắp phải dùng bếp nên tôi nói với mẹ rằng lát nữa sẽ gọi lại.",
+        "jp": "これから火を使うので、あとでかけ直すと母に伝えました。"
       },
       {
         "vi": "Lần thứ hai là lúc tôi đang ăn cơm với gia đình.",

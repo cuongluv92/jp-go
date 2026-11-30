@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, readingAt } from "./workbook-furigana";
+import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, reviewedN4Overrides, readingAt } from "./workbook-furigana";
 
 describe("workbook furigana audit", () => {
   it("adds reviewed compounds with longest match first", () => {
@@ -75,5 +75,12 @@ describe("workbook furigana audit", () => {
     for (const s of ["金融市場","四月一日","十一日","十一分","一日中"]) {
       expect(reviewedN3Overrides(s).some(t=>["市場","一日","一分"].includes(t.surface))).toBe(false);
     }
+  });
+  it("checks N4 counters without forcing a reading on calendar dates or financial markets", () => {
+    const s="一箱のお茶。二日間。何分。お土産。町の市場を思い出す。一日に十分な水分を取る。";
+    expect(reviewedN4Overrides(s).map(t=>[t.surface,t.reading])).toEqual([
+      ["一箱","ひとはこ"],["二日間","ふつかかん"],["何分","なんぷん"],["お土産","おみやげ"],["市場","いちば"],["一日","いちにち"],
+    ]);
+    expect(reviewedN4Overrides("金融市場。五月一日。十一箱。")).toEqual([]);
   });
 });
