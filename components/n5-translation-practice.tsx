@@ -84,6 +84,9 @@ const printCss = `
   #n5-print-root .n5-passage, #n5-print-root .n5-answer { overflow-wrap: anywhere; }
   #n5-print-root .n5-vocab span { min-width: 0; overflow-wrap: anywhere; }
   #n5-print-root .n5-paper { orphans: 2; widows: 2; }
+  #n5-print-root .n2-writing .n5-line { height: 8mm; }
+  #n5-print-root .n2-dialogue .n5-answer { margin: 1mm 0; }
+  #n5-print-root .n2-dialogue p { margin: 1mm 0; }
   #n5-print-root .n4-paper .n5-line { height: 8mm; }
   #n5-print-root .n4-paper .n5-lines { margin: 0 0 1.5mm; }
   #n5-print-root .n4-paper.n4-long .n5-line { height: 7.5mm; }
@@ -105,7 +108,7 @@ function PrintLesson({ lesson, mode, answers, vocab, grammar, tokens, furigana, 
       {vocab&&<><h2>Từ vựng gợi ý</h2><div className="n5-vocab">{lesson.vocab.map(v=><span key={v}>{v}</span>)}</div></>}
       {grammar&&<><h2>Ngữ pháp trọng tâm</h2><p>{lesson.pattern} · {lesson.meaning}</p></>}
     </section>
-    <section className="n5-paper">
+    <section className={`n5-paper ${level==="N2"?"n2-writing":""}`}>
       <div className="n5-meta"><span>JP-GO · JLPT {level}</span><span>Bài {lesson.number} · {answers?"Đáp án":"Bài làm"}</span></div>
       <h1>{answers?"Bản dịch tham khảo":"Bài dịch của bạn"}</h1>
       {lesson.pairs.map((p,i)=>answers?<div className="n5-answer" key={i}><strong>{i+1}.</strong> <span lang={read?"vi":"ja"}>{read?p.vi:<PrintJapanese text={p.jp} tokens={tokens} furigana={furigana}/>}</span></div>:<div className="n5-lines" key={i}><div className="n5-line">{i+1}.</div><div className="n5-line"/><div className="n5-line"/><div className="n5-line"/></div>)}
@@ -129,7 +132,7 @@ function PrintLesson({ lesson, mode, answers, vocab, grammar, tokens, furigana, 
 }
 
 function PrintConversation({ lesson, conversation, level, bilingual, tokens, furigana }: { lesson: N5TranslationLesson; conversation: ConversationLesson; level: WorkbookLevel; bilingual: boolean; tokens: N5FuriganaMap; furigana: boolean }) {
-  return <section className="n5-paper">
+  return <section className={`n5-paper ${level==="N2"?"n2-dialogue":""}`}>
     <div className="n5-meta"><span>JP-GO · Giao tiếp {level}</span><span>{bilingual ? "Song ngữ" : "Tiếng Nhật"}</span></div>
     <h1>Bài {lesson.number}: {lesson.title}</h1>
     <p className="n5-center"><PrintJapanese text={lesson.titleJp} tokens={tokens} furigana={furigana}/></p>
@@ -226,6 +229,7 @@ export function N5TranslationPractice({ lesson, meaning, workbook = false, level
     <p className="font-jp text-sm text-muted" lang="ja">{lesson.titleJp}</p>
     {level === "N4" && <p className="mt-1 text-xs text-muted">Giai đoạn {Math.ceil(lesson.number / 23)}/4 · {lesson.pairs.length} mục dịch</p>}
     {level === "N3" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=90?2:3}/3 · {lesson.pairs.length} mục dịch (mỗi mục gồm nhiều câu)</p>}
+    {level === "N2" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=80?2:lesson.number<=100?3:4}/4 · {lesson.pairs.length} mục dịch · {lesson.number>80?10:8} lượt hội thoại</p>}
     <div className="my-4 flex flex-wrap gap-2" aria-label="Chế độ luyện tập">
       {([["write","Luyện viết"],["read","Luyện đọc"],["conversation","Giao tiếp"]] as const).map(([value,label]) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => {setMode(value);setShowAnswers(false);}} className={control + (mode === value ? " border-accent text-accent font-semibold" : "")}>{label}</button>)}
     </div>
@@ -278,7 +282,6 @@ export function N5TranslationWorkbook({ level = "N5" }: { level?: WorkbookLevel 
   return <div className="flex flex-col gap-4">
     <Link href={`/grammar?level=${level}`} className="text-xs font-semibold text-accent">← Ngữ pháp {level}</Link>
     <h1 className="text-xl font-bold">Sổ luyện dịch {level}</h1>
-    {level === "N2" && <p className="text-sm text-muted">Nội dung đang bổ sung · {lessons.length}/112 mẫu ngữ pháp. Các bài còn lại vẫn học được trong mục Ngữ pháp N2.</p>}
     <p className="text-sm text-muted">{lessons.length} bài · {lessons.reduce((n,l)=>n+l.pairs.length,0)} {(level==="N3"||level==="N2")?"mục dịch":"câu"} · {reviews.length} bài đọc hiểu tổng hợp</p>
     <label className="text-sm font-semibold">Chọn bài<select value={number} onChange={e => setNumber(Number(e.target.value))} className={control + " mt-1 block w-full"}>{lessons.map(l => <option key={l.id} value={l.number}>{l.number}. {l.title} · {l.pattern}</option>)}</select></label>
     <div className="flex justify-between gap-2">

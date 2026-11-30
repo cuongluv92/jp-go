@@ -42,4 +42,20 @@ describe("N3 progression",()=>{
  });
 });
 
-describe("N2 workbook",()=>{ it("matches available lessons and review groups",()=>{ expect(n2TranslationLessons.map(l=>l.number)).toEqual(Array.from({length:n2TranslationLessons.length},(_,i)=>i+1)); expect(n2TranslationLessons.every(l=>l.pairs.length>=5 && l.pairs.every(p=>p.jp.trim()&&p.vi.trim()))).toBe(true); expect(n2ReadingReviews.map(r=>r.start)).toEqual(Array.from({length:Math.ceil(n2TranslationLessons.length/5)},(_,i)=>i*5+1)); }); });
+describe("N2 workbook", () => {
+  it("covers all 112 lessons, 592 translation units, 960 dialogue turns and 23 reviews", () => {
+    expect(n2TranslationLessons.map(l => l.number)).toEqual(Array.from({length:112}, (_,i)=>i+1));
+    expect(new Set(n2TranslationLessons.map(l=>l.id)).size).toBe(112);
+    expect(n2TranslationLessons.reduce((n,l)=>n+l.pairs.length,0)).toBe(592);
+    expect(n2Conversations.reduce((n,c)=>n+c.turns.length,0)).toBe(960);
+    expect(n2ReadingReviews.map(r=>r.start)).toEqual(Array.from({length:23},(_,i)=>i*5+1));
+    expect(n2ReadingReviews.reduce((n,r)=>n+r.questions.length,0)).toBe(115);
+    expect(n2TranslationLessons.every(l=>l.pairs.length===(l.number>80?6:5)&&l.pairs.every(p=>p.jp.trim()&&p.vi.trim()))).toBe(true);
+    expect(n2ReadingReviews.every(r=>r.passage.trim()&&r.questions.length===5&&r.questions.every(q=>q.q.trim()&&q.a.trim()))).toBe(true);
+  });
+  it("increases average Japanese passage length by stage", () => {
+    const avg=(ls:typeof n2TranslationLessons)=>ls.reduce((n,l)=>n+l.pairs.reduce((s,p)=>s+p.jp.length,0),0)/ls.length;
+    const stages=[n2TranslationLessons.slice(0,40),n2TranslationLessons.slice(40,80),n2TranslationLessons.slice(80,100),n2TranslationLessons.slice(100)];
+    for(let i=1;i<stages.length;i++) expect(avg(stages[i])).toBeGreaterThan(avg(stages[i-1]));
+  });
+});

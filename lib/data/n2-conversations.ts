@@ -379,5 +379,4137 @@ export const n2Conversations: ConversationLesson[] = [
         "vi": "Có thông báo mình liên lạc nhé."
       }
     ]
+  },
+  {
+    "id": "3aa3e314-8531-84d8-2e69-60648188bfa7",
+    "number": 11,
+    "turns": [
+      {
+        "jp": "もう二十年なんだね。",
+        "vi": "Đã hai mươi năm nhỉ."
+      },
+      {
+        "jp": "本当に月日のたつのは早いものだね。",
+        "vi": "Thời gian trôi thật nhanh biết bao."
+      },
+      {
+        "jp": "この写真、覚えてる？",
+        "vi": "Nhớ ảnh này không?"
+      },
+      {
+        "jp": "懐かしいな。先生も写っているね。",
+        "vi": "Hoài niệm quá. Có cả thầy."
+      },
+      {
+        "jp": "今度は先生にも会いたいな。",
+        "vi": "Lần tới muốn gặp thầy nữa."
+      },
+      {
+        "jp": "連絡先を知っている人に聞こう。",
+        "vi": "Hỏi người biết cách liên lạc đi."
+      },
+      {
+        "jp": "また集まれるといいね。",
+        "vi": "Mong lại tụ họp được."
+      },
+      {
+        "jp": "うん、今度は二十年も待たないようにね。",
+        "vi": "Ừ, lần này đừng đợi hai mươi năm."
+      }
+    ]
+  },
+  {
+    "id": "42ca189e-9d2b-f575-e665-f9dddf3fc15f",
+    "number": 12,
+    "turns": [
+      {
+        "jp": "昔に戻れるものなら何をしたい？",
+        "vi": "Nếu về quá khứ được, cậu muốn làm gì?"
+      },
+      {
+        "jp": "もっと早く専門の勉強を始めたいな。",
+        "vi": "Muốn học chuyên môn sớm hơn."
+      },
+      {
+        "jp": "今からでも始められるよ。",
+        "vi": "Bây giờ vẫn bắt đầu được."
+      },
+      {
+        "jp": "昔ほど時間は取れないけどね。",
+        "vi": "Dù không có nhiều thời gian như xưa."
+      },
+      {
+        "jp": "今の生活に合う方法を探そう。",
+        "vi": "Tìm cách phù hợp cuộc sống hiện tại."
+      },
+      {
+        "jp": "週末の講座を調べてみる。",
+        "vi": "Tớ tìm khóa cuối tuần."
+      },
+      {
+        "jp": "無理のない計画にしようね。",
+        "vi": "Lập kế hoạch vừa sức nhé."
+      },
+      {
+        "jp": "うん、今度は行動に移すよ。",
+        "vi": "Ừ, lần này hành động."
+      }
+    ]
+  },
+  {
+    "id": "452dd353-e7c8-a184-e498-284719de61b7",
+    "number": 13,
+    "turns": [
+      {
+        "jp": "新システム、便利になりましたね。",
+        "vi": "Hệ thống mới tiện nhỉ."
+      },
+      {
+        "jp": "入力は楽になったものの、承認が遅いです。",
+        "vi": "Dù nhập dễ hơn, duyệt vẫn chậm."
+      },
+      {
+        "jp": "どこで止まっていますか。",
+        "vi": "Dừng ở đâu?"
+      },
+      {
+        "jp": "同じ項目を二人が確認しています。",
+        "vi": "Hai người kiểm tra cùng mục."
+      },
+      {
+        "jp": "それぞれの役割を整理しましょう。",
+        "vi": "Sắp xếp vai trò từng người nhé."
+      },
+      {
+        "jp": "必要な確認は残したいですね。",
+        "vi": "Muốn giữ phần kiểm tra cần thiết."
+      },
+      {
+        "jp": "はい、変更前後の結果も測ります。",
+        "vi": "Vâng, đo kết quả trước sau."
+      },
+      {
+        "jp": "それで効果を判断しましょう。",
+        "vi": "Dựa vào đó đánh giá."
+      }
+    ]
+  },
+  {
+    "id": "4883a6d7-9f5b-98fc-2e8f-9b197a2e43e1",
+    "number": 14,
+    "turns": [
+      {
+        "jp": "発注数が違うそうです。",
+        "vi": "Nghe nói lượng đặt sai."
+      },
+      {
+        "jp": "一桁間違えたばかりに、余分に注文してしまいました。",
+        "vi": "Chỉ vì sai một chữ số mà đặt thừa."
+      },
+      {
+        "jp": "仕入先には連絡しましたか。",
+        "vi": "Đã liên hệ nhà cung cấp chưa?"
+      },
+      {
+        "jp": "未準備の分は変更できそうです。",
+        "vi": "Phần chưa chuẩn bị có vẻ đổi được."
+      },
+      {
+        "jp": "原因も整理してください。",
+        "vi": "Hãy sắp xếp cả nguyên nhân."
+      },
+      {
+        "jp": "確認画面を改善したいです。",
+        "vi": "Tôi muốn cải thiện màn hình xác nhận."
+      },
+      {
+        "jp": "数量が大きく違うときに知らせましょう。",
+        "vi": "Thông báo khi lượng khác nhiều nhé."
+      },
+      {
+        "jp": "はい、実際のデータで試します。",
+        "vi": "Vâng, thử bằng dữ liệu thật."
+      }
+    ]
+  },
+  {
+    "id": "7eb6d937-3834-7092-9945-991253459cdd",
+    "number": 15,
+    "turns": [
+      {
+        "jp": "なかなか上達しないんです。",
+        "vi": "Mãi không tiến bộ."
+      },
+      {
+        "jp": "技能を身につけるには時間がかかるものですよ。",
+        "vi": "Học kỹ năng vốn mất thời gian."
+      },
+      {
+        "jp": "何を目安にすればいいですか。",
+        "vi": "Lấy gì làm mốc?"
+      },
+      {
+        "jp": "できるようになったことを記録しましょう。",
+        "vi": "Ghi việc đã làm được."
+      },
+      {
+        "jp": "毎週同じ話題で録音します。",
+        "vi": "Tôi ghi âm cùng chủ đề mỗi tuần."
+      },
+      {
+        "jp": "内容も聞き直してください。",
+        "vi": "Hãy nghe lại cả nội dung."
+      },
+      {
+        "jp": "以前より説明しやすくなった気がします。",
+        "vi": "Tôi thấy dễ giải thích hơn trước."
+      },
+      {
+        "jp": "それも進歩の一つですね。",
+        "vi": "Đó cũng là một tiến bộ."
+      }
+    ]
+  },
+  {
+    "id": "81e13007-b037-b839-26f7-4b1efb65f93e",
+    "number": 16,
+    "turns": [
+      {
+        "jp": "来月から紙の申請は使えないんですか。",
+        "vi": "Tháng sau không dùng đơn giấy à?"
+      },
+      {
+        "jp": "原則オンラインで申請することになっています。",
+        "vi": "Nguyên tắc là đăng ký trực tuyến."
+      },
+      {
+        "jp": "今月出した申請はどうなりますか。",
+        "vi": "Đơn tháng này thì sao?"
+      },
+      {
+        "jp": "そのまま有効です。",
+        "vi": "Vẫn có hiệu lực."
+      },
+      {
+        "jp": "端末を使えない場合は？",
+        "vi": "Nếu không dùng thiết bị được?"
+      },
+      {
+        "jp": "移行期間中は例外があります。",
+        "vi": "Trong chuyển tiếp có ngoại lệ."
+      },
+      {
+        "jp": "案内を確認します。",
+        "vi": "Tôi xem hướng dẫn."
+      },
+      {
+        "jp": "不明な点は総務にお問い合わせください。",
+        "vi": "Điều chưa rõ xin hỏi tổng vụ."
+      }
+    ]
+  },
+  {
+    "id": "bd0031f9-bf17-1dbc-ccd1-ae63c9ccf526",
+    "number": 17,
+    "turns": [
+      {
+        "jp": "明日までにできると言ってしまいました。",
+        "vi": "Tôi lỡ nói xong trước mai."
+      },
+      {
+        "jp": "まだ予定を確認していないんですね。",
+        "vi": "Chưa kiểm tra lịch nhỉ."
+      },
+      {
+        "jp": "はい、難しそうです。",
+        "vi": "Vâng, có vẻ khó."
+      },
+      {
+        "jp": "見通しもないのに約束するものではありません。",
+        "vi": "Không nên hứa khi chưa có triển vọng."
+      },
+      {
+        "jp": "今からお客様に連絡します。",
+        "vi": "Giờ tôi liên hệ khách."
+      },
+      {
+        "jp": "できる範囲と期限を伝えてください。",
+        "vi": "Báo phạm vi và hạn làm được."
+      },
+      {
+        "jp": "代わりの案も用意します。",
+        "vi": "Tôi chuẩn bị cả phương án khác."
+      },
+      {
+        "jp": "次からは先に確認しましょう。",
+        "vi": "Lần sau xác nhận trước."
+      }
+    ]
+  },
+  {
+    "id": "c8dbf8dc-04d6-462d-cc48-0ee4b358fdbc",
+    "number": 18,
+    "turns": [
+      {
+        "jp": "資料をもっと詳しくしますか。",
+        "vi": "Làm tài liệu chi tiết hơn à?"
+      },
+      {
+        "jp": "詳しければよいというものでもありません。",
+        "vi": "Không hẳn càng chi tiết càng tốt."
+      },
+      {
+        "jp": "初心者が迷うかもしれませんね。",
+        "vi": "Người mới có thể bối rối."
+      },
+      {
+        "jp": "必要な手順を先に示しましょう。",
+        "vi": "Nêu trình tự cần trước."
+      },
+      {
+        "jp": "専門的な説明はどうしますか。",
+        "vi": "Giải thích chuyên môn thì sao?"
+      },
+      {
+        "jp": "別の参考資料にまとめましょう。",
+        "vi": "Gộp thành tài liệu tham khảo riêng."
+      },
+      {
+        "jp": "それなら必要な人だけ読めますね。",
+        "vi": "Vậy chỉ người cần mới đọc."
+      },
+      {
+        "jp": "実習の結果も確認しましょう。",
+        "vi": "Kiểm tra cả kết quả thực hành."
+      }
+    ]
+  },
+  {
+    "id": "e2087a62-fbe2-d287-73a9-c73c969662b1",
+    "number": 19,
+    "turns": [
+      {
+        "jp": "発表者だけ評価されたそうですね。",
+        "vi": "Nghe nói chỉ người thuyết trình được đánh giá."
+      },
+      {
+        "jp": "準備した人を見ないのは不公平というものです。",
+        "vi": "Không xét người chuẩn bị thật thiếu công bằng."
+      },
+      {
+        "jp": "作業記録を見てもらえませんか。",
+        "vi": "Nhờ xem ghi chép được không?"
+      },
+      {
+        "jp": "役割ごとに整理しましょう。",
+        "vi": "Sắp xếp theo vai trò."
+      },
+      {
+        "jp": "次回は基準も知らせてほしいです。",
+        "vi": "Lần sau muốn báo tiêu chí trước."
+      },
+      {
+        "jp": "管理者に相談します。",
+        "vi": "Tôi trao đổi quản lý."
+      },
+      {
+        "jp": "全員を同じ評価にする必要はないですよね。",
+        "vi": "Không cần đánh giá tất cả như nhau nhỉ."
+      },
+      {
+        "jp": "ええ、根拠が明確であることが大切です。",
+        "vi": "Vâng, quan trọng là căn cứ rõ."
+      }
+    ]
+  },
+  {
+    "id": "05546fa7-2060-9e66-bc2f-e46df07c6a5a",
+    "number": 20,
+    "turns": [
+      {
+        "jp": "長文を最後まで読めないんです。",
+        "vi": "Tôi không đọc hết bài dài."
+      },
+      {
+        "jp": "まず段落ごとの役割を考えることですね。",
+        "vi": "Trước hết nên nghĩ vai trò từng đoạn."
+      },
+      {
+        "jp": "知らない単語はどうしますか。",
+        "vi": "Từ chưa biết thì sao?"
+      },
+      {
+        "jp": "全部調べようとしないことです。",
+        "vi": "Không nên cố tra hết."
+      },
+      {
+        "jp": "答えを選ぶときは？",
+        "vi": "Khi chọn đáp án?"
+      },
+      {
+        "jp": "本文に根拠があるか確かめましょう。",
+        "vi": "Kiểm tra có căn cứ trong bài."
+      },
+      {
+        "jp": "少しずつ練習します。",
+        "vi": "Tôi luyện từng chút."
+      },
+      {
+        "jp": "要約も一緒に練習するといいですよ。",
+        "vi": "Nên luyện cả tóm tắt."
+      }
+    ]
+  },
+  {
+    "id": "33593344-2021-b1af-8b7b-bfe3b559f965",
+    "number": 21,
+    "turns": [
+      {
+        "jp": "週末も相談できるんですね。",
+        "vi": "Cuối tuần cũng tư vấn được nhỉ."
+      },
+      {
+        "jp": "はい、途切れることなく対応するため交代制にしました。",
+        "vi": "Vâng, chia ca để hỗ trợ không gián đoạn."
+      },
+      {
+        "jp": "前回の内容は引き継がれますか。",
+        "vi": "Nội dung lần trước có bàn giao không?"
+      },
+      {
+        "jp": "同意を得た情報だけ共有します。",
+        "vi": "Chỉ chia sẻ thông tin được đồng ý."
+      },
+      {
+        "jp": "同じ説明を繰り返さずに済みますね。",
+        "vi": "Không phải lặp giải thích nhỉ."
+      },
+      {
+        "jp": "担当が変わっても対応できます。",
+        "vi": "Đổi người vẫn xử lý được."
+      },
+      {
+        "jp": "職員の休みも確保できますか。",
+        "vi": "Cũng đảm bảo nghỉ nhân viên chứ?"
+      },
+      {
+        "jp": "はい、無理なく続けられる体制です。",
+        "vi": "Vâng, cơ chế duy trì vừa sức."
+      }
+    ]
+  },
+  {
+    "id": "3476a91a-8c21-e429-c030-008dbb9ee38b",
+    "number": 22,
+    "turns": [
+      {
+        "jp": "昨日は作業時間が短くなりました。",
+        "vi": "Hôm qua giờ làm giảm."
+      },
+      {
+        "jp": "作業量が同じか分からないことには判断できません。",
+        "vi": "Chưa biết lượng có giống thì chưa đánh giá được."
+      },
+      {
+        "jp": "昨日は簡単な案件でした。",
+        "vi": "Hôm qua việc đơn giản."
+      },
+      {
+        "jp": "同程度の案件で比較しましょう。",
+        "vi": "So việc tương đương nhé."
+      },
+      {
+        "jp": "修正時間も記録しますか。",
+        "vi": "Ghi cả thời gian sửa?"
+      },
+      {
+        "jp": "はい、全体を見たいので。",
+        "vi": "Vâng, muốn xem tổng thể."
+      },
+      {
+        "jp": "条件をそろえて試し直します。",
+        "vi": "Tôi thử lại cùng điều kiện."
+      },
+      {
+        "jp": "結論はそのあとにしましょう。",
+        "vi": "Sau đó hãy kết luận."
+      }
+    ]
+  },
+  {
+    "id": "4d5bd2f6-cbd5-522d-8eea-559e1db652e7",
+    "number": 23,
+    "turns": [
+      {
+        "jp": "水車通りの由来をご存じですか。",
+        "vi": "Anh biết nguồn gốc tên đường không?"
+      },
+      {
+        "jp": "昔水車があったことから名が付いたと考えられます。",
+        "vi": "Vì xưa có cối xay nên được cho là có tên ấy."
+      },
+      {
+        "jp": "何か記録はありますか。",
+        "vi": "Có ghi chép không?"
+      },
+      {
+        "jp": "古い地図と穀物をひいた記録があります。",
+        "vi": "Có bản đồ cũ và hồ sơ xay ngũ cốc."
+      },
+      {
+        "jp": "いつ命名されたか分かりますか。",
+        "vi": "Biết năm đặt tên không?"
+      },
+      {
+        "jp": "そこまでは確認できていません。",
+        "vi": "Chưa xác nhận đến đó."
+      },
+      {
+        "jp": "分かる範囲で資料を整理します。",
+        "vi": "Tôi sắp xếp trong phạm vi biết."
+      },
+      {
+        "jp": "推測と事実を分けてくださいね。",
+        "vi": "Nhớ tách suy đoán và sự thật."
+      }
+    ]
+  },
+  {
+    "id": "86aff031-4734-96f2-9aeb-0ce6a2083045",
+    "number": 24,
+    "turns": [
+      {
+        "jp": "新人から感想が届きました。",
+        "vi": "Người mới gửi cảm nhận."
+      },
+      {
+        "jp": "うれしいことに、自分で準備できたそうです。",
+        "vi": "Đáng mừng là họ tự chuẩn bị được."
+      },
+      {
+        "jp": "どこが役立ったんですか。",
+        "vi": "Phần nào hữu ích?"
+      },
+      {
+        "jp": "意外なことに、ミスの表だったんです。",
+        "vi": "Bất ngờ là bảng lỗi."
+      },
+      {
+        "jp": "修正例も加えたらどうですか。",
+        "vi": "Thêm ví dụ sửa nhé?"
+      },
+      {
+        "jp": "ほかの人にも聞いてみます。",
+        "vi": "Tôi hỏi thêm người khác."
+      },
+      {
+        "jp": "使い方が分かると改善しやすいですね。",
+        "vi": "Biết cách dùng thì dễ cải thiện."
+      },
+      {
+        "jp": "実際の意見を反映させます。",
+        "vi": "Tôi phản ánh ý kiến thực tế."
+      }
+    ]
+  },
+  {
+    "id": "8f9ec9d4-544a-1f43-f3eb-749ced7faf20",
+    "number": 25,
+    "turns": [
+      {
+        "jp": "会議室の規則が変わったんですか。",
+        "vi": "Quy định phòng họp đổi rồi à?"
+      },
+      {
+        "jp": "はい、使わない場合は予約を取り消すこと、とあります。",
+        "vi": "Vâng, ghi không dùng phải hủy."
+      },
+      {
+        "jp": "どこから取り消せますか。",
+        "vi": "Hủy ở đâu?"
+      },
+      {
+        "jp": "通知にあるリンクからできます。",
+        "vi": "Từ link trong thông báo."
+      },
+      {
+        "jp": "会議が長引いた場合は？",
+        "vi": "Họp kéo dài thì sao?"
+      },
+      {
+        "jp": "次の予約がなければ延長できます。",
+        "vi": "Không có đặt tiếp thì gia hạn được."
+      },
+      {
+        "jp": "備品も元に戻します。",
+        "vi": "Tôi trả thiết bị về chỗ cũ."
+      },
+      {
+        "jp": "ご協力をお願いします。",
+        "vi": "Xin hợp tác."
+      }
+    ]
+  },
+  {
+    "id": "b1d9d0ee-709a-d466-bab7-0ce16001f859",
+    "number": 26,
+    "turns": [
+      {
+        "jp": "今日の会議、二人が欠席するそうです。",
+        "vi": "Họp hôm nay nghe nói hai người vắng."
+      },
+      {
+        "jp": "資料もまだ届いていないことだし、明日にしませんか。",
+        "vi": "Tài liệu cũng chưa tới, chuyển mai nhé?"
+      },
+      {
+        "jp": "急ぎの確認だけ先にできますか。",
+        "vi": "Xác nhận phần gấp trước được không?"
+      },
+      {
+        "jp": "ええ、議題を分けましょう。",
+        "vi": "Vâng, chia nghị đề."
+      },
+      {
+        "jp": "欠席者に資料を送ってもらいます。",
+        "vi": "Nhờ người vắng gửi tài liệu."
+      },
+      {
+        "jp": "決定は全員で行いましょう。",
+        "vi": "Quyết định cùng mọi người nhé."
+      },
+      {
+        "jp": "明日の時間を調整します。",
+        "vi": "Tôi điều chỉnh giờ mai."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "d3cc1bc0-2fd2-f716-f4ec-811bd34d8fbf",
+    "number": 27,
+    "turns": [
+      {
+        "jp": "引っ越したころは大変でしたね。",
+        "vi": "Lúc mới chuyển nhà vất vả nhỉ."
+      },
+      {
+        "jp": "ええ、近所の方に何度助けられたことか。",
+        "vi": "Vâng, được hàng xóm giúp biết bao lần."
+      },
+      {
+        "jp": "今は案内をしているそうですね。",
+        "vi": "Nghe nói giờ anh hướng dẫn người khác."
+      },
+      {
+        "jp": "必要なときに相談できるようにしています。",
+        "vi": "Tôi tạo điều kiện để họ hỏi lúc cần."
+      },
+      {
+        "jp": "一人で悩まずに済みますね。",
+        "vi": "Không phải lo một mình nhỉ."
+      },
+      {
+        "jp": "当時どれほど安心したことか。",
+        "vi": "Tôi hồi đó yên tâm biết bao."
+      },
+      {
+        "jp": "無理のない範囲で続けてください。",
+        "vi": "Hãy tiếp tục trong phạm vi vừa sức."
+      },
+      {
+        "jp": "ありがとうございます。",
+        "vi": "Cảm ơn."
+      }
+    ]
+  },
+  {
+    "id": "dc0cb9e1-7f93-9408-11f4-cde14859ec58",
+    "number": 28,
+    "turns": [
+      {
+        "jp": "今日中に契約すれば安くなるそうです。",
+        "vi": "Nghe nói ký hôm nay thì rẻ."
+      },
+      {
+        "jp": "条件が不明なら急ぐことはありませんよ。",
+        "vi": "Chưa rõ điều kiện thì không cần vội."
+      },
+      {
+        "jp": "割引がなくなるかもしれません。",
+        "vi": "Có thể mất giảm giá."
+      },
+      {
+        "jp": "追加料金も含めて比べましょう。",
+        "vi": "So cả phí phát sinh."
+      },
+      {
+        "jp": "説明を書面でもらいます。",
+        "vi": "Tôi xin giải thích bằng văn bản."
+      },
+      {
+        "jp": "ほかの見積書も取ってみてください。",
+        "vi": "Thử xin báo giá khác nữa."
+      },
+      {
+        "jp": "納得してから決めます。",
+        "vi": "Hiểu rõ rồi tôi quyết."
+      },
+      {
+        "jp": "そのほうが安心ですね。",
+        "vi": "Vậy yên tâm hơn."
+      }
+    ]
+  },
+  {
+    "id": "fb3d4352-c35c-166a-abdd-db03e00bbcee",
+    "number": 29,
+    "turns": [
+      {
+        "jp": "定例会議をなくす案はどうですか。",
+        "vi": "Anh nghĩ sao về bỏ họp định kỳ?"
+      },
+      {
+        "jp": "賛成できないこともないですが、心配な点があります。",
+        "vi": "Không phải không tán thành nhưng có điểm lo."
+      },
+      {
+        "jp": "どの点でしょうか。",
+        "vi": "Điểm nào?"
+      },
+      {
+        "jp": "判断が必要な問題の扱いです。",
+        "vi": "Cách xử lý vấn đề cần quyết."
+      },
+      {
+        "jp": "必要なときだけ会議を開きますか。",
+        "vi": "Chỉ họp lúc cần nhé?"
+      },
+      {
+        "jp": "それなら試してもよいと思います。",
+        "vi": "Vậy tôi nghĩ thử được."
+      },
+      {
+        "jp": "一か月後に結果を確認しましょう。",
+        "vi": "Một tháng sau xem kết quả."
+      },
+      {
+        "jp": "条件も先に決めましょう。",
+        "vi": "Thống nhất điều kiện trước."
+      }
+    ]
+  },
+  {
+    "id": "fdd5741c-9cf4-117e-9f21-ff5833bc2012",
+    "number": 30,
+    "turns": [
+      {
+        "jp": "田中さんは資料を確認しましたか。",
+        "vi": "Anh Tanaka đã xem tài liệu chưa?"
+      },
+      {
+        "jp": "田中さんのことだから、もう確認していると思います。",
+        "vi": "Là anh Tanaka nên tôi nghĩ đã xem rồi."
+      },
+      {
+        "jp": "今回は直前に仕様が変わりましたよ。",
+        "vi": "Lần này quy cách đổi sát hạn."
+      },
+      {
+        "jp": "念のため本人に聞きましょう。",
+        "vi": "Hỏi chính anh ấy cho chắc."
+      },
+      {
+        "jp": "確認済みの範囲も聞きます。",
+        "vi": "Tôi hỏi cả phạm vi đã xác nhận."
+      },
+      {
+        "jp": "未確認の点は共有してください。",
+        "vi": "Điểm chưa xác nhận hãy chia sẻ."
+      },
+      {
+        "jp": "送付前に整理します。",
+        "vi": "Tôi sắp xếp trước gửi."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "2db1e273-b986-b1f4-81e5-f47f2d83b79b",
+    "number": 31,
+    "turns": [
+      {
+        "jp": "今回は苦労しましたね。",
+        "vi": "Lần này vất vả nhỉ."
+      },
+      {
+        "jp": "もう同じ失敗はするまいと思っています。",
+        "vi": "Tôi quyết không mắc lỗi đó nữa."
+      },
+      {
+        "jp": "次は何を変えますか。",
+        "vi": "Lần tới đổi gì?"
+      },
+      {
+        "jp": "報告の基準を明確にします。",
+        "vi": "Làm rõ tiêu chí báo cáo."
+      },
+      {
+        "jp": "迷った場合も相談してください。",
+        "vi": "Phân vân cũng trao đổi nhé."
+      },
+      {
+        "jp": "一人で抱え込むまいと決めました。",
+        "vi": "Tôi quyết không ôm việc một mình."
+      },
+      {
+        "jp": "記録も残しましょう。",
+        "vi": "Lưu ghi chép nữa."
+      },
+      {
+        "jp": "はい、そうします。",
+        "vi": "Vâng."
+      }
+    ]
+  },
+  {
+    "id": "38b11266-2dae-09d2-0ac9-f213c3b2f349",
+    "number": 32,
+    "turns": [
+      {
+        "jp": "ネットの説明が違うんです。",
+        "vi": "Giải thích trên mạng khác nhau."
+      },
+      {
+        "jp": "こういうときは正式な窓口に聞くに限ります。",
+        "vi": "Lúc này tốt nhất hỏi đầu mối chính thức."
+      },
+      {
+        "jp": "どちらも新しい記事ですが。",
+        "vi": "Cả hai đều là bài mới."
+      },
+      {
+        "jp": "適用時期が違うかもしれません。",
+        "vi": "Có thể thời điểm áp dụng khác."
+      },
+      {
+        "jp": "私のケースを説明して聞きます。",
+        "vi": "Tôi giải thích trường hợp mình rồi hỏi."
+      },
+      {
+        "jp": "根拠も確認するといいですね。",
+        "vi": "Nên xác nhận căn cứ."
+      },
+      {
+        "jp": "確認日も記録します。",
+        "vi": "Tôi ghi cả ngày xác nhận."
+      },
+      {
+        "jp": "それなら見直せますね。",
+        "vi": "Vậy xem lại được."
+      }
+    ]
+  },
+  {
+    "id": "46ff5656-bfef-6e72-c089-13ef8a289bf4",
+    "number": 33,
+    "turns": [
+      {
+        "jp": "登録済みの人も割引されますか。",
+        "vi": "Người đã đăng ký cũng được giảm à?"
+      },
+      {
+        "jp": "申し訳ありません。初回登録の方に限ります。",
+        "vi": "Xin lỗi, chỉ người đăng ký lần đầu."
+      },
+      {
+        "jp": "週末も対象ですか。",
+        "vi": "Cuối tuần áp dụng không?"
+      },
+      {
+        "jp": "平日の指定時間帯に限ります。",
+        "vi": "Chỉ khung giờ quy định ngày thường."
+      },
+      {
+        "jp": "別の制度はありますか。",
+        "vi": "Có chương trình khác không?"
+      },
+      {
+        "jp": "月額の利用制度があります。",
+        "vi": "Có chế độ dùng theo tháng."
+      },
+      {
+        "jp": "条件を教えてください。",
+        "vi": "Cho biết điều kiện nhé."
+      },
+      {
+        "jp": "ご希望の時間もお聞かせください。",
+        "vi": "Cho biết cả giờ mong muốn."
+      }
+    ]
+  },
+  {
+    "id": "56f2bd76-99f2-a0ea-cea6-a1b3a45a27c2",
+    "number": 34,
+    "turns": [
+      {
+        "jp": "高齢者向けの案内を増やしますか。",
+        "vi": "Tăng hướng dẫn cao tuổi à?"
+      },
+      {
+        "jp": "高齢者に限らず困る人がいるようです。",
+        "vi": "Có vẻ không chỉ người cao tuổi gặp khó."
+      },
+      {
+        "jp": "どこで操作が止まりますか。",
+        "vi": "Dừng thao tác chỗ nào?"
+      },
+      {
+        "jp": "確認ボタンの意味が分かりにくいです。",
+        "vi": "Ý nghĩa nút xác nhận khó hiểu."
+      },
+      {
+        "jp": "表示そのものを変えましょう。",
+        "vi": "Đổi chính hiển thị."
+      },
+      {
+        "jp": "初めての人にも試してもらいます。",
+        "vi": "Nhờ người mới thử."
+      },
+      {
+        "jp": "年齢だけで判断しないほうがいいですね。",
+        "vi": "Không nên chỉ dựa tuổi."
+      },
+      {
+        "jp": "実際の操作を見て改善します。",
+        "vi": "Xem thao tác thật rồi cải thiện."
+      }
+    ]
+  },
+  {
+    "id": "67ba3352-3324-179a-ac30-a8f5775128de",
+    "number": 35,
+    "turns": [
+      {
+        "jp": "夜の利用希望が多いですね。",
+        "vi": "Nhiều người muốn dùng buổi tối nhỉ."
+      },
+      {
+        "jp": "回答を見る限りではそうです。",
+        "vi": "Trong phạm vi trả lời thì đúng."
+      },
+      {
+        "jp": "住民全体の意見でしょうか。",
+        "vi": "Là ý kiến toàn cư dân à?"
+      },
+      {
+        "jp": "未利用者の意見がありません。",
+        "vi": "Chưa có ý kiến người không dùng."
+      },
+      {
+        "jp": "調査対象を広げましょう。",
+        "vi": "Mở rộng đối tượng khảo sát."
+      },
+      {
+        "jp": "回答者の属性も確認します。",
+        "vi": "Xác nhận đặc điểm người trả lời."
+      },
+      {
+        "jp": "結論には範囲を明記してください。",
+        "vi": "Ghi rõ phạm vi kết luận."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "72a7bccb-e00c-162e-60b6-f701e386ec0c",
+    "number": 36,
+    "turns": [
+      {
+        "jp": "新しいシステムに変えますか。",
+        "vi": "Đổi hệ thống mới à?"
+      },
+      {
+        "jp": "変えるにしろ変えないにしろ、課題の整理が先です。",
+        "vi": "Dù đổi hay không thì sắp xếp vấn đề trước."
+      },
+      {
+        "jp": "今の不便な点を記録します。",
+        "vi": "Tôi ghi bất tiện hiện tại."
+      },
+      {
+        "jp": "費用も比較しましょう。",
+        "vi": "So cả chi phí."
+      },
+      {
+        "jp": "移行の試験も必要ですね。",
+        "vi": "Cần thử chuyển dữ liệu nhỉ."
+      },
+      {
+        "jp": "導入するなら必要です。",
+        "vi": "Nếu triển khai thì cần."
+      },
+      {
+        "jp": "利用者への説明は？",
+        "vi": "Giải thích người dùng?"
+      },
+      {
+        "jp": "どちらにしろ事前に知らせましょう。",
+        "vi": "Dù thế nào cũng báo trước."
+      }
+    ]
+  },
+  {
+    "id": "917dbc0c-8379-d6b6-3074-66bb2415fe27",
+    "number": 37,
+    "turns": [
+      {
+        "jp": "今日に限ってプリンターが壊れました。",
+        "vi": "Đúng hôm nay máy in hỏng."
+      },
+      {
+        "jp": "お客様に資料を渡す日ですね。",
+        "vi": "Ngày giao tài liệu khách nhỉ."
+      },
+      {
+        "jp": "復旧の見込みが分かりません。",
+        "vi": "Chưa biết khi nào phục hồi."
+      },
+      {
+        "jp": "隣の部署に予備がありますよ。",
+        "vi": "Bộ phận bên có máy dự phòng."
+      },
+      {
+        "jp": "使えるか聞いてみます。",
+        "vi": "Tôi hỏi xem dùng được không."
+      },
+      {
+        "jp": "次から代替手段を確認しましょう。",
+        "vi": "Lần sau xem trước phương án thay thế."
+      },
+      {
+        "jp": "いつでも使えるとは限りませんね。",
+        "vi": "Không hẳn lúc nào cũng dùng được."
+      },
+      {
+        "jp": "まず今日の資料を準備しましょう。",
+        "vi": "Trước hết chuẩn bị tài liệu hôm nay."
+      }
+    ]
+  },
+  {
+    "id": "cd960b9e-1b8e-8f8d-d4ef-676552f6c11e",
+    "number": 38,
+    "turns": [
+      {
+        "jp": "長い間ありがとうございました。",
+        "vi": "Cảm ơn anh suốt thời gian dài."
+      },
+      {
+        "jp": "皆さんの成長を見て、心強い限りです。",
+        "vi": "Thấy mọi người trưởng thành tôi rất vững lòng."
+      },
+      {
+        "jp": "一緒に働けなくなるのは寂しい限りです。",
+        "vi": "Không còn làm cùng thật buồn."
+      },
+      {
+        "jp": "残した資料は必要に応じて直してください。",
+        "vi": "Hãy sửa tài liệu tùy nhu cầu."
+      },
+      {
+        "jp": "大切に活用します。",
+        "vi": "Chúng tôi trân trọng dùng."
+      },
+      {
+        "jp": "新しい経験も加えてくださいね。",
+        "vi": "Thêm cả kinh nghiệm mới nhé."
+      },
+      {
+        "jp": "次の人にも伝えます。",
+        "vi": "Chúng tôi truyền cho người sau."
+      },
+      {
+        "jp": "それを聞けてうれしいです。",
+        "vi": "Nghe vậy tôi vui."
+      }
+    ]
+  },
+  {
+    "id": "e498038a-3f81-c547-4fd4-925b9c7c4fcd",
+    "number": 39,
+    "turns": [
+      {
+        "jp": "変更しても納期は同じですか。",
+        "vi": "Đổi mà hạn vẫn vậy à?"
+      },
+      {
+        "jp": "仕様が変わらない限りは対応できます。",
+        "vi": "Chừng nào quy cách không đổi thì đáp ứng được."
+      },
+      {
+        "jp": "今回は一部変わりますね。",
+        "vi": "Lần này đổi một phần."
+      },
+      {
+        "jp": "影響を確認してから回答します。",
+        "vi": "Xác nhận tác động rồi trả lời."
+      },
+      {
+        "jp": "今日中に見通しを教えてください。",
+        "vi": "Cho biết triển vọng trong hôm nay."
+      },
+      {
+        "jp": "材料の納期も調べます。",
+        "vi": "Tôi kiểm tra cả hạn vật liệu."
+      },
+      {
+        "jp": "変更条件は書面に残しましょう。",
+        "vi": "Lưu điều kiện đổi bằng văn bản."
+      },
+      {
+        "jp": "はい、双方で確認します。",
+        "vi": "Vâng, hai bên xác nhận."
+      }
+    ]
+  },
+  {
+    "id": "e8923f8e-ddb2-82db-f436-b9618244dc36",
+    "number": 40,
+    "turns": [
+      {
+        "jp": "新しい案件を引き受けようか迷っています。",
+        "vi": "Tôi phân vân nhận dự án mới."
+      },
+      {
+        "jp": "今の仕事も忙しいですからね。",
+        "vi": "Việc hiện tại cũng bận."
+      },
+      {
+        "jp": "引き受けようか引き受けまいか、決められません。",
+        "vi": "Nhận hay không, chưa quyết được."
+      },
+      {
+        "jp": "一部だけ参加できないか相談しては？",
+        "vi": "Thử hỏi tham gia một phần?"
+      },
+      {
+        "jp": "それなら時間を取れそうです。",
+        "vi": "Vậy có vẻ dành được thời gian."
+      },
+      {
+        "jp": "担当範囲を確認しましょう。",
+        "vi": "Xác nhận phạm vi."
+      },
+      {
+        "jp": "上司に相談します。",
+        "vi": "Tôi trao đổi cấp trên."
+      },
+      {
+        "jp": "無理のない条件を探しましょう。",
+        "vi": "Tìm điều kiện vừa sức."
+      }
+    ]
+  },
+  {
+    "id": "0bbdb643-3abd-cd12-9715-355ed9c10e88",
+    "number": 41,
+    "turns": [
+      {
+        "jp": "家賃だけなら今の部屋が安いですね。",
+        "vi": "Chỉ tiền thuê thì nhà hiện tại rẻ."
+      },
+      {
+        "jp": "交通費に加えて通勤時間も長いんです。",
+        "vi": "Ngoài tiền tàu còn đi làm lâu."
+      },
+      {
+        "jp": "引っ越し費用は計算しましたか。",
+        "vi": "Tính phí chuyển nhà chưa?"
+      },
+      {
+        "jp": "まだです。子どもの通学も確認します。",
+        "vi": "Chưa, xem cả đi học con."
+      },
+      {
+        "jp": "月々の支出を比べましょう。",
+        "vi": "So chi tháng."
+      },
+      {
+        "jp": "時間の差も記録します。",
+        "vi": "Tôi ghi chênh giờ."
+      },
+      {
+        "jp": "家族と相談してから決めましょう。",
+        "vi": "Bàn gia đình rồi quyết."
+      },
+      {
+        "jp": "長い目で判断します。",
+        "vi": "Tôi xét dài hạn."
+      }
+    ]
+  },
+  {
+    "id": "3f3f5e3b-f102-f40f-537b-19dbf079bbd4",
+    "number": 42,
+    "turns": [
+      {
+        "jp": "契約社員でも応募できますか。",
+        "vi": "Nhân viên hợp đồng cũng đăng ký được à?"
+      },
+      {
+        "jp": "はい、雇用形態にかかわらず応募できます。",
+        "vi": "Vâng, bất kể loại lao động."
+      },
+      {
+        "jp": "経験が少なくても大丈夫ですか。",
+        "vi": "Ít kinh nghiệm được không?"
+      },
+      {
+        "jp": "経験の有無にかかわらず受け付けます。",
+        "vi": "Nhận bất kể kinh nghiệm."
+      },
+      {
+        "jp": "定員を超えたらどうなりますか。",
+        "vi": "Quá số chỗ thì sao?"
+      },
+      {
+        "jp": "業務との関連性などで選考します。",
+        "vi": "Chọn theo liên quan công việc."
+      },
+      {
+        "jp": "次回もありますか。",
+        "vi": "Có đợt sau không?"
+      },
+      {
+        "jp": "今回の結果と併せて案内します。",
+        "vi": "Thông báo cùng kết quả lần này."
+      }
+    ]
+  },
+  {
+    "id": "5c5cc500-4b33-0877-ca98-d9466453c0d2",
+    "number": 43,
+    "turns": [
+      {
+        "jp": "来週水曜日は使えないんですか。",
+        "vi": "Thứ Tư tới không dùng được à?"
+      },
+      {
+        "jp": "はい、設備点検につき休館いたします。",
+        "vi": "Vâng, đóng cửa vì kiểm tra."
+      },
+      {
+        "jp": "予約を変更したいのですが。",
+        "vi": "Tôi muốn đổi lịch."
+      },
+      {
+        "jp": "無料で変更できます。",
+        "vi": "Đổi miễn phí."
+      },
+      {
+        "jp": "一団体につき何枠までですか。",
+        "vi": "Mỗi nhóm mấy suất?"
+      },
+      {
+        "jp": "一日二枠までです。",
+        "vi": "Tối đa hai suất một ngày."
+      },
+      {
+        "jp": "木曜日に変更します。",
+        "vi": "Tôi đổi sang thứ Năm."
+      },
+      {
+        "jp": "空きを確認いたします。",
+        "vi": "Tôi kiểm tra chỗ trống."
+      }
+    ]
+  },
+  {
+    "id": "5dc3365b-1421-1a78-5a86-deecfa59486c",
+    "number": 44,
+    "turns": [
+      {
+        "jp": "夜の自習室が混んできましたね。",
+        "vi": "Phòng tự học tối đông dần."
+      },
+      {
+        "jp": "利用者が増えるにしたがって席が不足しました。",
+        "vi": "Người dùng tăng thì ghế thiếu dần."
+      },
+      {
+        "jp": "一日中部屋を増やしますか。",
+        "vi": "Tăng phòng cả ngày à?"
+      },
+      {
+        "jp": "まず夜だけ増やして様子を見ます。",
+        "vi": "Trước hết tăng tối rồi theo dõi."
+      },
+      {
+        "jp": "案内方法は変わりますか。",
+        "vi": "Cách hướng dẫn đổi không?"
+      },
+      {
+        "jp": "新しい指示にしたがってください。",
+        "vi": "Theo chỉ dẫn mới."
+      },
+      {
+        "jp": "利用人数も記録します。",
+        "vi": "Tôi ghi cả số người."
+      },
+      {
+        "jp": "結果を見て次を決めましょう。",
+        "vi": "Xem kết quả rồi quyết tiếp."
+      }
+    ]
+  },
+  {
+    "id": "7dfa9813-48fe-083b-9e8b-15742b322b37",
+    "number": 45,
+    "turns": [
+      {
+        "jp": "機械を入れたら列が短くなると思っていました。",
+        "vi": "Tôi tưởng lắp máy hàng ngắn."
+      },
+      {
+        "jp": "予想に反して長くなりましたね。",
+        "vi": "Trái dự đoán lại dài."
+      },
+      {
+        "jp": "客はどこで迷っていますか。",
+        "vi": "Khách vướng đâu?"
+      },
+      {
+        "jp": "支払い方法を選ぶ画面です。",
+        "vi": "Màn hình chọn cách trả."
+      },
+      {
+        "jp": "案内を先に出せませんか。",
+        "vi": "Hiện hướng dẫn trước được không?"
+      },
+      {
+        "jp": "そう変更して試しましょう。",
+        "vi": "Đổi vậy rồi thử."
+      },
+      {
+        "jp": "支援時間も測ります。",
+        "vi": "Đo cả giờ hỗ trợ."
+      },
+      {
+        "jp": "全体の変化を確認しましょう。",
+        "vi": "Xem thay đổi tổng thể."
+      }
+    ]
+  },
+  {
+    "id": "aab93eb8-a22e-b249-325e-90ed8bbb1546",
+    "number": 46,
+    "turns": [
+      {
+        "jp": "前回と同じ日数でよいですか。",
+        "vi": "Cùng số ngày lần trước được không?"
+      },
+      {
+        "jp": "工程別の実績に基づいて見積もりましょう。",
+        "vi": "Ước tính dựa thực tế từng công đoạn."
+      },
+      {
+        "jp": "待ち時間は別にしますか。",
+        "vi": "Tách thời gian chờ à?"
+      },
+      {
+        "jp": "ええ、条件の違いも明記してください。",
+        "vi": "Vâng, ghi cả khác biệt điều kiện."
+      },
+      {
+        "jp": "経験のない作業は？",
+        "vi": "Việc chưa có kinh nghiệm?"
+      },
+      {
+        "jp": "仮定を示し、確認後に修正します。",
+        "vi": "Nêu giả định, xác nhận rồi sửa."
+      },
+      {
+        "jp": "顧客への期限は別に管理します。",
+        "vi": "Tôi quản lý riêng hạn với khách."
+      },
+      {
+        "jp": "変更が必要なら早めに相談しましょう。",
+        "vi": "Cần đổi thì trao đổi sớm."
+      }
+    ]
+  },
+  {
+    "id": "d879a59d-1bd8-7fa7-cdfc-cbf4aa053a2a",
+    "number": 47,
+    "turns": [
+      {
+        "jp": "今年は対面にしますか。",
+        "vi": "Năm nay trực tiếp à?"
+      },
+      {
+        "jp": "対面にせよオンラインにせよ、目的が先です。",
+        "vi": "Dù trực tiếp hay online, mục đích trước."
+      },
+      {
+        "jp": "説明なら配信でもよさそうです。",
+        "vi": "Giải thích thì phát online được."
+      },
+      {
+        "jp": "討論は直接のほうが進めやすいですね。",
+        "vi": "Thảo luận trực tiếp dễ hơn."
+      },
+      {
+        "jp": "組み合わせてみますか。",
+        "vi": "Thử kết hợp nhé?"
+      },
+      {
+        "jp": "来られない人への対応も考えましょう。",
+        "vi": "Nghĩ cả hỗ trợ người không đến."
+      },
+      {
+        "jp": "事前に希望を調べます。",
+        "vi": "Tôi khảo sát trước nguyện vọng."
+      },
+      {
+        "jp": "結果を見て形式を決めましょう。",
+        "vi": "Xem kết quả quyết hình thức."
+      }
+    ]
+  },
+  {
+    "id": "e0872495-b302-ab6a-e240-be62f7a3fa67",
+    "number": 48,
+    "turns": [
+      {
+        "jp": "全員に同じ課題を出しますか。",
+        "vi": "Cho tất cả cùng bài à?"
+      },
+      {
+        "jp": "理解度に応じて課題を変えます。",
+        "vi": "Đổi bài tùy mức hiểu."
+      },
+      {
+        "jp": "最終評価も違いますか。",
+        "vi": "Đánh giá cuối khác à?"
+      },
+      {
+        "jp": "いいえ、到達目標は共通です。",
+        "vi": "Không, mục tiêu cuối chung."
+      },
+      {
+        "jp": "次へ進む基準は？",
+        "vi": "Tiêu chí lên tiếp?"
+      },
+      {
+        "jp": "新しい課題に対応できるか確認します。",
+        "vi": "Xem xử lý được bài mới không."
+      },
+      {
+        "jp": "自分の弱点も分かりますね。",
+        "vi": "Biết cả điểm yếu nhỉ."
+      },
+      {
+        "jp": "結果に応じて練習しましょう。",
+        "vi": "Luyện theo kết quả."
+      }
+    ]
+  },
+  {
+    "id": "e6d3affe-f304-67c4-4c86-f0057e6b964a",
+    "number": 49,
+    "turns": [
+      {
+        "jp": "この鐘の音、懐かしいですね。",
+        "vi": "Chuông này gợi nhớ nhỉ."
+      },
+      {
+        "jp": "聞くにつけ故郷を思い出します。",
+        "vi": "Mỗi lần nghe lại nhớ quê."
+      },
+      {
+        "jp": "子どものころも聞きましたか。",
+        "vi": "Hồi nhỏ cũng nghe à?"
+      },
+      {
+        "jp": "毎日夕方に聞いていました。",
+        "vi": "Chiều nào cũng nghe."
+      },
+      {
+        "jp": "昔の町の様子も知りたいです。",
+        "vi": "Muốn biết cảnh phố xưa."
+      },
+      {
+        "jp": "写真を見せながら話しましょうか。",
+        "vi": "Vừa xem ảnh vừa kể nhé?"
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      },
+      {
+        "jp": "祖母の話も残したいですね。",
+        "vi": "Muốn lưu cả chuyện bà kể."
+      }
+    ]
+  },
+  {
+    "id": "eaf18f2e-6929-c360-a400-30d8a5d2a9a5",
+    "number": 50,
+    "turns": [
+      {
+        "jp": "何度説明しても記録が抜けています。",
+        "vi": "Giải thích nhiều lần vẫn thiếu ghi chép."
+      },
+      {
+        "jp": "知っているにもかかわらずできていないんですね。",
+        "vi": "Dù biết mà vẫn không làm được nhỉ."
+      },
+      {
+        "jp": "現場を観察しましたか。",
+        "vi": "Đã quan sát thực tế chưa?"
+      },
+      {
+        "jp": "端末が遠いことが分かりました。",
+        "vi": "Thấy thiết bị ở xa."
+      },
+      {
+        "jp": "位置を変えて試しましょう。",
+        "vi": "Thử đổi vị trí."
+      },
+      {
+        "jp": "記録時間も確保したいです。",
+        "vi": "Muốn chừa thời gian ghi."
+      },
+      {
+        "jp": "変更後の欠落件数を確認しましょう。",
+        "vi": "Xem số thiếu sau đổi."
+      },
+      {
+        "jp": "はい、原因を決めつけないようにします。",
+        "vi": "Vâng, không áp đặt nguyên nhân."
+      }
+    ]
+  },
+  {
+    "id": "1be7301e-f054-5bb3-e7e0-c368fdea510b",
+    "number": 51,
+    "turns": [
+      {
+        "jp": "この道は段差がありますか。",
+        "vi": "Đường này có bậc không?"
+      },
+      {
+        "jp": "佐藤さんに聞きましょう。道案内にかけては一番です。",
+        "vi": "Hỏi ông Sato. Riêng chỉ đường ông giỏi nhất."
+      },
+      {
+        "jp": "近道には階段があるんですよ。",
+        "vi": "Đường tắt có cầu thang."
+      },
+      {
+        "jp": "別の経路はありますか。",
+        "vi": "Có tuyến khác không?"
+      },
+      {
+        "jp": "少し遠回りですが坂の緩い道があります。",
+        "vi": "Hơi vòng nhưng có đường dốc thoải."
+      },
+      {
+        "jp": "休める場所も教えてください。",
+        "vi": "Chỉ cả chỗ nghỉ."
+      },
+      {
+        "jp": "地図に印を付けますね。",
+        "vi": "Tôi đánh dấu bản đồ."
+      },
+      {
+        "jp": "ありがとうございます。",
+        "vi": "Cảm ơn."
+      }
+    ]
+  },
+  {
+    "id": "1cbf96d3-d70f-2021-a8ca-3ff5068599fb",
+    "number": 52,
+    "turns": [
+      {
+        "jp": "初回登録に際して何が必要ですか。",
+        "vi": "Khi đăng ký lần đầu cần gì?"
+      },
+      {
+        "jp": "利用規約をご確認ください。",
+        "vi": "Xin xem điều khoản."
+      },
+      {
+        "jp": "住所も入力しますか。",
+        "vi": "Cũng nhập địa chỉ à?"
+      },
+      {
+        "jp": "こちらは任意項目です。",
+        "vi": "Mục này tùy chọn."
+      },
+      {
+        "jp": "窓口で予約することもできますか。",
+        "vi": "Đặt ở quầy được không?"
+      },
+      {
+        "jp": "当面は従来の方法も使えます。",
+        "vi": "Trước mắt vẫn dùng cách cũ."
+      },
+      {
+        "jp": "まずオンラインで試します。",
+        "vi": "Tôi thử online trước."
+      },
+      {
+        "jp": "ご不明な点はお問い合わせください。",
+        "vi": "Chưa rõ thì xin liên hệ."
+      }
+    ]
+  },
+  {
+    "id": "2ac14cb4-ab0d-77b0-cabd-adab15ba63ee",
+    "number": 53,
+    "turns": [
+      {
+        "jp": "設計案は決まりましたか。",
+        "vi": "Thiết kế đã quyết chưa?"
+      },
+      {
+        "jp": "住民の意見を抜きにしては決められません。",
+        "vi": "Không thể quyết nếu bỏ ý kiến cư dân."
+      },
+      {
+        "jp": "平日の説明会には行けません。",
+        "vi": "Tôi không đi buổi giải thích ngày thường được."
+      },
+      {
+        "jp": "書面でも受け付けています。",
+        "vi": "Cũng nhận bằng văn bản."
+      },
+      {
+        "jp": "遊び場について伝えたいです。",
+        "vi": "Tôi muốn góp ý chỗ chơi."
+      },
+      {
+        "jp": "具体的な希望をお書きください。",
+        "vi": "Xin ghi nguyện vọng cụ thể."
+      },
+      {
+        "jp": "結果も公開されますか。",
+        "vi": "Kết quả công bố không?"
+      },
+      {
+        "jp": "変更点と理由をお知らせします。",
+        "vi": "Thông báo điểm đổi và lý do."
+      }
+    ]
+  },
+  {
+    "id": "2b6198f4-22b0-470a-8174-a7b08dd73341",
+    "number": 54,
+    "turns": [
+      {
+        "jp": "新人にしては資料のまとめ方が上手ですね。",
+        "vi": "Người mới mà tổng hợp tài liệu giỏi nhỉ."
+      },
+      {
+        "jp": "前の会社で似た仕事をしました。",
+        "vi": "Tôi làm việc tương tự ở công ty trước."
+      },
+      {
+        "jp": "この作業は任せられそうですね。",
+        "vi": "Có vẻ giao được việc này."
+      },
+      {
+        "jp": "社内の承認手順はまだ分かりません。",
+        "vi": "Chưa rõ quy trình duyệt nội bộ."
+      },
+      {
+        "jp": "そこは一緒に確認しましょう。",
+        "vi": "Chỗ đó cùng xem."
+      },
+      {
+        "jp": "ありがとうございます。",
+        "vi": "Cảm ơn."
+      },
+      {
+        "jp": "以前の経験も生かしてください。",
+        "vi": "Tận dụng kinh nghiệm cũ nhé."
+      },
+      {
+        "jp": "必要な情報を整理します。",
+        "vi": "Tôi sắp xếp thông tin cần."
+      }
+    ]
+  },
+  {
+    "id": "3e3eb06b-b2fc-32a4-c260-c311786cc290",
+    "number": 55,
+    "turns": [
+      {
+        "jp": "バスの利用者が減っていますね。",
+        "vi": "Người đi buýt giảm nhỉ."
+      },
+      {
+        "jp": "人口構成の変化に伴い、利用時間も変わっています。",
+        "vi": "Cơ cấu dân số đổi kéo giờ sử dụng đổi."
+      },
+      {
+        "jp": "路線を減らしますか。",
+        "vi": "Giảm tuyến à?"
+      },
+      {
+        "jp": "まず必要な移動を調べます。",
+        "vi": "Trước hết khảo sát đi lại cần thiết."
+      },
+      {
+        "jp": "予約制の車も検討できますね。",
+        "vi": "Có thể xem xe đặt trước."
+      },
+      {
+        "jp": "固定路線と組み合わせる案があります。",
+        "vi": "Có phương án kết hợp tuyến cố định."
+      },
+      {
+        "jp": "利用できない人も確認してください。",
+        "vi": "Xem cả người không dùng được."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "55d058af-9c5e-c447-3aa7-1e84be8cfe8a",
+    "number": 56,
+    "turns": [
+      {
+        "jp": "タブレットを借りたいのですが。",
+        "vi": "Tôi muốn mượn máy tính bảng."
+      },
+      {
+        "jp": "貸出の際に付属品を確認します。",
+        "vi": "Khi mượn sẽ kiểm tra phụ kiện."
+      },
+      {
+        "jp": "途中で動かなくなったら？",
+        "vi": "Nếu giữa chừng không chạy?"
+      },
+      {
+        "jp": "すぐ職員にお知らせください。",
+        "vi": "Báo ngay nhân viên."
+      },
+      {
+        "jp": "返却の際にも伝えますか。",
+        "vi": "Khi trả cũng báo à?"
+      },
+      {
+        "jp": "はい、利用中の異常を確認します。",
+        "vi": "Vâng, xem bất thường khi dùng."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu rồi."
+      },
+      {
+        "jp": "では状態を一緒に確認しましょう。",
+        "vi": "Cùng xác nhận trạng thái."
+      }
+    ]
+  },
+  {
+    "id": "631c8fda-fd87-cf8d-5e46-e4f6ec233bd2",
+    "number": 57,
+    "turns": [
+      {
+        "jp": "お店を開くそうですね。",
+        "vi": "Nghe nói anh mở cửa hàng."
+      },
+      {
+        "jp": "開業にあたって費用を試算しています。",
+        "vi": "Tôi tính chi phí khi mở."
+      },
+      {
+        "jp": "固定費はどのくらいですか。",
+        "vi": "Phí cố định khoảng bao nhiêu?"
+      },
+      {
+        "jp": "候補の場所を比較しています。",
+        "vi": "Đang so địa điểm."
+      },
+      {
+        "jp": "短期の出店で試す方法もありますよ。",
+        "vi": "Có cách thử bán ngắn hạn."
+      },
+      {
+        "jp": "客の反応を見たいです。",
+        "vi": "Tôi muốn xem phản ứng khách."
+      },
+      {
+        "jp": "売上以外の費用も記録してください。",
+        "vi": "Ghi cả phí ngoài doanh thu."
+      },
+      {
+        "jp": "その結果で判断します。",
+        "vi": "Tôi quyết theo kết quả."
+      }
+    ]
+  },
+  {
+    "id": "b6cd25cf-5916-c975-d741-82936f13fa07",
+    "number": 58,
+    "turns": [
+      {
+        "jp": "先生への贈り物はどうしますか。",
+        "vi": "Quà cho cô làm gì?"
+      },
+      {
+        "jp": "感謝を込めてアルバムを作りませんか。",
+        "vi": "Làm album gửi lòng biết ơn nhé?"
+      },
+      {
+        "jp": "一人ずつメッセージを書くんですね。",
+        "vi": "Mỗi người viết một lời nhắn nhỉ."
+      },
+      {
+        "jp": "写真も一枚選びましょう。",
+        "vi": "Chọn cả một ảnh."
+      },
+      {
+        "jp": "日本語で書きたいです。",
+        "vi": "Muốn viết bằng Nhật."
+      },
+      {
+        "jp": "分からない表現は一緒に確認しましょう。",
+        "vi": "Cùng xem cách nói chưa rõ."
+      },
+      {
+        "jp": "気持ちが伝わるといいですね。",
+        "vi": "Mong truyền được tình cảm."
+      },
+      {
+        "jp": "丁寧に作りましょう。",
+        "vi": "Làm cẩn thận nhé."
+      }
+    ]
+  },
+  {
+    "id": "da4e6e0b-bed9-8b23-2fb7-b0c1c3aa8659",
+    "number": 59,
+    "turns": [
+      {
+        "jp": "点数が上がりました。",
+        "vi": "Điểm tăng rồi."
+      },
+      {
+        "jp": "よかったにしても、一回では判断できません。",
+        "vi": "Dù tốt thì một lần chưa đánh giá được."
+      },
+      {
+        "jp": "別の問題で試します。",
+        "vi": "Tôi thử bài khác."
+      },
+      {
+        "jp": "難易度もそろえてください。",
+        "vi": "Giữ độ khó tương đương."
+      },
+      {
+        "jp": "勉強時間も記録しますか。",
+        "vi": "Ghi giờ học nữa à?"
+      },
+      {
+        "jp": "はい、比較に必要です。",
+        "vi": "Vâng, cần để so."
+      },
+      {
+        "jp": "以前の方法も一部残します。",
+        "vi": "Giữ một phần cách cũ."
+      },
+      {
+        "jp": "そうしましょう。",
+        "vi": "Làm vậy nhé."
+      }
+    ]
+  },
+  {
+    "id": "e071d015-d99a-6185-d3ac-00ef252c1352",
+    "number": 60,
+    "turns": [
+      {
+        "jp": "周りもかまわず電話していますね。",
+        "vi": "Mặc kệ xung quanh gọi điện nhỉ."
+      },
+      {
+        "jp": "急ぎの用件かもしれません。",
+        "vi": "Có thể việc gấp."
+      },
+      {
+        "jp": "職員に相談しましょうか。",
+        "vi": "Trao đổi nhân viên nhé?"
+      },
+      {
+        "jp": "電話できる場所を案内してもらいましょう。",
+        "vi": "Nhờ chỉ chỗ gọi."
+      },
+      {
+        "jp": "直接注意するよりよさそうですね。",
+        "vi": "Có vẻ tốt hơn nhắc trực tiếp."
+      },
+      {
+        "jp": "落ち着いて対応できると思います。",
+        "vi": "Tôi nghĩ xử lý bình tĩnh được."
+      },
+      {
+        "jp": "移動してくれましたね。",
+        "vi": "Họ chuyển chỗ rồi."
+      },
+      {
+        "jp": "これで静かに待てますね。",
+        "vi": "Vậy có thể yên lặng chờ."
+      }
+    ]
+  },
+  {
+    "id": "e88c615d-66cb-0f51-8552-3962dba3174e",
+    "number": 61,
+    "turns": [
+      {
+        "jp": "歩道はどこに作りますか。",
+        "vi": "Lối đi làm ở đâu?"
+      },
+      {
+        "jp": "運河に沿って整備します。",
+        "vi": "Cải tạo dọc kênh."
+      },
+      {
+        "jp": "古い木は残りますか。",
+        "vi": "Cây cũ giữ không?"
+      },
+      {
+        "jp": "景観保全の方針に沿って残します。",
+        "vi": "Giữ theo phương châm bảo tồn."
+      },
+      {
+        "jp": "夜の騒音も気になります。",
+        "vi": "Tôi lo tiếng ồn đêm."
+      },
+      {
+        "jp": "住宅付近の利用時間を検討します。",
+        "vi": "Xem giờ dùng gần nhà."
+      },
+      {
+        "jp": "住民の声も聞いてください。",
+        "vi": "Xin nghe cư dân."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "0137442d-c782-0064-730e-737a22234fe5",
+    "number": 62,
+    "turns": [
+      {
+        "jp": "研修では実物も扱いますか。",
+        "vi": "Đào tạo có dùng vật thật không?"
+      },
+      {
+        "jp": "初めは専門家の指導のもとで模擬材料を使います。",
+        "vi": "Đầu dùng mô phỏng dưới hướng dẫn chuyên gia."
+      },
+      {
+        "jp": "いつ実物に触れられますか。",
+        "vi": "Khi nào chạm vật thật?"
+      },
+      {
+        "jp": "基準を満たしたあと監督者のもとで作業します。",
+        "vi": "Đạt chuẩn rồi làm dưới giám sát."
+      },
+      {
+        "jp": "判断に迷ったら？",
+        "vi": "Phân vân thì sao?"
+      },
+      {
+        "jp": "作業を止め責任者に相談してください。",
+        "vi": "Dừng việc, hỏi phụ trách."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu rồi."
+      },
+      {
+        "jp": "練習の記録も残してくださいね。",
+        "vi": "Nhớ lưu ghi chép."
+      }
+    ]
+  },
+  {
+    "id": "1d5e1864-4f14-2999-e798-56b6f9a018a8",
+    "number": 63,
+    "turns": [
+      {
+        "jp": "価格からいえばA案ですね。",
+        "vi": "Xét giá là A nhỉ."
+      },
+      {
+        "jp": "耐久性からいうとB案です。",
+        "vi": "Xét độ bền thì B."
+      },
+      {
+        "jp": "修理費用は調べましたか。",
+        "vi": "Xem phí sửa chưa?"
+      },
+      {
+        "jp": "メーカーに確認しています。",
+        "vi": "Đang hỏi hãng."
+      },
+      {
+        "jp": "生徒にも試してもらいましょう。",
+        "vi": "Cho học sinh thử."
+      },
+      {
+        "jp": "使いやすさも比べたいです。",
+        "vi": "Muốn so dễ dùng."
+      },
+      {
+        "jp": "基準ごとに表にしましょう。",
+        "vi": "Làm bảng theo tiêu chí."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu rồi."
+      }
+    ]
+  },
+  {
+    "id": "234bbc8e-3fd9-2637-cef3-9146928b11a1",
+    "number": 64,
+    "turns": [
+      {
+        "jp": "調整役を引き受けた以上、何を優先しますか。",
+        "vi": "Đã nhận điều phối thì ưu tiên gì?"
+      },
+      {
+        "jp": "全体に影響する問題を把握してください。",
+        "vi": "Nắm vấn đề ảnh hưởng tổng thể."
+      },
+      {
+        "jp": "解決策がなくても報告しますか。",
+        "vi": "Chưa giải pháp cũng báo à?"
+      },
+      {
+        "jp": "知ったからには放置できません。",
+        "vi": "Đã biết thì không bỏ mặc."
+      },
+      {
+        "jp": "自分で決められない場合は？",
+        "vi": "Nếu không tự quyết được?"
+      },
+      {
+        "jp": "権限のある人に相談しましょう。",
+        "vi": "Hỏi người có quyền."
+      },
+      {
+        "jp": "記録も残します。",
+        "vi": "Tôi lưu cả ghi chép."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "3f3e730c-d49f-341a-57a8-6fc7fd4a16db",
+    "number": 65,
+    "turns": [
+      {
+        "jp": "広場の利用をめぐって意見が分かれていますね。",
+        "vi": "Ý kiến chia rẽ quanh việc dùng quảng trường."
+      },
+      {
+        "jp": "無料の場所が減るのが心配です。",
+        "vi": "Lo chỗ miễn phí giảm."
+      },
+      {
+        "jp": "収入の使い道は公表されましたか。",
+        "vi": "Công bố cách dùng thu chưa?"
+      },
+      {
+        "jp": "維持費に充てるそうです。",
+        "vi": "Nghe dành bảo trì."
+      },
+      {
+        "jp": "貸出面積も確認したいです。",
+        "vi": "Muốn xem diện tích thuê."
+      },
+      {
+        "jp": "まず試験的に催しを行うそうですよ。",
+        "vi": "Nghe trước hết tổ chức thử."
+      },
+      {
+        "jp": "結果も知らせてほしいです。",
+        "vi": "Muốn báo cả kết quả."
+      },
+      {
+        "jp": "そうですね。",
+        "vi": "Đúng vậy."
+      }
+    ]
+  },
+  {
+    "id": "49af754a-aaed-36da-c860-36962ebc7191",
+    "number": 66,
+    "turns": [
+      {
+        "jp": "祭りの準備は誰が行いますか。",
+        "vi": "Ai chuẩn bị lễ hội?"
+      },
+      {
+        "jp": "保存会をはじめ、地域の団体が協力します。",
+        "vi": "Hội bảo tồn và các đoàn thể hợp tác."
+      },
+      {
+        "jp": "初めてでも参加できますか。",
+        "vi": "Lần đầu tham gia được không?"
+      },
+      {
+        "jp": "短時間の作業もありますよ。",
+        "vi": "Có cả việc ngắn."
+      },
+      {
+        "jp": "子どもと参加したいです。",
+        "vi": "Muốn tham gia cùng con."
+      },
+      {
+        "jp": "飾り作りはいかがですか。",
+        "vi": "Làm trang trí thì sao?"
+      },
+      {
+        "jp": "ぜひお願いします。",
+        "vi": "Nhờ anh."
+      },
+      {
+        "jp": "当日の案内を送りますね。",
+        "vi": "Tôi gửi hướng dẫn hôm đó."
+      }
+    ]
+  },
+  {
+    "id": "785f3d2a-bd22-ffda-7412-b452369fc137",
+    "number": 67,
+    "turns": [
+      {
+        "jp": "試作品の色、地味ですね。",
+        "vi": "Màu mẫu hơi đơn điệu."
+      },
+      {
+        "jp": "色はともかく、検索しやすさを確認しましょう。",
+        "vi": "Màu khoan bàn, xem dễ tìm không."
+      },
+      {
+        "jp": "分類の名前が分かりにくいです。",
+        "vi": "Tên phân loại khó hiểu."
+      },
+      {
+        "jp": "そこから直すべきですね。",
+        "vi": "Nên sửa từ đó."
+      },
+      {
+        "jp": "ボタンの色もあとで検討しますか。",
+        "vi": "Sau xem màu nút không?"
+      },
+      {
+        "jp": "操作に関係するので検討します。",
+        "vi": "Có, liên quan thao tác."
+      },
+      {
+        "jp": "機能を先に試します。",
+        "vi": "Tôi thử chức năng trước."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "ad7c86cf-c9ef-6a52-dd2d-5973d4a18a23",
+    "number": 68,
+    "turns": [
+      {
+        "jp": "放送だけで十分ですか。",
+        "vi": "Chỉ loa đủ không?"
+      },
+      {
+        "jp": "聴覚に困難のある方はもとより、日本語に不慣れな方にも配慮が必要です。",
+        "vi": "Không chỉ người khó nghe mà cả người chưa quen Nhật cần lưu tâm."
+      },
+      {
+        "jp": "文字でも通知しましょう。",
+        "vi": "Thông báo bằng chữ nữa."
+      },
+      {
+        "jp": "やさしい日本語も用意します。",
+        "vi": "Chuẩn bị Nhật dễ hiểu."
+      },
+      {
+        "jp": "届いたかどうか調べたいです。",
+        "vi": "Muốn xem có đến không."
+      },
+      {
+        "jp": "訓練で確認しましょう。",
+        "vi": "Xem trong diễn tập."
+      },
+      {
+        "jp": "携帯を使わない方にも聞きます。",
+        "vi": "Hỏi cả người không dùng điện thoại."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "ae764028-8f1a-6d6e-acc2-9f03b1c0c34c",
+    "number": 69,
+    "turns": [
+      {
+        "jp": "大人も応募できますか。",
+        "vi": "Người lớn dự được không?"
+      },
+      {
+        "jp": "年齢を問わず受け付けます。",
+        "vi": "Nhận bất kể tuổi."
+      },
+      {
+        "jp": "手書きでも大丈夫ですか。",
+        "vi": "Viết tay được không?"
+      },
+      {
+        "jp": "応募方法を問わず規定を満たせば大丈夫です。",
+        "vi": "Bất kể cách nộp, đạt quy định là được."
+      },
+      {
+        "jp": "審査は同じ部門ですか。",
+        "vi": "Xét cùng hạng mục à?"
+      },
+      {
+        "jp": "年齢層別に分けています。",
+        "vi": "Chia theo tuổi."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu rồi."
+      },
+      {
+        "jp": "詳しい基準は募集案内をご覧ください。",
+        "vi": "Xem tiêu chí trong thông báo."
+      }
+    ]
+  },
+  {
+    "id": "b9ea2bdb-7e21-6475-3163-a5cc927ae83d",
+    "number": 70,
+    "turns": [
+      {
+        "jp": "スーパーがなくなると不便ですね。",
+        "vi": "Siêu thị mất thì bất tiện."
+      },
+      {
+        "jp": "利用客のみならず、近くの店にも影響します。",
+        "vi": "Không chỉ khách, cả quán gần cũng ảnh hưởng."
+      },
+      {
+        "jp": "配達だけで解決できますか。",
+        "vi": "Chỉ giao hàng giải quyết được không?"
+      },
+      {
+        "jp": "直接買える場所も必要です。",
+        "vi": "Cần chỗ mua trực tiếp."
+      },
+      {
+        "jp": "移動販売を試す案があります。",
+        "vi": "Có phương án thử bán lưu động."
+      },
+      {
+        "jp": "使えない人も調べましょう。",
+        "vi": "Khảo sát cả người không dùng được."
+      },
+      {
+        "jp": "費用と継続性も確認します。",
+        "vi": "Xem phí và tính duy trì."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "ca363cbe-17d7-9716-8cd9-184f686b68dd",
+    "number": 71,
+    "turns": [
+      {
+        "jp": "A社のほうが安いですね。",
+        "vi": "Hãng A rẻ hơn."
+      },
+      {
+        "jp": "価格はさておき、必要な機能を確認しましょう。",
+        "vi": "Tạm gác giá, xem chức năng cần."
+      },
+      {
+        "jp": "何を改善するか明確にするんですね。",
+        "vi": "Làm rõ cải thiện gì."
+      },
+      {
+        "jp": "買わなくても解決できるかもしれません。",
+        "vi": "Có thể không mua vẫn giải quyết."
+      },
+      {
+        "jp": "今の作業を調べます。",
+        "vi": "Khảo sát việc hiện tại."
+      },
+      {
+        "jp": "結果を見て候補を絞りましょう。",
+        "vi": "Xem kết quả rồi thu hẹp lựa chọn."
+      },
+      {
+        "jp": "費用比較はそのあとですね。",
+        "vi": "So phí sau nhỉ."
+      },
+      {
+        "jp": "目的に合う製品だけ比較します。",
+        "vi": "Chỉ so mẫu hợp mục đích."
+      }
+    ]
+  },
+  {
+    "id": "162299b4-34c7-6331-afc8-42a3f6dc7b44",
+    "number": 72,
+    "turns": [
+      {
+        "jp": "利用回数が二倍だそうですね。",
+        "vi": "Nghe lượt dùng gấp đôi."
+      },
+      {
+        "jp": "はい、人数が二倍になったわけではありません。",
+        "vi": "Vâng, số người không gấp đôi."
+      },
+      {
+        "jp": "同じ人が何度も来たということですか。",
+        "vi": "Tức cùng người đến nhiều lần?"
+      },
+      {
+        "jp": "そういうことです。",
+        "vi": "Đúng vậy."
+      },
+      {
+        "jp": "新規利用者数も見ましょう。",
+        "vi": "Xem số người mới nữa."
+      },
+      {
+        "jp": "目的に合う指標が必要です。",
+        "vi": "Cần chỉ số hợp mục đích."
+      },
+      {
+        "jp": "報告書に内訳を加えてください。",
+        "vi": "Thêm chi tiết báo cáo."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "42d6f4b7-7984-1c40-b5dd-1102f8815cd0",
+    "number": 73,
+    "turns": [
+      {
+        "jp": "お兄さん、帰ってきたんだって？",
+        "vi": "Nghe anh cậu về rồi?"
+      },
+      {
+        "jp": "母の喜びようといったらすごかったよ。",
+        "vi": "Mẹ vui thì khỏi nói."
+      },
+      {
+        "jp": "久しぶりだったんだね。",
+        "vi": "Lâu mới gặp nhỉ."
+      },
+      {
+        "jp": "二年ぶりだったからね。",
+        "vi": "Vì hai năm rồi."
+      },
+      {
+        "jp": "旅行に行くの？",
+        "vi": "Đi du lịch không?"
+      },
+      {
+        "jp": "家でゆっくりする予定だよ。",
+        "vi": "Định thong thả ở nhà."
+      },
+      {
+        "jp": "それもいいね。",
+        "vi": "Vậy cũng tốt."
+      },
+      {
+        "jp": "一緒にいられるだけで十分だよ。",
+        "vi": "Chỉ bên nhau là đủ."
+      }
+    ]
+  },
+  {
+    "id": "48510d8d-0d56-e06c-2417-e877b813dd62",
+    "number": 74,
+    "turns": [
+      {
+        "jp": "無料なのに参加者が少ないですね。",
+        "vi": "Miễn phí mà ít người."
+      },
+      {
+        "jp": "交通費や時間といった問題もあるようです。",
+        "vi": "Có vấn đề như tiền đi và giờ."
+      },
+      {
+        "jp": "申込書も複雑ですね。",
+        "vi": "Đơn cũng phức tạp."
+      },
+      {
+        "jp": "簡単にできる部分を見直しましょう。",
+        "vi": "Xem phần đơn giản được."
+      },
+      {
+        "jp": "短い講座も試しますか。",
+        "vi": "Thử khóa ngắn?"
+      },
+      {
+        "jp": "参加しやすくなるか確認します。",
+        "vi": "Xem dễ tham gia hơn không."
+      },
+      {
+        "jp": "来られない人にも聞きたいです。",
+        "vi": "Muốn hỏi cả người không đến."
+      },
+      {
+        "jp": "調査対象を広げましょう。",
+        "vi": "Mở rộng khảo sát."
+      }
+    ]
+  },
+  {
+    "id": "4cd9b161-97c5-693d-687f-13b22c846b6e",
+    "number": 75,
+    "turns": [
+      {
+        "jp": "今日中に全部送るのは難しいです。",
+        "vi": "Gửi hết hôm nay khó."
+      },
+      {
+        "jp": "時間が足りないとしても確認は省けません。",
+        "vi": "Dù thiếu giờ không bỏ kiểm tra."
+      },
+      {
+        "jp": "必要な部分だけ先に送りますか。",
+        "vi": "Gửi riêng phần cần trước?"
+      },
+      {
+        "jp": "顧客に会議の目的を確認しましょう。",
+        "vi": "Hỏi khách mục đích họp."
+      },
+      {
+        "jp": "未確認の部分は明記します。",
+        "vi": "Ghi rõ phần chưa xác nhận."
+      },
+      {
+        "jp": "完成版の予定も伝えてください。",
+        "vi": "Báo lịch bản cuối."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      },
+      {
+        "jp": "その方針で進めましょう。",
+        "vi": "Tiến theo hướng đó."
+      }
+    ]
+  },
+  {
+    "id": "53a375ab-5bf5-c23b-3d72-ddb81f3c3637",
+    "number": 76,
+    "turns": [
+      {
+        "jp": "昨日の資料は直前に変えたんですか。",
+        "vi": "Tài liệu hôm qua đổi sát giờ?"
+      },
+      {
+        "jp": "不安のあまり何度も直してしまって。",
+        "vi": "Vì quá lo nên sửa nhiều."
+      },
+      {
+        "jp": "確認済みの版と違っていましたよ。",
+        "vi": "Khác bản đã kiểm."
+      },
+      {
+        "jp": "次から確定時刻を決めます。",
+        "vi": "Lần sau chốt giờ."
+      },
+      {
+        "jp": "そのあと誤りが見つかったら？",
+        "vi": "Sau đó thấy lỗi thì sao?"
+      },
+      {
+        "jp": "影響を確認してから修正します。",
+        "vi": "Xem ảnh hưởng rồi sửa."
+      },
+      {
+        "jp": "関係者にも知らせてください。",
+        "vi": "Báo cả người liên quan."
+      },
+      {
+        "jp": "はい、そうします。",
+        "vi": "Vâng."
+      }
+    ]
+  },
+  {
+    "id": "63e60ffd-86a6-f08d-482e-a35249d351e1",
+    "number": 77,
+    "turns": [
+      {
+        "jp": "使えなくなるとしたら何が止まりますか。",
+        "vi": "Giả sử không dùng được thì gì dừng?"
+      },
+      {
+        "jp": "注文内容の確認が難しくなります。",
+        "vi": "Khó xem đơn."
+      },
+      {
+        "jp": "代わりの記録方法は？",
+        "vi": "Cách ghi thay thế?"
+      },
+      {
+        "jp": "まだ決めていません。",
+        "vi": "Chưa quyết."
+      },
+      {
+        "jp": "復旧後の照合も必要ですね。",
+        "vi": "Cần đối chiếu sau khôi phục."
+      },
+      {
+        "jp": "重複しないようにします。",
+        "vi": "Sẽ tránh trùng."
+      },
+      {
+        "jp": "訓練で手順を確かめましょう。",
+        "vi": "Xem trình tự qua diễn tập."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu rồi."
+      }
+    ]
+  },
+  {
+    "id": "6933dbaa-c0af-512f-0a6a-4870e14d6c6b",
+    "number": 78,
+    "turns": [
+      {
+        "jp": "新駅ができて便利になりましたね。",
+        "vi": "Có ga mới tiện hơn."
+      },
+      {
+        "jp": "交通の発展とともに町も変わりました。",
+        "vi": "Giao thông phát triển thì phố đổi."
+      },
+      {
+        "jp": "家賃も上がっているようです。",
+        "vi": "Hình như thuê tăng."
+      },
+      {
+        "jp": "住環境への影響も考えたいです。",
+        "vi": "Muốn xét ảnh hưởng môi trường sống."
+      },
+      {
+        "jp": "住民の意見を調べましょうか。",
+        "vi": "Khảo sát dân?"
+      },
+      {
+        "jp": "店の人とも話し合いたいです。",
+        "vi": "Muốn bàn cả chủ quán."
+      },
+      {
+        "jp": "長く住める町にしたいですね。",
+        "vi": "Muốn phố sống lâu được."
+      },
+      {
+        "jp": "そうですね。",
+        "vi": "Đúng."
+      }
+    ]
+  },
+  {
+    "id": "73ad31dd-b857-0872-ae8f-c0d180dadd90",
+    "number": 79,
+    "turns": [
+      {
+        "jp": "昨日の山歩きどうだった？",
+        "vi": "Leo núi hôm qua sao?"
+      },
+      {
+        "jp": "坂がきついのなんのって、途中で戻ったよ。",
+        "vi": "Dốc kinh khủng, quay về giữa đường."
+      },
+      {
+        "jp": "そんなに大変だったの？",
+        "vi": "Khó vậy à?"
+      },
+      {
+        "jp": "時間だけ見て選んだのが失敗だった。",
+        "vi": "Sai vì chọn chỉ nhìn giờ."
+      },
+      {
+        "jp": "次は高低差も調べよう。",
+        "vi": "Lần sau xem chênh độ cao."
+      },
+      {
+        "jp": "無理のない道にするよ。",
+        "vi": "Chọn đường vừa sức."
+      },
+      {
+        "jp": "景色は次の機会でいいよ。",
+        "vi": "Cảnh để dịp khác."
+      },
+      {
+        "jp": "引き返してよかったと思う。",
+        "vi": "Tớ nghĩ quay về là đúng."
+      }
+    ]
+  },
+  {
+    "id": "7d6d2141-3877-51d9-8b4e-dc6f6d5d4e29",
+    "number": 80,
+    "turns": [
+      {
+        "jp": "この資料、強い表現ですね。",
+        "vi": "Tài liệu cách nói mạnh."
+      },
+      {
+        "jp": "見出しからして大げさです。",
+        "vi": "Ngay tiêu đề đã quá."
+      },
+      {
+        "jp": "比較条件が書かれていません。",
+        "vi": "Không ghi điều kiện so."
+      },
+      {
+        "jp": "試験結果を確認しましょう。",
+        "vi": "Xem kết quả thử."
+      },
+      {
+        "jp": "製品が悪いとは限りませんね。",
+        "vi": "Sản phẩm chưa chắc kém."
+      },
+      {
+        "jp": "必要な条件で比べましょう。",
+        "vi": "So điều kiện cần."
+      },
+      {
+        "jp": "不明点も記録します。",
+        "vi": "Ghi cả điều chưa rõ."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "81c9430a-af92-d4ca-03da-dcf93c79e889",
+    "number": 81,
+    "turns": [
+      {
+        "jp": "新しい受付は職員には便利ですね。",
+        "vi": "Quầy mới tiện cho nhân viên nhỉ."
+      },
+      {
+        "jp": "患者さんからすると分かりにくいようです。",
+        "vi": "Từ phía bệnh nhân có vẻ khó tìm."
+      },
+      {
+        "jp": "案内を増やしますか。",
+        "vi": "Tăng biển nhé?"
+      },
+      {
+        "jp": "入り口からの動きを確認しましょう。",
+        "vi": "Xem luồng từ cửa."
+      },
+      {
+        "jp": "移動が難しい方もいます。",
+        "vi": "Có người khó di chuyển."
+      },
+      {
+        "jp": "玄関に相談場所を設けませんか。",
+        "vi": "Đặt chỗ hỏi gần cửa nhé?"
+      },
+      {
+        "jp": "職員配置も調整が必要です。",
+        "vi": "Cần chỉnh bố trí nhân viên."
+      },
+      {
+        "jp": "試験的に実施しましょう。",
+        "vi": "Thử triển khai."
+      },
+      {
+        "jp": "両方の時間を測ります。",
+        "vi": "Đo giờ cả hai."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "be2fb198-edfb-c1c8-9691-a9332298501c",
+    "number": 82,
+    "turns": [
+      {
+        "jp": "この石垣は昔の庭園の一部だそうです。",
+        "vi": "Nghe tường từng thuộc vườn xưa."
+      },
+      {
+        "jp": "こんな近くに歴史の跡があるとは！",
+        "vi": "Không ngờ gần vậy có dấu lịch sử!"
+      },
+      {
+        "jp": "古地図に載っていますよ。",
+        "vi": "Bản đồ cũ có ghi."
+      },
+      {
+        "jp": "全部当時の石ですか。",
+        "vi": "Toàn đá thời đó à?"
+      },
+      {
+        "jp": "そこまでは分かりません。",
+        "vi": "Chưa biết đến đó."
+      },
+      {
+        "jp": "別の場所も探したいです。",
+        "vi": "Muốn tìm chỗ khác."
+      },
+      {
+        "jp": "図書館で資料を見られます。",
+        "vi": "Xem tư liệu ở thư viện."
+      },
+      {
+        "jp": "子どもと行ってみます。",
+        "vi": "Tôi đi cùng con thử."
+      },
+      {
+        "jp": "出所も記録するといいですよ。",
+        "vi": "Nên ghi nguồn."
+      },
+      {
+        "jp": "そうします。",
+        "vi": "Tôi sẽ làm."
+      }
+    ]
+  },
+  {
+    "id": "005c0959-69ad-f0bb-958b-379bb92f2b64",
+    "number": 83,
+    "turns": [
+      {
+        "jp": "この求人、給料がいいですね。",
+        "vi": "Tin này lương tốt."
+      },
+      {
+        "jp": "仕事を選ぶ上で内容も重要です。",
+        "vi": "Khi chọn nghề nội dung cũng quan trọng."
+      },
+      {
+        "jp": "業務を聞きましたか。",
+        "vi": "Đã hỏi nhiệm vụ chưa?"
+      },
+      {
+        "jp": "面接で確認します。",
+        "vi": "Tôi hỏi khi phỏng vấn."
+      },
+      {
+        "jp": "勤務時間も書面で確認するといいですよ。",
+        "vi": "Nên xác nhận giờ bằng văn bản."
+      },
+      {
+        "jp": "条件を整理した上で決めます。",
+        "vi": "Sắp điều kiện rồi quyết."
+      },
+      {
+        "jp": "家族とも相談するんですね。",
+        "vi": "Cũng bàn gia đình nhỉ."
+      },
+      {
+        "jp": "生活全体に関わりますから。",
+        "vi": "Vì liên quan toàn cuộc sống."
+      },
+      {
+        "jp": "納得できるといいですね。",
+        "vi": "Mong quyết được thuyết phục."
+      },
+      {
+        "jp": "ありがとうございます。",
+        "vi": "Cảm ơn."
+      }
+    ]
+  },
+  {
+    "id": "30a7047d-c920-cac3-0ad5-f8b07164cd7c",
+    "number": 84,
+    "turns": [
+      {
+        "jp": "引っ越しはどうだった？",
+        "vi": "Chuyển nhà sao?"
+      },
+      {
+        "jp": "荷造りやら電話やらで大変だったよ。",
+        "vi": "Nào đóng đồ nào gọi, mệt lắm."
+      },
+      {
+        "jp": "車が早く来たんだって？",
+        "vi": "Nghe xe tới sớm?"
+      },
+      {
+        "jp": "まだ箱が全部できてなくて。",
+        "vi": "Chưa đóng hết."
+      },
+      {
+        "jp": "当日使う物は分けた？",
+        "vi": "Đồ dùng hôm đó tách chưa?"
+      },
+      {
+        "jp": "一部だけだったんだ。",
+        "vi": "Chỉ một phần."
+      },
+      {
+        "jp": "次は専用のかばんを用意しよう。",
+        "vi": "Lần sau túi riêng nhé."
+      },
+      {
+        "jp": "手続きも前後に分けたい。",
+        "vi": "Muốn chia thủ tục trước sau."
+      },
+      {
+        "jp": "全部一日で終えなくてもいいよ。",
+        "vi": "Không cần xong hết một ngày."
+      },
+      {
+        "jp": "余裕を持って準備するよ。",
+        "vi": "Tớ chuẩn bị dư giờ."
+      }
+    ]
+  },
+  {
+    "id": "4f49a964-abea-05a7-1137-473df9cd11bd",
+    "number": 85,
+    "turns": [
+      {
+        "jp": "検索機能は便利ですね。",
+        "vi": "Tìm kiếm tiện nhỉ."
+      },
+      {
+        "jp": "効果は使い方次第です。",
+        "vi": "Hiệu quả tùy dùng."
+      },
+      {
+        "jp": "要約だけで判断していいですか。",
+        "vi": "Chỉ tóm tắt rồi quyết được không?"
+      },
+      {
+        "jp": "重要な判断では原文を確認してください。",
+        "vi": "Quyết quan trọng xem gốc."
+      },
+      {
+        "jp": "なぜ追加研修を？",
+        "vi": "Sao đào tạo thêm?"
+      },
+      {
+        "jp": "条件が抜けた事例が見つかり、手順を見直した次第です。",
+        "vi": "Vì thấy trường hợp thiếu điều kiện nên xem lại trình tự."
+      },
+      {
+        "jp": "速さだけではいけませんね。",
+        "vi": "Chỉ nhanh không được."
+      },
+      {
+        "jp": "根拠の確認も必要です。",
+        "vi": "Cần xác nhận căn cứ."
+      },
+      {
+        "jp": "試しながら記録します。",
+        "vi": "Tôi thử và ghi."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "63eea712-1f2a-a5f0-aa2b-e9f415cd459d",
+    "number": 86,
+    "turns": [
+      {
+        "jp": "資料はいついただけますか。",
+        "vi": "Khi nào nhận tài liệu?"
+      },
+      {
+        "jp": "確認が取れ次第お送りします。",
+        "vi": "Ngay khi xác nhận xong tôi gửi."
+      },
+      {
+        "jp": "今日の会議で使いたいんです。",
+        "vi": "Muốn dùng họp hôm nay."
+      },
+      {
+        "jp": "正午までに途中経過をご連絡します。",
+        "vi": "Báo tiến độ trước trưa."
+      },
+      {
+        "jp": "確認済みの部分だけ先にいただけますか。",
+        "vi": "Gửi riêng phần xác nhận trước được không?"
+      },
+      {
+        "jp": "範囲を明記します。",
+        "vi": "Tôi ghi rõ phạm vi."
+      },
+      {
+        "jp": "ありがとうございます。",
+        "vi": "Cảm ơn."
+      },
+      {
+        "jp": "回答が届き次第完成版を送ります。",
+        "vi": "Có trả lời sẽ gửi bản hoàn chỉnh ngay."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      },
+      {
+        "jp": "引き続きよろしくお願いいたします。",
+        "vi": "Mong tiếp tục hợp tác."
+      }
+    ]
+  },
+  {
+    "id": "828b4d9b-1825-88bd-6fe2-db0cdc53618b",
+    "number": 87,
+    "turns": [
+      {
+        "jp": "佐藤さんの様子が気になってならないんです。",
+        "vi": "Tôi không khỏi lo về anh Sato."
+      },
+      {
+        "jp": "何かあったのでしょうか。",
+        "vi": "Có gì xảy ra nhỉ?"
+      },
+      {
+        "jp": "まだ分かりません。",
+        "vi": "Chưa rõ."
+      },
+      {
+        "jp": "個別に声をかけては？",
+        "vi": "Thử hỏi riêng?"
+      },
+      {
+        "jp": "仕事の相談がないか聞きます。",
+        "vi": "Hỏi có việc cần trao đổi."
+      },
+      {
+        "jp": "無理に事情を聞かないほうがいいですよ。",
+        "vi": "Không nên cố hỏi hoàn cảnh."
+      },
+      {
+        "jp": "本人の希望を尊重します。",
+        "vi": "Tôn trọng mong muốn của anh."
+      },
+      {
+        "jp": "必要なら管理者にも相談しましょう。",
+        "vi": "Nếu cần hỏi quản lý."
+      },
+      {
+        "jp": "先に本人の意見を聞きます。",
+        "vi": "Nghe chính anh trước."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "ba2690dc-0927-cf19-d8c6-7e032c02cea2",
+    "number": 88,
+    "turns": [
+      {
+        "jp": "通常の登録は成功しました。",
+        "vi": "Đăng ký thường thành công."
+      },
+      {
+        "jp": "同時に送れば重複が起こり得ますね。",
+        "vi": "Gửi cùng lúc có thể trùng."
+      },
+      {
+        "jp": "まだ試していません。",
+        "vi": "Chưa thử."
+      },
+      {
+        "jp": "通信が切れた場合も確認しましょう。",
+        "vi": "Xem cả mất mạng."
+      },
+      {
+        "jp": "再送する場合ですね。",
+        "vi": "Trường hợp gửi lại nhỉ."
+      },
+      {
+        "jp": "状態が分からなくなる可能性があります。",
+        "vi": "Có thể không biết trạng thái."
+      },
+      {
+        "jp": "試験項目を追加します。",
+        "vi": "Thêm mục thử."
+      },
+      {
+        "jp": "通常の操作も再確認してください。",
+        "vi": "Xem lại thao tác thường nữa."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu rồi."
+      },
+      {
+        "jp": "結果を記録しましょう。",
+        "vi": "Lưu kết quả."
+      }
+    ]
+  },
+  {
+    "id": "c9ecdad6-4bba-4b90-1914-6379ae11f9fd",
+    "number": 89,
+    "turns": [
+      {
+        "jp": "まだ決めてないの？",
+        "vi": "Chưa quyết à?"
+      },
+      {
+        "jp": "迷ったあげくセールが終わっちゃった。",
+        "vi": "Phân vân mãi cuối cùng hết giảm."
+      },
+      {
+        "jp": "何に使うの？",
+        "vi": "Dùng gì?"
+      },
+      {
+        "jp": "主に勉強と文書作成。",
+        "vi": "Chủ yếu học, văn bản."
+      },
+      {
+        "jp": "必須条件を絞ろう。",
+        "vi": "Thu hẹp điều bắt buộc."
+      },
+      {
+        "jp": "高性能機種は必要ないかも。",
+        "vi": "Có lẽ không cần máy mạnh."
+      },
+      {
+        "jp": "予算も決めようね。",
+        "vi": "Quyết ngân sách nữa."
+      },
+      {
+        "jp": "今週中に選ぶよ。",
+        "vi": "Tuần này chọn."
+      },
+      {
+        "jp": "講座に間に合うといいね。",
+        "vi": "Mong kịp khóa."
+      },
+      {
+        "jp": "目的を忘れないようにする。",
+        "vi": "Không quên mục đích."
+      }
+    ]
+  },
+  {
+    "id": "d2d06e10-ec54-60b5-8684-239732726e3d",
+    "number": 90,
+    "turns": [
+      {
+        "jp": "勤務時間を選べる制度はどうですか。",
+        "vi": "Chế độ chọn giờ thế nào?"
+      },
+      {
+        "jp": "便利な点もあれば連絡しにくい点もあります。",
+        "vi": "Có tiện cũng có khó liên hệ."
+      },
+      {
+        "jp": "部署ごとに時間が違いますからね。",
+        "vi": "Vì giờ bộ phận khác."
+      },
+      {
+        "jp": "共通の対応時間を決めたいです。",
+        "vi": "Muốn đặt giờ hỗ trợ chung."
+      },
+      {
+        "jp": "自由に選べる範囲は残しますか。",
+        "vi": "Giữ phạm vi tự chọn không?"
+      },
+      {
+        "jp": "もちろんです。",
+        "vi": "Tất nhiên."
+      },
+      {
+        "jp": "急ぎの連絡方法も決めましょう。",
+        "vi": "Quyết cách liên hệ gấp."
+      },
+      {
+        "jp": "いいですね。",
+        "vi": "Hay đấy."
+      },
+      {
+        "jp": "結果はどう評価しますか。",
+        "vi": "Đánh giá kết quả sao?"
+      },
+      {
+        "jp": "満足度と処理時間の両方を見ます。",
+        "vi": "Xem hài lòng và giờ xử lý."
+      }
+    ]
+  },
+  {
+    "id": "eb3756c1-d138-2f3a-4742-256dcf4dc87a",
+    "number": 91,
+    "turns": [
+      {
+        "jp": "新しい町には慣れた？",
+        "vi": "Quen phố mới chưa?"
+      },
+      {
+        "jp": "仕事は慣れたけど家族に会いたくてたまらないよ。",
+        "vi": "Việc thì quen nhưng nhớ nhà không chịu được."
+      },
+      {
+        "jp": "次はいつ帰れるの？",
+        "vi": "Lần tới khi nào về?"
+      },
+      {
+        "jp": "来月の連休かな。",
+        "vi": "Chắc nghỉ dài tháng sau."
+      },
+      {
+        "jp": "普段は電話してる？",
+        "vi": "Thường gọi không?"
+      },
+      {
+        "jp": "うん、休日は寂しくてたまらないこともある。",
+        "vi": "Ừ, ngày nghỉ có lúc cô đơn lắm."
+      },
+      {
+        "jp": "近所で何か活動してみたら？",
+        "vi": "Thử hoạt động gần nhà?"
+      },
+      {
+        "jp": "ランニングの集まりを見つけたんだ。",
+        "vi": "Tìm được nhóm chạy."
+      },
+      {
+        "jp": "無理なく参加できそう？",
+        "vi": "Tham gia vừa sức chứ?"
+      },
+      {
+        "jp": "今度の週末に行ってみるよ。",
+        "vi": "Cuối tuần thử đi."
+      }
+    ]
+  },
+  {
+    "id": "1e095b86-ee24-4089-cebe-e4e108b9615c",
+    "number": 92,
+    "turns": [
+      {
+        "jp": "新商品を作るそうですね。",
+        "vi": "Nghe làm hàng mới."
+      },
+      {
+        "jp": "技法を守りつつ形を変えてみます。",
+        "vi": "Giữ kỹ thuật, thử đổi dáng."
+      },
+      {
+        "jp": "伝統が失われないか心配です。",
+        "vi": "Lo mất truyền thống."
+      },
+      {
+        "jp": "その懸念は理解しています。",
+        "vi": "Tôi hiểu lo ấy."
+      },
+      {
+        "jp": "どの工程を残しますか。",
+        "vi": "Giữ công đoạn nào?"
+      },
+      {
+        "jp": "特徴的な織り方は変えません。",
+        "vi": "Không đổi cách dệt đặc trưng."
+      },
+      {
+        "jp": "寸法だけ試しましょう。",
+        "vi": "Thử riêng kích thước."
+      },
+      {
+        "jp": "客の反応も確認します。",
+        "vi": "Xem phản ứng khách."
+      },
+      {
+        "jp": "結果を記録したいですね。",
+        "vi": "Muốn lưu kết quả."
+      },
+      {
+        "jp": "次の世代にも伝えます。",
+        "vi": "Truyền thế hệ sau."
+      }
+    ]
+  },
+  {
+    "id": "2a135bd6-c9a2-82cc-9307-b98abf9109bd",
+    "number": 93,
+    "turns": [
+      {
+        "jp": "更新は予定どおりですか。",
+        "vi": "Cập nhật đúng lịch chứ?"
+      },
+      {
+        "jp": "処理が長引くおそれがあります。",
+        "vi": "Có nguy cơ kéo dài."
+      },
+      {
+        "jp": "翌朝も使えないかもしれませんね。",
+        "vi": "Có thể sáng sau không dùng được."
+      },
+      {
+        "jp": "まだ確定ではありません。",
+        "vi": "Chưa chắc."
+      },
+      {
+        "jp": "利用者にはいつ知らせますか。",
+        "vi": "Khi nào báo người dùng?"
+      },
+      {
+        "jp": "今日中に影響範囲を案内します。",
+        "vi": "Hôm nay báo phạm vi."
+      },
+      {
+        "jp": "急ぎの連絡先も必要ですね。",
+        "vi": "Cần liên hệ khi gấp."
+      },
+      {
+        "jp": "別の窓口を用意しました。",
+        "vi": "Chuẩn bị đầu mối khác."
+      },
+      {
+        "jp": "結果が出たら案内を更新してください。",
+        "vi": "Có kết quả cập nhật thông báo."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "710c3b4a-6ff7-17ce-9d81-b513118a1869",
+    "number": 94,
+    "turns": [
+      {
+        "jp": "記録の重要性は分かるんですが。",
+        "vi": "Tôi hiểu ghi chép quan trọng."
+      },
+      {
+        "jp": "それでも後回しになりますか。",
+        "vi": "Vẫn để sau à?"
+      },
+      {
+        "jp": "必要だと知りながら次の仕事を始めてしまいます。",
+        "vi": "Biết cần mà lỡ bắt đầu việc tiếp."
+      },
+      {
+        "jp": "入力欄が多すぎるのかも。",
+        "vi": "Có lẽ quá nhiều ô."
+      },
+      {
+        "jp": "通常なら三項目で足ります。",
+        "vi": "Thường ba mục đủ."
+      },
+      {
+        "jp": "様式を簡単にしましょう。",
+        "vi": "Đơn giản mẫu."
+      },
+      {
+        "jp": "緊急の場合は？",
+        "vi": "Trường hợp khẩn?"
+      },
+      {
+        "jp": "あとで確実に記録する方法を決めましょう。",
+        "vi": "Quyết cách ghi chắc chắn sau."
+      },
+      {
+        "jp": "まず試してみます。",
+        "vi": "Thử trước."
+      },
+      {
+        "jp": "一か月後に結果を見ましょう。",
+        "vi": "Một tháng xem kết quả."
+      }
+    ]
+  },
+  {
+    "id": "8d9fb24b-f698-5b27-be5d-adfe17c7b3be",
+    "number": 95,
+    "turns": [
+      {
+        "jp": "手引きは完成ですか。",
+        "vi": "Hướng dẫn xong chưa?"
+      },
+      {
+        "jp": "初心者に使ってもらってはじめて不足に気づきました。",
+        "vi": "Chỉ khi người mới dùng mới thấy thiếu."
+      },
+      {
+        "jp": "どんな点ですか。",
+        "vi": "Điểm nào?"
+      },
+      {
+        "jp": "途中の操作が書かれていませんでした。",
+        "vi": "Chưa ghi thao tác giữa."
+      },
+      {
+        "jp": "私たちには当たり前でしたね。",
+        "vi": "Với ta hiển nhiên."
+      },
+      {
+        "jp": "ボタン名も見直します。",
+        "vi": "Xem lại tên nút."
+      },
+      {
+        "jp": "修正後も試しましょう。",
+        "vi": "Sửa rồi thử lại."
+      },
+      {
+        "jp": "別の初心者にお願いします。",
+        "vi": "Nhờ người mới khác."
+      },
+      {
+        "jp": "実際の操作を観察してください。",
+        "vi": "Quan sát thao tác thật."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "9511beab-d7a8-ee24-0a30-7ffe8e28545d",
+    "number": 96,
+    "turns": [
+      {
+        "jp": "期限が二つ書いてあります。",
+        "vi": "Ghi hai hạn."
+      },
+      {
+        "jp": "主催者に確認しましたか。",
+        "vi": "Hỏi tổ chức chưa?"
+      },
+      {
+        "jp": "問い合わせたところ一方は前回の案内でした。",
+        "vi": "Hỏi thì một bên là đợt trước."
+      },
+      {
+        "jp": "今回は明日までですか。",
+        "vi": "Lần này đến mai?"
+      },
+      {
+        "jp": "送信完了まで必要だそうです。",
+        "vi": "Nghe phải gửi xong."
+      },
+      {
+        "jp": "下書きでは足りないんですね。",
+        "vi": "Nháp chưa đủ."
+      },
+      {
+        "jp": "受付番号も確認します。",
+        "vi": "Xem cả mã nhận."
+      },
+      {
+        "jp": "古いページは修正されますか。",
+        "vi": "Trang cũ sửa không?"
+      },
+      {
+        "jp": "主催者が対応するそうです。",
+        "vi": "Nghe tổ chức xử lý."
+      },
+      {
+        "jp": "期限内に提出しましょう。",
+        "vi": "Nộp trong hạn."
+      }
+    ]
+  },
+  {
+    "id": "ae982b09-bdbc-0c9f-4468-adabbee36f96",
+    "number": 97,
+    "turns": [
+      {
+        "jp": "運動会の日程は決まりましたか。",
+        "vi": "Lịch hội thể thao quyết chưa?"
+      },
+      {
+        "jp": "協議の末、秋に開催します。",
+        "vi": "Sau bàn bạc tổ chức mùa thu."
+      },
+      {
+        "jp": "予備日はありますか。",
+        "vi": "Có ngày dự phòng?"
+      },
+      {
+        "jp": "案内に記載します。",
+        "vi": "Ghi thông báo."
+      },
+      {
+        "jp": "種目も変わるそうですね。",
+        "vi": "Nghe môn cũng đổi."
+      },
+      {
+        "jp": "一部は別の機会に行います。",
+        "vi": "Một số làm dịp khác."
+      },
+      {
+        "jp": "理由も説明していただけますか。",
+        "vi": "Giải thích lý do được không?"
+      },
+      {
+        "jp": "もちろんです。",
+        "vi": "Tất nhiên."
+      },
+      {
+        "jp": "参加できない家庭への対応もお願いします。",
+        "vi": "Nhờ hỗ trợ nhà không dự."
+      },
+      {
+        "jp": "希望を確認します。",
+        "vi": "Xác nhận mong muốn."
+      }
+    ]
+  },
+  {
+    "id": "c0c33a8f-301c-f7ec-c54d-a7da5f10daa1",
+    "number": 98,
+    "turns": [
+      {
+        "jp": "来月から全講座をオンラインに？",
+        "vi": "Tháng sau tất cả online?"
+      },
+      {
+        "jp": "本格導入に先立って一つの講座で試します。",
+        "vi": "Trước chính thức thử một khóa."
+      },
+      {
+        "jp": "職員への説明は済みましたか。",
+        "vi": "Giải thích nhân viên xong chưa?"
+      },
+      {
+        "jp": "今週研修します。",
+        "vi": "Tuần này đào tạo."
+      },
+      {
+        "jp": "重複申請も試してください。",
+        "vi": "Thử đơn trùng."
+      },
+      {
+        "jp": "変更手続きも確認します。",
+        "vi": "Xem cả thủ tục đổi."
+      },
+      {
+        "jp": "問題が残れば？",
+        "vi": "Còn lỗi thì sao?"
+      },
+      {
+        "jp": "導入時期を検討し直します。",
+        "vi": "Xem lại lúc triển khai."
+      },
+      {
+        "jp": "利用者にも早めに知らせましょう。",
+        "vi": "Báo người dùng sớm."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "c8ea5004-64e4-97a5-1a10-e2f7bc8f8fa4",
+    "number": 99,
+    "turns": [
+      {
+        "jp": "機能が少ないですね。",
+        "vi": "Ít chức năng nhỉ."
+      },
+      {
+        "jp": "値段のわりに使いやすいですよ。",
+        "vi": "So giá thì dễ dùng."
+      },
+      {
+        "jp": "特殊な書類にも対応できますか。",
+        "vi": "Xử lý hồ sơ đặc biệt được?"
+      },
+      {
+        "jp": "そこは多機能の製品が必要です。",
+        "vi": "Phần đó cần đa năng."
+      },
+      {
+        "jp": "全員分はいらなそうですね。",
+        "vi": "Có vẻ không cần mua tất cả."
+      },
+      {
+        "jp": "共用にする案は？",
+        "vi": "Dùng chung thì sao?"
+      },
+      {
+        "jp": "維持費も比べます。",
+        "vi": "So phí duy trì."
+      },
+      {
+        "jp": "耐久性も確認してください。",
+        "vi": "Xem độ bền."
+      },
+      {
+        "jp": "分かりました。",
+        "vi": "Hiểu."
+      },
+      {
+        "jp": "結果で判断しましょう。",
+        "vi": "Quyết theo kết quả."
+      }
+    ]
+  },
+  {
+    "id": "d74b12a5-2747-7d70-805a-f9e6276cc958",
+    "number": 100,
+    "turns": [
+      {
+        "jp": "表は全て完了です。",
+        "vi": "Bảng đều xong."
+      },
+      {
+        "jp": "記録だけ見ているようでは実態は分かりません。",
+        "vi": "Cứ chỉ xem hồ sơ thì không biết thực trạng."
+      },
+      {
+        "jp": "作業も確認しましょうか。",
+        "vi": "Xem thao tác nhé?"
+      },
+      {
+        "jp": "記録する時期も見てください。",
+        "vi": "Xem lúc ghi nữa."
+      },
+      {
+        "jp": "確認前に印を付ける例がありました。",
+        "vi": "Có trường hợp đánh dấu trước."
+      },
+      {
+        "jp": "理由を調べましょう。",
+        "vi": "Tìm lý do."
+      },
+      {
+        "jp": "様式も変える必要がありそうです。",
+        "vi": "Có vẻ cần đổi mẫu."
+      },
+      {
+        "jp": "目的を説明し直しましょう。",
+        "vi": "Giải thích lại mục đích."
+      },
+      {
+        "jp": "変更後の異常件数も確認します。",
+        "vi": "Xem số bất thường sau đổi."
+      },
+      {
+        "jp": "お願いします。",
+        "vi": "Nhờ anh."
+      }
+    ]
+  },
+  {
+    "id": "dd232a1d-3785-6ddf-1db3-a657c375fd39",
+    "number": 101,
+    "turns": [
+      {
+        "jp": "連休は旅行に行くんでしたね。",
+        "vi": "Kỳ nghỉ anh đi du lịch nhỉ."
+      },
+      {
+        "jp": "今は旅行どころではありません。",
+        "vi": "Giờ chẳng còn tâm trí du lịch."
+      },
+      {
+        "jp": "何か問題が見つかったんですか。",
+        "vi": "Phát hiện vấn đề gì à?"
+      },
+      {
+        "jp": "出荷前の確認で設定の違いが見つかりました。",
+        "vi": "Kiểm trước giao thấy cài đặt khác."
+      },
+      {
+        "jp": "出荷は止めましたか。",
+        "vi": "Dừng xuất hàng chưa?"
+      },
+      {
+        "jp": "はい、原因を調べています。",
+        "vi": "Rồi, đang tìm nguyên nhân."
+      },
+      {
+        "jp": "顧客への連絡は私が担当します。",
+        "vi": "Tôi phụ trách liên hệ khách."
+      },
+      {
+        "jp": "助かります。記録を共有しますね。",
+        "vi": "Cảm ơn, tôi chia sẻ hồ sơ."
+      },
+      {
+        "jp": "交代できるように準備しましょう。",
+        "vi": "Chuẩn bị để thay ca nhé."
+      },
+      {
+        "jp": "そうですね。無理なく対応したいです。",
+        "vi": "Đúng, muốn xử lý vừa sức."
+      }
+    ]
+  },
+  {
+    "id": "deb780b9-6135-49d9-ac64-f8babd537539",
+    "number": 102,
+    "turns": [
+      {
+        "jp": "電子化で楽になりましたか。",
+        "vi": "Số hóa có nhẹ hơn không?"
+      },
+      {
+        "jp": "楽になるどころか仕事が増えました。",
+        "vi": "Chẳng nhẹ mà còn tăng việc."
+      },
+      {
+        "jp": "紙の記録も必要なんですか。",
+        "vi": "Vẫn cần giấy à?"
+      },
+      {
+        "jp": "今は両方に入力しています。",
+        "vi": "Giờ nhập cả hai."
+      },
+      {
+        "jp": "紙を残す理由を確認しましょう。",
+        "vi": "Xem lý do giữ giấy."
+      },
+      {
+        "jp": "部署によって違うようです。",
+        "vi": "Có vẻ khác từng bộ phận."
+      },
+      {
+        "jp": "不要な二重入力はなくしましょう。",
+        "vi": "Bỏ nhập trùng không cần."
+      },
+      {
+        "jp": "必要な保存書類は残します。",
+        "vi": "Giữ giấy cần lưu."
+      },
+      {
+        "jp": "処理時間も測定してください。",
+        "vi": "Đo thời gian xử lý."
+      },
+      {
+        "jp": "はい、変更前後を比較します。",
+        "vi": "Vâng, so trước sau."
+      }
+    ]
+  },
+  {
+    "id": "efd83ac6-cbe0-49ce-c024-8060a73fb4df",
+    "number": 103,
+    "turns": [
+      {
+        "jp": "先方から回答はありましたか。",
+        "vi": "Đối tác trả lời chưa?"
+      },
+      {
+        "jp": "先週連絡したきり返事がありません。",
+        "vi": "Từ tuần trước liên hệ chưa có trả lời."
+      },
+      {
+        "jp": "受領の確認は取れていますか。",
+        "vi": "Đã xác nhận nhận chưa?"
+      },
+      {
+        "jp": "はい、資料は届いています。",
+        "vi": "Rồi, tài liệu đã đến."
+      },
+      {
+        "jp": "担当者に電話してみてください。",
+        "vi": "Thử gọi người phụ trách."
+      },
+      {
+        "jp": "不在中に別の方が見ていたそうです。",
+        "vi": "Nghe lúc vắng người khác xem."
+      },
+      {
+        "jp": "回答項目を整理して送り直しましょう。",
+        "vi": "Sắp mục trả lời rồi gửi lại."
+      },
+      {
+        "jp": "期限も明記します。",
+        "vi": "Ghi hạn rõ."
+      },
+      {
+        "jp": "予定日までに状況を確認しましょう。",
+        "vi": "Xem tình hình tới ngày dự kiến."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "19aff0c2-418d-5c5f-5fca-8a6c6a30c306",
+    "number": 104,
+    "turns": [
+      {
+        "jp": "読書会の参加者が減りましたね。",
+        "vi": "Người dự nhóm đọc giảm nhỉ."
+      },
+      {
+        "jp": "このままでは続けにくいです。",
+        "vi": "Cứ vậy khó duy trì."
+      },
+      {
+        "jp": "新しい方法を試してみようではありませんか。",
+        "vi": "Cùng thử cách mới nhé."
+      },
+      {
+        "jp": "まず何を変えますか。",
+        "vi": "Đổi gì trước?"
+      },
+      {
+        "jp": "開催時間を一度変えてみましょう。",
+        "vi": "Thử đổi giờ một lần."
+      },
+      {
+        "jp": "短い作品なら参加しやすそうです。",
+        "vi": "Tác phẩm ngắn có vẻ dễ tham gia."
+      },
+      {
+        "jp": "既存の会も残しましょう。",
+        "vi": "Giữ cả buổi cũ."
+      },
+      {
+        "jp": "準備の負担も確認します。",
+        "vi": "Xem cả gánh chuẩn bị."
+      },
+      {
+        "jp": "三か月後に振り返りましょう。",
+        "vi": "Ba tháng sau nhìn lại."
+      },
+      {
+        "jp": "賛成です。",
+        "vi": "Tôi đồng ý."
+      }
+    ]
+  },
+  {
+    "id": "3b30f473-18fa-e999-a26b-268a9bbbd386",
+    "number": 105,
+    "turns": [
+      {
+        "jp": "数値が一か所違っています。",
+        "vi": "Một chỗ số liệu khác."
+      },
+      {
+        "jp": "小さな差でも見過ごすわけにはいきません。",
+        "vi": "Dù nhỏ không thể bỏ qua."
+      },
+      {
+        "jp": "元データを確認できますか。",
+        "vi": "Xem dữ liệu gốc được không?"
+      },
+      {
+        "jp": "集計期間を調べています。",
+        "vi": "Đang xem kỳ tổng hợp."
+      },
+      {
+        "jp": "納期まで時間がありません。",
+        "vi": "Không còn nhiều giờ."
+      },
+      {
+        "jp": "未確認の数値を送るわけにはいきません。",
+        "vi": "Không thể gửi số chưa kiểm."
+      },
+      {
+        "jp": "確認済みの部分を先に出せるか聞きます。",
+        "vi": "Hỏi có gửi phần xác nhận trước không."
+      },
+      {
+        "jp": "原因が分かったら共有してください。",
+        "vi": "Biết nguyên nhân thì chia sẻ."
+      },
+      {
+        "jp": "期間の違いでした。",
+        "vi": "Do kỳ khác."
+      },
+      {
+        "jp": "定義も明記して提出しましょう。",
+        "vi": "Ghi rõ định nghĩa rồi nộp."
+      }
+    ]
+  },
+  {
+    "id": "5f01a58a-2aec-cfb4-0429-f1ebd1d34aae",
+    "number": 106,
+    "turns": [
+      {
+        "jp": "予約が便利になりましたね。",
+        "vi": "Đặt lịch tiện hơn."
+      },
+      {
+        "jp": "利用者の声を反映した結果です。",
+        "vi": "Kết quả phản ánh ý người dùng."
+      },
+      {
+        "jp": "機器を変えたことが大きいですか。",
+        "vi": "Đổi thiết bị là chính à?"
+      },
+      {
+        "jp": "出発点は利用者の困り事にほかなりません。",
+        "vi": "Điểm xuất phát chính là khó khăn người dùng."
+      },
+      {
+        "jp": "書類の案内も変わりましたね。",
+        "vi": "Hướng dẫn giấy cũng đổi."
+      },
+      {
+        "jp": "必要な情報を先に示すようにしました。",
+        "vi": "Hiện trước thông tin cần."
+      },
+      {
+        "jp": "まだ使えない人はいますか。",
+        "vi": "Còn người không dùng được không?"
+      },
+      {
+        "jp": "はい、調査を続けています。",
+        "vi": "Có, tiếp tục khảo sát."
+      },
+      {
+        "jp": "改善結果も公表しましょう。",
+        "vi": "Công bố kết quả cải thiện."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "647d1077-9423-032a-2d7f-7085a36caccd",
+    "number": 107,
+    "turns": [
+      {
+        "jp": "部品の入荷日は決まりましたか。",
+        "vi": "Ngày hàng tới quyết chưa?"
+      },
+      {
+        "jp": "まだ確定していません。",
+        "vi": "Chưa chắc."
+      },
+      {
+        "jp": "代替品はありますか。",
+        "vi": "Có hàng thay không?"
+      },
+      {
+        "jp": "必要な規格を満たすものが見つかりません。",
+        "vi": "Chưa tìm được hàng đạt chuẩn."
+      },
+      {
+        "jp": "それなら計画を見直すよりほかないですね。",
+        "vi": "Vậy chỉ còn xem lại kế hoạch."
+      },
+      {
+        "jp": "先にできる作業を整理します。",
+        "vi": "Sắp việc làm trước được."
+      },
+      {
+        "jp": "顧客にも早めに相談しましょう。",
+        "vi": "Trao đổi khách sớm."
+      },
+      {
+        "jp": "新しい納期の候補を作ります。",
+        "vi": "Lập hạn mới dự kiến."
+      },
+      {
+        "jp": "確定情報と見込みを分けてください。",
+        "vi": "Tách tin chắc và dự kiến."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "7f4127b8-8b70-ae3a-3cae-9b007c0be4ff",
+    "number": 108,
+    "turns": [
+      {
+        "jp": "明日の行事は予定どおりですか。",
+        "vi": "Sự kiện mai đúng lịch chứ?"
+      },
+      {
+        "jp": "安全を考えると延期せざるを得ません。",
+        "vi": "Xét an toàn buộc phải hoãn."
+      },
+      {
+        "jp": "参加者には連絡しましたか。",
+        "vi": "Đã báo người dự chưa?"
+      },
+      {
+        "jp": "今、登録者に案内を送っています。",
+        "vi": "Đang gửi thông báo."
+      },
+      {
+        "jp": "現地にも掲示が必要ですね。",
+        "vi": "Cần dán tại chỗ."
+      },
+      {
+        "jp": "はい、準備します。",
+        "vi": "Vâng, chuẩn bị."
+      },
+      {
+        "jp": "代替日は決まっていますか。",
+        "vi": "Ngày thay quyết chưa?"
+      },
+      {
+        "jp": "まだです。次の更新時期を知らせます。",
+        "vi": "Chưa. Báo lúc cập nhật tiếp."
+      },
+      {
+        "jp": "予約の扱いも説明してください。",
+        "vi": "Giải thích cả đặt chỗ."
+      },
+      {
+        "jp": "承知しました。",
+        "vi": "Tôi hiểu."
+      }
+    ]
+  },
+  {
+    "id": "8966ec10-3959-d471-0f15-86763b77f783",
+    "number": 109,
+    "turns": [
+      {
+        "jp": "最近、紙の回覧が減りましたね。",
+        "vi": "Gần đây chuyền giấy giảm."
+      },
+      {
+        "jp": "連絡方法が変わりつつあります。",
+        "vi": "Cách liên lạc đang dần đổi."
+      },
+      {
+        "jp": "全員がシステムを使っていますか。",
+        "vi": "Tất cả dùng hệ thống chưa?"
+      },
+      {
+        "jp": "まだ紙を使う部署もあります。",
+        "vi": "Còn bộ phận dùng giấy."
+      },
+      {
+        "jp": "最新の情報はどこですか。",
+        "vi": "Tin mới nhất ở đâu?"
+      },
+      {
+        "jp": "正式な記録は共有システムです。",
+        "vi": "Hồ sơ chính thức ở hệ thống chung."
+      },
+      {
+        "jp": "操作に慣れない人も支援しましょう。",
+        "vi": "Hỗ trợ người chưa quen."
+      },
+      {
+        "jp": "利用状況は改善しつつあります。",
+        "vi": "Tình hình đang cải thiện."
+      },
+      {
+        "jp": "残る課題も調べてください。",
+        "vi": "Khảo sát cả vấn đề còn."
+      },
+      {
+        "jp": "引き続き確認します。",
+        "vi": "Tiếp tục kiểm."
+      }
+    ]
+  },
+  {
+    "id": "c36c23df-b85a-7ecd-7544-cdaed28d7ef4",
+    "number": 110,
+    "turns": [
+      {
+        "jp": "在宅勤務はどうですか。",
+        "vi": "Làm tại nhà thế nào?"
+      },
+      {
+        "jp": "集中しやすい一方で相談しにくいです。",
+        "vi": "Dễ tập trung nhưng khó trao đổi."
+      },
+      {
+        "jp": "特にどんなときに困りますか。",
+        "vi": "Khó lúc nào?"
+      },
+      {
+        "jp": "新しい業務を担当するときです。",
+        "vi": "Khi nhận việc mới."
+      },
+      {
+        "jp": "定期的な相談時間を設けましょう。",
+        "vi": "Đặt giờ hỏi định kỳ."
+      },
+      {
+        "jp": "個別作業の時間も残したいです。",
+        "vi": "Muốn giữ giờ làm riêng."
+      },
+      {
+        "jp": "もちろんです。両方を調整します。",
+        "vi": "Tất nhiên, chỉnh cả hai."
+      },
+      {
+        "jp": "新人への案内も必要ですね。",
+        "vi": "Cần hướng dẫn người mới."
+      },
+      {
+        "jp": "連絡先を明確にします。",
+        "vi": "Làm rõ liên hệ."
+      },
+      {
+        "jp": "ありがとうございます。",
+        "vi": "Cảm ơn."
+      }
+    ]
+  },
+  {
+    "id": "c73802a4-bddc-8030-5127-4be146b29680",
+    "number": 111,
+    "turns": [
+      {
+        "jp": "また資料が見つからないんです。",
+        "vi": "Lại không thấy tài liệu."
+      },
+      {
+        "jp": "このまま黙って見てはいられませんね。",
+        "vi": "Không thể cứ đứng nhìn."
+      },
+      {
+        "jp": "誰が持ち出したか分かりますか。",
+        "vi": "Biết ai mang đi không?"
+      },
+      {
+        "jp": "まだ確認できていません。",
+        "vi": "Chưa xác nhận."
+      },
+      {
+        "jp": "まず事実を整理しましょう。",
+        "vi": "Sắp sự thật trước."
+      },
+      {
+        "jp": "発生した日時を記録します。",
+        "vi": "Ghi ngày giờ phát sinh."
+      },
+      {
+        "jp": "管理者にも相談してください。",
+        "vi": "Trao đổi quản lý."
+      },
+      {
+        "jp": "持ち出しの手順が曖昧なようです。",
+        "vi": "Có vẻ trình tự mang đi mơ hồ."
+      },
+      {
+        "jp": "全員に分かる形にしましょう。",
+        "vi": "Làm cách ai cũng hiểu."
+      },
+      {
+        "jp": "はい、再発を防ぎたいです。",
+        "vi": "Vâng, muốn ngăn tái diễn."
+      }
+    ]
+  },
+  {
+    "id": "cdf0b21e-c987-3095-cc85-0d814d13999b",
+    "number": 112,
+    "turns": [
+      {
+        "jp": "未処理の案件が増える一方です。",
+        "vi": "Việc tồn cứ tăng."
+      },
+      {
+        "jp": "残業だけでは追いつきませんね。",
+        "vi": "Chỉ tăng ca không theo kịp."
+      },
+      {
+        "jp": "修正作業も増えています。",
+        "vi": "Việc sửa cũng tăng."
+      },
+      {
+        "jp": "依頼の種類を調べましょう。",
+        "vi": "Khảo sát loại yêu cầu."
+      },
+      {
+        "jp": "重複した手順がありそうです。",
+        "vi": "Có vẻ bước trùng."
+      },
+      {
+        "jp": "必要性を依頼者と確認してください。",
+        "vi": "Xác nhận mức cần với bên yêu cầu."
+      },
+      {
+        "jp": "優先順位も決めます。",
+        "vi": "Quyết cả ưu tiên."
+      },
+      {
+        "jp": "確認の品質は落とさないようにしましょう。",
+        "vi": "Không để giảm chất lượng kiểm."
+      },
+      {
+        "jp": "変更後の件数を記録します。",
+        "vi": "Ghi số sau đổi."
+      },
+      {
+        "jp": "負担の変化も評価しましょう。",
+        "vi": "Đánh giá đổi gánh nặng."
+      }
+    ]
   }
 ];
