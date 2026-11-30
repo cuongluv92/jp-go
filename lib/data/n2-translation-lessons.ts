@@ -2896,7 +2896,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "病院は職員が業務を分担しやすいよう受付の位置を変更した。管理側からすると、窓口を集めることで部署間の連絡時間が短くなるという。",
-        "vi": "Bệnh viện đổi quầy tiếp nhận để dễ chia việc. Từ phía quản lý, tập trung quầy giúp giảm giờ liên lạc giữa bộ phận."
+        "vi": "Bệnh viện thay đổi vị trí quầy tiếp nhận để nhân viên dễ dàng phân công công việc hơn. Theo góc nhìn của ban quản lý, việc tập trung các quầy sẽ giúp rút ngắn thời gian liên lạc giữa các bộ phận."
       },
       {
         "jp": "しかし初めて来院する人からすれば、正面玄関から離れた窓口は見つけにくい。特に移動が難しい人は以前より長く歩かなければならなかった。",
@@ -2904,11 +2904,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "職員は入り口から受付を終えるまでの動きを観察し、案内表示に気づかず以前の窓口へ戻る人がいることを確認した。",
-        "vi": "Nhân viên quan sát từ cửa vào đến xong tiếp nhận, thấy có người không thấy biển rồi quay quầy cũ."
+        "vi": "Nhân viên quan sát quá trình di chuyển của người đến bệnh viện từ khi vào cửa đến khi hoàn tất thủ tục tiếp nhận. Họ xác nhận rằng có những người không chú ý đến biển hướng dẫn và quay về vị trí quầy cũ."
       },
       {
         "jp": "窓口の位置は維持しつつ、見つけやすい案内と玄関付近の相談場所を追加した。必要な人は奥へ進む前に尋ねられるようになった。",
-        "vi": "Giữ quầy nhưng thêm biển dễ thấy và chỗ hỏi gần cửa. Người cần trợ giúp hỏi được trước khi đi sâu."
+        "vi": "Bệnh viện giữ nguyên vị trí quầy tiếp nhận, đồng thời bổ sung biển hướng dẫn dễ nhận thấy và một điểm tư vấn gần cửa chính. Nhờ đó, những người cần hỗ trợ có thể hỏi đường trước khi đi sâu vào bên trong."
       },
       {
         "jp": "変更後は職員の処理時間と来院者が窓口を探す時間を測定した。一方だけが短くなっても全体の効率が改善したとは限らない。",
@@ -2916,7 +2916,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "同じ変更がある人には利点となり別の人には負担となる。立場の違いを考慮し、双方の条件を比較して折り合いを探ることが求められる。",
-        "vi": "Cùng thay đổi có thể lợi cho người này, gánh cho người khác. Cần xét khác biệt lập trường và so điều kiện để thỏa hiệp."
+        "vi": "Cùng một thay đổi có thể mang lại lợi ích cho người này nhưng lại trở thành gánh nặng đối với người khác. Cần cân nhắc sự khác biệt về góc nhìn, so sánh điều kiện của cả hai phía và tìm cách dung hòa."
       }
     ]
   },
@@ -2936,7 +2936,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "家の近くの低い石垣を普段何気なく通り過ぎていた。地域の歴史を学ぶ散策に参加すると、案内役がその前で立ち止まった。",
-        "vi": "Tôi thường đi qua tường đá thấp gần nhà không để ý. Tham gia dạo học lịch sử thì người dẫn dừng trước đó."
+        "vi": "Tôi thường đi qua một bức tường đá thấp gần nhà mà không mấy để ý. Khi tham gia chuyến đi bộ tìm hiểu lịch sử địa phương, tôi thấy người hướng dẫn dừng lại trước bức tường ấy."
       },
       {
         "jp": "古地図を見せながら、かつて大きな庭園の境界だったと説明してくれた。毎日通る道に昔の痕跡が残っているとは思ってもみなかった。",
@@ -2948,15 +2948,15 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "子どもと古地図に載る別の場所も探した。すっかり姿を変えた所もあったが、比較することで町の形成過程を理解できた。",
-        "vi": "Cùng con tìm chỗ khác trên bản đồ cũ. Có chỗ đổi hoàn toàn nhưng so giúp hiểu hình thành phố."
+        "vi": "Tôi cùng con tìm kiếm những địa điểm khác được ghi trên bản đồ cổ. Có nơi đã thay đổi hoàn toàn diện mạo, nhưng thông qua việc đối chiếu, chúng tôi hiểu được quá trình hình thành của thị trấn."
       },
       {
         "jp": "散策のあと地図の出所と聞いた話を記録し、確認できない点は別にした。興味深い話が証明された事実であるとは限らないからだ。",
-        "vi": "Sau dạo ghi nguồn bản đồ và lời nghe, để riêng điểm chưa xác nhận. Chuyện hấp dẫn không hẳn là sự thật đã chứng minh."
+        "vi": "Sau chuyến đi bộ, tôi ghi lại nguồn gốc của bản đồ và những câu chuyện đã nghe, đồng thời tách riêng những điểm chưa thể xác nhận. Bởi một câu chuyện thú vị không nhất thiết là sự thật đã được chứng minh."
       },
       {
         "jp": "驚きは調べ始めるきっかけになるが検証に代わるものではない。身近な発見は根拠と限界を理解してこそ価値を持つ。",
-        "vi": "Ngạc nhiên là động lực tìm hiểu, không thay kiểm chứng. Phát hiện gần gũi có giá trị khi hiểu căn cứ và giới hạn."
+        "vi": "Sự ngạc nhiên có thể trở thành động lực để bắt đầu tìm hiểu, nhưng không thể thay thế việc kiểm chứng. Những phát hiện ngay quanh mình chỉ thực sự có giá trị khi chúng ta hiểu được căn cứ và giới hạn của chúng."
       }
     ]
   },
@@ -2984,19 +2984,19 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "面接では担当業務、評価方法、研修の機会を具体的に尋ねた。譲れない条件と相談できる条件も区別することにした。",
-        "vi": "Phỏng vấn hỏi cụ thể việc, cách đánh giá, cơ hội đào tạo. Phân điều kiện không nhượng và có thể thương lượng."
+        "vi": "Trong buổi phỏng vấn, người bạn hỏi cụ thể về công việc sẽ phụ trách, phương pháp đánh giá và cơ hội được đào tạo. Bạn cũng quyết định phân biệt những điều kiện không thể nhượng bộ với những điều kiện có thể thương lượng."
       },
       {
         "jp": "必要な情報を集めた上で比較表を作り、家族と相談した。給料の低い職種のほうが勤務時間や学びたい内容に適していた。",
-        "vi": "Sau khi thu thập đủ thông tin cần thiết, bạn lập bảng so sánh và trao đổi với gia đình. Công việc có lương thấp hơn lại phù hợp hơn với giờ làm và những nội dung bạn muốn học."
+        "vi": "Sau khi thu thập đủ thông tin cần thiết, bạn lập bảng so sánh và trao đổi với gia đình. Công việc có mức lương thấp hơn lại phù hợp hơn xét về thời gian làm việc và những nội dung bạn muốn học hỏi."
       },
       {
         "jp": "すぐ承諾せず、重要な条件を書面で確認するよう求めた。不明な点について説明を受けてから最終的に判断した。",
-        "vi": "Không nhận ngay mà yêu cầu xác nhận điều kiện bằng văn bản. Được giải thích phần chưa rõ rồi quyết."
+        "vi": "Thay vì chấp nhận ngay, bạn yêu cầu xác nhận bằng văn bản những điều kiện quan trọng. Sau khi được giải thích về các điểm chưa rõ, bạn mới đưa ra quyết định cuối cùng."
       },
       {
         "jp": "職業を選ぶことは魅力的な数字を選ぶことだけではない。何を重視するか明確にし、実際の条件が目標に合うか確かめる過程である。",
-        "vi": "Chọn nghề không chỉ chọn số hấp dẫn. Là quá trình xác định điều coi trọng và kiểm tra điều kiện hợp mục tiêu."
+        "vi": "Lựa chọn nghề nghiệp không chỉ là lựa chọn những con số hấp dẫn. Đó còn là quá trình xác định rõ mình coi trọng điều gì và kiểm tra xem các điều kiện thực tế có phù hợp với mục tiêu hay không."
       }
     ]
   },
@@ -3016,7 +3016,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "引っ越しの日、作業の一覧を作っていたが、運搬車が早く着く可能性は考えていなかった。電話が鳴ったとき、まだ荷造りが済んでいなかった。",
-        "vi": "Ngày chuyển nhà lập danh sách nhưng không nghĩ xe đến sớm. Khi điện thoại reo vẫn chưa đóng xong."
+        "vi": "Vào ngày chuyển nhà, tôi đã lập danh sách các công việc cần làm nhưng không tính đến khả năng xe vận chuyển đến sớm. Khi điện thoại reo, tôi vẫn chưa đóng gói xong hành lý."
       },
       {
         "jp": "残りの荷物を箱に詰めるやら、手続きについて電話で確認するやらで、何から始めればよいか分からなくなった。子どもも当日のかばんを探していた。",
@@ -3024,11 +3024,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "業者には準備済みの箱から運んでもらい、家族はすぐ使う物を探すことに集中した。あとでもできる手続きは午後に回した。",
-        "vi": "Nhờ bên chuyển đưa thùng xong trước, gia đình tìm đồ dùng ngay. Thủ tục làm sau chuyển chiều."
+        "vi": "Chúng tôi nhờ bên vận chuyển chuyển đi trước những thùng đồ đã đóng gói, còn gia đình tập trung tìm những vật dụng cần sử dụng ngay. Các thủ tục có thể thực hiện sau được chuyển sang buổi chiều."
       },
       {
         "jp": "新居に着いてからは生活に欠かせない物を入れた箱を先に開けた。残りは一日で片付けようとせず、少しずつ整理した。",
-        "vi": "Tới nhà mới mở thùng đồ thiết yếu trước. Phần còn không cố xong trong ngày mà dọn dần."
+        "vi": "Sau khi đến nhà mới, chúng tôi mở trước những thùng đựng đồ dùng thiết yếu cho sinh hoạt. Với những đồ còn lại, chúng tôi không cố thu dọn hết trong một ngày mà sắp xếp từng chút một."
       },
       {
         "jp": "後日、当日用のかばんを用意することや予備時間を確保することを経験として記録した。一覧には順序や延期できる作業も加えた。",
@@ -3036,7 +3036,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "複数のことが同時に起きると、忙しさは各作業の重要度を正確に示さない。急ぐ仕事と待てる仕事を分けることが混乱を抑える。",
-        "vi": "Nhiều việc cùng xảy ra thì bận không phản ánh đúng tầm quan trọng từng việc. Tách gấp và chờ giúp giảm hỗn loạn."
+        "vi": "Khi nhiều việc xảy ra cùng lúc, mức độ bận rộn không phản ánh chính xác tầm quan trọng của từng công việc. Việc phân biệt những việc cần làm gấp với những việc có thể chờ giúp hạn chế tình trạng rối ren."
       }
     ]
   },
@@ -3056,7 +3056,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "会社は資料検索の新しい道具を提供した。検索時間が減ると期待する人もいれば、社員が原文を読まなくなることを心配する人もいた。",
-        "vi": "Công ty cung cấp công cụ tìm tài liệu. Có người kỳ vọng giảm giờ tìm, người lo không đọc gốc."
+        "vi": "Công ty cung cấp một công cụ mới để tìm kiếm tài liệu. Có người kỳ vọng thời gian tìm kiếm sẽ giảm, trong khi những người khác lo rằng nhân viên sẽ không còn đọc văn bản gốc."
       },
       {
         "jp": "同じ道具でも使い方次第で理解を助けることも過度な依存を招くこともある。要約だけを見れば、重要な条件を見落とす可能性がある。",
@@ -3064,7 +3064,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "班では関連資料を見つけるために使うが、重要な判断では原文と照合すると決めた。根拠が見つからない場合は未確認であることを明示する。",
-        "vi": "Nhóm dùng tìm tài liệu liên quan, quyết quan trọng phải đối chiếu gốc. Không tìm căn cứ thì ghi chưa xác nhận."
+        "vi": "Nhóm quyết định sử dụng công cụ để tìm các tài liệu liên quan, nhưng khi đưa ra quyết định quan trọng thì phải đối chiếu với văn bản gốc. Nếu không tìm được căn cứ, cần ghi rõ thông tin đó chưa được xác nhận."
       },
       {
         "jp": "担当者は、要約に含まれない条件もあると説明し、利用者に原文を確かめる習慣をつけてもらうことにした。確認の仕方次第では、同じ情報から全く違う結論を導いてしまうことがあるからだ。",
@@ -3072,11 +3072,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "研修後は検索時間だけでなく正しい出所を見つけられた割合も確かめた。速さが増しても正確さが下がるなら方法を見直す必要がある。",
-        "vi": "Sau học xem cả giờ tìm và tỷ lệ tìm đúng nguồn. Nhanh hơn mà giảm chính xác thì cần xem cách dùng."
+        "vi": "Sau buổi đào tạo, nhóm kiểm tra không chỉ thời gian tìm kiếm mà cả tỷ lệ tìm được đúng nguồn thông tin. Nếu tốc độ tăng nhưng độ chính xác giảm, cần xem xét lại phương pháp sử dụng."
       },
       {
         "jp": "道具の価値は利用手順や判断する人の責任から切り離せない。人の判断を置き換えるのではなく、判断力を高める使い方を設計すべきだ。",
-        "vi": "Giá trị công cụ không tách trình tự và trách nhiệm người quyết. Nên thiết kế tăng phán đoán chứ không thay nó."
+        "vi": "Giá trị của công cụ không thể tách rời quy trình sử dụng và trách nhiệm của người đưa ra phán đoán. Cần xây dựng cách sử dụng giúp nâng cao năng lực phán đoán của con người, thay vì thay thế sự phán đoán ấy."
       }
     ]
   },
@@ -3096,7 +3096,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "顧客から確認中の資料をいつ受け取れるか問い合わせがあった。専門部署の回答を待っていたため、正確な時刻を示せなかった。",
-        "vi": "Khách hỏi khi nào nhận tài liệu đang kiểm. Vì đợi chuyên môn trả lời chưa nêu giờ chính xác."
+        "vi": "Một khách hàng liên hệ hỏi khi nào có thể nhận được tài liệu đang trong quá trình kiểm tra. Vì còn phải chờ phản hồi từ bộ phận chuyên môn, tôi chưa thể đưa ra thời điểm chính xác."
       },
       {
         "jp": "確認が取れ次第連絡すると回答した。同時に午前中に結果が出ない場合でも、その時点の状況を知らせることを約束した。",
@@ -3104,15 +3104,15 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "昼になって追加の条件を調べる必要があると分かった。確認済みの範囲と回答待ちの項目を明記し、途中経過を送った。",
-        "vi": "Trưa biết cần xét điều kiện thêm. Ghi phạm vi đã xác nhận và mục chờ, gửi tiến độ."
+        "vi": "Đến buổi trưa, tôi nhận ra cần kiểm tra thêm một số điều kiện. Tôi ghi rõ phạm vi đã được xác nhận và những mục đang chờ phản hồi, rồi gửi thông tin về tiến độ xử lý."
       },
       {
         "jp": "午後、結果が確定したので完成版を送り、新たに判明した条件を説明した。顧客が正しい版を受け取ったことも確認した。",
-        "vi": "Chiều chốt kết quả nên gửi bản hoàn chỉnh, giải thích điều kiện mới biết. Xác nhận khách nhận đúng bản."
+        "vi": "Vào buổi chiều, sau khi kết quả được xác định, tôi gửi bản hoàn chỉnh và giải thích những điều kiện mới được làm rõ. Tôi cũng xác nhận rằng khách hàng đã nhận được đúng phiên bản tài liệu."
       },
       {
         "jp": "班は外部の情報に依存する業務の報告規則を作った。完了時期が不確かな場合は次に状況を知らせる時刻を設定する。",
-        "vi": "Nhóm lập quy tắc báo việc phụ thuộc tin ngoài. Chưa chắc thời điểm xong thì đặt giờ báo tiếp."
+        "vi": "Nhóm xây dựng quy tắc báo cáo đối với những công việc phụ thuộc vào thông tin từ bên ngoài. Nếu chưa xác định được thời điểm hoàn thành, cần ấn định thời điểm thông báo tình hình lần tiếp theo."
       },
       {
         "jp": "結果が出次第知らせる約束は有用だが、待つ人を長時間何も分からない状態にしてはならない。定時の報告と組み合わせれば予定を立てやすくなる。",
@@ -3136,15 +3136,15 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "最近、普段は会議でよく発言する同僚の口数が少なくなった。仕事は終えていたが、ほかの人より遅くまで残ることも多かった。",
-        "vi": "Gần đây đồng nghiệp hay phát biểu ít nói hơn. Vẫn xong việc nhưng thường ở muộn."
+        "vi": "Gần đây, một đồng nghiệp vốn thường xuyên phát biểu trong các cuộc họp trở nên ít nói hơn. Mặc dù vẫn hoàn thành công việc, anh cũng thường ở lại làm việc muộn hơn những người khác."
       },
       {
         "jp": "理由は分からなかったが、その変化が気になってならなかった。大勢の前で尋ねれば、個人的な事情について話しにくいかもしれない。",
-        "vi": "Tôi chưa biết nguyên nhân nhưng không thể ngừng lo lắng về sự thay đổi ấy. Nếu hỏi trước đông người, có thể anh sẽ khó nói về những hoàn cảnh riêng tư."
+        "vi": "Tôi không biết nguyên nhân, nhưng cứ bận tâm mãi về sự thay đổi ấy. Nếu hỏi trước mặt nhiều người, có lẽ anh sẽ khó nói về những vấn đề riêng tư của mình."
       },
       {
         "jp": "休憩時間に個別に声をかけ、仕事で相談したいことがないか尋ねた。彼は別の部署から追加業務を受け、どの依頼を断ってよいか分からないと言った。",
-        "vi": "Giờ nghỉ hỏi riêng có việc muốn trao đổi không. Anh nói nhận thêm việc bộ phận khác, chưa biết từ chối yêu cầu nào."
+        "vi": "Trong giờ nghỉ, tôi hỏi thăm riêng và hỏi xem anh có điều gì muốn trao đổi về công việc không. Anh cho biết đã nhận thêm nhiệm vụ từ một bộ phận khác và không biết mình có thể từ chối những yêu cầu nào."
       },
       {
         "jp": "勤務予定を一緒に確認して管理者と担当範囲を相談した。一部の業務は再分担し、個人的な情報をどこまで共有するかは本人に任せた。",
@@ -3152,11 +3152,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "心配という感情は声をかける理由になるが、相手が抱える問題を断定する根拠ではない。解決策を示す前に事情を聞く必要がある。",
-        "vi": "Lo lắng là lý do hỏi thăm nhưng không phải căn cứ kết luận vấn đề người kia. Cần nghe trước giải pháp."
+        "vi": "Cảm giác lo lắng có thể là lý do để chủ động hỏi thăm, nhưng không phải là căn cứ để khẳng định đối phương đang gặp vấn đề gì. Trước khi đưa ra giải pháp, cần lắng nghe hoàn cảnh thực tế của họ."
       },
       {
         "jp": "配慮は相手の選択やプライバシーを尊重してこそ支援につながる。自分の感情を理由に全ての事情を説明するよう迫るべきではない。",
-        "vi": "Quan tâm thành hỗ trợ khi tôn trọng lựa chọn và riêng tư. Không nên vì cảm xúc mình mà ép kể hết."
+        "vi": "Sự quan tâm chỉ thực sự trở thành hỗ trợ khi chúng ta tôn trọng lựa chọn và quyền riêng tư của đối phương. Không nên lấy cảm xúc của bản thân làm lý do để ép người khác giải thích toàn bộ hoàn cảnh của họ."
       }
     ]
   },
@@ -3176,7 +3176,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "開発チームは登録システムを作り、一般的な操作を試した。試験項目が全て成功したため、担当者は問題がないと考えた。",
-        "vi": "Nhóm làm hệ thống đăng ký, thử thao tác thường. Tất cả mục thành công nên nghĩ không lỗi."
+        "vi": "Nhóm phát triển xây dựng một hệ thống đăng ký và thử nghiệm những thao tác thông thường. Vì tất cả các hạng mục thử nghiệm đều thành công, người phụ trách cho rằng hệ thống không có vấn đề."
       },
       {
         "jp": "しかし二人が同じ時刻に申請を送れば、登録が重複する事態は起こり得る。試験でめったに見られない状況も実際には発生し得る。",
@@ -3188,15 +3188,15 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "重複した申請を検出できるよう処理を変更し、利用者にも状態を明示した。新たな不具合を生まないよう一般的な操作も再試験した。",
-        "vi": "Đổi xử lý nhận biết trùng, hiển thị trạng thái. Thử lại thao tác thường tránh lỗi mới."
+        "vi": "Nhóm thay đổi cách xử lý để có thể phát hiện các đơn đăng ký trùng lặp, đồng thời hiển thị rõ trạng thái xử lý cho người sử dụng. Họ cũng thử nghiệm lại các thao tác thông thường để tránh tạo ra lỗi mới."
       },
       {
         "jp": "起こり得る状況を全て列挙することはできない。そのため導入前の試験に加え、実際に問題が見つかった場合に記録して対応する仕組みも設けた。",
-        "vi": "Không thể liệt kê mọi tình huống có thể xảy ra. Ngoài thử trước triển khai, lập cơ chế ghi và xử lý khi thấy lỗi thật."
+        "vi": "Không thể liệt kê hết mọi tình huống có khả năng xảy ra. Vì vậy, ngoài việc thử nghiệm trước khi triển khai, nhóm cũng thiết lập cơ chế ghi nhận và xử lý khi phát hiện vấn đề trong thực tế."
       },
       {
         "jp": "理論的な可能性は必ず起こるという意味ではないが、観察したことがないからといって否定できない。影響と発生可能性で優先順位を決める必要がある。",
-        "vi": "Khả năng lý thuyết không có nghĩa chắc xảy ra, nhưng chưa quan sát cũng không phủ nhận được. Cần ưu tiên theo ảnh hưởng và khả năng."
+        "vi": "Một khả năng về mặt lý thuyết không có nghĩa là sự việc chắc chắn sẽ xảy ra, nhưng cũng không thể phủ nhận chỉ vì chưa từng quan sát thấy. Cần xác định thứ tự ưu tiên dựa trên mức độ ảnh hưởng và khả năng xảy ra."
       }
     ]
   },
@@ -3216,7 +3216,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "友人は勉強や仕事に使うパソコンを買いたかった。何週間も評価記事を読み、価格を比べ、新しい製品が出ないか待ち続けた。",
-        "vi": "Bạn muốn mua máy học và làm. Nhiều tuần đọc đánh giá, so giá, đợi mẫu mới."
+        "vi": "Một người bạn muốn mua máy tính để phục vụ việc học và công việc. Suốt nhiều tuần, bạn đọc các bài đánh giá, so sánh giá cả và tiếp tục chờ xem có sản phẩm mới ra mắt hay không."
       },
       {
         "jp": "長く迷ったあげく、割引の期間も講座の開始時期も逃してしまった。調べるたびに新しい比較項目を見つけ、結局選べなかった。",
@@ -3224,11 +3224,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "実際に何をする必要があるのか尋ねると、主な用途は文書作成とオンライン授業だった。高性能機種でなければできない作業ではなかった。",
-        "vi": "Hỏi thực sự cần làm gì, chủ yếu văn bản và lớp online. Không phải việc cần máy mạnh."
+        "vi": "Khi tôi hỏi bạn thực sự cần làm những gì, hóa ra mục đích sử dụng chính là soạn thảo văn bản và tham gia các lớp học trực tuyến. Đó không phải là những công việc chỉ máy tính cấu hình cao mới có thể thực hiện."
       },
       {
         "jp": "三つの必須条件と予算の上限を決め、それを満たす機種だけを比べた。他の機能は付加的な利点とし、判断を遅らせる理由にしなかった。",
-        "vi": "Quyết ba điều bắt buộc và ngân sách tối đa, chỉ so máy đạt. Chức năng khác coi là lợi bổ sung, không trì hoãn."
+        "vi": "Chúng tôi xác định ba điều kiện bắt buộc và mức ngân sách tối đa, rồi chỉ so sánh các mẫu máy đáp ứng những điều kiện đó. Những chức năng khác được xem là lợi ích bổ sung, chứ không phải lý do trì hoãn quyết định."
       },
       {
         "jp": "友人は条件に合う機種を選び、次の講座に間に合った。新製品の情報は見ても、絶対に最良の選択をしなければならないとは考えなくなった。",
@@ -3236,7 +3236,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "情報を増やすことで判断が改善する場合もあるが、時間や失われる機会もある。重要な条件を満たしたら探し続ける費用も考えるべきだ。",
-        "vi": "Thêm tin có thể cải thiện quyết nhưng mất giờ và cơ hội. Đạt điều quan trọng thì xét chi phí tìm tiếp."
+        "vi": "Có những trường hợp việc thu thập thêm thông tin giúp cải thiện quyết định, nhưng cũng có chi phí về thời gian và những cơ hội bị bỏ lỡ. Khi đã đáp ứng các điều kiện quan trọng, cần cân nhắc cả chi phí của việc tiếp tục tìm kiếm."
       }
     ]
   },
@@ -3256,7 +3256,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "会社は一定の範囲で社員が勤務開始時刻を選べる制度を取り入れた。家庭の事情に合わせて予定を調整できると評価する人が多かった。",
-        "vi": "Công ty đưa chế độ chọn giờ bắt đầu trong phạm vi. Nhiều người đánh giá cao vì chỉnh lịch theo gia đình."
+        "vi": "Công ty áp dụng chế độ cho phép nhân viên lựa chọn thời điểm bắt đầu làm việc trong một phạm vi nhất định. Nhiều người đánh giá cao chế độ này vì có thể điều chỉnh lịch trình phù hợp với hoàn cảnh gia đình."
       },
       {
         "jp": "柔軟に働けるという利点もあれば、部署間で時間を合わせにくいという課題もある。集中しやすくなる人もいれば、回答を待つ時間が増える人もいた。",
@@ -3264,15 +3264,15 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "すぐ連絡が必要な業務と個別に進められる業務を調べた。その上で、各部署が問い合わせに対応する担当者を置く共通時間を決めた。",
-        "vi": "Khảo sát việc cần liên hệ ngay và làm độc lập. Quyết giờ chung mỗi bộ phận có người nhận hỏi."
+        "vi": "Công ty tìm hiểu những công việc cần liên lạc ngay và những công việc có thể tiến hành độc lập. Trên cơ sở đó, họ thống nhất một khung giờ chung mà mỗi bộ phận đều bố trí người phụ trách trả lời các yêu cầu."
       },
       {
         "jp": "社員は定められた範囲で勤務時刻を選び続けられる。ただし対応できない時間を事前に共有し、急ぎの連絡先を明確にした。",
-        "vi": "Vẫn chọn giờ trong phạm vi. Tuy nhiên chia sẻ trước giờ không phản hồi và liên hệ khẩn."
+        "vi": "Nhân viên vẫn có thể lựa chọn giờ làm việc trong phạm vi quy định. Tuy nhiên, họ chia sẻ trước những khoảng thời gian không thể phản hồi và xác định rõ đầu mối liên hệ khi có việc gấp."
       },
       {
         "jp": "一定期間後に個人の満足度と業務全体の処理時間を評価した。すぐに解消できない問題も記録し、引き続き調整することにした。",
-        "vi": "Sau thời gian đánh giá hài lòng và giờ xử lý tổng thể. Ghi vấn đề chưa giải được để tiếp tục chỉnh."
+        "vi": "Sau một khoảng thời gian nhất định, công ty đánh giá mức độ hài lòng của từng cá nhân và thời gian xử lý công việc nói chung. Những vấn đề chưa thể giải quyết ngay cũng được ghi lại để tiếp tục điều chỉnh."
       },
       {
         "jp": "制度には利点もあれば欠点もある。誰が恩恵を受け、誰の負担が増えるのか、利点を残しながら負担を減らせるかを考える必要がある。",
@@ -3304,11 +3304,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "勤務予定を確認し、次の休暇に帰省する計画を立てた。頻繁に帰れないため、今住む町で人とのつながりを作ることも考えた。",
-        "vi": "Anh xem lịch làm, dự định về kỳ nghỉ tới. Không về thường xuyên nên nghĩ tạo quan hệ ở nơi sống."
+        "vi": "Anh kiểm tra lịch làm việc và lên kế hoạch về quê vào kỳ nghỉ tiếp theo. Vì không thể thường xuyên trở về, anh cũng nghĩ đến việc xây dựng các mối quan hệ tại thị trấn mình đang sống."
       },
       {
         "jp": "週末のランニングの集まりで、別の地域から移り住んだ人と知り合った。初めの困難や生活に無理なく家族と連絡を続ける方法を話し合った。",
-        "vi": "Trong nhóm chạy cuối tuần, anh quen người cũng chuyển từ vùng khác. Bàn khó khăn ban đầu và cách giữ liên lạc vừa sức."
+        "vi": "Trong một nhóm chạy bộ cuối tuần, anh làm quen với những người cũng chuyển đến từ vùng khác. Họ cùng trao đổi về những khó khăn ban đầu và cách duy trì liên lạc với gia đình mà không gây quá nhiều áp lực cho cuộc sống thường ngày."
       },
       {
         "jp": "数か月後も故郷が恋しかったが、休日を毎回一人で過ごすことはなくなった。新しい関係は家族に代わるのではなく、生活の支えを増やすものだった。",
@@ -3316,7 +3316,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "強い感情は必ずしも選択が間違っていたことを意味しない。何が不足しているのか理解し、今の条件で満たす方法を探すことが重要だ。",
-        "vi": "Cảm xúc mạnh chưa chắc nghĩa chọn sai. Quan trọng hiểu thiếu gì và tìm cách đáp ứng trong điều kiện hiện tại."
+        "vi": "Những cảm xúc mãnh liệt không nhất thiết có nghĩa là lựa chọn trước đó đã sai lầm. Điều quan trọng là hiểu mình đang thiếu điều gì và tìm cách đáp ứng nhu cầu ấy trong những điều kiện hiện tại."
       }
     ]
   },
@@ -3336,7 +3336,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "家族経営の織物工房では何世代にもわたって同じ布を作ってきた。しかし伝統的な寸法や形の製品は現代の生活で使われる機会が減っていた。",
-        "vi": "Xưởng dệt gia đình làm cùng vải nhiều thế hệ. Nhưng sản phẩm kích thước và dáng cũ ít được dùng trong đời hiện đại."
+        "vi": "Một xưởng dệt do gia đình quản lý đã sản xuất cùng một loại vải qua nhiều thế hệ. Tuy nhiên, những sản phẩm có kích thước và hình dáng truyền thống ngày càng ít được sử dụng trong đời sống hiện đại."
       },
       {
         "jp": "後継者は織りの技法を守りつつ製品を改良したいと考えた。従来の形を保存するだけで使う人を見つけられなければ、仕事を維持できないという。",
@@ -3344,7 +3344,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "同じ布で小物を試作し、客に使い方を尋ねた。期待ほど受け入れられない品もあったが、作り手が考えていなかった寸法を求める客もいた。",
-        "vi": "Thử đồ nhỏ cùng vải, hỏi cách dùng. Có mẫu không được đón như kỳ vọng, có khách muốn kích thước chưa nghĩ tới."
+        "vi": "Họ thử làm những vật dụng nhỏ bằng cùng loại vải đó rồi hỏi khách hàng sẽ sử dụng chúng như thế nào. Có sản phẩm không được đón nhận như kỳ vọng, nhưng cũng có khách mong muốn những kích thước mà người sản xuất chưa từng nghĩ tới."
       },
       {
         "jp": "年長の職人は形を変えると伝統の価値を失うのではと心配した。その懸念を理解しつつも、後継者は技法の核心と変更できる要素を区別するよう提案した。",
@@ -3352,11 +3352,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "特徴的な工程を残しながら寸法や紹介方法を変えて試した。次の世代が保存と改良の理由を理解できるよう、変更の経緯も記録した。",
-        "vi": "Giữ công đoạn đặc trưng, thử đổi kích thước và cách giới thiệu. Ghi diễn biến để thế hệ sau hiểu lý do giữ và cải tiến."
+        "vi": "Họ thử thay đổi kích thước và cách giới thiệu sản phẩm trong khi vẫn giữ lại các công đoạn đặc trưng. Diễn biến của những thay đổi cũng được ghi lại để thế hệ tiếp theo hiểu lý do của việc bảo tồn và cải tiến."
       },
       {
         "jp": "保存とは全てを変えずに残すことではなく、革新も過去を捨てることとは限らない。何を守りたいのか明確にしつつ、その価値が続く方法を探したい。",
-        "vi": "Bảo tồn không phải giữ nguyên hết, đổi mới chưa chắc bỏ quá khứ. Cần rõ muốn giữ gì và tìm cách giá trị tiếp tục tồn tại."
+        "vi": "Bảo tồn không có nghĩa là giữ lại mọi thứ mà không thay đổi gì, còn đổi mới cũng không nhất thiết là từ bỏ quá khứ. Tôi muốn xác định rõ những gì cần gìn giữ, đồng thời tìm ra phương thức để giá trị ấy tiếp tục tồn tại."
       }
     ]
   },
@@ -3376,7 +3376,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
     "pairs": [
       {
         "jp": "施設では週末に予約システムの更新を予定していた。事前の確認で、一部の処理に予想以上の時間がかかる可能性があると判明した。",
-        "vi": "Cơ sở dự định cập nhật đặt phòng cuối tuần. Kiểm trước thấy một số xử lý có thể lâu hơn dự kiến."
+        "vi": "Cơ sở dự kiến cập nhật hệ thống đặt chỗ vào cuối tuần. Qua kiểm tra trước khi thực hiện, họ phát hiện một số công đoạn xử lý có thể mất nhiều thời gian hơn dự kiến."
       },
       {
         "jp": "更新が長引けば翌朝も利用できないおそれがある。発生するか確定していなかったが、問題が起きるまで待たず事前に知らせることにした。",
@@ -3388,15 +3388,15 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "確認結果が基準を満たさない場合には更新を中止する条件も設定した。予定にこだわらず以前の方法に戻して改めて知らせる。",
-        "vi": "Đặt điều kiện dừng nếu kiểm tra không đạt. Không cố đúng lịch mà quay cách cũ rồi báo lại."
+        "vi": "Họ cũng đặt ra điều kiện dừng cập nhật nếu kết quả kiểm tra không đáp ứng tiêu chuẩn. Thay vì cố bám theo lịch trình, họ sẽ quay về phương thức cũ rồi thông báo lại."
       },
       {
         "jp": "結局作業は予定内に完了した。しかし結果が出る前に関係者が準備できるようにすることが目的だったため、事前告知が不要だったとは考えなかった。",
-        "vi": "Cuối cùng xong đúng lịch. Nhưng mục đích là để người liên quan chuẩn bị trước kết quả nên không coi báo trước thừa."
+        "vi": "Cuối cùng, công việc được hoàn thành trong thời gian dự kiến. Tuy nhiên, vì mục đích của việc thông báo là giúp những người liên quan có thể chuẩn bị trước khi biết kết quả, họ không cho rằng thông báo trước là không cần thiết."
       },
       {
         "jp": "リスクを伝える際は過度の断定も不確実さを隠すことも避けるべきだ。何が起こり得るのか、その根拠と受け手が取れる行動を示す必要がある。",
-        "vi": "Báo nguy cơ cần tránh quá khẳng định và giấu bất định. Nêu điều có thể xảy ra, căn cứ và hành động người nhận."
+        "vi": "Khi truyền đạt thông tin về rủi ro, cần tránh cả việc khẳng định quá mức lẫn che giấu sự không chắc chắn. Cần chỉ rõ điều gì có thể xảy ra, căn cứ của nhận định ấy và những hành động mà người nhận thông tin có thể thực hiện."
       }
     ]
   },
@@ -3424,7 +3424,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "客席に着いたときには、娘の出番は終わっていた。周りの子どもが家族と話す中、娘は黙って荷物を片付けていた。私はその姿を見て後ろめたい気持ちになった。",
-        "vi": "Khi tôi đến ghế khán giả, tiết mục của con đã kết thúc. Trong lúc các bạn xung quanh nói chuyện với gia đình, con lặng lẽ thu dọn đồ. Thấy vậy, tôi cảm thấy áy náy."
+        "vi": "Khi tôi đến khu vực ghế dành cho khán giả, tiết mục của con gái đã kết thúc. Trong lúc những đứa trẻ xung quanh trò chuyện với gia đình, con tôi lặng lẽ thu dọn đồ đạc. Nhìn thấy cảnh ấy, tôi cảm thấy áy náy."
       },
       {
         "jp": "帰りに何か買ってあげようとしたが、娘は何もいらないと言った。欲しかったのは物ではなく、練習してきた歌を聴いてもらうことだったのだろう。",
@@ -3464,7 +3464,7 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "すぐ口頭で説明せず、試す人が手を止めた場所や質問を記録した。手引きの問題とソフトそのものが原因の困難を区別できた。",
-        "vi": "Không giải thích miệng ngay, ghi nơi dừng và câu hỏi. Phân được lỗi hướng dẫn và khó do phần mềm."
+        "vi": "Thay vì lập tức giải thích bằng lời, nhóm ghi lại những chỗ người thử nghiệm dừng thao tác và những câu hỏi của họ. Nhờ vậy, nhóm phân biệt được vấn đề nằm ở tài liệu hướng dẫn với những khó khăn do chính phần mềm gây ra."
       },
       {
         "jp": "省略された手順に図を加え、ボタンの名称も変更した。最初の人が覚えたためによい結果が出ることを避け、別の人にも試してもらった。",
@@ -3472,11 +3472,11 @@ export const n2TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "書き手は経験が強みであると同時に盲点を生むことも理解した。手順をよく知っていると初めて使う人が持たない知識を忘れがちだ。",
-        "vi": "Người viết hiểu kinh nghiệm vừa mạnh vừa sinh điểm mù. Quen trình tự dễ quên kiến thức người mới chưa có."
+        "vi": "Những người viết nhận ra rằng kinh nghiệm vừa là thế mạnh, vừa có thể tạo ra những điểm mù. Khi quá quen thuộc với quy trình, họ dễ quên rằng người lần đầu sử dụng chưa có những kiến thức mà mình đang có."
       },
       {
         "jp": "利用者の視点を想像するのは役立つが、体験してはじめて見える問題もある。設計の過程では本来の対象者による確認の時間を確保すべきだ。",
-        "vi": "Tưởng tượng góc người dùng hữu ích nhưng có vấn đề chỉ trải nghiệm mới thấy. Khi thiết kế nên dành giờ kiểm với đối tượng thật."
+        "vi": "Việc hình dung góc nhìn của người sử dụng rất hữu ích, nhưng cũng có những vấn đề chỉ nhận ra được qua trải nghiệm thực tế. Trong quá trình thiết kế, cần dành thời gian để chính những người thuộc nhóm đối tượng sử dụng thực sự kiểm tra sản phẩm."
       }
     ]
   },

@@ -61,3 +61,7 @@
 - Batch 5 982a92a đã xác minh Production READY.
 - Đối chiếu 75 cặp JP–VI, sửa 42 trường vi, giữ nguyên JP và metadata, số bài và số cặp. Vị trí (bài:cặp, 1-based): 66:1, 66:3, 66:5, 67:3, 67:4, 67:5, 68:1, 68:4, 68:5, 69:1, 69:3, 69:5, 70:1, 70:3, 70:5, 71:1, 71:3, 71:4, 72:1, 73:1, 73:4, 73:5, 74:1, 74:3, 74:5, 75:1, 75:4, 75:5, 76:1, 76:3, 76:5, 77:1, 77:4, 77:5, 78:1, 78:3, 78:5, 79:1, 79:5, 80:1, 80:4, 80:5.
 - Lũy kế 256 lượt sửa; 400 cặp dịch thuộc 80 bài đã đọc đối chiếu. Checkpoint: bài 81. Commit chuẩn bị theo batch, chỉ cập nhật main khi gom xong lượt này.
+
+## Batch 6b — N2 bài dịch 81–95
+- Đối chiếu 90 cặp JP–VI, sửa 56 trường vi. Giữ nguyên JP, metadata, ID, thứ tự, 112 bài/592 cặp; kiểm parse và diff đạt. Vị trí (bài:cặp, 1-based): 81:1, 81:3, 81:4, 81:6, 82:1, 82:4, 82:5, 82:6, 83:3, 83:4, 83:5, 83:6, 84:1, 84:3, 84:4, 84:6, 85:1, 85:3, 85:5, 85:6, 86:1, 86:3, 86:4, 86:5, 87:1, 87:2, 87:3, 87:5, 87:6, 88:1, 88:4, 88:5, 88:6, 89:1, 89:3, 89:4, 89:6, 90:1, 90:3, 90:4, 90:5, 91:3, 91:4, 91:6, 92:1, 92:3, 92:5, 92:6, 93:1, 93:4, 93:5, 93:6, 94:3, 95:3, 95:5, 95:6.
+- Lũy kế 312 lượt sửa; 490 cặp thuộc 95 bài đã đọc đối chiếu. Checkpoint bài 96. Chưa cập nhật main; tiếp tục gộp các bài cuối.
