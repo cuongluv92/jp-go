@@ -166,7 +166,7 @@ function GrammarListContent() {
         })}
       </div>
 
-      {(level === "N5" || level === "N4" || level === "N3") && (
+      {(level === "N5" || level === "N4" || level === "N3" || level === "N2") && (
         <Link href={level === "N5" ? "/grammar/translation" : `/grammar/translation/${level.toLowerCase()}`} className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
           Sổ luyện dịch {level} · Luyện viết, đọc hiểu, in A4 →
         </Link>
