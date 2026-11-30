@@ -11,6 +11,7 @@ export interface JapaneseTextSegment {
   lookupReading?: string;
   lookupWords?: VocabWord[];
   contextMeaning?: string;
+  lessonMeaning?: string;
 }
 
 export interface FuriganaToken {
@@ -24,6 +25,9 @@ export interface FuriganaToken {
   /** Kana-only lexical token, never displayed as ruby. */
   lookupOnly?: true;
   baseForm?: string;
+  /** Optional reviewed annotation generated only for the fixed workbook corpus. */
+  contextMeaning?: string;
+  lessonMeaning?: string;
 }
 
 type SegmentCandidate = {
@@ -478,7 +482,7 @@ export function segmentWorkbookJapaneseText(text:string,words:VocabWord[],tokens
     const lookupWords=[...found.values()].sort((a,b)=>a.id.localeCompare(b.id));
     parts.push({text:surface,start,word:lookupWords.length===1?lookupWords[0]:null,
       reading:token.lookupOnly?undefined:reading,lookupReading:reading,lookupWords,
-      contextMeaning:workbookContextMeaning(text,surface,start,reading)});
+      contextMeaning:token.contextMeaning??workbookContextMeaning(text,surface,start,reading),lessonMeaning:token.lessonMeaning});
     cursor=start+surface.length;
   }
   if(cursor<text.length)parts.push({text:text.slice(cursor),start:cursor,word:null});

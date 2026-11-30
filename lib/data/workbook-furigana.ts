@@ -2,6 +2,7 @@ import type { KuromojiTokenizer } from "@/lib/exam/kuromoji-tokenizer";
 import { rubyParts, type N5FuriganaMap } from "./n5-reading-text";
 import { segmentWorkbookJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
 import { reviewedOpeningOverrides, reviewedPolysemyOverrides, workbookContextMeaning } from "./workbook-context";
+import { reviewedN5Gloss } from "./n5-context-gloss";
 
 const KANJI = /[\p{Script=Han}々〆]/u;
 const NUM = /[一二三四五六七八九十百千万億〇零0-9０-９]/u;
@@ -202,6 +203,9 @@ export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
     if (t.start === undefined || !Number.isInteger(t.start) || t.start < 0 ||
         !t.surface || !t.reading || !/^[ぁ-ゖー]+$/u.test(t.reading) ||
         (t.lookupOnly !== undefined && (t.lookupOnly !== true || !/^[ぁ-ゖァ-ヶー]+$/u.test(t.surface))) ||
+        (t.contextMeaning !== undefined && (typeof t.contextMeaning !== "string" || !t.contextMeaning.trim() || t.contextMeaning.length>400)) ||
+        (t.lessonMeaning !== undefined && (typeof t.lessonMeaning !== "string" || !t.lessonMeaning.trim() || t.lessonMeaning.length>400)) ||
+        (t.contextMeaning !== undefined && t.lessonMeaning !== undefined) ||
         (t.baseForm !== undefined && (typeof t.baseForm !== "string" || !t.lookupOnly || !/^[ぁ-ゖァ-ヶー]+$/u.test(t.baseForm))) ||
         text.slice(t.start, t.start + t.surface.length) !== t.surface) {
       invalid++;
@@ -240,7 +244,9 @@ export function workbookRenderMatches(text: string, tokens: FuriganaToken[]): bo
 
 export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterable<string>, level: string): N5FuriganaMap {
   const result: N5FuriganaMap = {};
-  let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0, kanaLookupTokens = 0, lookupPositions = 0, contextGlossPositions = 0;
+  let kanji = 0, missingCount = 0, incompleteTexts = 0, invalid = 0, overrides = 0, renderMismatch = 0, kanaLookupTokens = 0, lookupPositions = 0, contextGlossPositions = 0, lessonGlossPositions = 0;
+  const lessonGlossForms = new Set<string>();
+  const unresolvedGlosses = new Map<string,{count:number;example:string}>();
   const examples = new Set<string>();
   const renderExamples = new Set<string>();
   let overlaps = 0, reviewedChecks = 0, reviewedMatch = 0, reviewedMismatch = 0, reviewedUnresolved = 0, overrideSkipped = 0;
@@ -298,9 +304,23 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if(!tokens.some(k=>k.start!<t.start!+t.surface.length&&k.start!+k.surface.length>t.start!)) {tokens.push(t);kanaLookupTokens++;}
     }
     tokens.sort((a,b)=>a.start!-b.start!);
+    if(level==="N5") {
+      tokens=tokens.map(t=>{
+        const gloss=reviewedN5Gloss(text,t.surface,t.start!,t.reading);
+        if(gloss?.kind==="context") return {...t,contextMeaning:gloss.meaning};
+        if(workbookContextMeaning(text,t.surface,t.start!,t.reading))return t;
+        if(gloss?.kind==="lexical")return {...t,lessonMeaning:gloss.meaning};
+        const key=t.surface+":"+t.reading;
+        const previous=unresolvedGlosses.get(key);
+        unresolvedGlosses.set(key,{count:(previous?.count??0)+1,example:previous?.example??text.slice(Math.max(0,t.start!-12),t.start!+t.surface.length+12)});
+        return t;
+      });
+    }
     result[text] = tokens;
     lookupPositions+=tokens.length;
-    contextGlossPositions+=tokens.filter(t=>workbookContextMeaning(text,t.surface,t.start!,t.reading)).length;
+    contextGlossPositions+=tokens.filter(t=>t.contextMeaning??workbookContextMeaning(text,t.surface,t.start!,t.reading)).length;
+    lessonGlossPositions+=tokens.filter(t=>t.lessonMeaning).length;
+    for(const t of tokens)if(t.lessonMeaning)lessonGlossForms.add(t.surface+":"+t.reading);
     const audit = auditFuriganaCoverage(text,tokens);
     kanji += audit.total;
     missingCount += audit.missing.length;
@@ -332,7 +352,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossTop:[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count).slice(0,35),missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
     throw new Error("Workbook furigana release gate failed: "+level);
   }

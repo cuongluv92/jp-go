@@ -72,3 +72,23 @@ describe("workbook strict lookup panel",()=>{
     }finally{vi.unstubAllGlobals();}
   });
 });
+
+describe("N5 lexical evidence panel",()=>{
+  it("shows a checked lexical meaning without claiming occurrence-specific verification or a DB link",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    fixture.words=[];
+    let view:ReturnType<typeof create>;
+    try{
+      await act(async()=>{view=create(createElement(JapaneseSentence,{text:"東京",workbookLookup:true,furiganaTokens:[{surface:"東京",reading:"とうきょう",start:0,lessonMeaning:"Tokyo."}]}));});
+      const btn=view.root.findAllByType("button").find((n:Node)=>label(n)==="東京とうきょう")!;
+      await act(async()=>{(btn.props.onClick as ()=>void)();});
+      const json=JSON.stringify(view.toJSON());
+      expect(json).toContain("Nghĩa từ vựng N5 đã đối chiếu");
+      expect(json).toContain("Tokyo.");
+      expect(json).toContain("Chưa xác minh riêng nghĩa của lần xuất hiện này");
+      expect(json).not.toContain("Nghĩa trong ngữ cảnh đã rà");
+      expect(view.root.findAllByType("a")).toHaveLength(0);
+      await act(async()=>view.unmount());
+    }finally{vi.unstubAllGlobals();}
+  });
+});

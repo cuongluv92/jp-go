@@ -131,7 +131,7 @@ describe("reviewed context readings and kana lookup",()=>{
       {surface_form:"。",reading:"*",pos:"記号"},
     ]};
     const tokens=makeWorkbookFurigana(tokenizer as never,[text],"N5")[text];
-    expect(tokens).toEqual([{surface:"ゆっくり",reading:"ゆっくり",start:0,lookupOnly:true,baseForm:"ゆっくり"},{surface:"書い",reading:"かい",start:4}]);
+    expect(tokens).toEqual([{surface:"ゆっくり",reading:"ゆっくり",start:0,lookupOnly:true,baseForm:"ゆっくり",lessonMeaning:"Thong thả, chậm rãi."},{surface:"書い",reading:"かい",start:4,lessonMeaning:"Viết."}]);
     expect(auditFuriganaCoverage(text,tokens).missing).toEqual([]);
   });
 });
@@ -160,5 +160,48 @@ describe("corpus polysemy and question counters",()=>{
   it("covers the previously omitted N5 and N4 day titles",()=>{
     expect(reviewedN5Overrides("いつもと違う一日")).toEqual([{surface:"一日",reading:"いちにち",start:6}]);
     expect(reviewedN4Overrides("携帯を見ない一日")).toEqual([{surface:"一日",reading:"いちにち",start:6}]);
+  });
+});
+
+import { reviewedN5Gloss } from "./n5-context-gloss";
+describe("N5 exact lexical and contextual annotation",()=>{
+  const gloss=(s:string,w:string,r:string)=>reviewedN5Gloss(s,w,s.indexOf(w),r);
+  it("distinguishes hearing news from asking a station employee",()=>{
+    expect(gloss("ニュースを聞きます。","聞き","きき")).toMatchObject({kind:"context",meaning:expect.stringContaining("Nghe")});
+    expect(gloss("駅員に聞いて、正しい電車に乗り換えた。","聞い","きい")).toMatchObject({kind:"context",meaning:expect.stringContaining("Hỏi")});
+    expect(gloss("聞く。","聞く","きく")).toBeUndefined();
+  });
+  it("distinguishes a book from a counter and time from cost",()=>{
+    expect(gloss("日本料理の本があります。","本","ほん")).toMatchObject({kind:"context",meaning:"Sách, quyển sách."});
+    expect(gloss("牛乳を二本買いました。","本","ほん")).toMatchObject({kind:"context",meaning:expect.stringContaining("Đơn vị đếm")});
+    expect(gloss("電車代もかかりません。","かかり","かかり")).toMatchObject({kind:"context",meaning:expect.stringContaining("Tốn tiền")});
+    expect(gloss("三十分ぐらいかかります。","かかり","かかり")).toMatchObject({kind:"context",meaning:expect.stringContaining("thời gian")});
+  });
+  it("distinguishes N5 uses of tea, cooking, elephant trunk, and parcels",()=>{
+    for(const [s,w,r,m] of [
+      ["お茶を入れます。","入れ","いれ","Pha trà"],
+      ["洗剤を入れてください。","入れ","いれ","bỏ vào"],
+      ["娘と料理をします。","料理","りょうり","Nấu ăn"],
+      ["料理の写真はきれいです。","料理","りょうり","Món ăn"],
+      ["象は鼻が長いです。","鼻","はな","Vòi voi"],
+      ["荷物は今日送れますか。","荷物","にもつ","Bưu kiện"],
+      ["荷物が重いですね。","荷物","にもつ","Hành lý"],
+    ])expect(gloss(s,w,r)?.meaning).toContain(m);
+  });
+  it("matches exact reading and position, and distinguishes lexical evidence",()=>{
+    expect(gloss("東京へ行きます。","東京","とうきょう")).toEqual({kind:"lexical",meaning:"Tokyo."});
+    expect(gloss("東京へ行きます。","東京","ひがしきょう")).toBeUndefined();
+    expect(reviewedN5Gloss("東京へ行きます。","東京",1,"とうきょう")).toBeUndefined();
+    expect(gloss("金属","金","きん")).toBeUndefined();
+    expect(gloss("昨日は寝坊しました。","寝坊","ねぼう")).toMatchObject({kind:"lexical"});
+  });
+  it("annotates N5 tokens only, without altering print ruby or claiming an unresolved meaning",()=>{
+    const text="東京へ行く。";
+    const tokenizer={tokenize:()=>[{surface_form:"東京",reading:"トウキョウ"},{surface_form:"へ",reading:"ヘ",pos:"助詞"},{surface_form:"行く",reading:"イク"},{surface_form:"。",reading:"*"}]};
+    const n5=makeWorkbookFurigana(tokenizer as never,[text],"N5")[text], n4=makeWorkbookFurigana(tokenizer as never,[text],"N4")[text];
+    expect(n5.map(t=>t.lessonMeaning)).toEqual(["Tokyo.","Đi."]);
+    expect(n4.every(t=>!t.lessonMeaning&&!t.contextMeaning)).toBe(true);
+    expect(n5.map(({lessonMeaning,...t})=>t)).toEqual(n4);
+    expect(auditFuriganaCoverage(text,[{surface:"東京",reading:"とうきょう",start:0,lessonMeaning:"",contextMeaning:"Tokyo."}]).invalid).toBe(1);
   });
 });
