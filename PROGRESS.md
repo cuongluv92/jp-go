@@ -208,3 +208,8 @@
 - N4 19/19 bài, 67 câu (9 nhóm x 3, 10 nhóm x 4), 268 phương án JP/VI/giải thích riêng; dịch toàn văn, câu hỏi, dẫn chứng đúng vị trí trong bài. Giữ start, ID nhóm và số câu. Văn bản 150–228 ký tự, tăng so với N5, luyện so sánh, điều kiện, vai trao nhận, trình tự và suy luận thời gian. Vị trí đáp án A/B/C/D lần lượt 16/16/18/17. Đã chỉnh một số câu để tránh mơ hồ; không tuyên bố đối chiếu từng từ với danh sách JLPT chính thức.
 - Dùng UI/schema/API chung đã có; bổ sung hai test N4, cập nhật test tương thích N3–N2 49 bài còn tự luận. Không sửa nội dung cấp khác. Chưa kiểm thiết bị thật/in phân trang/audio/DB tra từ, chưa xác nhận mọi âm theo ngữ cảnh.
 - Checkpoint: kiểm Vitest, TypeScript, log furigana và Production batch 19; sửa lỗi thực tế nếu có. Không Preview. Sau khi đạt chuyển 26 bài N3.
+
+## Batch 20 — mục 2: 26 bài đọc hiểu N3
+- Batch 19 5be0efc Production READY, 74/74 test; N5/N4 giữ nguyên.
+- Hoàn thành 26/26 bài N3, 118 câu (12 x 4, 14 x 5), 472 phương án JP/VI/giải thích riêng; dịch toàn văn, câu hỏi, dẫn chứng nguyên văn. Giữ nguyên 26 đoạn văn đã audit mục 1, title, start và số câu; độ dài 234–367 ký tự; tăng độ sâu câu hỏi về lập luận, ý chính, phạm vi dữ liệu và suy luận. Phân bố đáp án A/B/C/D 29/29/30/30. Kiểm tra cấu trúc và đọc đối chiếu khi soạn; chưa xác nhận mọi từ theo cấp JLPT hoặc mọi cách đọc.
+- Thêm 2 test dữ liệu N3 và UI/print 5 câu; cập nhật legacy N2 23 bài. Không sửa N5/N4/N2. Chưa nghiệm thu thiết bị thật, phân trang giấy, audio thật, DB tra từ. Chờ Vitest/TypeScript/furigana/build và xác minh alias Production; không Preview. Nếu đạt, chuyển 23 bài N2.
