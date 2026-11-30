@@ -7,7 +7,7 @@ import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
 import { n4ReadingReviews } from "@/lib/data/n4-reading-reviews";
 import { n3ReadingReviews } from "@/lib/data/n3-reading-reviews";
 import { n2ReadingReviews } from "@/lib/data/n2-reading-reviews";
-import { isChoiceQuestion, type ReadingFormat } from "@/lib/data/reading-review-types";
+import { isChoiceQuestion, type ReadingFormat, type ReadingReview as ReadingReviewData } from "@/lib/data/reading-review-types";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 vi.mock("@/lib/data/vocabulary-context",()=>({useVocabulary:()=>({words:[],toggleFavorite:vi.fn()})}));
 vi.mock("next/link",()=>({default:({children,href}:{children:unknown;href:string})=>createElement("a",{href},children as never)}));
@@ -65,7 +65,8 @@ describe("reading review interaction and print",()=>{
     const written=renderToStaticMarkup(createElement(PrintReview,{...props,format:"written",answers:false}));
     expect(written).toContain("n5-line");
     expect(written).not.toContain("n5-review-choice");
-    const legacy=renderToStaticMarkup(createElement(PrintReview,{...props,review:n2ReadingReviews[5],level:"N2",answers:false}));
+    const legacyReview: ReadingReviewData={...n2ReadingReviews[0],translationVi:undefined,questions:n2ReadingReviews[0].questions.map(({q,a})=>({q,a}))};
+    const legacy=renderToStaticMarkup(createElement(PrintReview,{...props,review:legacyReview,level:"N2",answers:false}));
     expect(legacy).toContain("n5-line");
     expect(legacy).not.toContain("n5-review-choice");
   });
@@ -133,7 +134,7 @@ describe("N2 five-question review",()=>{
   it("scores five selections, displays all explanations and separates print exam from key",async()=>{
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
     let view:ReturnType<typeof create>;
-    const r=n2ReadingReviews[0];
+    const r: ReadingReviewData=n2ReadingReviews[0];
     const qs=r.questions.filter(isChoiceQuestion);
     expect(qs).toHaveLength(5);
     try{

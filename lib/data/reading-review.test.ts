@@ -39,11 +39,11 @@ describe("enriched N5 reading reviews",()=>{
     expect(readingScore(r,{0:r.questions[0].correctIndex,1:r.questions[1].correctIndex})).toBe(2);
     expect(readingScore(r,{0:(r.questions[0].correctIndex+1)%4,1:r.questions[1].correctIndex})).toBe(1);
   });
-  it("preserves legacy reading mode for the remaining 18 N2 reviews",()=>{
-    const older=n2ReadingReviews.slice(5);
-    expect(older).toHaveLength(18);
-    expect(older.some(hasReadingChoices)).toBe(false);
-    for(const r of older) expect(readingReviewTexts(r)).toHaveLength(2+r.questions.length*2);
+  it("preserves legacy written mode for unenriched review data",()=>{
+    const r=n2ReadingReviews[0];
+    const older={...r,translationVi:undefined,questions:r.questions.map(({q,a})=>({q,a}))};
+    expect(hasReadingChoices(older)).toBe(false);
+    expect(readingReviewTexts(older)).toHaveLength(2+older.questions.length*2);
     expect(isChoiceQuestion({q:"質問",a:"答え"})).toBe(false);
   });
 });
@@ -99,16 +99,16 @@ describe("enriched N3 reading reviews",()=>{
   });
 });
 
-describe("enriched N2 reading reviews, first five groups",()=>{
-  it("preserves all IDs, questions, evidence, and 100 distinct explained options",()=>{
+describe("enriched N2 reading reviews",()=>{
+  it("preserves all IDs, questions, evidence, and 460 distinct explained options",()=>{
     expect(n2ReadingReviews.map(r=>r.start)).toEqual(Array.from({length:23},(_,i)=>i*5+1));
     expect(n2ReadingReviews.every(r=>r.questions.length===5)).toBe(true);
-    const enriched=n2ReadingReviews.slice(0,5);
+    const enriched=n2ReadingReviews;
     expect(enriched.every(hasReadingChoices)).toBe(true);
     const questions=enriched.flatMap(r=>r.questions).filter(isChoiceQuestion);
-    expect(questions).toHaveLength(25);
-    expect(questions.flatMap(q=>q.choices)).toHaveLength(100);
-    expect([0,1,2,3].map(i=>questions.filter(q=>q.correctIndex===i).length)).toEqual([6,7,6,6]);
+    expect(questions).toHaveLength(115);
+    expect(questions.flatMap(q=>q.choices)).toHaveLength(460);
+    expect([0,1,2,3].map(i=>questions.filter(q=>q.correctIndex===i).length)).toEqual([29,29,29,28]);
     for(const r of enriched){
       const texts=readingReviewTexts(r);
       const selected:Record<number,number>={};
