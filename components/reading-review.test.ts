@@ -7,7 +7,7 @@ import { n5ReadingReviews } from "@/lib/data/n5-reading-reviews";
 import { n4ReadingReviews } from "@/lib/data/n4-reading-reviews";
 import { n3ReadingReviews } from "@/lib/data/n3-reading-reviews";
 import { n2ReadingReviews } from "@/lib/data/n2-reading-reviews";
-import type { ReadingFormat } from "@/lib/data/reading-review-types";
+import { isChoiceQuestion, type ReadingFormat } from "@/lib/data/reading-review-types";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 vi.mock("@/lib/data/vocabulary-context",()=>({useVocabulary:()=>({words:[],toggleFavorite:vi.fn()})}));
 vi.mock("next/link",()=>({default:({children,href}:{children:unknown;href:string})=>createElement("a",{href},children as never)}));
@@ -65,7 +65,7 @@ describe("reading review interaction and print",()=>{
     const written=renderToStaticMarkup(createElement(PrintReview,{...props,format:"written",answers:false}));
     expect(written).toContain("n5-line");
     expect(written).not.toContain("n5-review-choice");
-    const legacy=renderToStaticMarkup(createElement(PrintReview,{...props,review:n2ReadingReviews[0],level:"N2",answers:false}));
+    const legacy=renderToStaticMarkup(createElement(PrintReview,{...props,review:n2ReadingReviews[5],level:"N2",answers:false}));
     expect(legacy).toContain("n5-line");
     expect(legacy).not.toContain("n5-review-choice");
   });
@@ -121,6 +121,38 @@ describe("N3 five-question review",()=>{
       const exam=renderToStaticMarkup(createElement(PrintReview,{...props,answers:false}));
       const key=renderToStaticMarkup(createElement(PrintReview,{...props,answers:true}));
       for(const q of r.questions)for(const c of q.choices){
+        expect(exam).toContain(c.jp);
+        expect(exam).not.toContain(c.explanationVi);
+        expect(key).toContain(c.explanationVi);
+      }
+    }finally{vi.unstubAllGlobals();}
+  });
+});
+
+describe("N2 five-question review",()=>{
+  it("scores five selections, displays all explanations and separates print exam from key",async()=>{
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+    let view:ReturnType<typeof create>;
+    const r=n2ReadingReviews[0];
+    const qs=r.questions.filter(isChoiceQuestion);
+    expect(qs).toHaveLength(5);
+    try{
+      await act(async()=>{view=create(createElement(ReadingReview,{review:r,tokens:{},level:"N2",format:"choice",onFormatChange:vi.fn()}));});
+      const radios=()=>view.root.findAllByType("input").filter((n:Node)=>n.props.type==="radio");
+      const button=(str:string)=>view.root.findAllByType("button").find((n:Node)=>label(n)===str)!;
+      expect(radios()).toHaveLength(20);
+      for(const [i,q] of qs.entries()){
+        const option=i===0?(q.correctIndex+1)%4:q.correctIndex;
+        await act(async()=>{(radios()[i*4+option].props.onChange as ()=>void)();});
+      }
+      await act(async()=>{(button("Kiểm tra đáp án").props.onClick as ()=>void)();});
+      expect(label(view.root.findByProps({role:"status"}))).toBe("Kết quả: 4/5 câu đúng");
+      for(const q of qs)for(const c of q.choices)expect(JSON.stringify(view.toJSON())).toContain(c.explanationVi);
+      await act(async()=>view.unmount());
+      const props={review:r,tokens:{},level:"N2" as const,furigana:false,format:"choice" as const};
+      const exam=renderToStaticMarkup(createElement(PrintReview,{...props,answers:false}));
+      const key=renderToStaticMarkup(createElement(PrintReview,{...props,answers:true}));
+      for(const q of qs)for(const c of q.choices){
         expect(exam).toContain(c.jp);
         expect(exam).not.toContain(c.explanationVi);
         expect(key).toContain(c.explanationVi);

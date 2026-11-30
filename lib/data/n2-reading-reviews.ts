@@ -7,25 +7,151 @@ export const n2ReadingReviews = [
     "questions": [
       {
         "q": "新人が不安げだったのはなぜか。",
-        "a": "勤務体制が変わるという未確定の話が広まったから。"
+        "a": "勤務体制が変わるという未確定の話が広まったから。",
+        "questionVi": "Vì sao nhân viên mới có vẻ bất an?",
+        "evidenceJp": "来月から勤務体制が変わるとかいう話が広まった。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "勤務体制の変更が正式に決まり、希望が認められなかったから。",
+            "vi": "Vì thay đổi đã chính thức được quyết định và nguyện vọng không được chấp nhận.",
+            "explanationVi": "Chưa có quyết định chính thức hay thông tin về nguyện vọng."
+          },
+          {
+            "jp": "家族の予定を変更するよう上司に指示されたから。",
+            "vi": "Vì cấp trên yêu cầu đổi lịch gia đình.",
+            "explanationVi": "Đồng nghiệp tự định đổi lịch, không phải chỉ thị của cấp trên."
+          },
+          {
+            "jp": "勤務体制が変わるという未確定の話が広まったから。",
+            "vi": "Vì lan truyền tin chưa được xác nhận về việc thay đổi chế độ làm việc.",
+            "explanationVi": "Cách nói とかいう cho thấy đây là tin chưa xác định; người mới lo lắng khi xem lịch."
+          },
+          {
+            "jp": "新しい勤務体制について説明を受けたが、内容を理解できなかったから。",
+            "vi": "Vì đã được giải thích chế độ mới nhưng không hiểu.",
+            "explanationVi": "Thông báo giải thích chỉ xuất hiện hôm sau; không phải lý do được nêu."
+          }
+        ]
       },
       {
         "q": "同僚が家族の予定を変更しようとしたことから、未確定の情報にはどんな危険があると考えられるか。",
-        "a": "受け手が未確定の案を決定事項だと受け取り、それに基づいて生活上の予定を変えてしまう危険がある。"
+        "a": "受け手が未確定の案を決定事項だと受け取り、それに基づいて生活上の予定を変えてしまう危険がある。",
+        "questionVi": "Từ việc đồng nghiệp định đổi lịch gia đình, có thể suy ra nguy cơ nào của thông tin chưa xác định?",
+        "evidenceJp": "話を聞き終わるか終わらないかのうちに、同僚の一人が家族の予定を変更しようとした。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "受け手が未確定の案を決定事項だと受け取り、それに基づいて生活上の予定を変えてしまう危険がある。",
+            "vi": "Người nhận có thể tưởng phương án chưa xác định là quyết định rồi đổi lịch sinh hoạt dựa vào đó.",
+            "explanationVi": "Hành động đổi lịch ngay khi nghe tin minh họa hậu quả thực tế của việc hiểu sai mức độ xác nhận."
+          },
+          {
+            "jp": "情報の伝達が遅れ、正式な決定を知らないままになる危険がある。",
+            "vi": "Có nguy cơ truyền tin chậm khiến người nhận không biết quyết định chính thức.",
+            "explanationVi": "Ở đây tin lan nhanh, chưa phải quyết định chính thức."
+          },
+          {
+            "jp": "勤務体制の変更を検討すること自体が難しくなる危険がある。",
+            "vi": "Có nguy cơ khiến bản thân việc xem xét thay đổi chế độ khó khăn.",
+            "explanationVi": "Trọng tâm là hành động của người nhận, không phải quá trình xem xét."
+          },
+          {
+            "jp": "家族との予定を優先すると、会社の正式な方針に従えなくなる危険がある。",
+            "vi": "Có nguy cơ ưu tiên lịch gia đình khiến không thể tuân thủ chính sách chính thức.",
+            "explanationVi": "Bài không đặt gia đình đối lập với việc tuân thủ chính sách."
+          }
+        ]
       },
       {
         "q": "筆者が不安を抱いた人を責めるのではなく、情報の伝え方を変えようとしたのはなぜか。",
-        "a": "問題は個人の不安だけでなく、情報がどの程度確かなのかが伝わっていないことにあると考えたから。"
+        "a": "問題は個人の不安だけでなく、情報がどの程度確かなのかが伝わっていないことにあると考えたから。",
+        "questionVi": "Tại sao tác giả muốn thay đổi cách truyền tin thay vì trách người đang bất an?",
+        "evidenceJp": "ただし、不安を抱く人を責めても問題は解決しない。そこで上司に確認し、現時点で決まっていることと未確定のことを分けて伝えるよう提案した。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "不安を抱く人が増えれば、勤務体制の変更を中止できると考えたから。",
+            "vi": "Vì nghĩ rằng càng nhiều người bất an thì có thể ngừng thay đổi chế độ.",
+            "explanationVi": "Không có mục tiêu ngừng thay đổi chế độ."
+          },
+          {
+            "jp": "上司の説明よりも同僚同士の情報交換が信頼できると考えたから。",
+            "vi": "Vì cho rằng trao đổi giữa đồng nghiệp đáng tin hơn giải thích của cấp trên.",
+            "explanationVi": "Tác giả chủ động xác nhận với cấp trên."
+          },
+          {
+            "jp": "社員が自分で判断する機会を減らせば、不安がなくなると考えたから。",
+            "vi": "Vì nghĩ giảm cơ hội tự quyết của nhân viên sẽ hết bất an.",
+            "explanationVi": "Kết luận hướng đến hỗ trợ nhân viên tự phán đoán phù hợp."
+          },
+          {
+            "jp": "問題は個人の不安だけでなく、情報がどの程度確かなのかが伝わっていないことにあると考えたから。",
+            "vi": "Vì vấn đề không chỉ là sự bất an cá nhân mà còn là việc chưa truyền đạt độ chắc chắn của thông tin.",
+            "explanationVi": "Đề xuất phân biệt hai loại thông tin giải quyết nguyên nhân gây hiểu nhầm thay vì đổ lỗi cho cá nhân."
+          }
+        ]
       },
       {
         "q": "筆者はどんな対策を提案したか。",
-        "a": "確定事項と未確定事項を分けて伝えること。"
+        "a": "確定事項と未確定事項を分けて伝えること。",
+        "questionVi": "Tác giả đã đề xuất biện pháp nào?",
+        "evidenceJp": "現時点で決まっていることと未確定のことを分けて伝えるよう提案した。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "正式に決定するまで、勤務体制について一切知らせないこと。",
+            "vi": "Không thông báo bất cứ điều gì về chế độ làm việc cho đến khi quyết định chính thức.",
+            "explanationVi": "Tác giả thừa nhận lợi ích của chia sẻ sớm, không chủ trương giấu toàn bộ tin."
+          },
+          {
+            "jp": "確定事項と未確定事項を分けて伝えること。",
+            "vi": "Truyền đạt riêng các vấn đề đã quyết định và chưa quyết định.",
+            "explanationVi": "分けて伝える là biện pháp được nêu trực tiếp."
+          },
+          {
+            "jp": "社員が予定を変更する前に、必ず上司の許可を得ること。",
+            "vi": "Nhân viên luôn phải xin phép cấp trên trước khi đổi lịch.",
+            "explanationVi": "Không đề xuất cơ chế xin phép đối với lịch cá nhân."
+          },
+          {
+            "jp": "検討中の案を一つに絞って、変更の内容だけを伝えること。",
+            "vi": "Thu hẹp còn một phương án đang xét rồi chỉ truyền đạt nội dung thay đổi.",
+            "explanationVi": "Cần nói rõ trạng thái xác nhận chứ không phải giảm số phương án."
+          }
+        ]
       },
       {
         "q": "筆者の主張をまとめなさい。",
-        "a": "情報の速さだけでなく、確実性を伝え、受け手が適切に判断できるようにすることが重要だ。"
+        "a": "情報の速さだけでなく、確実性を伝え、受け手が適切に判断できるようにすることが重要だ。",
+        "questionVi": "Hãy tóm tắt quan điểm của tác giả.",
+        "evidenceJp": "情報を早く共有することには利点があるが、その確かさを同時に伝えなければ、かえって混乱を招く。情報の速さだけでなく、受け取った人が適切な判断をできるかどうかを考えるべきだ。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "多少不確かな情報でも、共有する速度を優先すれば社員の不安は減る。",
+            "vi": "Dù tin hơi thiếu chắc chắn, ưu tiên tốc độ sẽ giảm bất an.",
+            "explanationVi": "Bài cảnh báo điều ngược lại: tin nhanh nhưng thiếu trạng thái xác nhận có thể gây hỗn loạn."
+          },
+          {
+            "jp": "正確な情報であれば、受け手の事情にかかわらず同じ形で伝えるべきだ。",
+            "vi": "Nếu tin chính xác thì nên truyền theo cùng một cách bất kể hoàn cảnh người nhận.",
+            "explanationVi": "Tác giả quan tâm đến khả năng phán đoán của người nhận, không đặt ra một hình thức duy nhất."
+          },
+          {
+            "jp": "情報の速さだけでなく、確実性を伝え、受け手が適切に判断できるようにすることが重要だ。",
+            "vi": "Quan trọng là không chỉ truyền tin nhanh mà còn nói rõ độ chắc chắn để người nhận có thể phán đoán phù hợp.",
+            "explanationVi": "Đoạn kết trực tiếp đặt tốc độ trong mối quan hệ với độ tin cậy và khả năng phán đoán."
+          },
+          {
+            "jp": "勤務体制に関する判断は、個々の社員ではなく会社がすべて行うべきだ。",
+            "vi": "Công ty nên thực hiện mọi quyết định về chế độ làm việc thay cho từng nhân viên.",
+            "explanationVi": "Tác giả muốn người nhận tự đưa ra quyết định thích hợp, không tước quyền quyết định."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Tại một công ty, có tin đồn rằng từ tháng sau chế độ làm việc sẽ thay đổi. Một nhân viên mới nhìn bảng lịch với vẻ bất an. Vừa nghe xong câu chuyện, một đồng nghiệp đã định thay đổi lịch của gia đình. Hôm sau, tưởng rằng đã có thông báo chính thức, nhưng nội dung chỉ là phần giải thích về phương án đang được xem xét, chứ chưa phải quyết định thay đổi. Tôi cảm thấy khó chấp nhận việc đưa ra quyết định quan trọng liên quan đến cuộc sống chỉ dựa vào thông tin thiếu căn cứ. Tuy nhiên, trách những người đang lo lắng cũng không giải quyết được vấn đề. Vì vậy, tôi xác nhận với cấp trên và đề xuất truyền đạt riêng những điều đã quyết định và những điều còn chưa chắc chắn. Chia sẻ thông tin sớm có lợi, nhưng nếu không đồng thời nói rõ độ chắc chắn thì trái lại có thể gây hỗn loạn. Cần quan tâm không chỉ đến tốc độ thông tin mà còn đến việc người tiếp nhận có thể đưa ra quyết định phù hợp hay không."
   },
   {
     "start": 6,
@@ -35,25 +161,151 @@ export const n2ReadingReviews = [
     "questions": [
       {
         "q": "工房が抱えていた課題は何か。",
-        "a": "職人の引退が近い一方、後継者が少なくなってきたこと。"
+        "a": "職人の引退が近い一方、後継者が少なくなってきたこと。",
+        "questionVi": "Xưởng đang đối mặt với vấn đề gì?",
+        "evidenceJp": "しかし、後継者が少なくなってきたことに悩んでいた。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "家具の品質が低下し、地域の人々からの信頼を失ったこと。",
+            "vi": "Chất lượng đồ nội thất giảm và mất niềm tin của người dân.",
+            "explanationVi": "Sản phẩm vẫn có sức lay động người xem và người dân vẫn tin tưởng."
+          },
+          {
+            "jp": "職人の引退が近い一方、後継者が少なくなってきたこと。",
+            "vi": "Nghệ nhân sắp nghỉ nghề trong khi người kế nghiệp ngày càng ít.",
+            "explanationVi": "Phần mở bài nêu ý định nghỉ nghề và sự thiếu hụt người kế nghiệp."
+          },
+          {
+            "jp": "材料を調整する技術はあるが、家具を作る場所が確保できないこと。",
+            "vi": "Có kỹ thuật điều chỉnh vật liệu nhưng không bảo đảm được nơi sản xuất.",
+            "explanationVi": "Không nói xưởng thiếu địa điểm sản xuất."
+          },
+          {
+            "jp": "弟子の人数は増えているが、完成品の需要が減っていること。",
+            "vi": "Số học trò tăng nhưng nhu cầu sản phẩm giảm.",
+            "explanationVi": "Bài nêu người kế nghiệp giảm, không đề cập nhu cầu giảm."
+          }
+        ]
       },
       {
         "q": "地域の人々の不安が強かった理由は何か。",
-        "a": "職人を信頼し、工房への期待が大きかったから。"
+        "a": "職人を信頼し、工房への期待が大きかったから。",
+        "questionVi": "Vì sao người dân địa phương đặc biệt bất an?",
+        "evidenceJp": "職人を信頼していた地域の人々は、期待が大きいだけに、工房がなくなるかもしれないという知らせに強い不安を抱いた。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "職人が弟子の意見を取り入れて、従来の製品をすべて変えたから。",
+            "vi": "Vì nghệ nhân tiếp thu ý kiến học trò và thay đổi toàn bộ sản phẩm cũ.",
+            "explanationVi": "Không có thông tin thay đổi toàn bộ sản phẩm."
+          },
+          {
+            "jp": "家具の注文が増え、納品が遅れると考えたから。",
+            "vi": "Vì đơn hàng tăng và họ nghĩ giao hàng sẽ chậm.",
+            "explanationVi": "Mối lo là khả năng xưởng biến mất, không phải giao hàng."
+          },
+          {
+            "jp": "工房の技術が記録されていないことを以前から問題にしていたから。",
+            "vi": "Vì từ trước họ đã coi việc chưa ghi chép kỹ thuật là vấn đề.",
+            "explanationVi": "Bài không nêu mối quan tâm trước đó về hồ sơ kỹ thuật."
+          },
+          {
+            "jp": "職人を信頼し、工房への期待が大きかったから。",
+            "vi": "Vì họ tin tưởng nghệ nhân và đặt kỳ vọng lớn vào xưởng.",
+            "explanationVi": "だけに biểu đạt mức độ bất an tương ứng với kỳ vọng lớn."
+          }
+        ]
       },
       {
         "q": "弟子の異なる意見にも耳を傾けるようになったことは、技術の継承にどう役立つと考えられるか。",
-        "a": "弟子が手順を受け身で覚えるだけでなく、判断の根拠を理解し、自分で考える機会になる。"
+        "a": "弟子が手順を受け身で覚えるだけでなく、判断の根拠を理解し、自分で考える機会になる。",
+        "questionVi": "Việc lắng nghe cả ý kiến khác biệt của học trò có ích thế nào đối với truyền nghề?",
+        "evidenceJp": "単に手順を覚えさせるのではなく、材料を選ぶ理由や判断の基準も説明し、記録を作っていくことにした。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "弟子が手順を受け身で覚えるだけでなく、判断の根拠を理解し、自分で考える機会になる。",
+            "vi": "Học trò có cơ hội hiểu căn cứ phán đoán và tự suy nghĩ thay vì thụ động học thuộc quy trình.",
+            "explanationVi": "Lắng nghe thắc mắc kết hợp giải thích lý do tạo điều kiện hiểu bản chất quyết định kỹ thuật."
+          },
+          {
+            "jp": "弟子が職人と同じ判断をする必要がなくなり、技術の習得期間を必ず短縮できる。",
+            "vi": "Học trò không cần phán đoán như nghệ nhân và chắc chắn rút ngắn thời gian học nghề.",
+            "explanationVi": "Không có căn cứ cho việc chắc chắn rút ngắn thời gian."
+          },
+          {
+            "jp": "弟子ごとに作業の基準を変え、共通の技術を教えずに済む。",
+            "vi": "Thay tiêu chí theo từng học trò và không cần dạy kỹ thuật chung.",
+            "explanationVi": "Mục đích vẫn là truyền kỹ thuật, không loại bỏ tiêu chí chung."
+          },
+          {
+            "jp": "職人が弟子に代わって判断することで、弟子は作業だけに集中できる。",
+            "vi": "Nghệ nhân phán đoán thay để học trò chỉ tập trung thao tác.",
+            "explanationVi": "Điều này trái mục tiêu giúp thế hệ trẻ tự suy nghĩ."
+          }
+        ]
       },
       {
         "q": "記録を十分に整えても実践を省くべきではないのはなぜか。",
-        "a": "材料の状態に応じた細かな調整などは、記録を読むだけでなく実際の作業を通して学ぶ必要があるから。"
+        "a": "材料の状態に応じた細かな調整などは、記録を読むだけでなく実際の作業を通して学ぶ必要があるから。",
+        "questionVi": "Vì sao dù hồ sơ được chuẩn bị đầy đủ cũng không nên bỏ thực hành?",
+        "evidenceJp": "もちろん、記録だけで職人と同じ技術が身につくわけではない。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "記録の内容は、実際に使う材料と必ず異なっているから。",
+            "vi": "Vì nội dung hồ sơ luôn khác vật liệu thực tế.",
+            "explanationVi": "Bài không nói hồ sơ luôn sai hoặc khác vật liệu."
+          },
+          {
+            "jp": "実践を繰り返せば、判断の基準を説明する必要がなくなるから。",
+            "vi": "Vì lặp lại thực hành thì không cần giải thích tiêu chí phán đoán.",
+            "explanationVi": "Tác giả muốn kết hợp cả thực hành và giải thích."
+          },
+          {
+            "jp": "材料の状態に応じた細かな調整などは、記録を読むだけでなく実際の作業を通して学ぶ必要があるから。",
+            "vi": "Vì những điều chỉnh tinh tế tùy vật liệu phải học qua thao tác thực tế, không chỉ đọc hồ sơ.",
+            "explanationVi": "Phần đầu nêu điều chỉnh tùy trạng thái vật liệu; phần cuối xác nhận ghi chép không thay thế thực hành."
+          },
+          {
+            "jp": "職人の引退後は、弟子が記録を読む機会を確保できないから。",
+            "vi": "Vì sau khi nghệ nhân nghỉ, học trò không thể có cơ hội đọc hồ sơ.",
+            "explanationVi": "Không có trở ngại tiếp cận hồ sơ được nêu."
+          }
+        ]
       },
       {
         "q": "筆者が考える伝統の継承とは何か。",
-        "a": "過去の方法をただ繰り返すのではなく、次の世代が根拠を理解し、自ら考えて技術を受け継ぐこと。"
+        "a": "過去の方法をただ繰り返すのではなく、次の世代が根拠を理解し、自ら考えて技術を受け継ぐこと。",
+        "questionVi": "Theo tác giả, kế thừa truyền thống là gì?",
+        "evidenceJp": "伝統を守るということは、過去の方法をそのまま繰り返すこととは必ずしも同じではない。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "過去の手順を一切変更せずに再現すること。",
+            "vi": "Tái hiện nguyên vẹn quy trình cũ mà không thay đổi gì.",
+            "explanationVi": "Đây chính là cách hiểu mà câu cuối phủ nhận tính tất yếu."
+          },
+          {
+            "jp": "過去の方法をただ繰り返すのではなく、次の世代が根拠を理解し、自ら考えて技術を受け継ぐこと。",
+            "vi": "Thế hệ sau hiểu căn cứ, tự suy nghĩ và tiếp thu kỹ thuật thay vì chỉ lặp lại cách làm cũ.",
+            "explanationVi": "Kết hợp mục đích truyền nghề ở câu trước với sự phân biệt ở câu cuối."
+          },
+          {
+            "jp": "伝統的な技術を新しい方法に完全に置き換えること。",
+            "vi": "Thay hoàn toàn kỹ thuật truyền thống bằng phương pháp mới.",
+            "explanationVi": "Không chủ trương loại bỏ kỹ thuật cần kế thừa."
+          },
+          {
+            "jp": "職人と同じ水準に達するまで、弟子の意見を取り入れないこと。",
+            "vi": "Không tiếp nhận ý kiến học trò cho đến khi họ đạt trình độ nghệ nhân.",
+            "explanationVi": "Bài nêu việc lắng nghe ngay trong quá trình học nghề."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Ở một xưởng thủ công trong vùng, một nghệ nhân làm đồ nội thất nhiều năm bắt đầu nghĩ đến chuyện nghỉ nghề. Đúng là một nghệ nhân lành nghề, ông thực hiện những điều chỉnh tinh tế tùy theo tình trạng vật liệu. Những món đồ hoàn thiện có sức lay động người xem. Tuy nhiên, ông lo lắng vì số người kế nghiệp ngày càng ít. Người dân địa phương vốn tin tưởng ông, chính vì kỳ vọng lớn nên rất bất an trước tin xưởng có thể biến mất. Bởi thực lòng muốn lưu truyền kỹ thuật cho tương lai, ông bắt đầu lắng nghe cả thắc mắc và ý kiến khác biệt của học trò. Thay vì chỉ bắt họ ghi nhớ quy trình, ông quyết định giải thích cả lý do chọn vật liệu, tiêu chí phán đoán và lập hồ sơ ghi chép. Tất nhiên, chỉ có hồ sơ không có nghĩa là sẽ đạt được kỹ thuật như nghệ nhân. Mục đích là kết hợp thực hành với giải thích để thế hệ trẻ có thể tự suy nghĩ trong khi tiếp thu kỹ thuật. Giữ gìn truyền thống không nhất thiết đồng nghĩa với việc lặp nguyên xi phương pháp trong quá khứ."
   },
   {
     "start": 11,
@@ -63,25 +315,151 @@ export const n2ReadingReviews = [
     "questions": [
       {
         "q": "提出期限を守ったにもかかわらず、筆者の仕事を成功とは言い切れないのはなぜか。",
-        "a": "条件の見落としによって提出資料に誤りが生じ、関係者に余分な作業をさせたから。"
+        "a": "条件の見落としによって提出資料に誤りが生じ、関係者に余分な作業をさせたから。",
+        "questionVi": "Vì sao dù đúng hạn, công việc của tác giả vẫn không thể coi là thành công?",
+        "evidenceJp": "提出期限には間に合ったものの、提出した資料に誤りが見つかった。一つの条件を見落としたばかりに、関係者に余分な作業をさせてしまったのである。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "期限を守るために、資料の提出自体を他の人に任せたから。",
+            "vi": "Vì để kịp hạn, tác giả giao việc nộp tài liệu cho người khác.",
+            "explanationVi": "Không nói tác giả giao việc nộp tài liệu."
+          },
+          {
+            "jp": "関係者から求められた期限よりも早く提出したから。",
+            "vi": "Vì nộp sớm hơn thời hạn người liên quan yêu cầu.",
+            "explanationVi": "Nộp sớm không phải vấn đề; lỗi trong tài liệu mới là nguyên nhân."
+          },
+          {
+            "jp": "仕事の条件を確認したが、その条件が後から変更されたから。",
+            "vi": "Vì đã kiểm tra điều kiện nhưng sau đó điều kiện thay đổi.",
+            "explanationVi": "Tác giả bỏ sót điều kiện, không phải điều kiện thay đổi."
+          },
+          {
+            "jp": "条件の見落としによって提出資料に誤りが生じ、関係者に余分な作業をさせたから。",
+            "vi": "Vì bỏ sót điều kiện khiến tài liệu có lỗi và người liên quan phải làm thêm việc.",
+            "explanationVi": "ものの và ばかりに thể hiện đối lập đúng hạn với hậu quả của sai sót."
+          }
+        ]
       },
       {
         "q": "筆者が過去に戻れたら何をしたいか。",
-        "a": "最初に確認時間を確保したい。"
+        "a": "最初に確認時間を確保したい。",
+        "questionVi": "Nếu có thể trở lại quá khứ, tác giả muốn làm gì?",
+        "evidenceJp": "あの日に戻れるものなら、作業を始める前に条件を確認する時間を確保したい。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "最初に確認時間を確保したい。",
+            "vi": "Muốn dành thời gian kiểm tra ngay từ đầu.",
+            "explanationVi": "Câu giả định 戻れるものなら nêu trực tiếp điều tác giả muốn sửa."
+          },
+          {
+            "jp": "作業を始める前に、提出期限そのものを延ばしてもらいたい。",
+            "vi": "Muốn được gia hạn nộp trước khi bắt đầu.",
+            "explanationVi": "Tác giả muốn thời gian xác nhận điều kiện, không xin gia hạn."
+          },
+          {
+            "jp": "新しい仕事を任される前に、その仕事を断りたい。",
+            "vi": "Muốn từ chối công việc trước khi được giao.",
+            "explanationVi": "Không có ý định từ chối nhiệm vụ."
+          },
+          {
+            "jp": "資料を提出した後で、関係者と誤りを探したい。",
+            "vi": "Muốn cùng người liên quan tìm lỗi sau khi nộp.",
+            "explanationVi": "Tác giả muốn phòng ngừa trước khi làm, không đợi nộp xong."
+          }
+        ]
       },
       {
         "q": "途中で相談する時間を設けたことは、以前の問題をどう防ぐことにつながったか。",
-        "a": "情報が不足した段階で問題を共有できるようになり、確認不足のまま作業を進める危険を減らした。"
+        "a": "情報が不足した段階で問題を共有できるようになり、確認不足のまま作業を進める危険を減らした。",
+        "questionVi": "Bố trí thời gian trao đổi giữa chừng giúp phòng tránh vấn đề cũ thế nào?",
+        "evidenceJp": "そこで、どの時点で情報が不足していたのかを整理し、次の仕事では途中で相談する時間を設けた。数か月後、以前は一人で抱えていた問題も早めに共有できるようになった。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "作業の途中で判断をすべて関係者に任せられるようになった。",
+            "vi": "Có thể giao toàn bộ quyết định cho người liên quan khi đang làm.",
+            "explanationVi": "Trao đổi không đồng nghĩa chuyển toàn bộ trách nhiệm."
+          },
+          {
+            "jp": "相談する時間を設けたことで、事前に条件を確認する必要がなくなった。",
+            "vi": "Nhờ bố trí trao đổi mà không cần kiểm tra điều kiện trước nữa.",
+            "explanationVi": "Kiểm tra điều kiện vẫn quan trọng theo phần đầu."
+          },
+          {
+            "jp": "情報が不足した段階で問題を共有できるようになり、確認不足のまま作業を進める危険を減らした。",
+            "vi": "Có thể chia sẻ vấn đề ngay lúc thiếu thông tin và giảm nguy cơ làm tiếp khi chưa xác nhận đầy đủ.",
+            "explanationVi": "Hai câu liên kết biện pháp trao đổi giữa chừng với kết quả chia sẻ sớm."
+          },
+          {
+            "jp": "提出後の修正に必要な時間だけを確保できるようになった。",
+            "vi": "Chỉ có thể dành thời gian sửa lỗi sau khi nộp.",
+            "explanationVi": "Mục đích là phát hiện và chia sẻ sớm, trước khi nộp."
+          }
+        ]
       },
       {
         "q": "失敗した自分を責め続けることをどう考えているか。",
-        "a": "それだけでは状況は改善しないと考えている。"
+        "a": "それだけでは状況は改善しないと考えている。",
+        "questionVi": "Tác giả nghĩ thế nào về việc cứ trách bản thân vì thất bại?",
+        "evidenceJp": "失敗した自分を責め続けても、状況は改善しない。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "自分を厳しく責めることが、失敗の再発を防ぐ最も確実な方法だ。",
+            "vi": "Tự trách nghiêm khắc là cách chắc chắn nhất ngăn tái phạm.",
+            "explanationVi": "Trái với nhận định rõ ràng của tác giả."
+          },
+          {
+            "jp": "それだけでは状況は改善しないと考えている。",
+            "vi": "Cho rằng chỉ làm vậy thì tình hình không được cải thiện.",
+            "explanationVi": "ても biểu thị nhượng bộ: tự trách không dẫn tới cải thiện."
+          },
+          {
+            "jp": "自分を責めないためには、失敗の原因を振り返らないほうがよい。",
+            "vi": "Để không tự trách thì không nên nhìn lại nguyên nhân thất bại.",
+            "explanationVi": "Đoạn kết khuyến khích chủ động nhìn lại quá trình."
+          },
+          {
+            "jp": "新しい仕事に慣れるまでは、改善を試みても意味がない。",
+            "vi": "Chừng nào chưa quen việc mới thì cố cải thiện cũng vô nghĩa.",
+            "explanationVi": "Tác giả đã cải thiện ngay trong nhiệm vụ tiếp theo."
+          }
+        ]
       },
       {
         "q": "本文の主張は何か。",
-        "a": "失敗の過程を振り返り、具体的な行動の改善につなげることが重要だ。"
+        "a": "失敗の過程を振り返り、具体的な行動の改善につなげることが重要だ。",
+        "questionVi": "Luận điểm của bài là gì?",
+        "evidenceJp": "時間のたつのは早いものだが、経験を生かすためにはその過程を意識的に振り返る必要がある。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "新しい仕事では、成果の質よりも提出期限を優先するべきだ。",
+            "vi": "Trong công việc mới, nên ưu tiên hạn nộp hơn chất lượng kết quả.",
+            "explanationVi": "Ví dụ ban đầu chứng minh đúng hạn chưa đủ."
+          },
+          {
+            "jp": "時間がたてば、失敗した経験は自然に役立つようになる。",
+            "vi": "Thời gian trôi qua thì kinh nghiệm thất bại tự nhiên có ích.",
+            "explanationVi": "Cần chủ động nhìn lại, không phải chỉ chờ thời gian."
+          },
+          {
+            "jp": "失敗を防ぐには、経験のない仕事を一人で行わないことが唯一の方法だ。",
+            "vi": "Cách duy nhất tránh thất bại là không làm một mình việc chưa có kinh nghiệm.",
+            "explanationVi": "Bài không đề xuất một phương pháp duy nhất hay cấm làm việc độc lập."
+          },
+          {
+            "jp": "失敗の過程を振り返り、具体的な行動の改善につなげることが重要だ。",
+            "vi": "Cần nhìn lại quá trình thất bại và chuyển thành cải thiện hành động cụ thể.",
+            "explanationVi": "Câu kết cùng ví dụ bố trí trao đổi cho thấy bài học là phản tỉnh gắn với hành động."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Được giao công việc mới, tôi muốn nhanh chóng đạt kết quả nên bắt tay vào làm mà chưa kiểm tra đầy đủ. Tuy kịp hạn nộp, tài liệu đã nộp lại bị phát hiện có lỗi. Chỉ vì bỏ sót một điều kiện mà tôi khiến những người liên quan phải làm thêm việc không đáng có. Nếu có thể trở lại ngày hôm đó, tôi muốn dành thời gian xác nhận các điều kiện trước khi bắt đầu công việc. Tuy nhiên, để quen công việc mới vốn cần thời gian. Cứ tiếp tục trách bản thân vì thất bại cũng không cải thiện được tình hình. Do đó, tôi xem xét ở thời điểm nào thông tin còn thiếu và trong công việc tiếp theo bố trí thời gian trao đổi giữa chừng. Vài tháng sau, ngay cả những vấn đề trước đây tôi tự ôm lấy cũng có thể được chia sẻ sớm. Thời gian trôi thật nhanh, nhưng muốn tận dụng kinh nghiệm thì cần chủ động nhìn lại quá trình ấy."
   },
   {
     "start": 16,
@@ -91,25 +469,151 @@ export const n2ReadingReviews = [
     "questions": [
       {
         "q": "従来の評価には何が問題だったか。",
-        "a": "提出数を重視し、理解度や難しい課題への取り組みが評価されにくかった。"
+        "a": "提出数を重視し、理解度や難しい課題への取り組みが評価されにくかった。",
+        "questionVi": "Cách đánh giá trước đây có vấn đề gì?",
+        "evidenceJp": "ところが、課題を多く提出した人が高く評価される一方、時間をかけて難しい課題を完成させた人は評価されにくかった。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "提出数を重視し、理解度や難しい課題への取り組みが評価されにくかった。",
+            "vi": "Coi trọng số bài nộp, khó đánh giá đúng mức độ hiểu và nỗ lực làm bài khó.",
+            "explanationVi": "一方 đối chiếu hai nhóm học viên và cho thấy sự thiên lệch về số lượng."
+          },
+          {
+            "jp": "難しい課題を選んだ人だけが評価され、基本的な課題が軽視された。",
+            "vi": "Chỉ người chọn bài khó được đánh giá, bài cơ bản bị coi nhẹ.",
+            "explanationVi": "Ngược lại, người hoàn thành bài khó khó được đánh giá."
+          },
+          {
+            "jp": "提出数の基準が毎週変わり、学習計画を立てられなかった。",
+            "vi": "Tiêu chí số bài nộp thay đổi mỗi tuần, không thể lập kế hoạch.",
+            "explanationVi": "Không có thông tin tiêu chí thay đổi hằng tuần."
+          },
+          {
+            "jp": "学習の理解度ばかりを重視し、課題を提出した努力が反映されなかった。",
+            "vi": "Chỉ coi trọng mức độ hiểu, không phản ánh công sức nộp bài.",
+            "explanationVi": "Tiêu chí cũ thiên về số lượng chứ không phải mức độ hiểu."
+          }
+        ]
       },
       {
         "q": "理解度や応用力を評価に加えた場合、以前は評価されにくかったどのような受講者が正当に評価されやすくなるか。",
-        "a": "提出数は多くなくても、難しい課題に取り組み、内容を深く理解して応用できる受講者。"
+        "a": "提出数は多くなくても、難しい課題に取り組み、内容を深く理解して応用できる受講者。",
+        "questionVi": "Khi thêm mức độ hiểu và năng lực vận dụng, nhóm nào trước đây khó được đánh giá sẽ dễ được đánh giá công bằng hơn?",
+        "evidenceJp": "講師は提出数に加え、理解度や応用力を評価することにした。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "課題の内容は理解していなくても、提出数を増やした受講者。",
+            "vi": "Người tăng số bài nộp dù không hiểu nội dung.",
+            "explanationVi": "Tiêu chí mới không chỉ dựa trên số bài nên lợi thế này không còn quyết định."
+          },
+          {
+            "jp": "提出した課題を見直さず、得意な分野だけを繰り返す受講者。",
+            "vi": "Người không xem lại bài đã nộp, chỉ lặp lại phần mình giỏi.",
+            "explanationVi": "Không có căn cứ cho năng lực hiểu sâu hay vận dụng trong mô tả này."
+          },
+          {
+            "jp": "提出数は多くなくても、難しい課題に取り組み、内容を深く理解して応用できる受講者。",
+            "vi": "Người tuy nộp không nhiều nhưng làm bài khó, hiểu sâu và vận dụng được nội dung.",
+            "explanationVi": "Đây là nhóm có năng lực học thực chất mà chỉ số số lượng bỏ sót."
+          },
+          {
+            "jp": "学習の成果よりも、規則の変更を希望した受講者。",
+            "vi": "Người mong đổi quy tắc hơn là đạt kết quả học tập.",
+            "explanationVi": "Không có tiêu chí đánh giá dựa trên mong muốn thay đổi quy tắc."
+          }
+        ]
       },
       {
         "q": "新しい基準はいつ適用したか。",
-        "a": "理由を説明したうえで次の期間から適用した。"
+        "a": "理由を説明したうえで次の期間から適用した。",
+        "questionVi": "Tiêu chí mới được áp dụng khi nào?",
+        "evidenceJp": "そこで変更の理由を説明し、次の期間から新しい基準を適用した。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "講師が問題に気づいた週から、理由の説明に先立って適用した。",
+            "vi": "Áp dụng từ tuần phát hiện vấn đề, trước khi giải thích.",
+            "explanationVi": "Trái với thứ tự giải thích trước, áp dụng kỳ sau."
+          },
+          {
+            "jp": "理由を説明したうえで次の期間から適用した。",
+            "vi": "Sau khi giải thích lý do, áp dụng từ giai đoạn tiếp theo.",
+            "explanationVi": "次の期間から xác định thời điểm bắt đầu."
+          },
+          {
+            "jp": "これまでの課題も新しい基準で評価し直してから適用した。",
+            "vi": "Áp dụng sau khi chấm lại các bài cũ theo tiêu chí mới.",
+            "explanationVi": "Không có việc chấm lại bài cũ."
+          },
+          {
+            "jp": "受講者が全員弱点を克服した時点から適用した。",
+            "vi": "Áp dụng khi tất cả học viên đã khắc phục điểm yếu.",
+            "explanationVi": "Lời khuyên khắc phục điểm yếu không phải điều kiện bắt đầu."
+          }
+        ]
       },
       {
         "q": "新しい基準がより適切だとしても、途中で適用しなかったのはなぜか。",
-        "a": "受講者は従来の基準に従って学習してきたため、途中で変更すれば評価の公平性を損なうおそれがあるから。"
+        "a": "受講者は従来の基準に従って学習してきたため、途中で変更すれば評価の公平性を損なうおそれがあるから。",
+        "questionVi": "Vì sao dù tiêu chí mới phù hợp hơn, giảng viên không áp dụng giữa chừng?",
+        "evidenceJp": "ただし、評価の基準を途中で勝手に変えるものではない。そこで変更の理由を説明し、次の期間から新しい基準を適用した。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "理解度や応用力は、研修が終了するまで評価できないから。",
+            "vi": "Vì mức độ hiểu và vận dụng không thể đánh giá cho đến khi khóa học kết thúc.",
+            "explanationVi": "Bài chỉ nói kỳ sau, không khẳng định phải đợi hết khóa."
+          },
+          {
+            "jp": "従来の基準で評価されていた人の成績を永久に保証する必要があるから。",
+            "vi": "Vì phải bảo đảm vĩnh viễn thành tích của người được đánh giá theo tiêu chí cũ.",
+            "explanationVi": "Tính công bằng khi chuyển đổi không đồng nghĩa bảo đảm thành tích vĩnh viễn."
+          },
+          {
+            "jp": "新しい基準は従来の基準よりも不公平だと講師が判断したから。",
+            "vi": "Vì giảng viên nhận định tiêu chí mới bất công hơn tiêu chí cũ.",
+            "explanationVi": "Việc thêm mức độ hiểu và vận dụng nhằm sửa sự bất công cũ."
+          },
+          {
+            "jp": "受講者は従来の基準に従って学習してきたため、途中で変更すれば評価の公平性を損なうおそれがあるから。",
+            "vi": "Vì học viên đã học theo tiêu chí cũ; thay giữa chừng có thể làm mất tính công bằng.",
+            "explanationVi": "Việc báo trước và áp dụng kỳ sau bảo vệ người đã lên kế hoạch theo quy tắc hiện hành."
+          }
+        ]
       },
       {
         "q": "筆者が考える規則の役割は何か。",
-        "a": "管理だけでなく本来の学習目的を支えること。"
+        "a": "管理だけでなく本来の学習目的を支えること。",
+        "questionVi": "Theo tác giả, quy tắc có vai trò gì?",
+        "evidenceJp": "規則は人を管理するためだけでなく、学習の目的を支えるものでなければならない。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "管理だけでなく本来の学習目的を支えること。",
+            "vi": "Không chỉ quản lý mà còn hỗ trợ mục tiêu học tập vốn có.",
+            "explanationVi": "Câu kết nói rõ chức năng kép và mục đích thực chất của quy tắc."
+          },
+          {
+            "jp": "受講者が同じ量の課題を行うことを、学習内容に関係なく保証すること。",
+            "vi": "Bảo đảm học viên làm cùng lượng bài bất kể nội dung.",
+            "explanationVi": "Đây là cách coi trọng lượng bài mà tác giả phê phán."
+          },
+          {
+            "jp": "受講者の希望に応じて、評価の条件を随時変更すること。",
+            "vi": "Thay điều kiện đánh giá bất cứ lúc nào theo nguyện vọng học viên.",
+            "explanationVi": "Bài phản đối tùy tiện thay tiêu chí giữa chừng."
+          },
+          {
+            "jp": "課題の提出数を評価の対象から完全に外すこと。",
+            "vi": "Loại bỏ hoàn toàn số bài nộp khỏi đánh giá.",
+            "explanationVi": "Giảng viên bổ sung tiêu chí bên cạnh số bài, không loại bỏ số bài."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Trong một khóa đào tạo, học viên được quy định nộp một số bài tập nhất định mỗi tuần. Thế nhưng, trong khi người nộp nhiều bài được đánh giá cao, người dành thời gian hoàn thành bài khó lại khó được đánh giá cao. Kết quả học tập không phải cứ nhiều về số lượng là tốt. Đánh giá người khác chỉ bằng số lượng mà không kiểm tra nội dung quả là không công bằng. Giảng viên quyết định đánh giá cả mức độ hiểu và năng lực vận dụng bên cạnh số bài nộp. Tuy nhiên, không nên tùy tiện thay tiêu chí đánh giá giữa chừng. Vì thế, giảng viên giải thích lý do thay đổi rồi áp dụng tiêu chí mới từ giai đoạn tiếp theo. Giảng viên khuyên học viên: “Trước hết hãy nắm được điểm yếu của mình và làm những bài tập cần thiết.” Quy tắc không chỉ để quản lý con người mà còn phải hỗ trợ mục tiêu học tập."
   },
   {
     "start": 21,
@@ -119,25 +623,151 @@ export const n2ReadingReviews = [
     "questions": [
       {
         "q": "何を目的に予約制を導入したか。",
-        "a": "窓口の待ち時間を減らすため。"
+        "a": "窓口の待ち時間を減らすため。",
+        "questionVi": "Cơ sở áp dụng chế độ đặt lịch nhằm mục đích gì?",
+        "evidenceJp": "地域の施設が窓口の待ち時間を減らすため、予約制を導入した。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "予約なしで相談する人を増やすため。",
+            "vi": "Để tăng số người tư vấn không đặt lịch.",
+            "explanationVi": "Suất trong ngày là điều chỉnh sau này, không phải mục đích ban đầu."
+          },
+          {
+            "jp": "窓口の待ち時間を減らすため。",
+            "vi": "Để giảm thời gian chờ tại quầy.",
+            "explanationVi": "ため nêu mục đích trực tiếp của chế độ đặt lịch."
+          },
+          {
+            "jp": "職員の人数を減らし、運営費を抑えるため。",
+            "vi": "Để giảm nhân viên và chi phí vận hành.",
+            "explanationVi": "Không có mục đích cắt giảm nhân viên hay chi phí."
+          },
+          {
+            "jp": "利用者に予約方法を学んでもらうため。",
+            "vi": "Để người dùng học cách đặt lịch.",
+            "explanationVi": "Đặt lịch là phương tiện, không phải mục tiêu học tập."
+          }
+        ]
       },
       {
         "q": "当初、何が不足していたと考えられたか。",
-        "a": "急な相談に対応できる当日利用枠。"
+        "a": "急な相談に対応できる当日利用枠。",
+        "questionVi": "Ban đầu cơ sở nhận định đang thiếu điều gì?",
+        "evidenceJp": "予約なしでも相談したい人が多いことから、急な相談に対応できる枠が不足していると考えられた。",
+        "correctIndex": 3,
+        "choices": [
+          {
+            "jp": "予約の操作方法を説明するための職員。",
+            "vi": "Nhân viên để hướng dẫn thao tác đặt lịch.",
+            "explanationVi": "Ít người thấy cách đặt lịch khó nên không phải thiếu hụt được xác định."
+          },
+          {
+            "jp": "事前に予約できる時間帯の種類。",
+            "vi": "Các loại khung giờ có thể đặt trước.",
+            "explanationVi": "Vấn đề được phát hiện là khả năng tư vấn đột xuất, không phải đa dạng giờ đặt trước."
+          },
+          {
+            "jp": "満足度を調査するための質問項目。",
+            "vi": "Các mục câu hỏi để khảo sát mức độ hài lòng.",
+            "explanationVi": "Khảo sát là công cụ phát hiện vấn đề; thiếu hụt được nêu là suất tiếp nhận."
+          },
+          {
+            "jp": "急な相談に対応できる当日利用枠。",
+            "vi": "Suất sử dụng trong ngày để đáp ứng nhu cầu tư vấn đột xuất.",
+            "explanationVi": "ことから chỉ căn cứ: nhiều người cần tư vấn dù không đặt lịch."
+          }
+        ]
       },
       {
         "q": "予約方法を難しいと感じる人が少なかったことは、改善の優先順位を考える上でどんな意味があったか。",
-        "a": "予約方法そのものより、予約なしで急な相談をしたい人のための利用枠を改善する必要があると分かった。"
+        "a": "予約方法そのものより、予約なしで急な相談をしたい人のための利用枠を改善する必要があると分かった。",
+        "questionVi": "Việc ít người thấy cách đặt lịch khó có ý nghĩa gì đối với thứ tự ưu tiên cải thiện?",
+        "evidenceJp": "予約なしでも相談したい人が多いことから、急な相談に対応できる枠が不足していると考えられた。意外なことに、予約方法を難しいと感じる人は少なかった。",
+        "correctIndex": 0,
+        "choices": [
+          {
+            "jp": "予約方法そのものより、予約なしで急な相談をしたい人のための利用枠を改善する必要があると分かった。",
+            "vi": "Cho thấy cần ưu tiên suất dành cho người muốn tư vấn đột xuất không đặt trước hơn bản thân cách đặt lịch.",
+            "explanationVi": "Hai phát hiện cho phép phân biệt khó tiếp cận suất tư vấn với khó thao tác đặt lịch."
+          },
+          {
+            "jp": "予約方法の改善を最優先にすれば、急な相談にも対応できることが分かった。",
+            "vi": "Cho thấy ưu tiên cải thiện thao tác đặt lịch sẽ đáp ứng cả tư vấn đột xuất.",
+            "explanationVi": "Thao tác dễ hơn không tự tạo suất cho người không đặt trước."
+          },
+          {
+            "jp": "予約ができる利用者だけを対象にすれば、職員の負担が解消することが分かった。",
+            "vi": "Cho thấy chỉ phục vụ người đặt được lịch sẽ giải quyết gánh nặng nhân viên.",
+            "explanationVi": "Không có căn cứ về việc giải quyết gánh nặng; còn có nguy cơ bỏ sót người cần hỗ trợ."
+          },
+          {
+            "jp": "予約方法に不満が少ない以上、サービス全体を改善する必要がないことが分かった。",
+            "vi": "Cho thấy ít bất mãn về đặt lịch nên không cần cải thiện dịch vụ.",
+            "explanationVi": "Mức hài lòng chưa đạt kỳ vọng và thiếu suất đột xuất vẫn là vấn đề."
+          }
+        ]
       },
       {
         "q": "どのような変更を行ったか。",
-        "a": "一部を当日利用枠に変更した。"
+        "a": "一部を当日利用枠に変更した。",
+        "questionVi": "Cơ sở đã thay đổi như thế nào?",
+        "evidenceJp": "そこで、予約枠の一部を当日利用に変更し、「当日利用を希望する場合は受付で相談すること」と案内した。",
+        "correctIndex": 2,
+        "choices": [
+          {
+            "jp": "予約制を廃止し、すべての利用者を来た順に受け付けた。",
+            "vi": "Bỏ đặt lịch và tiếp nhận tất cả theo thứ tự đến.",
+            "explanationVi": "Chỉ một phần suất được chuyển."
+          },
+          {
+            "jp": "当日の相談を受け付けず、翌日以降の予約を案内した。",
+            "vi": "Không tiếp nhận tư vấn trong ngày và hướng dẫn đặt lịch từ ngày sau.",
+            "explanationVi": "Trái với thông báo cho phép trao đổi tại quầy về sử dụng trong ngày."
+          },
+          {
+            "jp": "一部を当日利用枠に変更した。",
+            "vi": "Chuyển một phần thành suất sử dụng trong ngày.",
+            "explanationVi": "一部 cho biết chỉ chuyển một phần, không hủy toàn bộ chế độ."
+          },
+          {
+            "jp": "窓口を増やさずに、予約した人の利用時間だけを短縮した。",
+            "vi": "Không tăng quầy, chỉ rút ngắn thời gian sử dụng của người đã đặt.",
+            "explanationVi": "Không có thay đổi về thời lượng tư vấn được nêu."
+          }
+        ]
       },
       {
         "q": "待ち時間が短くなっても、サービスが改善したとは断定できないのはなぜか。",
-        "a": "相談を諦めた人が増えても窓口の待ち時間は短くなる可能性があるため、必要な支援を受けられたかも評価しなければならないから。"
+        "a": "相談を諦めた人が増えても窓口の待ち時間は短くなる可能性があるため、必要な支援を受けられたかも評価しなければならないから。",
+        "questionVi": "Vì sao dù thời gian chờ giảm vẫn không thể khẳng định dịch vụ được cải thiện?",
+        "evidenceJp": "待ち時間だけを指標にすれば、支援を必要とする人が相談を諦めた場合も成功と見なしてしまう。評価には、利用できなかった人の事情も含める必要がある。",
+        "correctIndex": 1,
+        "choices": [
+          {
+            "jp": "待ち時間が短くなると、相談の内容が必ず不十分になるから。",
+            "vi": "Vì khi chờ ngắn hơn, nội dung tư vấn chắc chắn thiếu đầy đủ.",
+            "explanationVi": "Không có quan hệ tất yếu giữa thời gian chờ và chất lượng nội dung tư vấn."
+          },
+          {
+            "jp": "相談を諦めた人が増えても窓口の待ち時間は短くなる可能性があるため、必要な支援を受けられたかも評価しなければならないから。",
+            "vi": "Vì thời gian chờ có thể giảm ngay cả khi nhiều người bỏ tư vấn; cần đánh giá cả việc họ có nhận được hỗ trợ cần thiết không.",
+            "explanationVi": "Chỉ số chờ có thể tốt lên do nhu cầu không được phục vụ, nên không đủ chứng minh hiệu quả."
+          },
+          {
+            "jp": "当日利用が可能になった時点で、待ち時間には意味がなくなるから。",
+            "vi": "Vì khi có suất trong ngày thì thời gian chờ không còn ý nghĩa.",
+            "explanationVi": "Thời gian chờ vẫn hữu ích nhưng không thể dùng một mình."
+          },
+          {
+            "jp": "利用者の事情を調べるより、職員の負担だけを評価するべきだから。",
+            "vi": "Vì nên chỉ đánh giá gánh nặng nhân viên thay vì khảo sát hoàn cảnh người dùng.",
+            "explanationVi": "Bài yêu cầu bổ sung cả hoàn cảnh người không sử dụng được dịch vụ."
+          }
+        ]
       }
-    ]
+    ],
+    "translationVi": "Một cơ sở ở địa phương áp dụng chế độ đặt lịch để giảm thời gian chờ tại quầy. Nhân viên phục vụ mà không nghỉ ngơi đầy đủ, nhưng mức độ hài lòng của người sử dụng không tăng như kỳ vọng. Vì nếu không biết điều gì gây bất tiện thì không thể cải thiện, cơ sở hỏi người sử dụng về hoàn cảnh cụ thể. Do nhiều người muốn được tư vấn ngay cả khi không đặt lịch, cơ sở nhận định rằng số suất dành cho tư vấn đột xuất còn thiếu. Điều bất ngờ là ít người thấy cách đặt lịch khó. Vì vậy, cơ sở chuyển một phần suất đặt trước thành suất sử dụng trong ngày và thông báo: “Nếu muốn sử dụng trong ngày, hãy trao đổi tại quầy tiếp nhận.” Sau khi cải thiện, cơ sở cũng khảo sát gánh nặng của nhân viên. Nếu chỉ lấy thời gian chờ làm chỉ số, ngay cả khi người cần hỗ trợ từ bỏ việc tư vấn cũng sẽ bị coi là thành công. Việc đánh giá cần tính đến cả hoàn cảnh của những người không thể sử dụng dịch vụ."
   },
   {
     "start": 26,

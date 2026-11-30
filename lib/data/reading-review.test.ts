@@ -39,9 +39,9 @@ describe("enriched N5 reading reviews",()=>{
     expect(readingScore(r,{0:r.questions[0].correctIndex,1:r.questions[1].correctIndex})).toBe(2);
     expect(readingScore(r,{0:(r.questions[0].correctIndex+1)%4,1:r.questions[1].correctIndex})).toBe(1);
   });
-  it("preserves legacy reading mode for the remaining 23 N2 reviews",()=>{
-    const older=n2ReadingReviews;
-    expect(older).toHaveLength(23);
+  it("preserves legacy reading mode for the remaining 18 N2 reviews",()=>{
+    const older=n2ReadingReviews.slice(5);
+    expect(older).toHaveLength(18);
     expect(older.some(hasReadingChoices)).toBe(false);
     for(const r of older) expect(readingReviewTexts(r)).toHaveLength(2+r.questions.length*2);
     expect(isChoiceQuestion({q:"質問",a:"答え"})).toBe(false);
@@ -96,5 +96,34 @@ describe("enriched N3 reading reviews",()=>{
       expect(readingScore(r,Object.fromEntries(r.questions.map((q,i)=>[i,q.correctIndex])))).toBe(r.questions.length);
     }
     expect([0,1,2,3].map(i=>questions.filter(q=>q.correctIndex===i).length)).toEqual([29,29,30,30]);
+  });
+});
+
+describe("enriched N2 reading reviews, first five groups",()=>{
+  it("preserves all IDs, questions, evidence, and 100 distinct explained options",()=>{
+    expect(n2ReadingReviews.map(r=>r.start)).toEqual(Array.from({length:23},(_,i)=>i*5+1));
+    expect(n2ReadingReviews.every(r=>r.questions.length===5)).toBe(true);
+    const enriched=n2ReadingReviews.slice(0,5);
+    expect(enriched.every(hasReadingChoices)).toBe(true);
+    const questions=enriched.flatMap(r=>r.questions).filter(isChoiceQuestion);
+    expect(questions).toHaveLength(25);
+    expect(questions.flatMap(q=>q.choices)).toHaveLength(100);
+    expect([0,1,2,3].map(i=>questions.filter(q=>q.correctIndex===i).length)).toEqual([6,7,6,6]);
+    for(const r of enriched){
+      const texts=readingReviewTexts(r);
+      const selected:Record<number,number>={};
+      expect(r.translationVi?.trim()).toBeTruthy();
+      for(const [i,q] of r.questions.entries()){
+        if(!isChoiceQuestion(q))throw new Error("Missing choices: "+r.start);
+        expect(r.passage).toContain(q.evidenceJp);
+        expect(q.a).toBe(q.choices[q.correctIndex].jp);
+        expect(new Set(q.choices.map(c=>c.jp)).size).toBe(4);
+        expect(new Set(q.choices.map(c=>c.explanationVi)).size).toBe(4);
+        expect(texts).toContain(q.evidenceJp);
+        for(const c of q.choices)expect(texts).toContain(c.jp);
+        selected[i]=q.correctIndex;
+      }
+      expect(readingScore(r,selected)).toBe(5);
+    }
   });
 });

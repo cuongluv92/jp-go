@@ -217,3 +217,8 @@
 ## Batch 20b — sửa ranh giới furigana N3
 - Build 8d59938: 76/76 Vitest, TypeScript đạt; gate N3 chặn 1/245 kiểm ngữ cảnh vì 一日間違える bị gộp ranh giới 一日間 + 違える; 0 thiếu/invalid/overlap/renderMismatch. Không kết luận âm sai khi chưa có token đúng ranh giới.
 - Bổ sung nhóm override N3 đúng ngữ cảnh 一日 + 間違える, giữ các cụm 一日間 khác và số lớn không bị áp dụng. Thêm test mô phỏng tokenizer sai ranh giới. Giữ nguyên câu hỏi/phương án và gate. Chờ kiểm 77 test, build và alias. Không Preview.
+
+## Batch 21a — mục 2: 5 bài N2 đầu tiên
+- Xác minh main ff2de4e có deployment Production READY (dpl_CNujESBiJDwaFBe86uMhbAjAkMRe); chưa đọc log 77 test.
+- N2 start 1,6,11,16,21: giữ đoạn văn, title, ID, câu hỏi và đáp án tự luận đã audit; bổ sung dịch toàn văn, 25 câu hỏi VI, 100 lựa chọn JP/VI với giải thích riêng, dẫn chứng nguyên văn. Đối chiếu thủ công theo văn bản; kiểm bằng JS số lượng, dẫn chứng, phương án khác nhau và đáp án A/B/C/D 6/7/6/6. Không sử dụng nhiễu tạo máy móc.
+- Thêm test dữ liệu N2 và component/print 5 câu; giữ 18 bài N2 chưa làm ở chế độ tự luận, N5/N4/N3 không đổi. Tổng nội dung soạn 70/88, còn start 26–111 (18 bài/90 câu/360 lựa chọn). Chờ Vitest, TypeScript, build/furigana và Production READY; không Preview. Container không phân giải được GitHub, không chạy test cục bộ. Thiết bị thật/mobile/audio/in A4 và toàn bộ cách đọc ngoài nhóm trọng điểm chưa nghiệm thu.
