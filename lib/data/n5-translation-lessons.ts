@@ -190,8 +190,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "B：あそこは会議室ですか。"
       },
       {
-        "vi": "A: Vâng, còn chỗ này là phòng nghỉ.",
-        "jp": "A：はい、こちらは休憩室です。"
+        "jp": "A：はい、あちらは会議室です。こちらは休憩室です。",
+        "vi": "A: Vâng, phía kia là phòng họp. Còn chỗ này là phòng nghỉ."
       },
       {
         "vi": "B: Cảm ơn anh đã hướng dẫn.",
@@ -741,8 +741,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "昼休みにとてもお腹がすきました。"
       },
       {
-        "vi": "Tôi ăn một suất cơm lớn ở nhà ăn.",
-        "jp": "食堂でたくさんご飯を食べました。"
+        "jp": "食堂でたくさんご飯を食べました。",
+        "vi": "Tôi đã ăn rất nhiều cơm ở nhà ăn."
       }
     ],
     "number": 23,
@@ -997,8 +997,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：とても暖かいですね。"
       },
       {
-        "vi": "B: Vâng, tôi không thích trời lạnh, vì vậy chị tặng tôi chiếc khăn này.",
-        "jp": "B：はい、私は寒いのが苦手ですから、姉がこれをくれました。"
+        "jp": "B：はい、私は寒いのが苦手ですから、姉がこれをくれました。",
+        "vi": "B: Vâng, vì tôi chịu lạnh kém nên chị tặng tôi chiếc khăn này."
       }
     ],
     "number": 31,
@@ -1057,8 +1057,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "部屋は広くて明るいです。そして、家賃も安いです。"
       },
       {
-        "vi": "Tuy nhiên, vì xa ga nên hơi bất tiện.",
-        "jp": "でも、駅からかなり遠いですから、少し不便です。"
+        "jp": "でも、駅からかなり遠いですから、少し不便です。",
+        "vi": "Tuy nhiên, vì khá xa ga nên hơi bất tiện."
       },
       {
         "vi": "Căn hộ đẹp, nhưng ngày mai tôi sẽ đi xem một căn khác.",
@@ -1113,8 +1113,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Sáng mai dậy sớm và giặt quần áo (ghi chú dạng thông thường).",
-        "jp": "明日の朝は早く起きて、洗濯する。"
+        "jp": "明日の朝は早く起きて、洗濯する。",
+        "vi": "Sáng mai tôi sẽ dậy sớm và giặt quần áo."
       },
       {
         "vi": "Sau đó đến siêu thị mua đồ ăn cho cả tuần.",
@@ -1149,8 +1149,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "私も弟も芸術が好きです。"
       },
       {
-        "vi": "Tôi thích vẽ tranh nhưng không giỏi lắm.",
-        "jp": "絵が好きですが、あまり上手ではありません。"
+        "jp": "絵を描くのが好きですが、あまり上手ではありません。",
+        "vi": "Tôi thích vẽ tranh nhưng không giỏi lắm."
       },
       {
         "vi": "Còn em trai tôi thích âm nhạc và chơi guitar rất giỏi.",
@@ -1253,8 +1253,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "子どもは魚が好きですから、代わりに水族館へ行きます。"
       },
       {
-        "vi": "Ở đó có rất nhiều cá nên con tôi vui lắm.",
-        "jp": "そこには魚がたくさんいますから、子どもはうれしいです。"
+        "jp": "そこには魚がたくさんいますから、子どもはきっと喜びます。",
+        "vi": "Ở đó có rất nhiều cá nên chắc chắn con tôi sẽ rất vui."
       }
     ],
     "number": 39,
@@ -1505,8 +1505,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "時間がありませんから、おにぎりを一つだけ食べます。"
       },
       {
-        "vi": "Tôi uống một cốc trà rồi quay lại làm việc.",
-        "jp": "お茶を一杯だけ飲んで、仕事に戻ります。"
+        "jp": "お茶を一杯だけ飲んで、仕事に戻ります。",
+        "vi": "Tôi chỉ uống một cốc trà rồi quay lại làm việc."
       },
       {
         "vi": "Phần bánh còn lại tôi để dành cho buổi chiều.",
@@ -1573,8 +1573,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "駅から遠い部屋の家賃は、近い部屋の家賃よりずっと安いです。"
       },
       {
-        "vi": "Tôi muốn một căn rộng hơn căn đang ở, vì vậy tôi chọn căn xa ga.",
-        "jp": "今の部屋より広い部屋が欲しいですから、駅から遠い部屋にします。"
+        "jp": "駅から遠い部屋は今の部屋より広いですから、そこにします。",
+        "vi": "Vì căn hộ xa ga rộng hơn căn hiện tại nên tôi sẽ chọn căn đó."
       }
     ],
     "number": 49,
@@ -1637,8 +1637,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "母はすしが一番好きです。"
       },
       {
-        "vi": "Tôi muốn thử cả hai nên chúng tôi sẽ gọi cả cá nướng và sushi.",
-        "jp": "私は両方食べたいですから、焼き魚もすしも注文します。"
+        "jp": "私は両方食べたいですから、焼き魚もすしも注文します。",
+        "vi": "Tôi muốn ăn cả hai nên sẽ gọi cả cá nướng và sushi."
       }
     ],
     "number": 51,
@@ -1725,8 +1725,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "家の近くの川で桜が咲いています。"
       },
       {
-        "vi": "Sáng Chủ nhật tôi đến đó để chụp ảnh hoa.",
-        "jp": "日曜日の朝、そこへ桜の写真を撮りに行きます。"
+        "jp": "日曜日の朝、そこへ桜の写真を撮りに行きます。",
+        "vi": "Sáng Chủ nhật tôi sẽ đến đó để chụp ảnh hoa anh đào."
       },
       {
         "vi": "Bạn tôi cũng đến để chụp ảnh cùng tôi.",
@@ -1817,8 +1817,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Hôm nay là ngày làm việc đầu tiên của bạn ở công ty chúng tôi nhỉ.",
-        "jp": "今日はこの会社で初めての仕事ですね。"
+        "jp": "今日からこの会社で働きますね。",
+        "vi": "Từ hôm nay bạn bắt đầu làm việc tại công ty này nhỉ."
       },
       {
         "vi": "Trước tiên hãy cất hành lý vào tủ này.",
@@ -2171,8 +2171,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Ngày mai nghỉ, tôi sẽ không đặt báo thức (viết nhật ký thể thông thường).",
-        "jp": "明日は休みだから、目覚まし時計をセットしない。"
+        "jp": "明日は休みだから、目覚まし時計をセットしない。",
+        "vi": "Ngày mai là ngày nghỉ nên tôi sẽ không đặt báo thức."
       },
       {
         "vi": "Tôi sẽ không đọc thư điện tử công việc.",
@@ -2471,8 +2471,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "何度も読んでも、会話ではなかなか使えません。"
       },
       {
-        "vi": "Vì vậy tôi sẽ viết một đoạn văn ngắn bằng những từ đó và ôn lại ngày mai.",
-        "jp": "ですから、その言葉で短い文を書いて、明日復習します。"
+        "jp": "ですから、その言葉を使って短い文を書いて、明日復習します。",
+        "vi": "Vì vậy, tôi sẽ viết những câu ngắn sử dụng các từ đó và ôn lại vào ngày mai."
       }
     ],
     "number": 77,
@@ -2523,8 +2523,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Hôm qua lần đầu tiên tôi đi tàu ở Tokyo một mình (viết nhật ký thể thông thường).",
-        "jp": "昨日、東京で初めて一人で電車に乗った。"
+        "jp": "昨日、東京で初めて一人で電車に乗った。",
+        "vi": "Hôm qua, lần đầu tiên tôi đi tàu một mình ở Tokyo."
       },
       {
         "vi": "Tôi đã lên nhầm tàu ở ga Shinjuku.",
@@ -2651,8 +2651,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Xin lỗi, hôm nay công việc chưa xong (nhắn tin thể thông thường).",
-        "jp": "ごめん、今日はまだ仕事が終わらない。"
+        "jp": "ごめん、今日はまだ仕事が終わらない。",
+        "vi": "Xin lỗi, hôm nay công việc của mình vẫn chưa xong."
       },
       {
         "vi": "Có lẽ mình đến ga muộn một chút.",
@@ -2683,8 +2683,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "A: Mai cậu có rảnh không? (nói thân mật)",
-        "jp": "A：明日、暇なの？"
+        "jp": "A：明日、暇なの？",
+        "vi": "A: Mai cậu có rảnh không?"
       },
       {
         "vi": "B: Ừ, mình chưa có kế hoạch gì, sao thế?",
@@ -2979,8 +2979,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "知らない駅に着いたとき、地図を見て道を探します。"
       },
       {
-        "vi": "Khi không hiểu đường đi, tôi hỏi nhân viên ga.",
-        "jp": "道が分からないとき、駅員に聞きます。"
+        "jp": "道が分からないとき、駅員に聞きます。",
+        "vi": "Khi không biết đường, tôi hỏi nhân viên nhà ga."
       },
       {
         "vi": "Khi đi du lịch, tôi cũng ghi địa chỉ khách sạn vào sổ tay.",
@@ -3035,8 +3035,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Ra khỏi ga phía đông, bạn sẽ thấy một con đường nhỏ.",
-        "jp": "駅の東口を出ると、小さな道があります。"
+        "jp": "駅の東口を出ると、小さな道があります。",
+        "vi": "Khi ra khỏi cửa phía đông của nhà ga, bạn sẽ thấy một con đường nhỏ."
       },
       {
         "vi": "Đi dọc con đường đó rồi qua một cây cầu.",
@@ -3075,12 +3075,12 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "メールの日本語も直してもらいました。"
       },
       {
-        "vi": "Hôm nay anh ấy cần viết tên một khách hàng bằng tiếng Việt.",
-        "jp": "今日、同僚はベトナム人のお客さんの名前を書かなければなりません。"
+        "jp": "今日、同僚はベトナム人のお客さんの名前を書かなければなりません。",
+        "vi": "Hôm nay, đồng nghiệp ấy phải viết tên của một khách hàng người Việt Nam."
       },
       {
-        "vi": "Lần này tôi sẽ viết tên và chỉ anh ấy cách đọc.",
-        "jp": "今度は私が名前を書いて、読み方を教えてあげます。"
+        "jp": "今度は私が名前を書いて、読み方を教えてあげます。",
+        "vi": "Lần này tôi sẽ viết tên và giúp đồng nghiệp biết cách đọc."
       }
     ],
     "number": 96,
