@@ -213,3 +213,7 @@
 - Batch 19 5be0efc Production READY, 74/74 test; N5/N4 giữ nguyên.
 - Hoàn thành 26/26 bài N3, 118 câu (12 x 4, 14 x 5), 472 phương án JP/VI/giải thích riêng; dịch toàn văn, câu hỏi, dẫn chứng nguyên văn. Giữ nguyên 26 đoạn văn đã audit mục 1, title, start và số câu; độ dài 234–367 ký tự; tăng độ sâu câu hỏi về lập luận, ý chính, phạm vi dữ liệu và suy luận. Phân bố đáp án A/B/C/D 29/29/30/30. Kiểm tra cấu trúc và đọc đối chiếu khi soạn; chưa xác nhận mọi từ theo cấp JLPT hoặc mọi cách đọc.
 - Thêm 2 test dữ liệu N3 và UI/print 5 câu; cập nhật legacy N2 23 bài. Không sửa N5/N4/N2. Chưa nghiệm thu thiết bị thật, phân trang giấy, audio thật, DB tra từ. Chờ Vitest/TypeScript/furigana/build và xác minh alias Production; không Preview. Nếu đạt, chuyển 23 bài N2.
+
+## Batch 20b — sửa ranh giới furigana N3
+- Build 8d59938: 76/76 Vitest, TypeScript đạt; gate N3 chặn 1/245 kiểm ngữ cảnh vì 一日間違える bị gộp ranh giới 一日間 + 違える; 0 thiếu/invalid/overlap/renderMismatch. Không kết luận âm sai khi chưa có token đúng ranh giới.
+- Bổ sung nhóm override N3 đúng ngữ cảnh 一日 + 間違える, giữ các cụm 一日間 khác và số lớn không bị áp dụng. Thêm test mô phỏng tokenizer sai ranh giới. Giữ nguyên câu hỏi/phương án và gate. Chờ kiểm 77 test, build và alias. Không Preview.

@@ -52,6 +52,17 @@ export function reviewedDurationGroups(text: string): {start:number;end:number;t
   }));
 }
 
+// Reviewed N3 option: 一日 + 間違える, not 一日間 + 違える.
+// Rebuild both words together if the tokenizer crosses their boundary.
+export function reviewedN3BoundaryGroups(text: string): {start:number;end:number;tokens:FuriganaToken[]}[] {
+  return Array.from(text.matchAll(/一日間違える/gu))
+    .filter(m=>m.index===0 || !NUM.test(text[m.index!-1]))
+    .map(m=>({start:m.index!,end:m.index!+m[0].length,tokens:[
+      {surface:"一日",reading:"いちにち",start:m.index!},
+      {surface:"間違える",reading:"まちがえる",start:m.index!+2},
+    ]}));
+}
+
 // N2: both occurrences refer to a weekend market, not a financial market.
 export function reviewedN2Overrides(text: string): FuriganaToken[] {
   return Array.from(text.matchAll(/週末の市場/gu), m => ({
@@ -250,7 +261,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
     }
     const checks = reviewedReadingChecks(text, level);
     const original = tokens.slice();
-    for (const group of reviewedDurationGroups(text)) {
+    for (const group of [...reviewedDurationGroups(text), ...(level === "N3" ? reviewedN3BoundaryGroups(text) : [])]) {
       if (tokens.some(t=>t.start!<group.end && t.start!+t.surface.length>group.start &&
         (t.start!<group.start || t.start!+t.surface.length>group.end))) {
         overrideSkipped++;

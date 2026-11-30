@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, reviewedN4Overrides, reviewedN5Overrides, readingAt } from "./workbook-furigana";
+import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, reviewedN3Overrides, reviewedN3BoundaryGroups, makeWorkbookFurigana, reviewedN4Overrides, reviewedN5Overrides, readingAt } from "./workbook-furigana";
 
 describe("workbook furigana audit", () => {
   it("adds reviewed compounds with longest match first", () => {
@@ -94,5 +94,14 @@ describe("workbook furigana audit", () => {
     expect(reviewedN5Overrides("一年生。八時半。七時半。四時半。九時半。").map(t=>[t.surface,t.reading])).toEqual([
       ["一年生","いちねんせい"],["八時半","はちじはん"],["七時半","しちじはん"],["四時半","よじはん"],["九時半","くじはん"],
     ]);
+  });
+  it("splits a one-day deadline error into the counter and verb instead of a duration suffix",()=>{
+    const text="一日間違える。";
+    const expected=[{surface:"一日",reading:"いちにち",start:0},{surface:"間違える",reading:"まちがえる",start:2}];
+    expect(reviewedN3BoundaryGroups(text)).toEqual([{start:0,end:6,tokens:expected}]);
+    expect(reviewedN3BoundaryGroups("十一日間違える。")).toEqual([]);
+    expect(reviewedN3BoundaryGroups("一日間休む。")).toEqual([]);
+    const tokenizer={tokenize:()=>[{surface_form:"一日間",reading:"イチニチカン"},{surface_form:"違える",reading:"チガエル"},{surface_form:"。",reading:"*"}]};
+    expect(makeWorkbookFurigana(tokenizer as never,[text],"N3")[text]).toEqual(expected);
   });
 });
