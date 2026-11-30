@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, readingAt } from "./workbook-furigana";
+import { auditFuriganaCoverage, durationOverrides, reviewedCompoundOverrides, reviewedN2Overrides, reviewedCounterOverrides, reviewedDurationGroups, readingAt } from "./workbook-furigana";
 
 describe("workbook furigana audit", () => {
   it("adds reviewed compounds with longest match first", () => {
@@ -47,5 +47,22 @@ describe("workbook furigana audit", () => {
   it("checks exact token boundaries and combines contiguous readings", () => {
     expect(readingAt([{surface:"一人",reading:"ひとり",start:0},{surface:"一人",reading:"ひとり",start:2}],0,"一人一人")).toBe("ひとりひとり");
     expect(readingAt([{surface:"二十分",reading:"にじゅっぷん",start:0}],1,"十分")).toBeUndefined();
+  });
+  it("uses natural readings for reviewed person counters and all-day expressions", () => {
+    const s = "一人で二人を待つ。一人一人。一人暮らし。一日中。十一人。一人前。一人称。";
+    expect(reviewedCounterOverrides(s).map(t=>[t.surface,t.reading])).toEqual([
+      ["一人","ひとり"],["二人","ふたり"],["一人一人","ひとりひとり"],["一人暮らし","ひとりぐらし"],["一日中","いちにちじゅう"],
+    ]);
+    expect(reviewedCounterOverrides("一日には行けません。")).toEqual([]);
+  });
+  it("checks the complete 十分間 word rather than a partial token", () => {
+    expect(durationOverrides("朝の十分間を使う。")).toEqual([{surface:"十分間",reading:"じゅっぷんかん",start:2}]);
+  });
+  it("preserves the kana particle and exact word offsets in the reviewed duration group", () => {
+    expect(reviewedDurationGroups("毎日十分の時間さえあれば")).toEqual([{start:0,end:7,tokens:[
+      {surface:"毎日",reading:"まいにち",start:0},
+      {surface:"十分",reading:"じゅっぷん",start:2},
+      {surface:"時間",reading:"じかん",start:5},
+    ]}]);
   });
 });

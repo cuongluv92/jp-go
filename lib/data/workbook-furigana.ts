@@ -21,9 +21,35 @@ export function durationOverrides(text: string): FuriganaToken[] {
       (/たった$/u.test(before) && after.startsWith("だって")) ||
       (/(あと|時)$/u.test(before) && after.startsWith("です")) ||
       /^は(?:日本語の本を読みます|読むよ)/u.test(after);
-    if (duration) tokens.push({ surface: "十分", reading: "じゅっぷん", start });
+    if (duration) tokens.push(after.startsWith("間")
+      ? {surface:"十分間",reading:"じゅっぷんかん",start}
+      : {surface:"十分",reading:"じゅっぷん",start});
   }
   return tokens;
+}
+
+// Reviewed person-count contexts in N5–N2. Do not split larger numbers,
+// 一人前 / 一人称, or other lexical compounds with a different reading.
+export function reviewedCounterOverrides(text: string): FuriganaToken[] {
+  const readings: Record<string,string> = {
+    "一人暮らし":"ひとりぐらし","一人一人":"ひとりひとり","一日中":"いちにちじゅう",
+    "一人":"ひとり","二人":"ふたり",
+  };
+  return Array.from(text.matchAll(/一人暮らし|一人一人|一日中|一人(?!前|称)|二人/gu))
+    .filter(m => m.index === 0 || !NUM.test(text[m.index!-1]))
+    .map(m => ({surface:m[0],reading:readings[m[0]],start:m.index!}));
+}
+
+// N3 reviewed expression: rebuild its three word tokens if the dictionary
+// fused a boundary. Keep the kana particle の outside the ruby token.
+export function reviewedDurationGroups(text: string): {start:number;end:number;tokens:FuriganaToken[]}[] {
+  return Array.from(text.matchAll(/毎日十分の時間/gu), m => ({
+    start:m.index!,end:m.index!+m[0].length,tokens:[
+      {surface:"毎日",reading:"まいにち",start:m.index!},
+      {surface:"十分",reading:"じゅっぷん",start:m.index!+2},
+      {surface:"時間",reading:"じかん",start:m.index!+5},
+    ],
+  }));
 }
 
 // N2: both occurrences refer to a weekend market, not a financial market.
@@ -49,7 +75,7 @@ export function readingAt(tokens: FuriganaToken[], start: number, surface: strin
 }
 
 function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
-  const checks = [...durationOverrides(text)];
+  const checks = [...durationOverrides(text), ...reviewedCounterOverrides(text)];
   for (const m of text.matchAll(/十分/gu)) {
     const start = m.index!;
     if (start > 0 && (NUM.test(text[start-1]) || text[start-1] === "不")) continue;
@@ -61,8 +87,8 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
     }
   }
   if (level === "N2") {
-    const readings: Record<string,string> = {"一日中":"いちにちじゅう","一日":"いちにち","一人一人":"ひとりひとり","一人":"ひとり","二人":"ふたり","土星":"どせい","水車":"すいしゃ","大人":"おとな","上手":"じょうず"};
-    for (const m of text.matchAll(/一日中|一日|一人一人|一人|二人|土星|水車|大人|上手/gu)) {
+    const readings: Record<string,string> = {"一日":"いちにち","土星":"どせい","水車":"すいしゃ","大人":"おとな","上手":"じょうず"};
+    for (const m of text.matchAll(/一日(?!中)|土星|水車|大人|上手/gu)) {
       const start = m.index!;
       if (start > 0 && NUM.test(text[start-1])) continue;
       checks.push({surface:m[0],reading:readings[m[0]],start});
@@ -115,6 +141,8 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
   let overlaps = 0, reviewedChecks = 0, reviewedMatch = 0, reviewedMismatch = 0, reviewedUnresolved = 0, overrideSkipped = 0;
   const readingExamples = new Set<string>();
   const durationExamples = new Set<string>();
+  const mismatchBySurface: Record<string,number> = {};
+  const unresolvedBySurface: Record<string,number> = {};
   for (const text of texts) {
     let cursor = 0;
     let tokens: FuriganaToken[] = [];
@@ -131,7 +159,17 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
     }
     const checks = reviewedReadingChecks(text, level);
     const original = tokens.slice();
-    for (const override of [...durationOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : [])]) {
+    for (const group of reviewedDurationGroups(text)) {
+      if (tokens.some(t=>t.start!<group.end && t.start!+t.surface.length>group.start &&
+        (t.start!<group.start || t.start!+t.surface.length>group.end))) {
+        overrideSkipped++;
+        continue;
+      }
+      tokens = tokens.filter(t=>t.start!>=group.end || t.start!+t.surface.length<=group.start);
+      tokens.push(...group.tokens);
+      overrides++;
+    }
+    for (const override of [...durationOverrides(text), ...reviewedCounterOverrides(text), ...reviewedCompoundOverrides(text), ...(level === "N2" ? reviewedN2Overrides(text) : [])]) {
       const start = override.start!;
       const end = start + override.surface.length;
       // Replace only tokens wholly contained in the reviewed expression.
@@ -158,11 +196,16 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       const context = text.slice(Math.max(0,check.start!-10),check.start!+check.surface.length+12);
       if (actual === check.reading) reviewedMatch++;
       else {
-        if (actual === undefined) reviewedUnresolved++;
-        else reviewedMismatch++;
+        if (actual === undefined) {
+          reviewedUnresolved++;
+          unresolvedBySurface[check.surface] = (unresolvedBySurface[check.surface] ?? 0)+1;
+        } else {
+          reviewedMismatch++;
+          mismatchBySurface[check.surface] = (mismatchBySurface[check.surface] ?? 0)+1;
+        }
         if (readingExamples.size < 24) readingExamples.add(context + " expected=" + check.reading + " actual=" + (actual ?? "boundary"));
       }
-      if (check.surface === "十分" && check.reading === "じゅっぷん" && durationExamples.size < 24) {
+      if ((check.surface === "十分" && check.reading === "じゅっぷん" || check.surface === "十分間") && durationExamples.size < 24) {
         durationExamples.add(context + " before=" + (before ?? "boundary") + " after=" + (actual ?? "boundary"));
       }
     }
@@ -171,6 +214,6 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overlaps,overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,missingCount,incompleteTexts,invalid,overlaps,overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   return result;
 }
