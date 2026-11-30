@@ -328,3 +328,6 @@
 ## Batch 40 — independent semantic contrast audit (item 3)
 - Verified batch 39 b844f72 READY, 136/136 tests, TS/build PASS. N5/N4/N3/N2 6610/11392/28872/32239 annotated positions, total 79113; 2656/2656 targeted readings; no missing/invalid/overlap/render mismatch. Not proof of exhaustive semantic accuracy.
 - Independently read contextual rules and matching corpus excerpts for N5–N2. Corrected actual N2 restriction ～に限る vs recommendation, polite ～とは限りません, 寂しい限り, 安定している限り, N3/N2 aspectual ～ていれば vs existential いれば; N4 permission ～させていただく, honorific copula でいらっしゃる, suffix 方 vs person, narrowed ambiguous 聞く; N5 聞く and 荷物 contextual precision. Add 3 contrast tests, keep existing lexical references for ambiguous occurrences rather than overclaim contextual sense. No corpus, DB, or preview changes. Await build; browser/device still unavailable. Item 3 remains partial for semantic and UI acceptance.
+
+## Batch 40b — N5 coverage regression correction
+- Batch 40 edcb9c2: 139/139 tests, TS/build PASS; full corpus N4/N3/N2 retained 100% annotations; N5 diagnostic found two 聞き occurrences in どちらですか」と聞きました missing after narrowing ambiguity rule. Correct polite quoted questions without question mark, add general lexical fallback for 聞き and a contrast with reported facts. No override/gate bypass. Await build and alias.

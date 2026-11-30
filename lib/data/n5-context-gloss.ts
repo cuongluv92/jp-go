@@ -816,7 +816,7 @@ add("見える:みえる 見え:みえ","Nhìn thấy, hiện ra trong tầm m�
 add("次:つぎ","Tiếp theo.");
 add("見る:みる 見:み","Nhìn, xem.");
 add("する しよ","Làm, thực hiện.");
-add("聞く:きく 聞い:きい","Nghe hoặc hỏi (tùy ngữ cảnh).");
+add("聞く:きく 聞い:きい 聞き:きき","Nghe hoặc hỏi (tùy ngữ cảnh).");
 add("ない","Không có; không (tùy câu).");
 add("あっ","Có (dạng của ある trước た/て).");
 add("料理:りょうり","Món ăn; nấu ăn.");
@@ -838,7 +838,7 @@ export function reviewedN5Gloss(text:string,surface:string,start:number,reading:
   if(is("聞く:きく 聞き:きき 聞い:きい 聞か:きか")){
     if(/(?:ニュースを(?:よく)?|音楽を|話も|話を|毎朝)$/u.test(before))return c("Nghe (tin tức, nhạc hoặc câu chuyện).");
     if(before.endsWith("人から"))return c("Nghe, tiếp nhận thông tin từ người khác.");
-    if(/(?:人に|友達に|駅員に|先生に|電話で|家族に|誰に|私に|道を)$/u.test(before)||/[？?」]と$/u.test(before)&&/[？?]/u.test(before.slice(-40)))return c("Hỏi, hỏi thông tin.");
+    if(/(?:人に|友達に|駅員に|先生に|電話で|家族に|誰に|私に|道を)$/u.test(before)||/(?:ですか|ますか|でしょうか|[？?])」と$/u.test(before))return c("Hỏi, hỏi thông tin.");
   }
   if(is("入れる:いれる 入れ:いれ")){
     if(before.endsWith("お茶を"))return c("Pha trà.");

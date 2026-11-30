@@ -531,3 +531,10 @@ describe("Independent contextual audit: same reading, different meaning",()=>{
     expect(g(reviewedN2Gloss,"一緒に働けなくなるのは寂しい限りです。","限り","かぎり")).toContain("Vô cùng");
   });
 });
+
+it("N5 distinguishes quoted polite questions without question marks from reported facts",()=>{
+  const q="どちらですか」と聞きました。";
+  expect(reviewedN5Gloss(q,"聞き",q.indexOf("聞き"),"きき")?.meaning).toContain("Hỏi");
+  const r="明日は休みだと聞きました。";
+  expect(reviewedN5Gloss(r,"聞き",r.indexOf("聞き"),"きき")?.kind).toBe("lexical");
+});
