@@ -421,3 +421,8 @@
 ## Phát hành luyện viết N5–N2 (2026-11-30 JST)
 - CI 46442136341 tại 62434c6 completed success: TypeScript, 185/185 Vitest, build 31/31. Chromium PDF A4 21 từ/3 cột=1 trang, 38/3=1, 21/5=1, 55/3=2; tất cả marker từng dòng xuất hiện đúng một lần. Fixture, không phải kiểm từng bài thực tế; chưa nghiệm thu iPhone/máy in thật.
 - Người dùng xác nhận một lần triển khai Production. Giữ nguyên runtime/test của checkpoint, bỏ cấu hình CI-only (vercel.json và workflow riêng) khỏi bản phát hành. Không thay DB/module điện. Xác minh READY sau cập nhật main; không Preview.
+
+## 2026-12-01 JST — phiếu 20 từ chữ lớn, giãn đầy A4
+- Thêm nút in đúng bài đang học (tối đa 20 từ) và giữ nút cả bài gốc. Bài gốc có thể chọn từng phần 20 từ, phần cuối giữ đủ, số thứ tự nối tiếp, không đổi phiên luyện nhập toàn bài. Mặc định tự giãn khi <=20: tăng dòng và cỡ chữ, chữ Nhật lớn hơn, cho chọn Gọn/Thoáng/Giãn đầy. Không cắt từ dài; có thể sang trang khi nội dung vượt chỗ. Thêm test nhóm 52 từ và Chromium 20/12 từ. Không đổi DB, module điện, N1. Chưa kiểm CI/máy in thực tế, không deploy trước xác nhận.
+
+- Release gate: CI 46538340718 completed success at 5bffca3, 187/187 tests, TypeScript, build 31/31; 7 Chromium fixture cases passed with every row marker exactly once, including 20/3, 20/5 and 12/3 large-font one-page A4. User approved Production. Release excludes CI-only config, retains tested runtime/tests. Physical printer/iPhone not tested. Verify READY after main update.

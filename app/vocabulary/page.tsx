@@ -251,7 +251,10 @@ function VocabularyPageContent() {
         />
       )}
 
-      {collection==="current"&&isWritingLevel(effectiveLevel)&&viewMode==="lesson"&&!queryActive&&lessonWords.length>0&&<button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson(defaultWritingGroup(writingOptions,selectedLesson))}>✎ Luyện viết & in A4<span className="mt-1 block text-xs font-normal text-muted">Chọn bài gốc hoặc bài trong app; in toàn bộ từ, không giới hạn 20 từ.</span></button>}
+      {collection==="current"&&isWritingLevel(effectiveLevel)&&viewMode==="lesson"&&!queryActive&&lessonWords.length>0&&<div className="grid gap-2 sm:grid-cols-2">
+        <button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson("app-"+selectedLesson)}>✎ In {lessonWords.length} từ · A4 chữ lớn<span className="mt-1 block text-xs font-normal text-muted">Đúng bài đang học, tự giãn chữ và ô viết.</span></button>
+        <button type="button" className="rounded-xl border border-border bg-surface p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson(defaultWritingGroup(writingOptions,selectedLesson))}>Luyện viết & in cả bài gốc<span className="mt-1 block text-xs font-normal text-muted">Chọn bài gốc hoặc bài trong app; có thể chia mỗi lượt 20 từ.</span></button>
+      </div>}
 
       {viewMode === "lesson" && !queryActive && !effectiveLevel && (
         <p className="rounded-xl border border-dashed border-border bg-slate-50 dark:bg-surface-muted p-4 text-sm text-muted">
