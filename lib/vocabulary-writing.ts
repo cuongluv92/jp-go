@@ -43,7 +43,16 @@ export function writingExpected(word:WritingWord,mode:WritingMode){
   return mode==="word"?spellingAnswer(word):word[mode];
 }
 export type WritingOrientation="auto"|"portrait"|"landscape";
-export type WritingDensity="compact"|"comfortable";
+export type WritingDensity="auto"|"fill"|"compact"|"comfortable";
+export function resolveWritingDensity(rows:number,density:WritingDensity){return density==="auto"?(rows<=20?"fill":"compact"):density;}
+/** Subsets partition the entire selected lesson, never silently drop its tail. */
+export function writingPrintBatch<T>(words:readonly T[],batch:number|null){
+  const size=LESSON_SIZES.vocabulary;
+  const total=Math.max(1,Math.ceil(words.length/size));
+  const part=batch===null?null:Math.max(0,Math.min(total-1,Math.trunc(batch)||0));
+  const start=part===null?0:part*size;
+  return {words:part===null?words.slice():words.slice(start,start+size),start,part,total};
+}
 export function writingPageOrientation(count:number,rows=0,choice:WritingOrientation="auto"){
   if(choice!=="auto")return choice;
   return count>=4&&rows<=26?"landscape":"portrait";
@@ -54,8 +63,13 @@ export function writingPrintLayout(count:number,rows:number,choice:WritingOrient
   // Wrapped content may grow naturally; the browser must paginate, never clip.
   const available=orientation==="portrait"?281:194;
   const reserved=orientation==="landscape"?34:26; // Heading, table header, border and browser pagination tolerance.
-  const rowMm=density==="comfortable"?9:Math.max(6.2,Math.min(9,(available-reserved)/Math.max(1,rows)));
-  return {orientation,rowMm:Math.floor(rowMm*10)/10,fontPt:density==="comfortable"?10:9.5,paddingMm:density==="comfortable"?1:0.55};
+  const resolved=resolveWritingDensity(rows,density);
+  // Fill mode grows rows only within the printable height budget; long text
+  // can wrap and paginate naturally. Do not scale down or clip any word.
+  const fill=resolved==="fill";
+  const rowMm=resolved==="comfortable"?9:Math.max(6.2,Math.min(fill?18:9,(available-reserved)/Math.max(1,rows)));
+  const fontPt=fill?(rows<=20?(orientation==="portrait"?11.5:11):9.5):resolved==="comfortable"?10:9.5;
+  return {orientation,rowMm:Math.floor(rowMm*10)/10,fontPt,japanesePt:fill&&rows<=20?fontPt+1:fontPt,paddingMm:resolved==="comfortable"?1:fill?0.7:0.55,density:resolved};
 }
 
 /** Keep each original textbook lesson complete; preserve the existing ordered vocabulary list. */

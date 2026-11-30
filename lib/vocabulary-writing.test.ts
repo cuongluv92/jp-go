@@ -2,7 +2,7 @@ import {describe,it,expect,vi} from "vitest";
 import {createRequire} from "node:module";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout,vocabularyWritingOptions,defaultWritingGroup,isWritingLevel} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout,vocabularyWritingOptions,defaultWritingGroup,isWritingLevel,writingPrintBatch,resolveWritingDensity} from "@/lib/vocabulary-writing";
 import {VocabularyWritingSheet,VocabularyWritingPractice,writingSheetCss} from "@/components/vocabulary-writing-practice";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 type Node={children:unknown[];props:Record<string,unknown>};
@@ -129,5 +129,28 @@ describe("N5–N2 shared vocabulary worksheets",()=>{
    expect(html).toContain(level+" · Bài 1");
   }
   expect(isWritingLevel("N1")).toBe(false);
+ });
+});
+
+describe("large-text 20-word A4 printing",()=>{
+ it("fills portrait A4 with larger type and writable rows by default for 20 words",()=>{
+  const old=writingPrintLayout(3,20);
+  const fill=writingPrintLayout(3,20,"auto","auto");
+  expect(fill.density).toBe("fill");
+  expect(fill.rowMm).toBeGreaterThan(12);
+  expect(fill.fontPt).toBeGreaterThan(old.fontPt);
+  expect(fill.japanesePt).toBeGreaterThan(fill.fontPt);
+  expect(fill.rowMm*20+26).toBeLessThanOrEqual(281);
+  expect(resolveWritingDensity(21,"auto")).toBe("compact");
+  expect(writingPrintLayout(5,20,"auto","fill").rowMm*20+34).toBeLessThanOrEqual(194);
+ });
+ it("partitions all 52 words into 20, 20, 12, with no duplicate or missing ids",()=>{
+  const words=Array.from({length:52},(_,i)=>({...word,id:String(i)}));
+  const parts=[0,1,2].map(i=>writingPrintBatch(words,i));
+  expect(parts.map(p=>p.words.length)).toEqual([20,20,12]);
+  expect(parts.flatMap(p=>p.words.map(w=>w.id))).toEqual(words.map(w=>w.id));
+  expect(writingPrintBatch(words,null).words).toEqual(words);
+  const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:parts[2].words,lesson:1,visible:{word:true,reading:true,meaningVi:true},count:3,startNumber:41}));
+  expect(html).toContain("<td>41</td>");expect(html).toContain("<td>52</td>");
  });
 });

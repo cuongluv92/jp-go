@@ -6,16 +6,18 @@ import {pathToFileURL} from "node:url";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {VocabularyWritingSheet,writingSheetCss} from "../components/vocabulary-writing-practice";
+import type {WritingDensity} from "../lib/vocabulary-writing";
 
 const chrome=process.env.CHROME_BIN||["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(cmd=>spawnSync(cmd,["--version"],{stdio:"ignore"}).status===0);
 if(!chrome)throw new Error("No installed Chromium/Chrome; real print test cannot run.");
 const dir=mkdtempSync(join(tmpdir(),"jp-vocab-print-"));
 try{
- for(const {rows,count,maxPages,minPages} of [{rows:21,count:3,maxPages:1,minPages:1},{rows:38,count:3,maxPages:1,minPages:1},{rows:21,count:5,maxPages:1,minPages:1},{rows:55,count:3,maxPages:3,minPages:2}]){
+ const cases:{rows:number;count:number;maxPages:number;minPages:number;density?:WritingDensity}[]=[{rows:21,count:3,maxPages:1,minPages:1},{rows:38,count:3,maxPages:1,minPages:1},{rows:21,count:5,maxPages:1,minPages:1},{rows:55,count:3,maxPages:3,minPages:2},{rows:20,count:3,maxPages:1,minPages:1,density:"auto"},{rows:20,count:5,maxPages:1,minPages:1,density:"auto"},{rows:12,count:3,maxPages:1,minPages:1,density:"auto"}];
+ for(const {rows,count,maxPages,minPages,density="compact"} of cases){
   const words=Array.from({length:rows},(_,i)=>({id:String(i),word:"先生",reading:"せんせい",meaningVi:"MUC"+String(i+1).padStart(3,"0")+" giáo viên"}));
   const sheet=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words,level:"N5",lesson:1,visible:{word:true,reading:true,meaningVi:true},count}));
   const html=join(dir,"sheet-"+rows+"-"+count+".html"),pdf=html.replace(/\.html$/,".pdf");
-  writeFileSync(html,'<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>'+writingSheetCss(count,rows)+'</style></head><body><div id="vocab-writing-print">'+sheet+'</div></body></html>');
+  writeFileSync(html,'<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>'+writingSheetCss(count,rows,"auto",density)+'</style></head><body><div id="vocab-writing-print">'+sheet+'</div></body></html>');
   const run=spawnSync(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,"profile-"+rows+"-"+count),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});
   if(run.status!==0)throw new Error("Chrome print failed: "+run.stderr);
   const info=spawnSync("pdfinfo",[pdf],{encoding:"utf8"});
@@ -27,6 +29,6 @@ try{
   if(extracted.status!==0)throw new Error("pdftotext required: "+extracted.stderr);
   for(let i=1;i<=rows;i++){const marker="MUC"+String(i).padStart(3,"0");if(extracted.stdout.split(marker).length!==2)throw new Error("Missing or duplicate printed row "+i);}
   console.log("All "+rows+" row markers present exactly once.");
-  console.log("PRINT PASS: "+rows+" rows / "+count+" columns / "+pages+" page(s)");
+  console.log("PRINT PASS: "+rows+" rows / "+count+" columns / "+density+" / "+pages+" page(s)");
  }
 }finally{rmSync(dir,{recursive:true,force:true});}

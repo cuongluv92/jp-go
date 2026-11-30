@@ -1,18 +1,18 @@
 "use client";
 import {useRef,useState} from "react";
 import {createPortal} from "react-dom";
-import {checkWritingAnswer,writingColumns,writingExpected,writingPrintLayout,writingPrompts,type WritingColumn,type WritingMode,type WritingWord,type WritingOrientation,type WritingDensity,type WritingLevel} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,writingColumns,writingExpected,writingPrintLayout,writingPrintBatch,writingPrompts,type WritingColumn,type WritingMode,type WritingWord,type WritingOrientation,type WritingDensity,type WritingLevel} from "@/lib/vocabulary-writing";
 const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
 const defaultVisible:Record<WritingColumn,boolean>={word:true,reading:true,meaningVi:true};
 const modes:{key:WritingMode;label:string}[]=[{key:"word",label:"Viết tiếng Nhật"},{key:"reading",label:"Viết cách đọc"},{key:"meaningVi",label:"Nhập nghĩa Việt"}];
 const printId="vocab-writing-print";
-export function VocabularyWritingSheet({words,level="N5",lesson,lessonLabel,visible,count}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;visible:Record<WritingColumn,boolean>;count:number}){
+export function VocabularyWritingSheet({words,level="N5",lesson,lessonLabel,visible,count,startNumber=1}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;visible:Record<WritingColumn,boolean>;count:number;startNumber?:number}){
   const columns=writingColumns.filter(c=>visible[c.key]);
   return <div className="vw-sheet" lang="vi">
     <h1>{level} · {lessonLabel??"Bài "+lesson} — 語彙練習</h1><p>Họ tên: ....................................　Ngày: ....................　{words.length} từ</p>
     <table><colgroup><col style={{width:"7mm"}}/>{columns.map(c=><col key={c.key} style={{width:c.key==="meaningVi"?"24%":"17%"}}/>)}{Array.from({length:count},(_,i)=><col key={"write"+i}/>)}</colgroup>
       <thead><tr><th>STT</th>{columns.map(c=><th key={c.key}>{c.label}</th>)}{Array.from({length:count},(_,i)=><th key={i}>Lần {i+1}</th>)}</tr></thead>
-      <tbody>{words.map((w,i)=><tr key={w.id}><td>{i+1}</td>{columns.map(c=><td key={c.key} lang={c.key==="meaningVi"?"vi":"ja"}>{w[c.key]}</td>)}{Array.from({length:count},(_,j)=><td key={j} className="vw-blank"/>)}</tr>)}</tbody>
+      <tbody>{words.map((w,i)=><tr key={w.id}><td>{startNumber+i}</td>{columns.map(c=><td key={c.key} lang={c.key==="meaningVi"?"vi":"ja"}>{w[c.key]}</td>)}{Array.from({length:count},(_,j)=><td key={j} className="vw-blank"/>)}</tr>)}</tbody>
     </table>
   </div>;
 }
@@ -23,10 +23,11 @@ export function writingSheetCss(count:number,rows:number,orientation:WritingOrie
 .vw-sheet h1 {font-size:13pt;line-height:1.15;text-align:center;margin:0 0 1mm;font-weight:bold;}
 .vw-sheet p {font-size:9pt;line-height:1.2;margin:0 0 2mm;}
 .vw-sheet table {width:100%;table-layout:fixed;border-collapse:collapse;}
-.vw-preview .vw-sheet {min-width:${layout.orientation==="landscape"?820:650}px}
+.vw-preview .vw-sheet {width:${layout.orientation==="landscape"?281:194}mm;max-width:none}
 .vw-sheet th,.vw-sheet td {border:1px solid #777;padding:${layout.paddingMm}mm;vertical-align:middle;overflow-wrap:anywhere;white-space:normal;line-height:1.2;}
 .vw-sheet th {font-weight:bold;text-align:center;background:#eee;}
 .vw-sheet td {height:${layout.rowMm}mm;}
+.vw-sheet td[lang="ja"] {font-size:${layout.japanesePt}pt;}
 .vw-sheet td:first-child {text-align:center;}
 @media print {
  @page {size:A4 ${layout.orientation};margin:8mm;}
@@ -43,8 +44,10 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  const [visible,setVisible]=useState(defaultVisible);
  const [count,setCount]=useState(3);
  const [orientation,setOrientation]=useState<WritingOrientation>("auto");
- const [density,setDensity]=useState<WritingDensity>("compact");
- const layout=writingPrintLayout(count,words.length,orientation,density);
+ const [density,setDensity]=useState<WritingDensity>("auto");
+ const [printPart,setPrintPart]=useState<number|null>(null);
+ const printed=writingPrintBatch(words,printPart);
+ const layout=writingPrintLayout(count,printed.words.length,orientation,density);
  const [mode,setMode]=useState<WritingMode>("word");
  const [showReading,setShowReading]=useState(false);
  const [session,setSession]=useState<WritingWord[]>(()=>words.slice());
@@ -60,20 +63,21 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  function grade(correct:boolean){if(!word)return;setResults(prev=>({...prev,[word.id]:correct}));setResult(correct?"correct":"wrong");}
  function check(){if(!word||result||!answer.trim()||composing.current)return;const valid=checkWritingAnswer(word,mode,answer);if(valid===null)setResult("manual");else grade(valid);}
  function next(){if(result!=="correct"&&result!=="wrong")return;setIndex(i=>i+1);setAnswer("");setResult(null);composing.current=false;}
- const sheetProps={words,level,lesson,lessonLabel,visible,count};
+ const sheetProps={words:printed.words,level,lesson,lessonLabel:printed.part===null?lessonLabel:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,visible,count,startNumber:printed.start+1};
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
   <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
   <div className="flex gap-2"><button type="button" className={control} aria-pressed={tab==="print"} onClick={()=>setTab("print")}>Phiếu in A4</button><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button></div>
   {tab==="print"?<section className="space-y-3 rounded-xl border border-border p-3">
-    <h2 className="font-semibold">Tùy chỉnh cột trước khi in</h2>
+    <h2 className="font-semibold">Tùy chỉnh bản in</h2>
+    {words.length>20&&<label className="block text-sm">Số từ mỗi lượt in<select className={control+" mt-1 block w-full"} value={printPart===null?"all":String(printed.part)} onChange={e=>setPrintPart(e.target.value==="all"?null:Number(e.target.value))}><option value="all">Cả bài ({words.length} từ)</option>{Array.from({length:printed.total},(_,i)=><option key={i} value={i}>Phần {i+1}/{printed.total} · Từ {i*20+1}–{Math.min((i+1)*20,words.length)}</option>)}</select><span className="mt-1 block text-xs text-muted">Chọn từng phần tối đa 20 từ để chữ và ô viết lớn hơn; phần cuối giữ đủ từ còn lại. Luyện nhập vẫn dùng cả bài đã chọn.</span></label>}
     {writingColumns.map(c=><label key={c.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={visible[c.key]} onChange={e=>setVisible(v=>({...v,[c.key]:e.target.checked}))}/>Hiện {c.label}</label>)}
     <label className="block text-sm">Số cột luyện viết <select className={control} value={count} onChange={e=>setCount(Number(e.target.value))}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
-    <div className="grid gap-2 sm:grid-cols-2"><label className="text-sm">Hướng giấy<select className={control+" mt-1 block w-full"} value={orientation} onChange={e=>setOrientation(e.target.value as WritingOrientation)}><option value="auto">Tự chọn (ưu tiên gọn)</option><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
+    <div className="grid gap-2 sm:grid-cols-2"><label className="text-sm">Hướng giấy<select className={control+" mt-1 block w-full"} value={orientation} onChange={e=>setOrientation(e.target.value as WritingOrientation)}><option value="auto">Tự chọn (ưu tiên gọn)</option><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="auto">Tự động · chữ lớn khi tối đa 20 từ</option><option value="fill">Giãn đầy A4 · chữ và ô viết lớn</option><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
     {!Object.values(visible).some(Boolean)&&<p className="text-xs text-muted">Đã ẩn hết gợi ý: phiếu trắng chỉ còn số thứ tự và ô viết.</p>}
-    <p className="text-xs text-muted">A4 {layout.orientation==="landscape"?"ngang":"dọc"} · {density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {words.length} từ. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
-    <style>{writingSheetCss(count,words.length,orientation,density)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
-    <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!words.length} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
+    <p className="text-xs text-muted">A4 {layout.orientation==="landscape"?"ngang":"dọc"} · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printed.words.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
+    <style>{writingSheetCss(count,printed.words.length,orientation,density)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
+    <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!printed.words.length} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
     {typeof document!=="undefined"&&createPortal(<div id={printId}><VocabularyWritingSheet {...sheetProps}/></div>,document.body)}
   </section>:<section className="space-y-3 rounded-xl border border-border p-3">
     <div className="flex flex-wrap gap-2">{modes.map(m=><button key={m.key} type="button" className={control} aria-pressed={mode===m.key} onClick={()=>{if(mode!==m.key){setMode(m.key);reset();}}}>{m.label}</button>)}</div>
