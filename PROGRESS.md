@@ -166,3 +166,8 @@
 - Bổ sung đối chiếu/override có giới hạn N5 cho các cách đọc ngày tháng, giờ, phút, số lượng và từ đa âm đã rà ngữ cảnh; giữ 十分 phân biệt thời lượng và đủ. Thêm test hồi quy, không áp dụng quy tắc mới cho N4–N2. Chờ xác minh log build cho nhóm mới.
 - Tổng phạm vi lượt đối chiếu nội dung N5–N2: 430 bài dịch/2182 cặp, 430 hội thoại/2610 lượt, 88 bài đọc/340 q/a. Đã đọc và sửa lỗi, kiểm hiện diện mẫu; chưa chứng nhận mọi cách đọc và chất lượng từng chức năng. Mục 1 IN PROGRESS theo QUALITY.md vì runtime/UI/audio/print/lookup và Vitest chưa chạy đầy đủ.
 - Checkpoint: hậu kiểm alias Production và log 15b; nếu còn boundary/mismatch, xử lý trước khi chốt lượt N5. Sau đó thực hiện nghiệm thu kỹ thuật mục 1 nếu có công cụ, rồi mục 2 nâng cấp 88 bài đọc. Không Preview.
+
+## Batch 15c — hậu kiểm N5 token gộp
+- Build 15b c6a4c48: TypeScript thành công, N5 6911 Kanji, 0 thiếu/invalid/overlap, 376/389 kiểm đọc đạt, 13 boundary chưa kết luận (八時 4, 七時 3, 一年 4, 四時 2). N4 122/122, N3 226/226, N2 121/121, không lỗi cấu trúc furigana.
+- Kiểm nguyên cụm 八時半／七時半／四時半／一年生 thay vì một phần token; thêm test. Chưa kết luận kết quả batch 15c trước khi đọc build. Không Preview.
+- Checkpoint: xác minh log 15c và alias Production. Nếu đạt, hoàn thành lượt rà soát nội dung 948 bài N5–N2; vẫn còn nghiệm thu kỹ thuật mục 1 (UI/audio/print/lookup và Vitest) trước khi coi PASS toàn mục.
