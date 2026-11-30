@@ -170,7 +170,7 @@ describe("N5 exact lexical and contextual annotation",()=>{
   it("distinguishes hearing news from asking a station employee",()=>{
     expect(gloss("ニュースを聞きます。","聞き","きき")).toMatchObject({kind:"context",meaning:expect.stringContaining("Nghe")});
     expect(gloss("駅員に聞いて、正しい電車に乗り換えた。","聞い","きい")).toMatchObject({kind:"context",meaning:expect.stringContaining("Hỏi")});
-    expect(gloss("聞く。","聞く","きく")).toBeUndefined();
+    expect(gloss("聞く。","聞く","きく")).toMatchObject({kind:"lexical"});
   });
   it("distinguishes a book from a counter and time from cost",()=>{
     const sentence="日本料理の本があります。";
@@ -198,13 +198,13 @@ describe("N5 exact lexical and contextual annotation",()=>{
     expect(gloss("金属","金","きん")).toBeUndefined();
     expect(gloss("昨日は寝坊しました。","寝坊","ねぼう")).toMatchObject({kind:"lexical"});
   });
-  it("annotates N5 tokens only, without altering print ruby or claiming an unresolved meaning",()=>{
+  it("preserves N5 annotation and labels N4 reuse of basic lexical evidence without altering ruby",()=>{
     const text="東京へ行く。";
     const tokenizer={tokenize:()=>[{surface_form:"東京",reading:"トウキョウ"},{surface_form:"へ",reading:"ヘ",pos:"助詞"},{surface_form:"行く",reading:"イク"},{surface_form:"。",reading:"*"}]};
     const n5=makeWorkbookFurigana(tokenizer as never,[text],"N5")[text], n4=makeWorkbookFurigana(tokenizer as never,[text],"N4")[text];
     expect(n5.map(t=>t.lessonMeaning)).toEqual(["Tokyo.","Đi."]);
-    expect(n4.every(t=>!t.lessonMeaning&&!t.contextMeaning)).toBe(true);
-    expect(n5.map(({lessonMeaning,...t})=>t)).toEqual(n4);
+    expect(n4.every(t=>t.lessonLevel==="N5"&&!!t.lessonMeaning&&!t.contextMeaning)).toBe(true);
+    expect(n5.map(({lessonMeaning,...t})=>t)).toEqual(n4.map(({lessonMeaning,lessonLevel,...t})=>t));
     expect(auditFuriganaCoverage(text,[{surface:"東京",reading:"とうきょう",start:0,lessonMeaning:"",contextMeaning:"Tokyo."}]).invalid).toBe(1);
   });
 });
@@ -251,5 +251,46 @@ describe("N5 residual reading and kana boundaries",()=>{
     const text="あまりにぎやか";
     const tokenizer={tokenize:()=>[{surface_form:"あまりに",reading:"アマリニ",pos:"副詞"},{surface_form:"ぎやか",reading:"ギヤカ",pos:"名詞"}]};
     expect(makeWorkbookFurigana(tokenizer as never,[text],"N5")[text].map(t=>[t.surface,t.start,t.lookupOnly])).toEqual([["あまり",0,true],["にぎやか",3,true]]);
+  });
+});
+
+describe("N5 final residual glosses and readings",()=>{
+  it("reads snowfall, the shop, and a ten-minute study title in their actual contexts",()=>{
+    expect(reviewedN5AdditionalOverrides("雪がたくさん降りましたから。四時半ごろ店に着く。").map(t=>[t.surface,t.reading])).toEqual([["降り","ふり"],["店","みせ"]]);
+    expect(reviewedN5AdditionalOverrides("階段を降りる。店長。")).toEqual([]);
+    expect(reviewedDurationGroups("毎日十分の勉強")[0].tokens.map(t=>[t.surface,t.reading])).toEqual([["毎日","まいにち"],["十分","じゅっぷん"],["勉強","べんきょう"]]);
+  });
+  it("does not mislabel indirect when as someday, or the conjunction as quotation",()=>{
+    expect(reviewedN5Gloss("誕生日がいつか分かりません。","いつか","誕生日がいつか分かりません。".indexOf("いつか"),"いつか")?.meaning).toContain("Khi nào");
+    expect(reviewedN5Gloss("何と何を送りますか。","何と",0,"なんと")?.meaning).toContain("và");
+    expect(reviewedN5Gloss("まだ行ったことがない場所","ない","まだ行ったことがない場所".indexOf("ない"),"ない")?.meaning).toContain("Chưa từng");
+  });
+});
+
+import { reviewedN4Gloss } from "./n4-context-gloss";
+describe("N4 separate lexical evidence and contextual honorifics",()=>{
+  const g=(s:string,w:string,r:string)=>reviewedN4Gloss(s,w,s.indexOf(w),r);
+  it("distinguishes humble visiting from asking",()=>{
+    expect(g("明日御社へ伺います。","伺い","うかがい")).toMatchObject({kind:"context",meaning:expect.stringContaining("Đến thăm")});
+    expect(g("ご意見も伺いたいです。","伺い","うかがい")).toMatchObject({kind:"context",meaning:expect.stringContaining("Hỏi")});
+    expect(g("伺う。","伺う","うかがう")).toMatchObject({kind:"lexical",sourceLevel:"N4"});
+  });
+  it("distinguishes the same verb in different N4 contexts",()=>{
+    for(const [s,w,r,m] of [
+      ["電源が入っています。","入っ","はいっ","Nguồn điện"],
+      ["急な仕事が入ったんです。","入っ","はいっ","Phát sinh"],
+      ["試験に落ちても諦めない。","落ち","おち","Thi trượt"],
+      ["薄い味がいいです。","薄い","うすい","Nhạt"],
+      ["野菜を薄く切る。","薄く","うすく","Thái mỏng"],
+      ["電話がかかってきた。","かかっ","かかっ","cuộc gọi"],
+      ["手紙をいただきました。","いただき","いただき","Nhận"],
+      ["教えていただけませんか。","いただけ","いただけ","làm giúp"],
+    ])expect(g(s,w,r)?.meaning).toContain(m);
+  });
+  it("matches normalized mixed-script readings and marks basic evidence separately",()=>{
+    expect(g("段ボールを運ぶ。","段ボール","だんぼーる")).toMatchObject({kind:"lexical",sourceLevel:"N4"});
+    expect(g("東京に行きます。","東京","とうきょう")).toMatchObject({kind:"lexical",sourceLevel:"N5"});
+    expect(g("ゆきが降る。","ゆき","ゆき")).toBeUndefined();
+    expect(g("段ボールを運ぶ。","段ボール","だんぼーろ")).toBeUndefined();
   });
 });

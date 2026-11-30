@@ -3,6 +3,7 @@ import { rubyParts, type N5FuriganaMap } from "./n5-reading-text";
 import { segmentWorkbookJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
 import { reviewedOpeningOverrides, reviewedPolysemyOverrides, workbookContextMeaning } from "./workbook-context";
 import { reviewedN5Gloss } from "./n5-context-gloss";
+import { reviewedN4Gloss } from "./n4-context-gloss";
 
 const KANJI = /[\p{Script=Han}々〆]/u;
 const NUM = /[一二三四五六七八九十百千万億〇零0-9０-９]/u;
@@ -18,6 +19,7 @@ export function durationOverrides(text: string): FuriganaToken[] {
     // Do not split 二十分, 三十分, or 不十分.
     if (start > 0 && (NUM.test(text[start - 1]) || text[start - 1] === "不")) continue;
     const duration =
+      (before.endsWith("毎日") && after.startsWith("の勉強")) ||
       /^(ぐらい|くらい|ほど前|前|間|の時間)/u.test(after) ||
       (/(毎日|朝|昼休みが)$/u.test(before) && /^(だけ|やって)/u.test(after)) ||
       (/たった$/u.test(before) && after.startsWith("だって")) ||
@@ -45,11 +47,11 @@ export function reviewedCounterOverrides(text: string): FuriganaToken[] {
 // N3 reviewed expression: rebuild its three word tokens if the dictionary
 // fused a boundary. Keep the kana particle の outside the ruby token.
 export function reviewedDurationGroups(text: string): {start:number;end:number;tokens:FuriganaToken[]}[] {
-  return Array.from(text.matchAll(/毎日十分の時間/gu), m => ({
+  return Array.from(text.matchAll(/毎日十分の(?:時間|勉強)/gu), m => ({
     start:m.index!,end:m.index!+m[0].length,tokens:[
       {surface:"毎日",reading:"まいにち",start:m.index!},
       {surface:"十分",reading:"じゅっぷん",start:m.index!+2},
-      {surface:"時間",reading:"じかん",start:m.index!+5},
+      {surface:m[0].slice(5),reading:m[0].endsWith("時間")?"じかん":"べんきょう",start:m.index!+5},
     ],
   }));
 }
@@ -172,8 +174,9 @@ export function reviewedN5AdditionalOverrides(text:string):FuriganaToken[]{
     "東京駅":"とうきょうえき","新宿駅":"しんじゅくえき","朝ご飯":"あさごはん","昼ご飯":"ひるごはん","晩ご飯":"ばんごはん",
     "お客さん":"おきゃくさん","通路側":"つうろがわ","窓側":"まどがわ",
     "初めまして":"はじめまして","中央線":"ちゅうおうせん","携帯電話":"けいたいでんわ","天気予報":"てんきよほう","郵便局":"ゆうびんきょく","ビデオ電話":"びでおでんわ","電車代":"でんしゃだい","動物園":"どうぶつえん","映画館":"えいがかん","水族館":"すいぞくかん","美術館":"びじゅつかん","図書館":"としょかん","会社員":"かいしゃいん","パン屋":"ぱんや","買い物袋":"かいものぶくろ","今週末":"こんしゅうまつ","お兄さん":"おにいさん","一杯":"いっぱい",
+    "午前中":"ごぜんちゅう","交流会":"こうりゅうかい","通勤路":"つうきんろ","行き方":"いきかた","入り口":"いりぐち",
   };
-  const result=Array.from(text.matchAll(/誕生日会|誕生日|会議室|休憩室|洗濯機|目覚まし時計|日本語学校|日本語教室|日本語|日本人|ベトナム人|ベトナム語|東京駅|新宿駅|朝ご飯|昼ご飯|晩ご飯|お客さん|通路側|窓側|初めまして|中央線|携帯電話|天気予報|郵便局|ビデオ電話|電車代|動物園|映画館|水族館|美術館|図書館|会社員|パン屋|買い物袋|今週末|お兄さん|一杯/gu),m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
+  const result=Array.from(text.matchAll(/誕生日会|誕生日|会議室|休憩室|洗濯機|目覚まし時計|日本語学校|日本語教室|日本語|日本人|ベトナム人|ベトナム語|東京駅|新宿駅|朝ご飯|昼ご飯|晩ご飯|お客さん|通路側|窓側|初めまして|中央線|携帯電話|天気予報|郵便局|ビデオ電話|電車代|動物園|映画館|水族館|美術館|図書館|会社員|パン屋|買い物袋|今週末|お兄さん|一杯|午前中|交流会|通勤路|行き方|入り口/gu),m=>({surface:m[0],reading:readings[m[0]],start:m.index!}));
   // All reviewed occurrences are movement (行く), not conducting (行う).
   // Do not rewrite a generic 行った, e.g. 調査を行った.
   for(const m of text.matchAll(/行っ(?=[たて])/gu)){
@@ -181,13 +184,15 @@ export function reviewedN5AdditionalOverrides(text:string):FuriganaToken[]{
     if(/(?:旅行に|二回|北海道へ|店[へに]|家族と|一度)$/u.test(before)||
        before.endsWith("まだ")&&after.startsWith("たことが"))result.push({surface:"行っ",reading:"いっ",start:m.index!});
   }
-  for(const m of text.matchAll(/角|辛[いく]|下|描く/gu)){
+  for(const m of text.matchAll(/角|辛[いく]|下|描く|降り|店/gu)){
     const surface=m[0],start=m.index!,before=text.slice(0,start),after=text.slice(start+surface.length);
     let reading:string|undefined;
     if(surface==="角"&&before.endsWith("最初の")&&after.startsWith("を右に曲が"))reading="かど";
     if(surface.startsWith("辛")&&/(?:カレーはあまり|カレー、|少し)$/u.test(before))reading="から"+surface[1];
     if(surface==="下"&&before.endsWith("ソファの"))reading="した";
     if(surface==="描く"&&before.endsWith("絵を"))reading="かく";
+    if(surface==="降り"&&before.endsWith("雪がたくさん"))reading="ふり";
+    if(surface==="店"&&before.endsWith("四時半ごろ")&&after.startsWith("に着く"))reading="みせ";
     if(reading)result.push({surface,reading,start});
   }
   return result.sort((a,b)=>a.start-b.start);
@@ -254,6 +259,7 @@ export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
         (t.contextMeaning !== undefined && (typeof t.contextMeaning !== "string" || !t.contextMeaning.trim() || t.contextMeaning.length>400)) ||
         (t.lessonMeaning !== undefined && (typeof t.lessonMeaning !== "string" || !t.lessonMeaning.trim() || t.lessonMeaning.length>400)) ||
         (t.contextMeaning !== undefined && t.lessonMeaning !== undefined) ||
+        (t.lessonLevel !== undefined && ((!t.lessonMeaning) || !["N5","N4"].includes(t.lessonLevel))) ||
         (t.baseForm !== undefined && (typeof t.baseForm !== "string" || !t.lookupOnly || !/^[ぁ-ゖァ-ヶー]+$/u.test(t.baseForm))) ||
         text.slice(t.start, t.start + t.surface.length) !== t.surface) {
       invalid++;
@@ -360,12 +366,12 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if(!tokens.some(k=>k.start!<t.start!+t.surface.length&&k.start!+k.surface.length>t.start!)) {tokens.push(t);kanaLookupTokens++;}
     }
     tokens.sort((a,b)=>a.start!-b.start!);
-    if(level==="N5") {
+    if(level==="N5"||level==="N4") {
       tokens=tokens.map(t=>{
-        const gloss=reviewedN5Gloss(text,t.surface,t.start!,t.reading);
+        const gloss=level==="N5"?reviewedN5Gloss(text,t.surface,t.start!,t.reading):reviewedN4Gloss(text,t.surface,t.start!,t.reading);
         if(gloss?.kind==="context") return {...t,contextMeaning:gloss.meaning};
         if(workbookContextMeaning(text,t.surface,t.start!,t.reading))return t;
-        if(gloss?.kind==="lexical")return {...t,lessonMeaning:gloss.meaning};
+        if(gloss?.kind==="lexical")return {...t,lessonMeaning:gloss.meaning,...(level==="N4"?{lessonLevel:(gloss as ReturnType<typeof reviewedN4Gloss>)?.sourceLevel??"N4" as const}:{})};
         const key=t.surface+":"+t.reading;
         const previous=unresolvedGlosses.get(key);
         unresolvedGlosses.set(key,{count:(previous?.count??0)+1,example:previous?.example??text.slice(Math.max(0,t.start!-12),t.start!+t.surface.length+12)});
@@ -410,9 +416,9 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
     }
   }
   console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossForms:unresolvedGlosses.size,n5GoChecks,n5GoWrongBefore,n5GoBoundaryBefore,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
-  if(level==="N5"){
+  if(level==="N5"||level==="N4"){
     const ranked=[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count);
-    for(let i=0;i<ranked.length;i+=10) console.info("[N5_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));
+    for(let i=0;i<Math.min(level==="N4"?120:ranked.length,ranked.length);i+=10) console.info("["+level+"_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));
   }
   if (missingCount || invalid || overlaps || renderMismatch || reviewedMismatch || reviewedUnresolved) {
     throw new Error("Workbook furigana release gate failed: "+level);

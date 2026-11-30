@@ -130,7 +130,7 @@ export function JapaneseSentence({
             <p className="font-jp font-semibold" lang="ja">{workbookSelected.text} <span className="font-normal text-muted">{workbookSelected.lookupReading}</span></p>
             <button type="button" aria-label="Đóng nghĩa từ" onClick={()=>setSelectedOccurrence(null)} className="text-xs text-muted">✕</button>
           </div>
-          {workbookSelected.contextMeaning ? <><p className="mt-1 text-xs font-semibold">Nghĩa trong ngữ cảnh đã rà</p><p>{workbookSelected.contextMeaning}</p></> : workbookSelected.lessonMeaning ? <><p className="mt-1 text-xs font-semibold">Nghĩa từ vựng N5 đã đối chiếu</p><p>{workbookSelected.lessonMeaning}</p><p className="text-xs text-muted">Chưa xác minh riêng nghĩa của lần xuất hiện này.</p></> : <p className="mt-1 text-xs text-muted">Chưa xác minh nghĩa theo ngữ cảnh này.</p>}
+          {workbookSelected.contextMeaning ? <><p className="mt-1 text-xs font-semibold">Nghĩa trong ngữ cảnh đã rà</p><p>{workbookSelected.contextMeaning}</p></> : workbookSelected.lessonMeaning ? <><p className="mt-1 text-xs font-semibold">{`Nghĩa từ vựng ${workbookSelected.lessonLevel??"N5"} đã đối chiếu`}</p><p>{workbookSelected.lessonMeaning}</p><p className="text-xs text-muted">Chưa xác minh riêng nghĩa của lần xuất hiện này.</p></> : <p className="mt-1 text-xs text-muted">Chưa xác minh nghĩa theo ngữ cảnh này.</p>}
           {!!workbookSelected.lookupWords?.length && <div className="mt-2 space-y-2">
             <p className="text-xs text-muted">Nghĩa từ điển tham khảo — có thể khác nghĩa trong câu{workbookSelected.lookupWords.length>1?" (nhiều mục từ cùng khớp)":""}.</p>
             {workbookSelected.lookupWords.map(w=><div key={w.id} className="border-t border-border pt-2">

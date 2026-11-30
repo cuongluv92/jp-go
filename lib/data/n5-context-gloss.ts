@@ -771,6 +771,61 @@ add("目:め","Thứ tự (hậu tố trong 一年目).");
 add("中央:ちゅうおう","Trung tâm.");
 add("線:せん","Tuyến, đường.");
 
+
+add("まっすぐ","Thẳng, đi thẳng.");
+add("どういたしまして","Không có gì (đáp lời cảm ơn).");
+add("歌:うた","Bài hát.");
+add("交流:こうりゅう 交流会:こうりゅうかい","Giao lưu; buổi giao lưu (交流会).");
+add("会:かい","Cuộc họp, buổi gặp gỡ.");
+add("放課後:ほうかご","Sau giờ học.");
+add("誘い:さそい","Lời mời, lời rủ.");
+add("メモ","Ghi chú.");
+add("兄弟:きょうだい","Anh chị em.");
+add("上達:じょうたつ","Tiến bộ, nâng cao kỹ năng.");
+add("通う:かよう 通い:かよい 通っ:かよっ","Đi lại thường xuyên (đi làm, đi học…).");
+add("住まい:すまい","Nơi ở.");
+add("方:かた","Cách thức (trong ～方).");
+add("本当に:ほんとうに","Thật sự.");
+add("新人:しんじん","Người mới.");
+add("手伝い:てつだい","Sự giúp đỡ, phụ giúp.");
+add("理想:りそう","Lý tưởng.");
+add("決意:けつい","Quyết tâm.");
+add("招待:しょうたい","Mời, lời mời.");
+add("路:ろ","Đường (hậu tố).");
+add("変化:へんか","Sự thay đổi.");
+add("メッセージ","Tin nhắn, thông điệp.");
+add("相談:そうだん","Trao đổi, bàn bạc.");
+add("贈り物:おくりもの","Quà tặng.");
+add("いっぱい","Đầy, nhiều.");
+add("散歩道:さんぽみち","Đường đi dạo.");
+add("職場:しょくば","Nơi làm việc.");
+add("助け合う:たすけあう","Giúp đỡ lẫn nhau.");
+add("計画:けいかく","Kế hoạch.");
+add("くま","Gấu.");
+add("おもしろい","Thú vị.");
+add("うるさかっ","Ồn ào (dạng trước た).");
+add("忘れる:わすれる 忘れ:わすれ","Quên.");
+add("中:ちゅう","Trong, suốt (hậu tố thời gian).");
+add("休日:きゅうじつ","Ngày nghỉ.");
+add("押さ:おさ","Bấm, ấn (dạng trước ない).");
+add("九時半:くじはん","Chín giờ rưỡi.");
+add("また","Lại, lần nữa.");
+add("なくなっ","Không còn (dạng trước た/て).");
+add("住ま:すま","Sống, cư trú (dạng trước ない).");
+add("見える:みえる 見え:みえ","Nhìn thấy, hiện ra trong tầm mắt.");
+add("次:つぎ","Tiếp theo.");
+add("見る:みる 見:み","Nhìn, xem.");
+add("する しよ","Làm, thực hiện.");
+add("聞く:きく 聞い:きい","Nghe hoặc hỏi (tùy ngữ cảnh).");
+add("ない","Không có; không (tùy câu).");
+add("あっ","Có (dạng của ある trước た/て).");
+add("料理:りょうり","Món ăn; nấu ăn.");
+add("入れ:いれ 入れる:いれる","Cho vào, bỏ vào.");
+add("入り:はいり","Vào.");
+
+// Reuse only the lexical evidence, not N5-specific contextual rules, for a later level.
+export function reviewedN5Lexical(surface:string,reading:string):string|undefined {return lexical.get(surface+":"+reading);}
+
 export function reviewedN5Gloss(text:string,surface:string,start:number,reading:string):Gloss|undefined {
   if(text.slice(start,start+surface.length)!==surface)return;
   const before=text.slice(0,start),after=text.slice(start+surface.length);
@@ -778,11 +833,11 @@ export function reviewedN5Gloss(text:string,surface:string,start:number,reading:
   const c=(meaning:string):Gloss=>({meaning,kind:"context"});
   if(is("本:ほん 本:ぼん 本:ぽん")){
     if(/[一二三四五六七八九十何0-9]$/u.test(before))return c("Đơn vị đếm vật dài (trong bài: chai/lọ).");
-    if(reading==="ほん"&&(/(?:料理の|母の|日本語の|先生からの|この|その|どんな|町の|新しい|机の上の)$/u.test(before)||/^(を読|の中|です|があり|をくれ|を買|を貸)/u.test(after)))return c("Sách, quyển sách.");
+    if(reading==="ほん"&&(/(?:料理の|母の|日本語の|先生からの|この|その|どんな|町の|新しい|机の上の)$/u.test(before)||/^(を読|の中|です|があり|をくれ|を買|を貸|をもら)/u.test(after)))return c("Sách, quyển sách.");
   }
   if(is("聞く:きく 聞き:きき 聞い:きい 聞か:きか")){
     if(/(?:ニュースを(?:よく)?|音楽を|話も|話を|毎朝)$/u.test(before))return c("Nghe (tin tức, nhạc hoặc câu chuyện).");
-    if(/(?:人に|友達に|駅員に|先生に|電話で|家族に|誰に|人から|私に)$/u.test(before)||/^(?:ました|きました)/u.test(after)&&before.endsWith("と"))return c("Hỏi, hỏi thông tin.");
+    if(/(?:人に|友達に|駅員に|先生に|電話で|家族に|誰に|人から|私に|道を)$/u.test(before)||/^(?:ました|きました)/u.test(after)&&before.endsWith("と")||before.endsWith("？」と"))return c("Hỏi, hỏi thông tin.");
   }
   if(is("入れる:いれる 入れ:いれ")){
     if(before.endsWith("お茶を"))return c("Pha trà.");
@@ -868,6 +923,16 @@ export function reviewedN5Gloss(text:string,surface:string,start:number,reading:
   if(is("あっ:あっ")&&after.startsWith("て")&&before.endsWith("言葉が"))return c("Có, tồn tại.");
   if(is("ない:ない")&&before.endsWith("時間が"))return c("Không có thời gian.");
   if(is("し:し")&&before.endsWith("はい、もう")&&after.startsWith("ました"))return c("Đã làm (việc chuẩn bị được hỏi ở lượt trước).");
+  if(is("いつか:いつか")&&before.endsWith("誕生日が"))return c("Khi nào, ngày nào (câu hỏi gián tiếp).");
+  if(is("何と:なんと")&&after.startsWith("何を送"))return c("Cái gì và… (hỏi hai thứ được gửi).");
+  if(is("ない:ない")&&before.endsWith("行ったことが"))return c("Chưa từng (～たことがない).");
+  if(is("あっ:あっ")&&before.endsWith("写真がたくさん"))return c("Có nhiều ảnh.");
+  if(is("料理:りょうり")&&text==="子どもと料理")return c("Nấu ăn cùng con.");
+  if(is("入れ:いれ")&&before.endsWith("何を"))return c("Cho vào (máy giặt).");
+  if(is("入り:はいり")&&before.endsWith("店に"))return c("Đi vào cửa hàng.");
+  if(is("見:み")&&before.endsWith("鍵、"))return c("Nhìn thấy (chìa khóa).");
+  if(is("する:する")&&/(?:どう|買い物|上達|出発|たり|たりも)$/u.test(before))return c("Làm, thực hiện hành động vừa nêu.");
+  if(is("しよ:しよ")&&before.endsWith("お茶も"))return c("Cùng uống trà.");
   const meaning=lexical.get(surface+":"+reading);
   return meaning?{meaning,kind:"lexical"}:undefined;
 }
