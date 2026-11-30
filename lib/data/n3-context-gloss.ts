@@ -1776,8 +1776,8 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   }
   if(is("ばかり:ばかり")){
     if(after.startsWith("でなく"))return c("Không chỉ… mà còn (～ばかりでなく).");
-    if(/(?:調べた|来日した|始めた|買った)$/u.test(before))return c("Vừa mới làm (～たばかり).");
-    if(/(?:増える|減る|悪くなる)$/u.test(before))return c("Cứ tiếp tục thay đổi theo một chiều (～ばかり).");
+    if(/(?:調べた|来日した|始めた|買った|作った|日本に来た|入社した)$/u.test(before))return c("Vừa mới làm (～たばかり).");
+    if(/(?:増える|減る|悪くなる|悪化する|大きくなる)$/u.test(before))return c("Cứ tiếp tục thay đổi theo một chiều (～ばかり).");
     if(/(?:見て|読んで|考えて|仕事|こと|部分)$/u.test(before))return c("Chỉ toàn làm/quan tâm điều vừa nêu.");
   }
   if(is("しかた:しかた")&&before.endsWith("て")&&/^がな/u.test(after))return c("Không chịu nổi, rất… (～てしかたがない).");
@@ -1789,7 +1789,7 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   if(is("ごと:ごと")&&/^(?:に|の)/u.test(after))return c("Mỗi, từng đơn vị hoặc mỗi lần (～ごとに).");
   if(is("通じ:つうじ")&&before.endsWith("を")&&after.startsWith("て"))return c("Thông qua (～を通じて).");
   if(is("かけ:かけ")&&after.startsWith("て")&&/(?:月|年|時|地域|地方)に$/u.test(before)&&before.includes("から"))return c("Trong khoảng từ… đến… (～から～にかけて).");
-  if(is("かけ:かけ")&&/(?:読み|やめ)$/u.test(before))return c("Đang làm dở, chưa hoàn thành hoặc vừa định làm (～かけ).");
+  if(is("かけ:かけ")&&/(?:読み|描き|やめ)$/u.test(before))return c("Đang làm dở, chưa hoàn thành hoặc vừa định làm (～かけ).");
   if(is("気:き")&&after.startsWith("にな"))return c("Bận tâm, để ý (気になる).");
   if(is("気:き")&&after.startsWith("にし"))return c("Để tâm, lo lắng (気にする).");
   if(is("気:き")&&after.startsWith("に入"))return c("Ưng ý, thích (気に入る).");
@@ -1827,7 +1827,10 @@ export function reviewedN3Gloss(text:string,surface:string,start:number,reading:
   if(is("いっ:いっ")&&before.endsWith("と")&&after.startsWith("ても"))return c("Tuy nói là… nhưng (～といっても).");
   if(is("いう:いう")&&before.endsWith("と")&&after.startsWith("より"))return c("Nói đúng hơn là… (～というより).");
   if(is("いえ:いえ")&&before.endsWith("と")&&after.startsWith("ば"))return c("Nói đến… thì (～といえば).");
-  if(is("かわり:かわり")&&after.startsWith("に")&&/[いな]$/u.test(before))return c("Đổi lại, bù lại.");
+  if(is("かわり:かわり")&&after.startsWith("に")){
+    if(/(?:安い|高い|その)$/u.test(before))return c("Đổi lại, bù lại (đánh đổi hoặc bù trừ trong câu).");
+    if(/(?:食事をする|ホテルに泊まる|集まる|大きな目標の)$/u.test(before))return c("Thay vì việc hoặc đối tượng vừa nêu (～かわりに, thay thế).");
+  }
   if(is("つい:つい")&&before.endsWith("パソコンは"))return c("Đang bật (ついたまま).");
   if(is("いか:いか")&&before.endsWith("わけには")&&/^(?:ず|ない|なかった)/u.test(after))return c("Không thể làm vì hoàn cảnh, trách nhiệm (～わけにはいかない).");
   if(is("いたし:いたし")&&after.startsWith("かねます"))return c("Rất khó/không thể thực hiện (～いたしかねます, từ chối lịch sự).");

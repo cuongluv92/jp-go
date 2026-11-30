@@ -351,3 +351,8 @@
 - Batch 43 58dfd2a đã xác minh Production READY, 147/147 Vitest, TypeScript/build/gate đạt; N2 32239 vị trí (880 context, 31359 lexical), tổng N5–N2 79113 có chú giải, 2656/2656 reading checks, không missing/invalid/overlap/renderMismatch. Chưa nghiệm thu thiết bị thật.
 - Đối chiếu các ví dụ corpus thật 4 cấp: N5 取りに行く／何で食べる, N4 kính ngữ 伺う／いただく／いらっしゃる phù hợp ngữ cảnh đã trích, không sửa. N2 tách 得る chỉ thu nhận (合意／許可／意見／何を得る) với trợ động từ khả năng (影響し／発生し／あり／両立し／つながり得る), thêm dạng nguyên token 得ない và giữ nghĩa buộc phải sau ざるを. Tách つつあります (lịch sự), đồng thời (残し／確保し／維持し／明確にし／避け／続けつつ) và nhượng bộ rõ つつも; giữ fallback cho trường hợp chưa rõ. N3 phân biệt 計画についていけなくなった và 電気が朝までついてた, không áp nghĩa đèn cho mọi ～まで.
 - Ba regression tests (gồm đối chứng); không sửa corpus, DB, API, UI, không Preview. Chờ xác minh build/alias và số liệu gate. Mục 3 vẫn IN PROGRESS; không coi toàn bộ nghĩa/cách đọc đã được xác minh.
+
+## Batch 45 — N4 にする, N3 かわりに・ばかり, N2 ばかりに (2026-11-30 JST)
+- Batch 44 8872d1f Production READY, 150/150 Vitest, TS/build/gate đạt; N3 1061 context, N2 895 context; 79113/79113 annotated, 2656/2656 targeted reading checks, 0 missing/invalid/overlap/renderMismatch.
+- Rà corpus N5–N2: N4 phân biệt chọn món/cửa hàng, quyết định ことにする, tạo thói quen ようにする, giữ/thay đổi trạng thái 小分け／大切／そのまま, 気にする và 本のとおりにする; thay rule rộng に＋する bằng ngữ cảnh có bằng chứng. N3 phân biệt đánh đổi 安い／高いかわりに và thay thế 食事をする／泊まる／集まる／目標のかわりに; thêm 作った／日本に来た／入社したばかり, 悪化する／大きくなるばかり, 描きかけ. N2 tách ばかりに nguyên token và dạng tách sau sai sót. N5 các ví dụ trích phù hợp, giữ nguyên.
+- Thêm 3 test đối chiếu. Không sửa giáo trình, DB, API/UI; không Preview. Chờ kiểm thực tế gate/build/alias; thiết bị thật NOT RUN. Mục 3 vẫn IN PROGRESS.

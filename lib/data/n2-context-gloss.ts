@@ -1647,6 +1647,7 @@ export function reviewedN2Gloss(text:string,surface:string,start:number,reading:
     if(after.startsWith("ではない")&&/という$/u.test(before))return c("Không phải cứ… là được (～というものではない).");
     if(after.startsWith("か")&&/(?:買う|する|行く)$/u.test(before))return c("Nhất định không… (～ものか, phủ định mạnh).");
   }
+  if((is("ばかりに:ばかりに")||is("ばかり:ばかり")&&after.startsWith("に"))&&/(?:間違えた|見落とした)$/u.test(before))return c("Chỉ vì sai sót vừa nêu mà dẫn đến hậu quả không mong muốn (～ばかりに).");
   if(is("こと:こと")&&after.startsWith("か")&&/(?:助けられた|うれしかった|驚いた)$/u.test(before))return c("Biết bao, vô cùng (～ことか).");
   if(is("きり:きり")&&/(?:した|送った|出た|会った)$/u.test(before))return c("Kể từ khi làm việc đó đến nay không có thay đổi (～たきり).");
   if(is("まい:まい")&&/(?:繰り返す|引き受け|する|行く)$/u.test(before))return c("Quyết không làm, hoặc dự đoán phủ định tùy câu (～まい).");

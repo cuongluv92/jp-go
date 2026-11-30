@@ -631,3 +631,29 @@ it("N3 distinguishes following a plan from a light remaining on",()=>{
   expect(g("昨日、リビングの電気が朝までついてたよ。","ついて","ついて")?.meaning).toContain("Đèn vẫn bật");
   expect(g("駅までついてきた。","ついて","ついて")?.kind).toBe("lexical");
 });
+
+describe("Batch 45: choice, state change and grammar contrasts",()=>{
+  const g=(fn:typeof reviewedN2Gloss,s:string,w:string,r:string)=>fn(s,w,s.indexOf(w),r);
+  it("N4 separates choices from habit, decision and state maintenance",()=>{
+    expect(g(reviewedN4Gloss,"別の店にします。","し","し")?.meaning).toContain("Chọn");
+    expect(g(reviewedN4Gloss,"私は温かいうどんにする。","する","する")?.meaning).toContain("Chọn");
+    expect(g(reviewedN4Gloss,"毎朝慌てないようにする。","する","する")?.meaning).toContain("thói quen");
+    expect(g(reviewedN4Gloss,"資料を初めて作ることにした。","し","し")?.meaning).toContain("Quyết định");
+    expect(g(reviewedN4Gloss,"残りは小分けにしよう。","しよ","しよ")?.meaning).toContain("trạng thái");
+    expect(g(reviewedN4Gloss,"通知を気にしないで。","し","し")?.meaning).toContain("bận tâm");
+  });
+  it("N3 distinguishes substitution and tradeoffs, recent events and ongoing trends",()=>{
+    expect(g(reviewedN3Gloss,"費用が安いかわりに、移動時間が長くなる。","かわり","かわり")?.meaning).toContain("Đổi lại");
+    expect(g(reviewedN3Gloss,"高いレストランで食事をするかわりに、地元の店を選んだ。","かわり","かわり")?.meaning).toContain("Thay vì");
+    expect(g(reviewedN3Gloss,"大きな目標のかわりに、一日一つの問題にした。","かわり","かわり")?.meaning).toContain("Thay vì");
+    expect(g(reviewedN3Gloss,"先ほど作ったばかりのサンドイッチ。","ばかり","ばかり")?.meaning).toContain("Vừa mới");
+    expect(g(reviewedN3Gloss,"負担が大きくなるばかりです。","ばかり","ばかり")?.meaning).toContain("một chiều");
+    expect(g(reviewedN3Gloss,"描きかけの絵。","かけ","かけ")?.meaning).toContain("Đang làm dở");
+  });
+  it("N2 labels causal ばかりに only when a relevant occurrence matches",()=>{
+    const s="一桁入力を間違えたばかりに、必要以上の数量を注文してしまった。";
+    expect(g(reviewedN2Gloss,s,"ばかりに","ばかりに")?.meaning).toContain("hậu quả");
+    expect(g(reviewedN2Gloss,s,"ばかり","ばかり")?.meaning).toContain("hậu quả");
+    expect(g(reviewedN2Gloss,"一つの条件を見落としたばかりに、余分な作業をさせた。","ばかり","ばかり")?.meaning).toContain("Chỉ vì");
+  });
+});

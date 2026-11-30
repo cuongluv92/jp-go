@@ -1149,7 +1149,14 @@ export function reviewedN4Gloss(text:string,surface:string,start:number,reading:
     if(before.endsWith("お世話に"))return c("Trong お世話になる: nhận sự giúp đỡ.");
     if(/(?:く|に)$/u.test(before))return c("Trở nên, chuyển sang trạng thái mới.");
   }
-  if(is("する:する しよ:しよ")&&/(?:に)$/u.test(before)&&/^(?:ます|う|た|ない)/u.test(after))return c("Chọn, quyết định (～にする).");
+  if(is("する:する し:し しよ:しよ")){
+    if(before.endsWith("ように"))return c("Cố gắng tạo thói quen hoặc điều kiện để làm được việc nêu trước (～ようにする).");
+    if(before.endsWith("ことに"))return c("Quyết định thực hiện việc nêu trước (～ことにする).");
+    if(/(?:大切|小分け|全部同じ|そのまま)に$/u.test(before))return c("Đặt, giữ hoặc làm cho đối tượng ở trạng thái nêu trước (～にする).");
+    if(/(?:別の店|それ|何|うどん|カレー|お茶|簡単な物|簡単な料理|日本語教室|どの製品)に$/u.test(before))return c("Chọn, quyết định chọn đối tượng nêu trước (～にする).");
+    if(before.endsWith("気に"))return c("Để tâm, bận tâm (気にする).");
+    if(before.endsWith("本のとおりに"))return c("Làm theo đúng sách (～とおりにする).");
+  }
   if(is("する:する")&&/(?:利用|参加|勉強|練習|連絡|確認|説明|準備|予約|注文|運動|復習|出張|発表|相談|掃除|修正|再開|営業|担当|記入|提出)(?:を)?$/u.test(before))return c("Thực hiện hoạt động được nêu trước.");
   if(is("前:まえ")){
     if(/(?:駅の|家の|店の|机の|パソコンの|鏡の)$/u.test(before))return c("Phía trước (vị trí).");
