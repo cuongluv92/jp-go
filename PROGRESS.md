@@ -28,3 +28,10 @@
 
 ## Lệnh tiếp tục
 Đọc AGENTS.md, QUALITY.md, PROGRESS.md tại main mới nhất; xác minh commit/deployment vừa ghi; tiếp tục mục 1 từ kiểm dịch N2 còn lại (bỏ qua đúng các trường vừa sửa nếu diff xác nhận), đồng thời đối chiếu các cấp độ còn lại và kiểm âm đọc thực tế từ API Production. Ghi lỗi cụ thể, sửa có căn cứ, test/build và kiểm app. Không lặp lại audit cấu trúc nếu SHA/dữ liệu không đổi; không tạo Preview; cập nhật checkpoint cùng batch. Khi người dùng nói 1/tiếp tục/OK/làm đi, thực hiện ngay.
+
+## Batch 2 — N2 bài dịch 1–15 (2026-11-30 JST)
+- Xác minh batch trước 803f095 đã READY tại alias Production jp-goo.vercel.app; không tạo Preview.
+- Đọc đối chiếu toàn bộ 75 cặp JP–VI của N2 bài 1–15. Sửa 39 trường vi bị dịch tắt, thiếu chủ thể, sắc thái hoặc diễn đạt thiếu tự nhiên. Bài 9 không cần sửa trong lượt này. Không đổi câu JP, ID, thứ tự, metadata. Vẫn 112 bài/592 cặp. Kiểm tra parse, diff và số lượng trước commit đạt.
+- Danh sách vị trí đã sửa (số bài:số cặp, bắt đầu từ 1): 1:3, 1:5, 2:2, 2:4, 3:3, 3:4, 3:5, 4:2, 4:3, 4:5, 5:1, 5:2, 5:5, 6:2, 6:3, 6:4, 7:3, 7:4, 8:2, 8:3, 8:5, 10:3, 10:4, 10:5, 11:3, 11:4, 11:5, 12:1, 12:3, 12:4, 13:1, 13:3, 13:5, 14:3, 14:4, 14:5, 15:3, 15:4, 15:5.
+- Thử git ls-remote tại container: Could not resolve host github.com. Test cục bộ/tsc chưa chạy. Chưa audit hội thoại N2 bài 1–15, chưa kiểm token thật ở runtime. Chưa chốt mục 1.
+- Checkpoint tiếp theo: đọc đối chiếu bản dịch N2 bài 16 trở đi, tiếp đó hội thoại N2, các cấp độ còn lại; kiểm furigana theo ngữ cảnh. Các đoạn N2 bài 1–15 đã kiểm dịch, không lặp vô cớ. Xác minh SHA mới và Production READY trước khi ghi nhận phát hành.
