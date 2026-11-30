@@ -2,8 +2,8 @@ import {describe,it,expect,vi} from "vitest";
 import {createRequire} from "node:module";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups} from "@/lib/vocabulary-writing";
-import {VocabularyWritingSheet,VocabularyWritingPractice} from "@/components/vocabulary-writing-practice";
+import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout} from "@/lib/vocabulary-writing";
+import {VocabularyWritingSheet,VocabularyWritingPractice,writingSheetCss} from "@/components/vocabulary-writing-practice";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 type Node={children:unknown[];props:Record<string,unknown>};
 const label=(n:Node):string=>n.children.map(c=>typeof c==="string"?c:label(c as Node)).join("");
@@ -84,4 +84,26 @@ describe("complete original lesson printing",()=>{
     expect(twentyOne.match(/<tr>/g)).toHaveLength(22);
     expect(twentyOne).toContain("語21");
   });
+});
+
+describe("compact A4 layout",()=>{
+ it("uses portrait for long lessons and landscape for wider short ones, with manual override",()=>{
+   expect(writingPrintLayout(3,21).orientation).toBe("portrait");
+   expect(writingPrintLayout(5,21).orientation).toBe("landscape");
+   expect(writingPrintLayout(5,38).orientation).toBe("portrait");
+   expect(writingPrintLayout(3,38,"landscape").orientation).toBe("landscape");
+ });
+ it("fits the estimated printable height when possible and never shrinks below 6.2 mm",()=>{
+   const normal=writingPrintLayout(3,21);
+   const compact=writingPrintLayout(3,38);
+   expect(normal.rowMm).toBe(9);
+   expect(compact.rowMm*38+19).toBeLessThanOrEqual(281);
+   expect(writingPrintLayout(3,80).rowMm).toBe(6.2);
+   expect(writingPrintLayout(3,38,"auto","comfortable").rowMm).toBe(9);
+   const css=writingSheetCss(3,38);
+   expect(css).toContain("size:A4 portrait;margin:8mm");
+   expect(css).toContain("display:table-header-group");
+   expect(css).toContain("break-inside:avoid");
+   expect(css).not.toContain("overflow:hidden");
+ });
 });

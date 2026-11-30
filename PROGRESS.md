@@ -408,3 +408,5 @@
 - Hậu kiểm logic: mặc định bài viết Nhật chỉ hiện nghĩa; cho bật gợi ý cách đọc, tự bỏ gợi ý nếu trùng đáp án (từ thuần kana). Chế độ cách đọc cũng không hiện mặt chữ khi giống đáp án. Thêm test tương tác chấm điểm/ôn riêng từ sai và test chống lộ đáp án.
 
 - User yêu cầu không giới hạn 20 từ khi in một bài. Chế độ luyện viết cho chọn toàn bộ bài gốc theo lessonNo (mặc định bài gốc của từ đầu tiên ở bài app hiện tại), hoặc nhóm 20 từ theo app; nhóm riêng từ chưa có lessonNo, không bỏ sót. Phiếu in và luyện nhập cùng danh sách, bảng tự phân trang theo chiều cao, lặp header, giữ nguyên STT; thêm test 21 và 38 từ. Kiểm máy in/iOS thật NOT RUN.
+
+- User ưu tiên bố trí gọn 1 trang A4. Thêm mặc định Gọn (ước tính chiều cao, dòng tối thiểu 6,2 mm, chữ 9,5 pt, lề 8 mm), tự chọn A4 dọc cho bài dài và ngang cho bài ít từ nhiều cột, cho đổi hướng giấy và chế độ Thoáng. Không hứa mọi bài vừa một trang vì từ dài có thể xuống dòng; luôn đủ từ và tự phân trang. Thêm test layout. Chưa kiểm bản in thực tế.

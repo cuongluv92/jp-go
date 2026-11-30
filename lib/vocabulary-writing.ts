@@ -36,7 +36,20 @@ export function writingPrompts(word:WritingWord,mode:WritingMode,showReading=fal
 export function writingExpected(word:WritingWord,mode:WritingMode){
   return mode==="word"?spellingAnswer(word):word[mode];
 }
-export function writingPageOrientation(count:number){return count>=4?"landscape":"portrait";}
+export type WritingOrientation="auto"|"portrait"|"landscape";
+export type WritingDensity="compact"|"comfortable";
+export function writingPageOrientation(count:number,rows=0,choice:WritingOrientation="auto"){
+  if(choice!=="auto")return choice;
+  return count>=4&&rows<=26?"landscape":"portrait";
+}
+export function writingPrintLayout(count:number,rows:number,choice:WritingOrientation="auto",density:WritingDensity="compact"){
+  const orientation=writingPageOrientation(count,rows,choice);
+  // Use the full printable A4 height but keep a minimum writable row height.
+  // Wrapped content may grow naturally; the browser must paginate, never clip.
+  const available=orientation==="portrait"?281:194;
+  const rowMm=density==="comfortable"?9:Math.max(6.2,Math.min(9,(available-19)/Math.max(1,rows)));
+  return {orientation,rowMm:Math.floor(rowMm*10)/10,fontPt:density==="comfortable"?10:9.5,paddingMm:density==="comfortable"?1:0.55};
+}
 
 /** Keep each original textbook lesson complete; preserve the existing ordered vocabulary list. */
 export function sourceWritingGroups<T extends {lessonNo?:number|null}>(words:readonly T[]){

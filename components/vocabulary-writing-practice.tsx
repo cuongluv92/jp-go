@@ -1,7 +1,7 @@
 "use client";
 import {useRef,useState} from "react";
 import {createPortal} from "react-dom";
-import {checkWritingAnswer,writingColumns,writingExpected,writingPageOrientation,writingPrompts,type WritingColumn,type WritingMode,type WritingWord} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,writingColumns,writingExpected,writingPrintLayout,writingPrompts,type WritingColumn,type WritingMode,type WritingWord,type WritingOrientation,type WritingDensity} from "@/lib/vocabulary-writing";
 const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
 const defaultVisible:Record<WritingColumn,boolean>={word:true,reading:true,meaningVi:true};
 const modes:{key:WritingMode;label:string}[]=[{key:"word",label:"Viết tiếng Nhật"},{key:"reading",label:"Viết cách đọc"},{key:"meaningVi",label:"Nhập nghĩa Việt"}];
@@ -16,20 +16,20 @@ export function VocabularyWritingSheet({words,lesson,lessonLabel,visible,count}:
     </table>
   </div>;
 }
-function sheetCss(count:number){return `
+export function writingSheetCss(count:number,rows:number,orientation:WritingOrientation="auto",density:WritingDensity="compact"){const layout=writingPrintLayout(count,rows,orientation,density);return `
 #${printId} {display:none}
 .vw-preview {overflow:auto;background:white;color:black;padding:12px;border:1px solid #bbb;border-radius:8px;}
-.vw-sheet {color:black;background:white;font-family:Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:10pt;}
-.vw-sheet h1 {font-size:15pt;text-align:center;margin:0 0 2mm;font-weight:bold;}
-.vw-sheet p {font-size:9pt;margin:0 0 3mm;}
+.vw-sheet {color:black;background:white;font-family:Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:${layout.fontPt}pt;}
+.vw-sheet h1 {font-size:13pt;text-align:center;margin:0 0 1mm;font-weight:bold;}
+.vw-sheet p {font-size:9pt;margin:0 0 2mm;}
 .vw-sheet table {width:100%;table-layout:fixed;border-collapse:collapse;}
-.vw-preview .vw-sheet {min-width:${count>=4?820:650}px}
-.vw-sheet th,.vw-sheet td {border:1px solid #777;padding:1mm;vertical-align:middle;overflow-wrap:anywhere;white-space:normal;line-height:1.2;}
+.vw-preview .vw-sheet {min-width:${layout.orientation==="landscape"?820:650}px}
+.vw-sheet th,.vw-sheet td {border:1px solid #777;padding:${layout.paddingMm}mm;vertical-align:middle;overflow-wrap:anywhere;white-space:normal;line-height:1.2;}
 .vw-sheet th {font-weight:bold;text-align:center;background:#eee;}
-.vw-sheet td {height:${count>=4?6.5:9}mm;}
+.vw-sheet td {height:${layout.rowMm}mm;}
 .vw-sheet td:first-child {text-align:center;}
 @media print {
- @page {size:A4 ${writingPageOrientation(count)};margin:10mm;}
+ @page {size:A4 ${layout.orientation};margin:8mm;}
  html,body {display:block!important;position:static!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:white!important;}
  body > *:not(#${printId}) {display:none!important;}
  #${printId} {display:block!important;position:static!important;width:auto!important;background:white!important;color:black!important;}
@@ -42,6 +42,9 @@ export function VocabularyWritingPractice({words,lesson,lessonLabel,onExit}:{wor
  const [tab,setTab]=useState<"print"|"quiz">("print");
  const [visible,setVisible]=useState(defaultVisible);
  const [count,setCount]=useState(3);
+ const [orientation,setOrientation]=useState<WritingOrientation>("auto");
+ const [density,setDensity]=useState<WritingDensity>("compact");
+ const layout=writingPrintLayout(count,words.length,orientation,density);
  const [mode,setMode]=useState<WritingMode>("word");
  const [showReading,setShowReading]=useState(false);
  const [session,setSession]=useState<WritingWord[]>(()=>words.slice());
@@ -66,9 +69,10 @@ export function VocabularyWritingPractice({words,lesson,lessonLabel,onExit}:{wor
     <h2 className="font-semibold">Tùy chỉnh cột trước khi in</h2>
     {writingColumns.map(c=><label key={c.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={visible[c.key]} onChange={e=>setVisible(v=>({...v,[c.key]:e.target.checked}))}/>Hiện {c.label}</label>)}
     <label className="block text-sm">Số cột luyện viết <select className={control} value={count} onChange={e=>setCount(Number(e.target.value))}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+    <div className="grid gap-2 sm:grid-cols-2"><label className="text-sm">Hướng giấy<select className={control+" mt-1 block w-full"} value={orientation} onChange={e=>setOrientation(e.target.value as WritingOrientation)}><option value="auto">Tự chọn (ưu tiên gọn)</option><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
     {!Object.values(visible).some(Boolean)&&<p className="text-xs text-muted">Đã ẩn hết gợi ý: phiếu trắng chỉ còn số thứ tự và ô viết.</p>}
-    <p className="text-xs text-muted">A4 {count>=4?"ngang":"dọc"} · chọn lưu PDF hoặc máy in. In toàn bộ {words.length} từ. Khi không đủ chỗ, tự sang trang tiếp theo, lặp lại tiêu đề cột; không cắt hoặc bỏ từ.</p>
-    <style>{sheetCss(count)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
+    <p className="text-xs text-muted">A4 {layout.orientation==="landscape"?"ngang":"dọc"} · {density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {words.length} từ. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
+    <style>{writingSheetCss(count,words.length,orientation,density)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
     <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!words.length} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
     {typeof document!=="undefined"&&createPortal(<div id={printId}><VocabularyWritingSheet {...sheetProps}/></div>,document.body)}
   </section>:<section className="space-y-3 rounded-xl border border-border p-3">
