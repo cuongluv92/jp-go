@@ -18,7 +18,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "そうですか。よろしくお願いします。",
-        "vi": "Vậy à. Rất mong được giúp đỡ."
+        "vi": "Ra vậy. Rất vui được làm quen với anh."
       }
     ]
   },
@@ -40,7 +40,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "じゃ、同じ国ですね。",
-        "vi": "Vậy cùng quê hương rồi nhỉ."
+        "vi": "Vậy chúng ta cùng đến từ một đất nước nhỉ."
       }
     ]
   },
@@ -123,8 +123,8 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Phòng họp ở đằng kia à?"
       },
       {
-        "jp": "いいえ、そちらです。",
-        "vi": "Không, ở phía đó ạ."
+        "jp": "いいえ、会議室はそちらです。あそこは休憩室です。",
+        "vi": "Không, phòng họp ở phía đó. Đằng kia là phòng nghỉ."
       },
       {
         "jp": "ありがとうございます。",
@@ -212,7 +212,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "じゃ、甘いカレーはありますか。",
-        "vi": "Vậy có cà ri ngọt không?"
+        "vi": "Vậy có cà ri vị dịu, không cay không ạ?"
       },
       {
         "jp": "はい、こちらです。",
@@ -292,7 +292,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "昨日、朝ご飯を食べましたか。",
-        "vi": "Hôm qua anh ăn sáng chưa?"
+        "vi": "Hôm qua anh có ăn sáng không?"
       },
       {
         "jp": "いいえ、食べませんでした。",
@@ -300,7 +300,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "今日は食べますか。",
-        "vi": "Hôm nay ăn không?"
+        "vi": "Hôm nay anh sẽ ăn sáng chứ?"
       },
       {
         "jp": "はい、パンを食べます。",
@@ -392,7 +392,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "はい。それから一緒に家へ帰ります。",
-        "vi": "Vâng. Sau đó chúng tôi cùng về nhà."
+        "vi": "Vâng. Sau đó hai mẹ con tôi sẽ cùng về nhà."
       }
     ]
   },
@@ -450,7 +450,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "娘と行きます。",
-        "vi": "Tôi đi với con gái."
+        "vi": "Tôi đi cùng con gái."
       },
       {
         "jp": "晩ご飯も一緒に作りますか。",
@@ -494,7 +494,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "いいえ、何も食べませんでした。",
-        "vi": "Không, tôi chưa ăn gì."
+        "vi": "Không, tôi không ăn gì cả."
       },
       {
         "jp": "何か飲みましたか。",
@@ -516,7 +516,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "駅の近くの図書館で勉強します。",
-        "vi": "Học ở thư viện gần ga."
+        "vi": "Tôi sẽ học ở thư viện gần ga."
       },
       {
         "jp": "私もそこで本を読みます。",
@@ -560,7 +560,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "あのベンチで休みましょう。",
-        "vi": "Chúng ta nghỉ ở ghế dài kia nhé."
+        "vi": "Chúng ta nghỉ trên chiếc ghế dài kia nhé."
       },
       {
         "jp": "お茶を持って来ましたよ。",
@@ -604,7 +604,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "「入口」です。",
-        "vi": "Là 入口."
+        "vi": "Là 入口 (lối vào)."
       },
       {
         "jp": "「入口」は何と読みますか。",
@@ -612,7 +612,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "いりぐち、と読みます。",
-        "vi": "Đọc là iriguchi."
+        "vi": "Đọc là いりぐち (iriguchi)."
       }
     ]
   },
@@ -678,7 +678,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "姉がくれました。",
-        "vi": "Chị gái tặng tôi."
+        "vi": "Chị gái tôi tặng đấy."
       }
     ]
   },
@@ -732,7 +732,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "どんなお菓子がいいですか。",
-        "vi": "Bánh kẹo loại nào thì tốt?"
+        "vi": "Anh muốn loại bánh kẹo nào ạ?"
       },
       {
         "jp": "甘くないものがいいです。",
@@ -743,8 +743,8 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Cái này thế nào?"
       },
       {
-        "jp": "いいですね。これをください。",
-        "vi": "Hay đấy, cho tôi cái này."
+        "jp": "いいですね。ところで、この中でどれが一番安いですか。",
+        "vi": "Hay đấy. Nhân tiện, trong số này loại nào rẻ nhất ạ?"
       }
     ]
   },
@@ -779,8 +779,8 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Em trai anh chơi guitar giỏi à?"
       },
       {
-        "jp": "はい、音楽が大好きです。",
-        "vi": "Vâng, em tôi rất thích âm nhạc."
+        "jp": "はい、ギターが上手です。音楽が大好きです。",
+        "vi": "Vâng, em tôi chơi guitar giỏi. Em ấy rất thích âm nhạc."
       },
       {
         "jp": "ミンさんは何が好きですか。",
@@ -802,7 +802,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "楽しい映画がいいです。",
-        "vi": "Phim vui thì tốt."
+        "vi": "Tôi muốn xem một bộ phim vui."
       },
       {
         "jp": "アニメはどうですか。",
@@ -820,7 +820,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "日本語のニュースをよく聞きますか。",
-        "vi": "Anh thường nghe tin Nhật không?"
+        "vi": "Anh có thường nghe tin tức tiếng Nhật không?"
       },
       {
         "jp": "はい、毎朝聞きます。",
@@ -832,7 +832,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "少し分かりますが、難しい話はあまり分かりません。",
-        "vi": "Hiểu chút, nhưng chuyện khó thì không hiểu lắm."
+        "vi": "Tôi hiểu được một chút, nhưng những tin khó thì chưa hiểu lắm."
       }
     ]
   },
@@ -876,7 +876,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "いいえ、雨の日はバスです。",
-        "vi": "Không, ngày mưa đi buýt."
+        "vi": "Không, ngày mưa tôi đi xe buýt."
       }
     ]
   },
@@ -916,7 +916,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "犬の水はどこにありますか。",
-        "vi": "Nước của chó ở đâu vậy?"
+        "vi": "Nước uống của chó ở đâu vậy?"
       },
       {
         "jp": "庭のドアの横にあります。",
@@ -934,7 +934,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "ケーキやジュースなどを買います。",
-        "vi": "Mua bánh, nước trái cây và những thứ tương tự."
+        "vi": "Tôi sẽ mua bánh kem, nước trái cây và những thứ khác."
       },
       {
         "jp": "飾りは？",
@@ -1000,7 +1000,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "一週間に三回ぐらいします。",
-        "vi": "Khoảng ba lần mỗi tuần."
+        "vi": "Tôi gọi khoảng ba lần mỗi tuần."
       },
       {
         "jp": "ベトナムへは？",
@@ -1040,7 +1040,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "旅行のホテルはどうでしたか。",
-        "vi": "Khách sạn chuyến đi thế nào?"
+        "vi": "Khách sạn trong chuyến du lịch thế nào?"
       },
       {
         "jp": "部屋はきれいでしたが、少し狭かったです。",
@@ -1105,8 +1105,8 @@ export const n5Conversations: ConversationLesson[] = [
     "number": 51,
     "turns": [
       {
-        "jp": "この店の料理の中で何が一番おいしいですか。",
-        "vi": "Trong các món của quán, món nào ngon nhất?"
+        "jp": "この店の料理の中で何が一番好きですか。",
+        "vi": "Trong các món của quán này, anh thích món nào nhất?"
       },
       {
         "jp": "私は焼き魚が一番好きです。",
@@ -1136,11 +1136,11 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "おもちゃは欲しくないの？",
-        "vi": "Không muốn đồ chơi à?"
+        "vi": "Con không muốn đồ chơi à?"
       },
       {
         "jp": "うん、自転車で公園に行きたい。",
-        "vi": "Vâng, con muốn đạp xe đến công viên."
+        "vi": "Vâng, con muốn đi xe đạp đến công viên."
       }
     ]
   },
@@ -1176,7 +1176,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "桜の写真を撮りに行きます。",
-        "vi": "Đi chụp ảnh hoa anh đào."
+        "vi": "Tôi đi chụp ảnh hoa anh đào."
       },
       {
         "jp": "私も写真を撮りに行きたいです。",
@@ -1198,7 +1198,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "どこかに置きましたか。",
-        "vi": "Anh để ở đâu đó à?"
+        "vi": "Anh có để ví ở đâu đó không?"
       },
       {
         "jp": "かばんに何か入っていますね。",
@@ -1238,7 +1238,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "今日からよろしくお願いします。",
-        "vi": "Từ hôm nay mong anh giúp đỡ."
+        "vi": "Từ hôm nay, rất mong được anh hướng dẫn."
       },
       {
         "jp": "こちらに名前を書いてください。",
@@ -1294,7 +1294,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "はい、あの階段の上です。",
-        "vi": "Vâng, trên cầu thang kia."
+        "vi": "Vâng, ở tầng trên, ngay phía trên cầu thang kia."
       }
     ]
   },
@@ -1392,7 +1392,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "お父さん、絵本を読んで。",
-        "vi": "Bố ơi, đọc truyện tranh cho con đi."
+        "vi": "Bố ơi, đọc sách tranh cho con đi."
       },
       {
         "jp": "お風呂に入ってから読もうね。",
@@ -1440,7 +1440,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "洗剤をこの中に入れてください。",
-        "vi": "Hãy cho chất giặt tẩy vào đây."
+        "vi": "Hãy cho bột giặt hoặc nước giặt vào đây."
       },
       {
         "jp": "このボタンでいいですか。",
@@ -1465,12 +1465,12 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Chỗ cạnh cửa sổ."
       },
       {
-        "jp": "この席は空いていますか。",
-        "vi": "Chỗ này còn trống không?"
+        "jp": "じゃ、通路側の席は空いていますか。",
+        "vi": "Vậy chỗ cạnh lối đi còn trống không?"
       },
       {
-        "jp": "はい、どうぞ。私は隣に座ります。",
-        "vi": "Vâng, mời anh. Tôi ngồi cạnh."
+        "jp": "はい、窓側も通路側も空いていますよ。隣に座りましょう。",
+        "vi": "Vâng, cả chỗ cạnh cửa sổ lẫn cạnh lối đi đều còn trống. Chúng ta ngồi cạnh nhau nhé."
       }
     ]
   },
@@ -1483,8 +1483,8 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Mai cũng dậy sớm à?"
       },
       {
-        "jp": "ううん、起きない。休みだから。",
-        "vi": "Không, không dậy. Vì ngày nghỉ."
+        "jp": "ううん、早くは起きない。休みだから。",
+        "vi": "Không, tớ không dậy sớm đâu. Vì là ngày nghỉ."
       },
       {
         "jp": "仕事のメールも見るの？",
@@ -1590,7 +1590,7 @@ export const n5Conversations: ConversationLesson[] = [
     "turns": [
       {
         "jp": "荷物は今日送れますか。",
-        "vi": "Hôm nay gửi hàng được không?"
+        "vi": "Hôm nay tôi có thể gửi kiện hàng này không ạ?"
       },
       {
         "jp": "はい、五時までに持って来てください。",
@@ -1668,7 +1668,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "寝る前に確認するよ。",
-        "vi": "Trước khi ngủ sẽ kiểm tra."
+        "vi": "Tớ sẽ kiểm tra trước khi đi ngủ."
       }
     ]
   },
@@ -1734,7 +1734,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "駅員に聞いて、無事に着いたよ。",
-        "vi": "Hỏi nhân viên ga rồi đến nơi an toàn."
+        "vi": "Tớ hỏi nhân viên nhà ga rồi đến nơi an toàn."
       }
     ]
   },
@@ -1755,8 +1755,8 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Còn mùa đông?"
       },
       {
-        "jp": "冬はまだありません。雪を見に行きたいです。",
-        "vi": "Mùa đông thì chưa. Tôi muốn đi ngắm tuyết."
+        "jp": "冬はまだ行ったことがありません。雪を見に行きたいです。",
+        "vi": "Tôi chưa từng đi vào mùa đông. Tôi muốn đến đó ngắm tuyết."
       }
     ]
   },
@@ -1770,7 +1770,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "絵本を読んだり、積み木で遊んだりするよ。",
-        "vi": "Đọc sách tranh, chơi xếp hình và những việc tương tự."
+        "vi": "Tớ đọc sách tranh, chơi xếp hình và làm những việc tương tự cùng con."
       },
       {
         "jp": "外へは行かないの？",
@@ -1792,7 +1792,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "うん。街灯が増えて、安全になったね。",
-        "vi": "Ừ. Đèn đường tăng, an toàn hơn rồi."
+        "vi": "Ừ, có thêm đèn đường nên an toàn hơn rồi nhỉ."
       },
       {
         "jp": "夜も歩いて帰る？",
@@ -1814,7 +1814,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "まだ会社。仕事が終わらない。",
-        "vi": "Vẫn ở công ty. Việc chưa xong."
+        "vi": "Tớ vẫn ở công ty. Công việc vẫn chưa xong."
       },
       {
         "jp": "先に店に行ってもいい？",
@@ -1883,12 +1883,12 @@ export const n5Conversations: ConversationLesson[] = [
         "vi": "Tớ nghĩ chiều trời quang."
       },
       {
-        "jp": "朝から行く？",
-        "vi": "Đi từ sáng à?"
+        "jp": "じゃ、午後から行く？",
+        "vi": "Vậy mình đi từ buổi chiều nhé?"
       },
       {
-        "jp": "公園は朝のほうがすいていると思うから、そうしよう。",
-        "vi": "Tớ nghĩ công viên buổi sáng vắng hơn nên đi vậy đi."
+        "jp": "うん、雨がやむと思うから、そうしよう。",
+        "vi": "Ừ, tớ nghĩ trời sẽ tạnh mưa nên mình đi lúc đó nhé."
       }
     ]
   },
@@ -1906,7 +1906,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "会議は三時からだと言いました。",
-        "vi": "Nói họp bắt đầu từ ba giờ."
+        "vi": "Anh ấy nói cuộc họp bắt đầu lúc ba giờ."
       },
       {
         "jp": "分かりました。みんなにも伝えます。",
@@ -1968,7 +1968,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "お母さんと一緒に旅行に行った友達だよ。",
-        "vi": "Bạn đã đi du lịch cùng mẹ."
+        "vi": "Đó là người bạn từng đi du lịch cùng mẹ."
       },
       {
         "jp": "この建物は？",
@@ -2020,7 +2020,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "はい、コーヒーを飲む時間ならあります。",
-        "vi": "Vâng, uống cà phê thì có thời gian."
+        "vi": "Vâng, tôi có thời gian uống cà phê."
       }
     ]
   },
@@ -2042,7 +2042,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "近くの人に聞きます。",
-        "vi": "Hỏi người gần đó."
+        "vi": "Tôi sẽ hỏi người ở gần đó."
       }
     ]
   },
@@ -2078,7 +2078,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "この道をまっすぐ歩いて、橋を渡ってください。",
-        "vi": "Đi thẳng đường này rồi qua cầu."
+        "vi": "Hãy đi thẳng theo đường này rồi qua cầu."
       },
       {
         "jp": "公園も通りますか。",
@@ -2144,7 +2144,7 @@ export const n5Conversations: ConversationLesson[] = [
       },
       {
         "jp": "うん、仕事が忙しくても十分は読むよ。",
-        "vi": "Ừ, dù bận cũng đọc ít nhất 10 phút."
+        "vi": "Ừ, dù công việc bận đến đâu, tớ vẫn đọc ít nhất mười phút."
       },
       {
         "jp": "分からない言葉があっても最後まで読むの？",

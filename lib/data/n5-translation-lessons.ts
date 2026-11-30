@@ -34,7 +34,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：いいえ、先生ではありません。学生です。"
       },
       {
-        "vi": "B: À, tôi cũng là sinh viên. Rất vui được gặp hai anh.",
+        "vi": "B: Ra vậy. Tôi cũng là sinh viên. Rất vui được làm quen.",
         "jp": "B：そうですか。私も学生です。よろしくお願いします。"
       }
     ],
@@ -94,11 +94,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "B：いいえ、私の傘はあれです。"
       },
       {
-        "vi": "A: Thế cái đó thì sao?",
+        "vi": "A: Vậy chiếc ô đó thì sao?",
         "jp": "A：じゃ、それは？"
       },
       {
-        "vi": "B: Đó là đồ bỏ quên của anh Tanaka đấy.",
+        "vi": "B: Đó là đồ anh Tanaka để quên.",
         "jp": "B：それは田中さんの忘れ物です。"
       }
     ],
@@ -122,7 +122,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：この傘は小さいですね。"
       },
       {
-        "vi": "B: Chiếc ô đó cũng nhỏ, nhưng chắc chắn.",
+        "vi": "B: Chiếc ô đó cũng nhỏ nhưng rất bền.",
         "jp": "B：その傘も小さいですが、丈夫です。"
       },
       {
@@ -130,12 +130,12 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：あの傘はきれいな青ですね。"
       },
       {
-        "vi": "B: Vậy chiếc ô kia nhé.",
+        "vi": "B: Vậy anh chọn chiếc ô kia nhé.",
         "jp": "B：じゃ、あの傘ですね。"
       }
     ],
     "number": 4,
-    "meaning": "Danh từ + Này／Đó／Kia (đại từ chỉ định đứng trước danh từ)"
+    "meaning": "Danh từ này/đó/kia; từ chỉ định đứng trước danh từ, không đứng độc lập."
   },
   {
     "id": "f5dcc24f-98aa-4fe4-9715-9a5340634c1d",
@@ -231,7 +231,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 7,
-    "meaning": "Hỏi ai／cái gì／con gì ở đâu"
+    "meaning": "Hỏi vị trí của N; どちら lịch sự hơn hoặc hỏi phương hướng."
   },
   {
     "id": "629dfc1d-58a2-424d-be37-dfa8351e5508",
@@ -263,7 +263,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 8,
-    "meaning": "Hỏi về trường học／quốc tịch／công ty"
+    "meaning": "Hỏi trường, nước xuất thân hoặc công ty (tên hoặc địa điểm tùy ngữ cảnh)."
   },
   {
     "id": "cbc3d331-13ca-455d-848e-3aaf45632a6d",
@@ -278,7 +278,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "A: Ngày mai là sinh nhật em gái tôi, con búp bê này giá bao nhiêu ạ?",
+        "vi": "A: Ngày mai là sinh nhật em gái tôi. Con búp bê này giá bao nhiêu ạ?",
         "jp": "A：明日は妹の誕生日です。この人形はいくらですか。"
       },
       {
@@ -328,7 +328,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 10,
-    "meaning": "Tính từ có đuôi tận cùng là い"
+    "meaning": "Tính từ nhóm い; không phải mọi từ kết thúc bằng い đều thuộc nhóm này (ví dụ きれい thuộc nhóm な)."
   },
   {
     "id": "a7c45010-b0a8-4e13-9361-31768e4a7bd9",
@@ -360,7 +360,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 11,
-    "meaning": "Tính từ có đuôi tận cùng là な"
+    "meaning": "Tính từ nhóm な; thêm な trước danh từ, không thêm な trước です."
   },
   {
     "id": "3fe1c8c3-c46f-4a3b-a577-b8ff116c9617",
@@ -396,7 +396,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "57dc0af9-fcde-430e-abe4-f3aef7bcce27",
-    "pattern": "N(thứ) は ～曜日です",
+    "pattern": "N (ngày) は ～曜日です",
     "title": "Hẹn gặp cuối tuần",
     "titleJp": "週末の約束",
     "vocab": [
@@ -415,8 +415,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "明日は金曜日です。仕事があります。"
       },
       {
-        "vi": "Ngày kia là thứ Bảy, là ngày nghỉ của tôi.",
-        "jp": "あさっては土曜日です。私の休みです。"
+        "vi": "Ngày kia là thứ Bảy. Hôm đó tôi được nghỉ làm.",
+        "jp": "あさっては土曜日です。仕事は休みです。"
       },
       {
         "vi": "Hẹn gặp bạn vào Chủ nhật nhé.",
@@ -424,11 +424,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 13,
-    "meaning": "Nói/hỏi thứ trong tuần"
+    "meaning": "Nói hoặc hỏi thứ trong tuần."
   },
   {
     "id": "1a9743c4-3fc3-4410-9acf-935b790ccd34",
-    "pattern": "動詞ます形（現在・過去）",
+    "pattern": "Vます／Vません／Vました／Vませんでした",
     "title": "Một ngày không như mọi khi",
     "titleJp": "いつもと違う一日",
     "vocab": [
@@ -456,7 +456,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 14,
-    "meaning": "Thì hiện tại/tương lai và quá khứ của động từ dạng ます"
+    "meaning": "Dạng lịch sự: không quá khứ (hiện tại/tương lai) và quá khứ, khẳng định/phủ định."
   },
   {
     "id": "98416a06-995f-4ef8-b1fd-026aa40d6abd",
@@ -475,7 +475,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：明日、何時に病院へ行きますか。"
       },
       {
-        "vi": "B: Tôi có lịch hẹn lúc 10 giờ nên sẽ đi lúc 9 giờ.",
+        "vi": "B: Tôi có lịch khám lúc 10 giờ nên sẽ đi lúc 9 giờ.",
         "jp": "B：予約は十時ですから、九時に行きます。"
       },
       {
@@ -535,7 +535,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "A: Sinh nhật của chị Yuki là ngày mấy tháng mấy nhỉ?",
+        "vi": "A: Sinh nhật của Yuki là ngày mấy tháng mấy ạ?",
         "jp": "A：ゆきさんの誕生日は何月何日ですか。"
       },
       {
@@ -552,7 +552,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 17,
-    "meaning": "Hỏi năm／tháng／ngày bao nhiêu"
+    "meaning": "Hỏi năm, tháng hoặc ngày của N; 何日 đọc なんにち trong câu hỏi ngày."
   },
   {
     "id": "2c69e6c2-7c84-4530-9d68-3396cb7c6d5c",
@@ -636,7 +636,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "いつも電車で会社へ行きます。"
       },
       {
-        "vi": "Nhưng sáng nay tàu không chạy.",
+        "vi": "Nhưng sáng nay tàu điện không chạy.",
         "jp": "でも、今朝は電車が動きません。"
       },
       {
@@ -705,8 +705,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "封筒を開けました。それから手紙を読みました。"
       },
       {
-        "vi": "Trong thư có một bức ảnh gia đình.",
-        "jp": "手紙には家族の写真がありました。"
+        "vi": "Trong phong bì còn có một bức ảnh gia đình.",
+        "jp": "封筒の中には家族の写真もありました。"
       },
       {
         "vi": "Tối nay tôi sẽ viết thư trả lời mẹ.",
@@ -737,7 +737,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "朝から昼まで何も飲みませんでした。"
       },
       {
-        "vi": "Đến giờ nghỉ trưa, tôi rất đói.",
+        "vi": "Đến giờ nghỉ trưa, tôi rất đói bụng.",
         "jp": "昼休みにとてもお腹がすきました。"
       },
       {
@@ -793,7 +793,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "A: Hoa anh đào trong công viên đẹp lắm rồi đấy.",
+        "vi": "A: Hoa anh đào trong công viên rất đẹp đấy.",
         "jp": "A：公園の桜がとてもきれいですよ。"
       },
       {
@@ -869,7 +869,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：私はまだ箸の使い方があまり上手ではありません。"
       },
       {
-        "vi": "B: Không sao, mỗi ngày chúng ta tập ăn bằng đũa nhé.",
+        "vi": "B: Không sao đâu. Mỗi ngày chúng ta hãy tập ăn bằng đũa nhé.",
         "jp": "B：大丈夫です。毎日箸で食べましょう。"
       }
     ],
@@ -897,7 +897,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "B：「出口」です。"
       },
       {
-        "vi": "A: Vậy “iriguchi” trong tiếng Anh là gì?",
+        "vi": "A: Vậy 入口 (いりぐち) trong tiếng Anh là gì?",
         "jp": "A：じゃ、「入口」は英語で何ですか。"
       },
       {
@@ -925,7 +925,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "日曜日は母の誕生日です。"
       },
       {
-        "vi": "Tôi sẽ tặng mẹ một bó hoa.",
+        "vi": "Tôi sẽ tặng mẹ hoa.",
         "jp": "母に花をあげます。"
       },
       {
@@ -942,7 +942,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "858e0712-db92-42be-88c9-9fa28bd4d541",
-    "pattern": "だれに（から）何を Vますか（nhận）",
+    "pattern": "だれに／から 何を Vますか (nhận)",
     "title": "Bức ảnh cũ",
     "titleJp": "古い写真",
     "vocab": [
@@ -970,7 +970,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 30,
-    "meaning": "Ai đó làm gì cho mình / nhận cái gì từ ai"
+    "meaning": "Nhận hoặc học/nghe điều gì từ ai (もらう、聞く…); に hoặc から tùy động từ."
   },
   {
     "id": "d872d7b8-f56c-4a25-9fa5-9702e020e8cf",
@@ -1034,7 +1034,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 32,
-    "meaning": "Bạn đã làm ~ rồi phải không?"
+    "meaning": "Đã làm V chưa? Trả lời はい、もう～ました hoặc いいえ、まだです."
   },
   {
     "id": "41c8e6c8-bd80-4942-a5e3-ab8052b147f4",
@@ -1089,11 +1089,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "B：私は甘いものが好きですが、同僚はあまり好きではありません。"
       },
       {
-        "vi": "A: Thế hộp bánh quy này thì sao?",
+        "vi": "A: Vậy bánh quy này thì sao?",
         "jp": "A：じゃ、このクッキーはどうですか。"
       },
       {
-        "vi": "B: Hay đấy, trong các hộp này, hộp nào rẻ nhất?",
+        "vi": "B: Hay đấy. Trong số này, loại nào rẻ nhất?",
         "jp": "B：いいですね。この中でどれが一番安いですか。"
       }
     ],
@@ -1102,7 +1102,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "606dacc4-e1ff-4c1a-a5ac-1ee01f657e01",
-    "pattern": "Vる（Thể từ điển／Thể ngắn）",
+    "pattern": "Vる（Thể từ điển）",
     "title": "Một ngày chủ nhật trong sổ tay",
     "titleJp": "日曜日のメモ",
     "vocab": [
@@ -1130,11 +1130,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 35,
-    "meaning": "Thể từ điển: dạng nguyên thể của động từ, dùng trong ghi chú hoặc cấu trúc nối"
+    "meaning": "Dạng từ điển của động từ, cũng là dạng khẳng định không quá khứ của thể thông thường."
   },
   {
     "id": "a07d0ca6-c835-4eec-b41d-4801dac499e0",
-    "pattern": "N が + Động từ／Tính từ（わかります・好きです）",
+    "pattern": "N が＋分かります／あります／好きです／嫌いです／上手です／下手です",
     "title": "Hai anh em khác nhau",
     "titleJp": "兄弟の違い",
     "vocab": [
@@ -1157,12 +1157,12 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "弟は音楽が好きで、ギターがとても上手です。"
       },
       {
-        "vi": "Cuối tuần chúng tôi thường đến bảo tàng cùng nhau.",
+        "vi": "Cuối tuần chúng tôi thường cùng nhau đến bảo tàng mỹ thuật.",
         "jp": "週末はよく一緒に美術館へ行きます。"
       }
     ],
     "number": 36,
-    "meaning": "Biết/hiểu N (わかります), có N/đồ vật (あります), thích/ghét/giỏi/kém N (好きです/嫌いです/上手です/下手です)"
+    "meaning": "Hiểu, có, thích/ghét, giỏi/kém N; が đánh dấu đối tượng trong các mẫu này."
   },
   {
     "id": "f1e41b32-3133-4eaa-8be7-9e83aa176d1e",
@@ -1181,7 +1181,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：今晩、映画を見ませんか。どんな映画が好きですか。"
       },
       {
-        "vi": "B: Tôi thích phim hoạt hình Nhật nhưng không thích phim đáng sợ.",
+        "vi": "B: Tớ thích phim hoạt hình Nhật nhưng không thích phim kinh dị.",
         "jp": "B：日本のアニメが好きですが、怖い映画は好きではありません。"
       },
       {
@@ -1189,7 +1189,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：どんな外国の映画が好きですか。"
       },
       {
-        "vi": "B: Tôi thích phim về gia đình, chúng ta xem một bộ như thế nhé.",
+        "vi": "B: Tớ thích phim về gia đình. Mình xem một bộ như thế nhé.",
         "jp": "B：家族についての映画が好きです。そんな映画を見ましょう。"
       }
     ],
@@ -1198,7 +1198,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "5d61ee1a-401e-4e52-9f62-baa5b0ec5346",
-    "pattern": "よく・だいたい・たくさん・すこし・あまり・ぜんぜん",
+    "pattern": "よく・だいたい・たくさん・少し・あまり・全然",
     "title": "Tiến bộ từng ngày",
     "titleJp": "少しずつ上達する",
     "vocab": [
@@ -1209,7 +1209,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Năm đầu tiên ở Nhật, tôi hoàn toàn không hiểu tiếng Nhật.",
+        "vi": "Trong năm đầu tiên sống ở Nhật, tôi hoàn toàn không hiểu tiếng Nhật.",
         "jp": "日本での一年目は、日本語が全然分かりませんでした。"
       },
       {
@@ -1226,7 +1226,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 38,
-    "meaning": "Cách nói mức độ/số lượng: rất/hay, đại khái, nhiều, một ít, không...lắm, hoàn toàn không"
+    "meaning": "Trạng từ chỉ tần suất, mức độ hoặc số lượng; ở N5, あまり và 全然 thường đi với phủ định."
   },
   {
     "id": "8956534e-1627-4178-ad63-c7f13c6efc00",
@@ -1277,7 +1277,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：どうして電車で会社へ行きませんか。"
       },
       {
-        "vi": "B: Vì nhà tôi khá gần công ty.",
+        "vi": "B: Vì công ty ở gần nhà tôi.",
         "jp": "B：家から会社まで近いですから。"
       },
       {
@@ -1285,7 +1285,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：じゃ、どうして毎日自転車で行きますか。"
       },
       {
-        "vi": "B: Vì tôi thích vận động, mà tiền tàu cũng không mất.",
+        "vi": "B: Vì tôi thích vận động. Đi xe đạp cũng không tốn tiền tàu.",
         "jp": "B：運動が好きですから。電車代もかかりません。"
       }
     ],
@@ -1317,7 +1317,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "机の引き出しの中を見ました。"
       },
       {
-        "vi": "Cuối cùng, chìa khóa ở trong đó, bên cạnh đồng hồ.",
+        "vi": "Chìa khóa ở trong ngăn kéo đó, cạnh chiếc đồng hồ.",
         "jp": "鍵はその中の時計の横にありました。"
       }
     ],
@@ -1373,7 +1373,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "明日、家で子どもの誕生日会をします。"
       },
       {
-        "vi": "Tôi mua bánh kem, trái cây và những thứ tương tự.",
+        "vi": "Tôi sẽ mua bánh kem, trái cây và những thứ khác.",
         "jp": "ケーキや果物などを買います。"
       },
       {
@@ -1381,7 +1381,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "妻はジュースやお茶などを用意します。"
       },
       {
-        "vi": "Chúng tôi sẽ dùng bóng bay, hoa và những thứ tương tự để trang trí phòng.",
+        "vi": "Chúng tôi sẽ trang trí phòng bằng bóng bay, hoa và những thứ tương tự.",
         "jp": "風船や花などで部屋を飾ります。"
       }
     ],
@@ -1413,7 +1413,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "水を三本とりんごを三つ買います。"
       },
       {
-        "vi": "Như vậy là đủ cho ba người rồi.",
+        "vi": "Như vậy là đủ phần cho ba người.",
         "jp": "これで三人分です。"
       }
     ],
@@ -1454,7 +1454,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "3503654e-1283-4554-b9a7-ce64c39a870c",
-    "pattern": "Lượng từ（ngày, tiếng, đồng hồ...）に～回 + V",
+    "pattern": "Khoảng thời gian に＋số lần＋V",
     "title": "Giữ liên lạc với gia đình",
     "titleJp": "家族との連絡",
     "vocab": [
@@ -1473,7 +1473,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "一週間に三回、家族に電話します。"
       },
       {
-        "vi": "Mỗi tháng một lần chúng tôi nói chuyện qua video thật lâu.",
+        "vi": "Mỗi tháng một lần, chúng tôi gọi video và nói chuyện rất lâu.",
         "jp": "一か月に一回、ビデオ電話で長い時間話します。"
       },
       {
@@ -1482,11 +1482,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 46,
-    "meaning": "Trong khoảng thời gian ~ làm việc gì bao nhiêu lần"
+    "meaning": "Trong mỗi khoảng thời gian, làm V bao nhiêu lần (一週間に三回…)."
   },
   {
     "id": "c8275bcf-b739-440a-8253-335894d6cfc1",
-    "pattern": "Lượng từ だけ／N だけ",
+    "pattern": "Số lượng＋だけ／N＋だけ",
     "title": "Bữa trưa trước giờ làm",
     "titleJp": "仕事前の昼ご飯",
     "vocab": [
@@ -1497,7 +1497,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Hôm nay tôi chỉ có mười phút nghỉ trưa.",
+        "vi": "Hôm nay giờ nghỉ trưa của tôi chỉ có mười phút.",
         "jp": "今日は昼休みが十分だけです。"
       },
       {
@@ -1509,12 +1509,12 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "vi": "Tôi chỉ uống một cốc trà rồi quay lại làm việc."
       },
       {
-        "vi": "Phần bánh còn lại tôi để dành cho buổi chiều.",
-        "jp": "残りのパンは午後食べます。"
+        "vi": "Buổi chiều tôi sẽ ăn nắm cơm còn lại.",
+        "jp": "午後は残りのおにぎりを食べます。"
       }
     ],
     "number": 47,
-    "meaning": "Chỉ (lượng từ)／Chỉ (danh từ)"
+    "meaning": "Chỉ một số lượng hoặc một đối tượng nhất định."
   },
   {
     "id": "0d8ab0e0-f906-48c0-9e86-af7c33639115",
@@ -1541,7 +1541,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "窓からの景色はきれいでしたが、夜はあまり静かではありませんでした。"
       },
       {
-        "vi": "Dù vậy, nhân viên rất tốt bụng nên chúng tôi đã có một kỳ nghỉ vui.",
+        "vi": "Dù vậy, nhân viên khách sạn rất tốt bụng nên chuyến đi rất vui.",
         "jp": "でも、ホテルの人はとても親切でしたから、楽しい旅行でした。"
       }
     ],
@@ -1593,7 +1593,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "A: Để đi Kyoto, tàu Shinkansen và xe buýt cao tốc, cái nào nhanh hơn?",
+        "vi": "A: Đi Kyoto bằng Shinkansen hay xe buýt đường dài thì nhanh hơn?",
         "jp": "A：京都まで、新幹線と高速バスとどちらが速いですか。"
       },
       {
@@ -1646,7 +1646,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "c95c564c-1c6f-4900-868e-6ac1b5554a50",
-    "pattern": "何がほしいですか",
+    "pattern": "何が欲しいですか／Nが欲しいです",
     "title": "Món quà thật sự mong muốn",
     "titleJp": "本当に欲しいもの",
     "vocab": [
@@ -1674,11 +1674,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 52,
-    "meaning": "Muốn cái gì／Không muốn cái gì (mong muốn sở hữu 1 vật)"
+    "meaning": "Muốn có N; 欲しい là tính từ い, phủ định 欲しくない."
   },
   {
     "id": "4f32f44d-f84a-4231-b479-7d0162632af7",
-    "pattern": "V たいですか／何を（が）V たいですか",
+    "pattern": "Vます (bỏ ます)＋たいです",
     "title": "Chuyến du lịch đầu tiên của con",
     "titleJp": "子どもの初めての旅行",
     "vocab": [
@@ -1706,7 +1706,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 53,
-    "meaning": "Muốn làm gì／Không muốn làm gì"
+    "meaning": "Muốn làm V; phủ định たくないです. Tân ngữ có thể dùng を hoặc が trong nhiều trường hợp."
   },
   {
     "id": "b7ee2b77-4b11-450e-9f15-27faafa5449c",
@@ -1753,7 +1753,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Ơ, ví của tôi đâu rồi? Tôi để ở đâu đó rồi nhỉ.",
+        "vi": "Ơ, ví của tôi đâu rồi? Không biết mình đã để ở đâu nhỉ.",
         "jp": "あれ、財布がありません。どこかに置いたかな。"
       },
       {
@@ -1825,7 +1825,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "まず、このロッカーに荷物を入れてください。"
       },
       {
-        "vi": "Sau đó hãy viết tên mình lên thẻ này.",
+        "vi": "Sau đó, hãy viết tên mình lên thẻ tên này.",
         "jp": "それから、この名札に名前を書いてください。"
       },
       {
@@ -1849,7 +1849,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Tôi đang ở công ty và gọi điện về nhà trong giờ nghỉ.",
+        "vi": "Bây giờ tôi đang gọi điện về nhà trong giờ nghỉ ở công ty.",
         "jp": "今、会社の休み時間に家へ電話しています。"
       },
       {
@@ -1870,7 +1870,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "fcbd287e-4bd2-4411-96e6-0467fb9f7888",
-    "pattern": "V（thể ます）ましょうか",
+    "pattern": "Vます (bỏ ます)＋ましょうか",
     "title": "Giúp người mang hành lý",
     "titleJp": "荷物を運ぶ手伝い",
     "vocab": [
@@ -1898,7 +1898,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 59,
-    "meaning": "Để tôi làm giúp nhé?"
+    "meaning": "Đề nghị làm giúp hoặc hỏi ý kiến cùng thực hiện một việc."
   },
   {
     "id": "7e3fd288-270e-4b19-8bb2-5a00c782df70",
@@ -1925,7 +1925,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：椅子の横にかばんを置いてもいいですか。"
       },
       {
-        "vi": "B: Vâng, và anh cứ ngồi ở đây nhé.",
+        "vi": "B: Được chứ. Anh hãy ngồi ở đây nhé.",
         "jp": "B：いいですよ。ここに座ってください。"
       }
     ],
@@ -2063,7 +2063,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "b7a61e42-ea45-482b-b008-eb0a37746785",
-    "pattern": "N1 は N2 が Tính từ です",
+    "pattern": "N1 は N2 が Aです",
     "title": "Một ngày ở sở thú",
     "titleJp": "動物園で",
     "vocab": [
@@ -2083,7 +2083,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "象は鼻が長いですから、娘は象が大好きです。"
       },
       {
-        "vi": "Con bé nhìn hươu cao cổ và nói: Cổ dài quá nhỉ!",
+        "vi": "Con gái tôi nhìn hươu cao cổ rồi nói: “Cổ dài quá nhỉ!”",
         "jp": "娘はキリンを見て、「首が長いね！」と言いました。"
       },
       {
@@ -2092,7 +2092,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 65,
-    "meaning": "Miêu tả đặc điểm, tính chất của sự vật/con người thông qua 1 bộ phận/khía cạnh cụ thể"
+    "meaning": "Nêu đặc điểm của N1 thông qua bộ phận hoặc khía cạnh N2."
   },
   {
     "id": "5141ffd8-14ba-40df-a1ef-d747a4b29fc2",
@@ -2107,8 +2107,8 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "A: Đây là lần đầu tôi dùng máy giặt này, dùng như thế nào vậy?",
-        "jp": "A：この洗濯機は初めてです。どうやって使いますか。"
+        "vi": "A: Đây là lần đầu tôi dùng máy giặt này. Tôi phải dùng thế nào ạ?",
+        "jp": "A：この洗濯機を使うのは初めてです。どうやって使いますか。"
       },
       {
         "vi": "B: Trước tiên hãy cho quần áo và nước giặt vào máy.",
@@ -2179,7 +2179,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "仕事のメールも読まない。"
       },
       {
-        "vi": "Tôi sẽ không cố làm nhiều việc nhà, chỉ đi dạo với con.",
+        "vi": "Tôi sẽ không cố làm việc nhà quá sức mà đi dạo cùng con.",
         "jp": "無理に家事をしない。子どもと散歩する。"
       },
       {
@@ -2235,7 +2235,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Ngày mai tôi đi Osaka công tác.",
+        "vi": "Ngày mai tôi đi công tác ở Osaka.",
         "jp": "明日は大阪へ出張に行きます。"
       },
       {
@@ -2320,7 +2320,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "a6c2f7af-1cb4-4f61-8633-d2cd160aec92",
-    "pattern": "N（thời gian）までに",
+    "pattern": "N (thời điểm) までに",
     "title": "Hẹn giao hàng cuối ngày",
     "titleJp": "荷物の締め切り",
     "vocab": [
@@ -2331,7 +2331,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Tôi muốn gửi quà sinh nhật cho mẹ trước cuối tuần.",
+        "vi": "Tôi muốn gửi quà sinh nhật cho mẹ chậm nhất vào cuối tuần.",
         "jp": "週末までに母に誕生日のプレゼントを送りたいです。"
       },
       {
@@ -2348,11 +2348,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 73,
-    "meaning": "(Làm gì đó) trước thời điểm"
+    "meaning": "Chậm nhất vào thời điểm N; phân biệt まで (kéo dài đến N)."
   },
   {
     "id": "7e444045-35ec-44a7-b745-17d33a355058",
-    "pattern": "N／V ことができます",
+    "pattern": "Vることができます／Nができます",
     "title": "Một người bạn mới ở công ty",
     "titleJp": "会社の新しい友達",
     "vocab": [
@@ -2380,11 +2380,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 74,
-    "meaning": "Có thể làm gì／Làm được gì (khả năng)"
+    "meaning": "Có thể làm V; có khả năng thực hiện N (ví dụ 日本語ができます)."
   },
   {
     "id": "c886f301-ff05-4aa8-8ff0-90e5bc41cc5b",
-    "pattern": "趣味は何ですか（趣味は N／V ことです）",
+    "pattern": "趣味はNです／趣味はVることです",
     "title": "Sở thích giúp tôi thư giãn",
     "titleJp": "私の楽しみ",
     "vocab": [
@@ -2412,7 +2412,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 75,
-    "meaning": "Sở thích của bạn là gì？→ Sở thích của tôi là ~"
+    "meaning": "Nói sở thích bằng danh từ hoặc động từ thể từ điển＋こと."
   },
   {
     "id": "b65d0088-ddac-40c3-94ba-fefc4e3e95a5",
@@ -2467,7 +2467,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "でも、似ている言葉はなかなか覚えられません。"
       },
       {
-        "vi": "Dù đọc đi đọc lại, tôi vẫn mãi không dùng được chúng trong hội thoại.",
+        "vi": "Dù đọc đi đọc lại, tôi vẫn khó dùng được chúng khi trò chuyện.",
         "jp": "何度も読んでも、会話ではなかなか使えません。"
       },
       {
@@ -2491,15 +2491,15 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
     ],
     "pairs": [
       {
-        "vi": "Quê tôi là một thị trấn nhỏ ven biển, nơi có chợ cá rất nổi tiếng.",
-        "jp": "私のふるさとは海の近くの小さな町で、有名な魚の市場があります。"
+        "vi": "Quê tôi là một thị trấn nhỏ ven biển, có một chợ cá nổi tiếng.",
+        "jp": "私のふるさとは海の近くの小さな町で、有名な魚市場があります。"
       },
       {
         "vi": "Nếu có dịp, nhất định hãy đến chơi vào mùa hè nhé.",
         "jp": "時間があるとき、夏にぜひ遊びに来てください。"
       },
       {
-        "vi": "Tôi rất muốn dẫn bạn đi chợ và giới thiệu các món đặc sản.",
+        "vi": "Tôi rất muốn dẫn bạn đi chợ và giới thiệu các đặc sản của thị trấn.",
         "jp": "ぜひ市場を案内して、町の名物を紹介したいです。"
       },
       {
@@ -2512,7 +2512,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "5f73e6b0-6695-48e2-97c6-6b6320eff21a",
-    "pattern": "動詞た形（thể た = ました）",
+    "pattern": "動詞た形（thể た）",
     "title": "Ngày đầu tiên tự đi tàu",
     "titleJp": "初めて一人で電車に乗った日",
     "vocab": [
@@ -2531,7 +2531,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "新宿駅で違う電車に乗った。"
       },
       {
-        "vi": "Tôi hỏi nhân viên ga và đổi sang chuyến tàu đúng.",
+        "vi": "Tôi hỏi nhân viên nhà ga rồi đổi sang đúng chuyến tàu.",
         "jp": "駅員に聞いて、正しい電車に乗り換えた。"
       },
       {
@@ -2540,7 +2540,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 79,
-    "meaning": "Thể た (thể quá khứ thông thường), tương đương ～ました"
+    "meaning": "Dạng khẳng định quá khứ thể thông thường, tương ứng với ～ました trong câu đơn."
   },
   {
     "id": "62cc9049-e1a6-403f-bde9-92b498d9b16d",
@@ -2591,7 +2591,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "雨の日はあまり外へ出ません。"
       },
       {
-        "vi": "Ở nhà, tôi cùng con làm những việc như chơi xếp hình và đọc sách tranh.",
+        "vi": "Ở nhà, tôi cùng con chơi xếp hình, đọc sách tranh và làm những việc tương tự.",
         "jp": "家で子どもと積み木で遊んだり、絵本を読んだりします。"
       },
       {
@@ -2599,7 +2599,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "ときどき、お菓子を作ったり、アニメを見たりもします。"
       },
       {
-        "vi": "Nhờ vậy, ngay cả ngày mưa cũng là ngày vui đối với hai bố con.",
+        "vi": "Vì vậy, ngay cả ngày mưa cũng là một ngày vui đối với chúng tôi.",
         "jp": "ですから、雨の日も私たちには楽しい一日です。"
       }
     ],
@@ -2668,11 +2668,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 83,
-    "meaning": "Bảng chuyển đổi qua lại giữa thể lịch sự (です/ます) và thể thông thường (thân mật)"
+    "meaning": "Thể lịch sự (です／ます) và thể thông thường; cách dùng tùy quan hệ và cấu trúc câu."
   },
   {
     "id": "f1e798d2-97e3-4a02-aa7b-053261991558",
-    "pattern": "Câu hỏi thân mật trong hội thoại（thể ngắn + の）",
+    "pattern": "Câu hỏi thân mật: thể thường／V・Aい＋の？／N・Aな＋なの？",
     "title": "Rủ bạn đi chơi qua điện thoại",
     "titleJp": "電話で遊びの相談",
     "vocab": [
@@ -2700,7 +2700,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 84,
-    "meaning": "Cách hỏi thân mật, suồng sã hơn trong hội thoại đời thường, dùng thể ngắn (có thể thêm の để nhấn mạnh)"
+    "meaning": "Câu hỏi thân mật; の có thể dùng để hỏi hoàn cảnh hoặc xác nhận."
   },
   {
     "id": "d9e0005d-f00d-468a-81a3-5a61a61ee326",
@@ -2719,7 +2719,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "A：今日は一緒に食べに行きたいけど、残業があるんだ。"
       },
       {
-        "vi": "B: Ngày mai mình rảnh, nhưng cậu thì sao?",
+        "vi": "B: Ngày mai tớ rảnh, còn cậu thì sao?",
         "jp": "B：明日は暇だけど、どう？"
       },
       {
@@ -2800,7 +2800,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "d7cdc25f-2cfb-46a4-805d-c48e861422f7",
-    "pattern": "V る／V た／V ない／V たい／Aい・くない／Aなだ／N だ + でしょう?",
+    "pattern": "V・Aい (thể thường)／N・Aな (bỏ だ ở khẳng định hiện tại)＋でしょう？",
     "title": "Chuẩn bị chuyến đi cuối tuần",
     "titleJp": "週末の旅行の確認",
     "vocab": [
@@ -2828,7 +2828,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 88,
-    "meaning": "Chắc là…／…phải không? (phỏng đoán hoặc xin xác nhận)"
+    "meaning": "Dự đoán hoặc xin xác nhận; ngữ điệu lên ở câu hỏi xác nhận."
   },
   {
     "id": "c68300a8-0f70-4c51-8800-2546d05478c1",
@@ -2883,7 +2883,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "これは母が若いときに撮った写真です。"
       },
       {
-        "vi": "Tòa nhà trong ảnh là công ty mà mẹ từng làm việc.",
+        "vi": "Tòa nhà trong ảnh là công ty nơi mẹ tôi từng làm việc.",
         "jp": "写真の建物は母が働いていた会社です。"
       },
       {
@@ -2919,7 +2919,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "店で買った手袋も暖かいですが、祖母の手袋のほうが暖かいです。"
       },
       {
-        "vi": "Khi đeo đôi găng tay ấy, tôi lại nhớ đến bà.",
+        "vi": "Mỗi khi đeo đôi găng tay ấy, tôi lại nhớ đến bà.",
         "jp": "その手袋をすると、祖母を思い出します。"
       }
     ],
@@ -2960,7 +2960,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "6635c635-b17e-4e7f-bcda-7dd96f59d94b",
-    "pattern": "Vる／Vた／Vない／Aい／Aな／N の + とき、～",
+    "pattern": "V (thể thường)／Aい／Aな＋な／N＋の ＋とき",
     "title": "Kinh nghiệm khi đi xa",
     "titleJp": "遠くへ行くとき",
     "vocab": [
@@ -2988,7 +2988,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 93,
-    "meaning": "Khi／Lúc ~ thì... (chỉ thời điểm xảy ra hành động/trạng thái vế sau)"
+    "meaning": "Khi/lúc ~; động từ trước とき có thể ở dạng không quá khứ hoặc quá khứ tùy quan hệ thời điểm."
   },
   {
     "id": "ab09cdb2-49bd-46eb-89bb-6c3f0a23090d",
@@ -3047,7 +3047,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
         "jp": "公園を通って、最初の角を右に曲がります。"
       },
       {
-        "vi": "Một quán cà phê nhỏ ở ngay bên trái, đó là nơi tôi thích nhất.",
+        "vi": "Ngay bên trái có một quán cà phê nhỏ. Đó là nơi tôi thích nhất.",
         "jp": "すぐ左に小さな喫茶店があります。私の一番好きな場所です。"
       }
     ],
@@ -3088,7 +3088,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
   },
   {
     "id": "ab56745a-392b-4b37-9ab7-a535dee13c03",
-    "pattern": "V たら／（もし）A かったら／A だったら／N だったら、～",
+    "pattern": "Vたら／Aい→かったら／Aな・N→だったら",
     "title": "Chuyến đi ngắm lá đỏ",
     "titleJp": "紅葉を見に行く計画",
     "vocab": [
@@ -3116,11 +3116,11 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 97,
-    "meaning": "Nếu.../Giả sử... (điều kiện giả định) ； Sau khi.../Khi... (trình tự thời gian)"
+    "meaning": "Nếu ~ hoặc sau khi ~; phủ định dùng dạng なかったら tương ứng."
   },
   {
     "id": "3804a4e0-f248-45c0-b4dc-0ea4546f862d",
-    "pattern": "V て／（いくら）A くて／A なで／N で + も、～",
+    "pattern": "Vて／Aい→くて／Aな・N→で＋も",
     "title": "Mười phút mỗi ngày",
     "titleJp": "毎日十分の勉強",
     "vocab": [
@@ -3148,7 +3148,7 @@ export const n5TranslationLessons: N5TranslationLesson[] = [
       }
     ],
     "number": 98,
-    "meaning": "Cho dù.../Mặc dù... (nhượng bộ, kết quả không như mong đợi/không thay đổi)"
+    "meaning": "Dù ~ vẫn ~; いくら…ても nhấn mạnh mức độ."
   }
 ];
 export function findN5TranslationLesson(id: string, pattern: string) {
