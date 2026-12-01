@@ -606,3 +606,9 @@
 - kanji-reading: gán cụ thể 通則6 không đủ căn cứ → mô tả cách viết thực tế, giữ nguồn quy tắc chung
 
 - 2026-12-02 JST: user requested stop audit and publish completed corrections only. Isolated CI run 46676848353 PASS: npm ci, TypeScript, 632/632 full tests, 268/268 workbook subset, Next build, 32/32 static pages, 1258/1258 Kanji stroke assets. Release only the tested audit corrections; all 76 lessons and 616 questions preserved. Exclude branch-only Vercel guard and CI workflow. No DB/electrical module changes. Full language audit, real device audio and visual A4 verification remain open; audit paused at user request. Verify production alias after main push.
+
+## JLPT N1 · Đợt 1 (2026-12-02 JST)
+
+- Bổ sung nội dung tự biên soạn vào luồng chung: 2 Kanji, 2 từ ghép, 3 từ vựng với 9 ví dụ, 3 mẫu ngữ pháp với 9 ví dụ và 3 câu hỏi. Sổ N1 có 3 bài dịch (12 cặp câu), 3 hội thoại và 1 bài đọc tổng hợp (3 câu, 12 giải thích lựa chọn).
+- Dùng UUID ổn định. Seed additive `20261201153809_jp_go_n1_original_starter.sql` đã chạy kiểm với rollback trước khi áp dụng. Xác nhận 3 liên kết ví dụ–ngữ pháp, 2 liên kết từ ghép–từ vựng, 6 cặp Kanji chéo cấp theo chữ viết và không có đích từ ghép mồ côi trong đợt này.
+- CI độc lập 46680791487: npm ci, typecheck, lint tệp mới, toàn bộ Vitest và Next build đều đạt. Nhánh kiểm thử được tắt Vercel deployment. Đây là đợt đầu N1, chưa đạt toàn bộ phạm vi V6.

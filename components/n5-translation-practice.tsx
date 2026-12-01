@@ -24,8 +24,10 @@ import { n3Conversations } from "@/lib/data/n3-conversations";
 import { n2TranslationLessons } from "@/lib/data/n2-translation-lessons";
 import { n2ReadingReviews } from "@/lib/data/n2-reading-reviews";
 import { n2Conversations } from "@/lib/data/n2-conversations";
-type WorkbookLevel = "N5" | "N4" | "N3" | "N2";
-const curriculum = { N5: { lessons: n5TranslationLessons, reviews: n5ReadingReviews, conversations: n5Conversations }, N4: { lessons: n4TranslationLessons, reviews: n4ReadingReviews, conversations: n4Conversations }, N3: { lessons: n3TranslationLessons, reviews: n3ReadingReviews, conversations: n3Conversations }, N2: { lessons: n2TranslationLessons, reviews: n2ReadingReviews, conversations: n2Conversations } };
+import { n1Conversations, n1ReadingReviews, n1TranslationLessons } from "@/lib/data/n1-workbook";
+
+type WorkbookLevel = "N5" | "N4" | "N3" | "N2" | "N1";
+const curriculum = { N5: { lessons: n5TranslationLessons, reviews: n5ReadingReviews, conversations: n5Conversations }, N4: { lessons: n4TranslationLessons, reviews: n4ReadingReviews, conversations: n4Conversations }, N3: { lessons: n3TranslationLessons, reviews: n3ReadingReviews, conversations: n3Conversations }, N2: { lessons: n2TranslationLessons, reviews: n2ReadingReviews, conversations: n2Conversations }, N1: { lessons: n1TranslationLessons, reviews: n1ReadingReviews, conversations: n1Conversations } };
 
 type Mode = "write" | "read" | "conversation";
 type TranslationMode = Exclude<Mode, "conversation">;
@@ -271,7 +273,7 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
           </div>;
         })}
         {submitted&&<div className="mt-2 rounded-lg bg-accent-soft p-2 text-sm"><p lang="vi">{q.questionVi}</p><p className="mt-1 font-semibold">Dẫn chứng trong bài</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></div>}
-        {level === "N2" && submitted && <>
+        {(level === "N2" || level === "N1") && submitted && <>
           <button type="button" className={control + " mt-2 text-accent"} aria-expanded={explaining === i} onClick={() => setExplaining(explaining === i ? null : i)}>Soi đáp án</button>
           {explaining === i && <ReadingEvidencePanel passage={reviewText(review.passage)} tokens={tokens} question={q} number={i + 1} chosen={selected[i]} onClose={() => setExplaining(null)} />}
         </>}

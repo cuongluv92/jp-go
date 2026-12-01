@@ -1,5 +1,5 @@
 import type { VocabWord } from "@/lib/types";
-export const studyLevels=["N5","N4","N3","N2"] as const;
+export const studyLevels=["N5","N4","N3","N2","N1"] as const;
 export type StudyLevel=(typeof studyLevels)[number];
 export function studyWords(words:VocabWord[],level:StudyLevel,kind:"favorite"|"weak",query=""){
   const needle=query.trim().toLocaleLowerCase();

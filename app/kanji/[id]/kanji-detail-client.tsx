@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { JapaneseSentence } from "@/components/japanese-sentence";
+import { KanjiVocabularyLinks } from "@/components/kanji-character-links";
 import { KanjiQuizRunner } from "@/components/kanji-quiz-runner";
 import { KanjiStrokePractice } from "@/components/kanji-stroke-practice";
 import { KanjiCompoundPitch } from "@/components/kanji-compound-pitch";
@@ -447,6 +448,8 @@ export function KanjiDetailClient({ id }: { id: string }) {
       {detail.mnemonic_hint_vi && (
         <p className="rounded-xl border border-dashed border-border p-3 text-xs italic text-muted">💡 {detail.mnemonic_hint_vi}</p>
       )}
+
+      <KanjiVocabularyLinks character={detail.kanji_character} level={detail.level} />
 
       <div>
         <h2 className="mb-2 text-sm font-semibold text-foreground">Bài tập</h2>

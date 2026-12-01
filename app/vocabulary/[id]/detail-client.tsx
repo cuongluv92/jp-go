@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import { VocabularyGrammarLinks } from "@/components/vocabulary-grammar-links";
+import { VocabularyKanjiLinks } from "@/components/kanji-character-links";
 import { MaziiLink } from "@/components/mazii-link";
 import { PersonalExamples } from "@/components/personal-examples";
 import { JapaneseSentence } from "@/components/japanese-sentence";
@@ -153,6 +155,8 @@ export function VocabularyDetailClient({ id }: { id: string }) {
         </dl>
       </section>
 
+      <VocabularyKanjiLinks surface={word.word} level={word.jlpt} />
+
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold">Ví dụ</h2>
         {examples.length < 3 && (
@@ -188,6 +192,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
               </div>
             </div>
             <p className="mt-1 pl-7 text-sm text-muted">{example.exampleVi}</p>
+            {word.jlpt === "N1" && <VocabularyGrammarLinks wordId={word.id} example={example.exampleJp} />}
           </div>
         ))}
       </section>
