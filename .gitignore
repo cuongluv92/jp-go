@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated static stroke snapshot (recreated from pinned public source at build)
+/public/kanji-strokes/v1/

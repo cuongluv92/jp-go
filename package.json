@@ -11,7 +11,7 @@
     "test": "vitest run",
     "exam:import": "tsx scripts/exam-import.ts",
     "test:workbook": "node scripts/run-workbook-tests.mjs",
-    "prebuild": "npm run test:workbook"
+    "prebuild": "npm run test:workbook && tsx scripts/prepare-kanji-strokes.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.5",

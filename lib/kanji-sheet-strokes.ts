@@ -3,6 +3,9 @@
 // Reads the pinned KanjiVG SVG format, not arbitrary SVG markup.
 // Source markup is never inserted into the document.
 export const KANJI_SHEET_VG_RELEASE="r20260714";
+export const KANJI_SHEET_VG_COMMIT="d95a97627fd9fe5b2c8d06ca81e38149609c0c1e";
+export const KANJI_SHEET_LOCAL="/kanji-strokes/v1/";
+export const KANJI_SHEET_RAW="https://raw.githubusercontent.com/KanjiVG/kanjivg/"+KANJI_SHEET_VG_COMMIT+"/kanji/";
 export const KANJI_SHEET_VG_URL="https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@"+KANJI_SHEET_VG_RELEASE+"/kanji/";
 export const KANJI_VG_CREDIT="KanjiVG © Ulrich Apel · CC BY-SA 3.0 · kanjivg.tagaini.net · đổi màu";
 export type SheetStrokeData={paths:string[];numbers:{value:number;transform:string}[]};
@@ -31,19 +34,35 @@ export function parseSheetStrokeSvg(svg:string,character:string):SheetStrokeData
  return {paths:paths.map(p=>p.d),numbers};
 }
 const cache=new Map<string,SheetStrokeData>();
-export async function loadSheetStroke(character:string,signal:AbortSignal):Promise<SheetStrokeData>{
+// Exact character only: never substitute a visually similar glyph.
+export async function fetchSheetStrokeFromSources(character:string,signal:AbortSignal,fetcher:typeof fetch=fetch):Promise<SheetStrokeData>{
  const code=kanjiSheetCode(character);if(!code)throw Error("Invalid character");
+ const failures:string[]=[];
+ for(const base of [KANJI_SHEET_LOCAL,KANJI_SHEET_VG_URL,KANJI_SHEET_RAW]){
+  if(signal.aborted)throw Error("Canceled");
+  const controller=new AbortController(),abort=()=>controller.abort();
+  signal.addEventListener("abort",abort,{once:true});if(signal.aborted)abort();
+  const timer=setTimeout(abort,base===KANJI_SHEET_LOCAL?5000:10000);
+  try{
+   const response=await fetcher(base+code+".svg",{signal:controller.signal,cache:"force-cache"});
+   if(!response.ok)throw Error("HTTP "+response.status);
+   const svg=await response.text();if(svg.length>250000)throw Error("Oversize SVG");
+   const data=parseSheetStrokeSvg(svg,character);if(signal.aborted)throw Error("Canceled");return data;
+  }catch(e){failures.push(String(e));}
+  finally{clearTimeout(timer);signal.removeEventListener("abort",abort);}
+ }
+ throw Error("No verified stroke diagram for "+character+": "+failures.join("; "));
+}
+export async function loadSheetStroke(character:string,signal:AbortSignal):Promise<SheetStrokeData>{
+ if(signal.aborted)throw Error("Canceled");
  const cached=cache.get(character);if(cached)return cached;
- const controller=new AbortController();const abort=()=>controller.abort();signal.addEventListener("abort",abort,{once:true});
- if(signal.aborted)controller.abort();
- const timer=setTimeout(abort,12000);
- try{
-  const response=await fetch(KANJI_SHEET_VG_URL+code+".svg",{signal:controller.signal});
-  if(!response.ok)throw Error("KanjiVG HTTP "+response.status);
-  const svg=await response.text();const data=parseSheetStrokeSvg(svg,character);
-  if(cache.size>=120){const oldest=cache.keys().next().value;if(oldest!==undefined)cache.delete(oldest);}
-  cache.set(character,data);return data;
- }finally{clearTimeout(timer);signal.removeEventListener("abort",abort);}
+ const data=await fetchSheetStrokeFromSources(character,signal);
+ if(cache.size>=180){const oldest=cache.keys().next().value;if(oldest!==undefined)cache.delete(oldest);}
+ cache.set(character,data);return data;
+}
+export function sheetStrokeAvailability(characters:readonly string[],strokes:SheetStrokeMap){
+ const unique=[...new Set(characters)];
+ return {pending:unique.filter(c=>!(c in strokes)),missing:unique.filter(c=>strokes[c]===null),ready:unique.filter(c=>!!strokes[c])};
 }
 export async function loadSheetStrokes(characters:readonly string[],signal:AbortSignal,onBatch:(data:SheetStrokeMap)=>void){
  const unique=[...new Set(characters)];
