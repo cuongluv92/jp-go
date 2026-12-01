@@ -2,7 +2,7 @@
 // TUFS: https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php
 export type MoraKind="regular"|"combined"|"sokuon"|"nasal"|"long-mark"|"possible-long";
 export type MoraUnit={kana:string;kind:MoraKind;breakBefore?:boolean};
-export type MoraReading={reading:string;units:MoraUnit[]};
+export type MoraReading={reading:string;units:MoraUnit[];note?:string};
 const small=/^[ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]$/u;
 const toHira=(s:string)=>s.replace(/[ァ-ヶ]/gu,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const kana=/^[ぁ-ゔァ-ヴー]$/u;
@@ -12,7 +12,10 @@ function classify(units:{kana:string;breakBefore?:boolean}[]):MoraUnit[]{return 
 /** Preserve original kana script and count each reading independently. Only explicit slash means alternative. */
 export function vocabularyMora(reading:string):MoraReading[]|null{
  const raw=reading.normalize("NFKC").trim();if(!raw||raw.length>240)return null;
- const readings=raw.split("/").map(s=>s.trim());if(readings.length>8||readings.some(s=>!s))return null;
+ // Explicit exceptions verified against the existing N5–N2 inventory; do not generalize parentheses.
+ const known:Record<string,string>={"しかた(が)ない":"しかたない/しかたがない","あのひと(あのかた)":"あのひと/あのかた","だれ(どなた)":"だれ/どなた"};
+ const placeholder=/^[~〜]からきました$/u.test(raw);
+ const readings=(placeholder?"からきました":known[raw]??raw).split("/").map(s=>s.trim());if(readings.length>8||readings.some(s=>!s))return null;
  const output:MoraReading[]=[];
  for(const r of readings){
   const units:{kana:string;breakBefore?:boolean}[]=[];let boundary=false;
@@ -23,7 +26,7 @@ export function vocabularyMora(reading:string):MoraReading[]|null{
    else {if(c==="ー"&&(!units.length||boundary||/[っんッン]/u.test(units.at(-1)!.kana)))return null;units.push({kana:c,...(boundary?{breakBefore:true}:{})});boundary=false;}
   }
   if(!units.length||boundary||units.length>80)return null;
-  output.push({reading:r,units:classify(units)});
+  output.push({reading:r,units:classify(units),...(placeholder?{note:"Chỉ tính phần cố định; ～ là chỗ điền tên nơi chốn."}: {})});
  }
  return output;
 }
