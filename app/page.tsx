@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { LevelChips } from "@/components/level-chips";
 import { SectionTiles } from "@/components/section-tiles";
 import { StatCard } from "@/components/stat-card";
 import { getCached, setCached } from "@/lib/data/client-cache";
-import { getDueGrammarForReview, getGrammarLevelCounts } from "@/lib/data/grammar-service";
-import { getDueKanjiForReview, getKanjiLevelCounts } from "@/lib/data/kanji-service";
-import { getDueReviewSchedules } from "@/lib/data/review-service";
+import { getGrammarLevelCounts } from "@/lib/data/grammar-service";
+import { getKanjiLevelCounts } from "@/lib/data/kanji-service";
+import { getDueReviewCount } from "@/lib/data/review-service";
 import { getStudyPlanDays, listActiveStudyPlans, type StudyDayRow, type StudyPlanRow } from "@/lib/data/study-plan-service";
 import { getVocabularyCollection } from "@/lib/data/vocabulary-collections";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -58,17 +58,14 @@ export default function HomePage() {
         }
         return;
       }
-      const [plans, dueSchedules, dueKanji, dueGrammar] = await Promise.all([
+      const [plans, nextDueCount] = await Promise.all([
         listActiveStudyPlans(supabase, user.id),
-        getDueReviewSchedules(supabase, user.id),
-        getDueKanjiForReview(supabase, user.id),
-        getDueGrammarForReview(supabase, user.id),
+        getDueReviewCount(supabase, user.id),
       ]);
       if (cancelled) return;
       const nextPlan = plans[0] ?? null;
       const allDays = (await Promise.all(plans.map((p) => getStudyPlanDays(supabase, p.id)))).flat();
       if (cancelled) return;
-      const nextDueCount = dueSchedules.length + dueKanji.length + dueGrammar.length;
       setPlan(nextPlan);
       setDays(allDays);
       setDueCount(nextDueCount);
@@ -81,7 +78,7 @@ export default function HomePage() {
       });
     }
 
-    void load();
+    void load().catch((error) => console.error("Không tải được thống kê trang chủ:", error));
     return () => {
       cancelled = true;
     };
@@ -91,21 +88,27 @@ export default function HomePage() {
   const planProgressPercent = days.length > 0 ? Math.round((completedDays.length / days.length) * 100) : 0;
   const streak = computeStreak(completedDays.map((d) => d.completed_at as string));
 
-  const vocabCountForLevel = words.filter(
-    (w) => w.jlpt === selectedLevel && !w.isHidden && getVocabularyCollection(w) === "current",
-  ).length;
-  const tangoN3Count = words.filter((w) => !w.isHidden && getVocabularyCollection(w) === "tango-n3").length;
-  const n2VocabCount = words.filter(
-    (w) => w.jlpt === "N2" && !w.isHidden && getVocabularyCollection(w) === "current",
-  ).length;
+  const { levelCounts, tangoN3Count } = useMemo(() => {
+    const levelCounts: Record<JlptLevel, number> = { N5: 0, N4: 0, N3: 0, N2: 0, N1: 0 };
+    let tangoN3Count = 0;
+    for (const word of words) {
+      if (word.isHidden) continue;
+      const collection = getVocabularyCollection(word);
+      if (collection === "current") levelCounts[word.jlpt]++;
+      if (collection === "tango-n3") tangoN3Count++;
+    }
+    return { levelCounts, tangoN3Count };
+  }, [words]);
   const kanjiCountForLevel = kanjiCounts?.[selectedLevel] ?? 0;
   const grammarCountForLevel = grammarCounts?.[selectedLevel] ?? 0;
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="-mx-4 rounded-b-3xl border-b border-border bg-surface px-4 pb-6 pt-2 sm:mx-0 sm:rounded-3xl sm:border sm:px-6 sm:pt-6">
-        <h1 className="text-xl font-bold text-foreground">Xin chào 👋</h1>
-        <p className="mt-1 text-sm text-muted">Hôm nay bạn đã sẵn sàng học tiếng Nhật chưa?</p>
+      <section className="rounded-3xl border border-border bg-gradient-to-br from-accent-soft to-surface p-5 sm:p-6">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Buổi học hôm nay</h1>
+        <Link href="/plan" className="mt-4 inline-flex min-h-12 items-center gap-3 rounded-xl border-b-[3px] border-black/20 bg-accent px-5 font-semibold text-accent-foreground shadow-sm active:translate-y-px">
+          <span>{plan ? "Tiếp tục lộ trình" : "Mở lộ trình học"}</span><span aria-hidden>→</span>
+        </Link>
         {dueCount > 0 && (
           <Link href="/review" className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-accent-soft px-3.5 py-2.5 text-sm font-semibold text-accent transition active:scale-[0.98]">
             <span>🔔 {dueCount} mục đang đến hạn ôn tập</span>
@@ -121,7 +124,7 @@ export default function HomePage() {
         </Link>
         <Link href="/vocabulary?level=N2" className="rounded-xl border border-border bg-surface px-2 py-2 text-center">
           <span className="font-jp block text-xs font-bold">単語 N2</span>
-          <span className="mt-0.5 block text-[10px] text-muted">{n2VocabCount}</span>
+          <span className="mt-0.5 block text-[10px] text-muted">{levelCounts.N2}</span>
         </Link>
         <div className="rounded-xl border border-border bg-slate-50 dark:bg-surface-muted px-2 py-2 text-center opacity-60">
           <span className="font-jp block text-xs font-bold">単語 N1</span>
@@ -137,7 +140,7 @@ export default function HomePage() {
         <LevelChips level={selectedLevel} onChange={setSelectedLevel} />
         <SectionTiles
           level={selectedLevel}
-          vocabCount={vocabCountForLevel}
+          vocabCount={levelCounts[selectedLevel]}
           kanjiCount={kanjiCountForLevel}
           grammarCount={grammarCountForLevel}
         />
@@ -173,7 +176,6 @@ export default function HomePage() {
       </section>
 
       <section className="grid grid-cols-2 gap-3">
-        <Link href="/plan" className="flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">Đang học</Link>
         <Link href="/practice" className="flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">Luyện tập</Link>
         <Link href="/flashcards" className="flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">Học bằng Flashcard</Link>
         <Link href="/review" className="relative flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">

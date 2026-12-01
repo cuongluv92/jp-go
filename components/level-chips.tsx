@@ -10,6 +10,7 @@ export function LevelChips({ level, onChange }: { level: JlptLevel; onChange: (l
         <button
           key={lv}
           type="button"
+          aria-pressed={level === lv}
           onClick={() => onChange(lv)}
           className={`flex-1 rounded-xl border px-2 py-2 text-sm font-semibold transition ${
             level === lv ? "border-accent bg-accent text-accent-foreground" : "border-border bg-surface text-foreground"

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import type { ReactNode } from "react";
 
 import type { JlptLevel } from "@/lib/types";
@@ -38,6 +38,11 @@ function GrammarIcon() {
   );
 }
 
+function TileCount({ count }: { count: number }) {
+  const { pending } = useLinkStatus();
+  return <span role="status" className="text-xs text-muted">{pending ? "Đang mở…" : count > 0 ? `${count} mục` : "—"}</span>;
+}
+
 export function SectionTiles({
   level,
   vocabCount,
@@ -61,11 +66,11 @@ export function SectionTiles({
         <Link
           key={tile.label}
           href={tile.href}
-          className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-2 py-4 text-center shadow-sm transition active:scale-[0.97]"
+          className="flex flex-col items-center gap-2 rounded-2xl border border-b-[3px] border-border bg-surface px-2 py-4 text-center shadow-sm transition-transform active:translate-y-px motion-reduce:transition-none"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">{tile.icon}</span>
           <span className="text-sm font-semibold text-foreground">{tile.label}</span>
-          <span className="text-xs text-muted">{tile.count > 0 ? `${tile.count} mục` : "sắp có"}</span>
+          <TileCount count={tile.count} />
         </Link>
       ))}
     </div>

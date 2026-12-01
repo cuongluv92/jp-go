@@ -91,6 +91,7 @@ export function JapaneseSentence({
             const active = activeRange && segment.start < activeRange[1] && segment.start + segment.text.length > activeRange[0];
             return lookupEnabled&&canLookup(segment) ? (
               <button
+                data-inline-word
                 key={`${segment.start}-${segment.text}`}
                 type="button"
                 onClick={() => setSelectedOccurrence({text,start:segment.start,surface:segment.text,workbook:workbookLookup})}

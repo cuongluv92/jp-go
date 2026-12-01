@@ -19,6 +19,7 @@ export function SegmentedTabs<T extends string>({
         <button
           key={opt.value}
           type="button"
+          aria-pressed={value === opt.value}
           onClick={() => onChange(opt.value)}
           className={`rounded-xl py-2.5 text-sm font-semibold transition ${
             value === opt.value ? "bg-accent text-accent-foreground shadow-sm" : "text-muted"

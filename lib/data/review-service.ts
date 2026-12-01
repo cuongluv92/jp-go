@@ -1,5 +1,23 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+/** Trang chủ chỉ cần số lượng. Giữ cùng điều kiện với các danh sách trong /review. */
+export async function getDueReviewCount(supabase: SupabaseClient, userId: string, now = new Date()) {
+  const timestamp = now.toISOString();
+  const options = { head: true, count: "exact" } as const;
+  const results = await Promise.all([
+    supabase.from("jp_review_schedules").select("id", options).eq("user_id", userId)
+      .is("completed_at", null).lte("scheduled_date", timestamp.slice(0, 10)),
+    supabase.from("jp_kanji_progress").select("kanji_id,jp_kanji!inner(kanji_character)", options)
+      .eq("user_id", userId).lte("next_review_at", timestamp),
+    supabase.from("jp_grammar_reviews").select("grammar_id,jp_grammar!inner(grammar_pattern)", options)
+      .eq("user_id", userId).lte("next_review_at", timestamp),
+  ]);
+  return results.reduce((total, result) => {
+    if (result.error) throw result.error;
+    return total + (result.count ?? 0);
+  }, 0);
+}
+
 export interface ReviewScheduleRow {
   id: string;
   user_id: string;

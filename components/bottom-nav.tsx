@@ -1,9 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 
 import { CONTENT_ITEMS, isNavItemActive, NAV_ITEMS, PRIMARY_SIDEBAR_ITEMS, type NavItem } from "@/components/nav-items";
+
+import styles from "./app-chrome-polish.module.css";
+
+function MobileTabLabel({ label }: { label: string }) {
+  const { pending } = useLinkStatus();
+  return <span>{pending ? "Đang mở…" : label}</span>;
+}
 
 interface BottomNavProps {
   desktopMode: boolean;
@@ -90,26 +97,19 @@ export function BottomNav({ desktopMode, onNavigate }: BottomNavProps) {
   }
 
   return (
-    // Không dùng backdrop-blur ở đây: thanh này fixed + repaint mỗi frame
-    // cuộn trang, backdrop-blur ép trình duyệt phải composite lại lớp mờ đó
-    // liên tục - tốn GPU rõ rệt trên điện thoại cấu hình thấp (đúng kiểu
-    // "giật, đơ" khi cuộn/chuyển tab). Nền gần như đặc (98%) đã đủ tách lớp
-    // với nội dung phía sau mà không cần hiệu ứng mờ.
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface/98 shadow-[0_-4px_16px_-8px_rgba(15,23,42,0.12)]">
-      <ul className="mx-auto grid w-full max-w-md grid-cols-5 sm:max-w-lg">
+    <nav aria-label="Điều hướng chính" className={styles.mobileDock}>
+      <ul>
         {NAV_ITEMS.map((item) => {
           const isActive = isNavItemActive(pathname, item.href);
           return (
-            <li key={item.href} className="flex justify-center py-1.5">
+            <li key={item.href}>
               <Link
                 href={item.href}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl px-3.5 py-1.5 text-[11px] font-medium transition-colors ${
-                  isActive ? "bg-accent-soft text-accent" : "text-muted active:bg-slate-100 dark:active:bg-white/10"
-                }`}
+                aria-label={item.label}
                 aria-current={isActive ? "page" : undefined}
               >
                 {item.icon}
-                {item.label}
+                <MobileTabLabel label={item.label} />
               </Link>
             </li>
           );
