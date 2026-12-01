@@ -305,7 +305,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const review = reviews.find(r => groupEnd(r.start,level) === lesson.number);
   const answerModes = printKind === "both" ? [false, true] : [printKind === "answers"];
   // Isolate the timed exercise from the workbook hints and the A4 answer portal.
-  if(timedReading&&review)return <section className="rounded-2xl border border-border bg-surface p-4">
+  if(timedReading&&review)return <section data-timed-reading className="rounded-2xl border border-border bg-surface p-4">
     <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={true} onTimedChange={setTimedReading}/>
   </section>;
   return <section className="rounded-2xl border border-border bg-surface p-4">
@@ -366,8 +366,8 @@ export function N5TranslationWorkbook({ level = "N5" }: { level?: WorkbookLevel 
   const lesson = lessons[number - 1];
   return <div className="flex flex-col gap-4">
     <Link href={`/grammar?level=${level}`} className="text-xs font-semibold text-accent">← Ngữ pháp {level}</Link>
-    <h1 className="text-xl font-bold">Sổ luyện dịch {level}</h1>
-    <p className="text-sm text-muted">{lessons.length} bài · {lessons.reduce((n,l)=>n+l.pairs.length,0)} {(level==="N3"||level==="N2")?"mục dịch":"câu"} · {reviews.length} bài đọc hiểu tổng hợp</p>
+    <header className="workbook-heading"><span lang="ja" aria-hidden="true">読</span><div><h1 className="text-2xl font-bold">Sổ luyện dịch {level}</h1>
+    <p className="text-sm text-muted">{lessons.length} bài · {lessons.reduce((n,l)=>n+l.pairs.length,0)} {(level==="N3"||level==="N2")?"mục dịch":"câu"} · {reviews.length} bài đọc hiểu tổng hợp</p></div></header>
     <label className="text-sm font-semibold">Chọn bài<select value={number} onChange={e => setNumber(Number(e.target.value))} className={control + " mt-1 block w-full"}>{lessons.map(l => <option key={l.id} value={l.number}>{l.number}. {l.title} · {l.pattern}</option>)}</select></label>
     <div className="flex justify-between gap-2">
       <button type="button" className={control} disabled={number===1} onClick={()=>setNumber(n=>n-1)}>← Bài trước</button>

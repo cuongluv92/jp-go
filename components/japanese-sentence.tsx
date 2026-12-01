@@ -8,6 +8,9 @@ import { useVocabulary } from "@/lib/data/vocabulary-context";
 import { segmentStudyJapaneseText, segmentWorkbookJapaneseText, type FuriganaToken } from "@/lib/japanese-text";
 import { speakJapanese, type JapaneseSpeechRate } from "@/lib/speech";
 
+import { sentenceRanges, snapshotSentence } from "@/lib/sentence-notebook";
+import { saveSentence } from "@/lib/data/sentence-notebook";
+
 const EMPTY_FURIGANA_TOKENS: FuriganaToken[] = [];
 
 export function JapaneseSentence({
@@ -70,6 +73,46 @@ export function JapaneseSentence({
     });
   }
 
+  const ranges = useMemo(() => sentenceRanges(text), [text]);
+  const [practice, setPractice] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [repeat, setRepeat] = useState(false);
+  const [saveStatus, setSaveStatus] = useState("");
+  const [audioError, setAudioError] = useState(false);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const index = Math.min(position, ranges.length - 1);
+  const current = ranges[index];
+
+  useEffect(() => {
+    setPosition(0); setPractice(false); setAudioError(false);
+  }, [text]);
+  useEffect(() => { setSaveStatus(""); }, [selected]);
+
+  function playSentence(next: number) {
+    const sentence = ranges[next];
+    if (!sentence) return;
+    stopRef.current?.();
+    setPosition(next);
+    setAudioError(false);
+    setSpeaking(true);
+    setActiveRange([sentence.start, sentence.end]);
+    stopRef.current = speakJapanese(sentence.text, {
+      rate, repeat: repeat ? 3 : 1,
+      onError: () => setAudioError(true),
+      onEnd: () => { setSpeaking(false); setActiveRange(null); },
+    });
+  }
+
+  async function saveSelected() {
+    if (!selected) return;
+    const range = ranges.find(item => item.start <= selected.start && selected.start < item.end);
+    if (!range) return;
+    try {
+      await saveSentence(snapshotSentence(range, segments, selected.text));
+      setSaveStatus("Đã lưu vào sổ câu");
+    } catch { setSaveStatus("Chưa lưu được. Hãy thử lại."); }
+  }
+
   function renderSegmentText(segmentText: string, verifiedReading?: string) {
     if (showFurigana && verifiedReading) {
       return (
@@ -85,7 +128,7 @@ export function JapaneseSentence({
 
   return (
     <div>
-      <div className="flex flex-wrap items-start gap-2">
+      <div className="space-y-2">
         <p lang="ja" className={`font-jp min-w-0 flex-1 leading-relaxed ${className}`}>
           {segments.map((segment, index) => {
             const active = activeRange && segment.start < activeRange[1] && segment.start + segment.text.length > activeRange[0];
@@ -107,9 +150,9 @@ export function JapaneseSentence({
             );
           })}
         </p>
-        {!compact&&<><button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
+        {!compact&&<div className="flex flex-wrap items-center gap-2">{!practice && <button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
           {speaking ? "■" : "🔊"}
-        </button>
+        </button>}
         <button
           type="button"
           aria-pressed={showFurigana}
@@ -127,10 +170,34 @@ export function JapaneseSentence({
           <option value={0.7}>0.7×</option>
           <option value={1}>1×</option>
           <option value={1.2}>1.2×</option>
-        </select></>}
+        </select>
+        {lookupEnabled && ranges.length > 0 && <button className="rounded-lg border border-border px-2 py-1 text-xs" aria-pressed={practice} onClick={() => {
+          stopRef.current?.(); setPractice(!practice);
+        }}>Nghe từng câu</button>}</div>}
       </div>
 
 
+      {practice && !compact && lookupEnabled && current && <section className="my-2 rounded-xl border border-accent/30 bg-accent-soft p-3 print:hidden">
+        <p className="text-xs font-semibold text-accent">Shadowing · Câu {index + 1}/{ranges.length}</p>
+        <p lang="ja" className="font-jp py-3 text-lg leading-relaxed" style={{ touchAction: "pan-y" }}
+          onTouchStart={event => { const touch = event.touches[0]; swipe.current = { x: touch.clientX, y: touch.clientY }; }}
+          onTouchCancel={() => { swipe.current = null; }}
+          onTouchEnd={event => {
+            const start = swipe.current; swipe.current = null;
+            if (!start) return;
+            const dx = event.changedTouches[0].clientX - start.x;
+            const dy = event.changedTouches[0].clientY - start.y;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > 2 * Math.abs(dy))
+              playSentence(Math.min(ranges.length - 1, Math.max(0, index + (dx < 0 ? 1 : -1))));
+          }}>{current.text}</p>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <button className="rounded-lg bg-surface px-3" disabled={index === 0} onClick={() => playSentence(index - 1)}>← Trước</button>
+          <button className="rounded-lg bg-accent px-3 py-2 text-accent-foreground" onClick={() => speaking ? stopRef.current?.() : playSentence(index)}>{speaking ? "Dừng câu" : "▶ Nghe câu"}</button>
+          <button className="rounded-lg bg-surface px-3" disabled={index === ranges.length - 1} onClick={() => playSentence(index + 1)}>Sau →</button>
+          <label><input type="checkbox" checked={repeat} onChange={e => { stopRef.current?.(); setRepeat(e.target.checked); }} /> Lặp 3 lần</label>
+        </div>
+        {audioError && <p role="status" className="mt-2 text-sm">Trình duyệt chưa phát được giọng tiếng Nhật.</p>}
+      </section>}
       {selected && (
         <div className="mt-2 rounded-xl border border-accent/30 bg-accent-soft p-3 text-sm" lang="vi" role="region" aria-label="Nghĩa từ">
           <div className="flex items-start justify-between gap-2">
@@ -138,6 +205,8 @@ export function JapaneseSentence({
             <button type="button" aria-label="Đóng nghĩa từ" onClick={()=>setSelectedOccurrence(null)} className="rounded px-2 py-1 text-xs text-muted">✕</button>
           </div>
           {workbookLookup&&selected.contextMeaning ? <><p className="mt-1 text-xs font-semibold">Nghĩa trong ngữ cảnh đã rà</p><p>{selected.contextMeaning}</p></> : workbookLookup&&selected.lessonMeaning ? <><p className="mt-1 text-xs font-semibold">{`Nghĩa từ vựng ${selected.lessonLevel??"N5"} đã đối chiếu`}</p><p>{selected.lessonMeaning}</p><p className="text-xs text-muted">Chưa xác minh riêng nghĩa của lần xuất hiện này.</p></> : <p className="mt-1 text-xs text-muted">Chưa xác minh nghĩa theo ngữ cảnh này.</p>}
+          <button type="button" className="mt-2 rounded-lg bg-surface px-3 py-1 text-sm font-semibold text-accent" onClick={() => void saveSelected()}>Lưu cả câu</button>
+          <span role="status" className="ml-2 text-xs">{saveStatus}</span>
           {dictionaryEntries.length>0 && <div className="mt-2 space-y-2">
             <p className="text-xs text-muted">Nghĩa từ điển tham khảo — có thể khác nghĩa trong câu{dictionaryEntries.length>1?" (nhiều mục từ cùng khớp)":""}.</p>
             {dictionaryEntries.map(w=>{

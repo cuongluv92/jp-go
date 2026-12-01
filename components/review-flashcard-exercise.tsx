@@ -20,7 +20,7 @@ function GradeButton({ label, tone, onClick }: { label: string; tone: keyof type
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-xl border px-2 py-3 text-sm font-semibold transition active:scale-[0.97] ${TONE_STYLES[tone]}`}
+      className={`raised-action rounded-xl border px-2 py-3 text-sm font-semibold transition active:scale-[0.97] ${TONE_STYLES[tone]}`}
     >
       {label}
     </button>
@@ -55,14 +55,13 @@ export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWor
         Thẻ {index + 1} / {words.length}
       </p>
 
-      <div className="flex min-h-[22rem] flex-col items-center justify-center gap-4 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm">
-        {!flipped ? (
-          <button type="button" onClick={()=>setFlipped(true)} className="flex min-h-[17rem] w-full flex-col items-center justify-center gap-4">
-            <span className="font-jp text-5xl font-bold">{current.word}</span>
-            <span className="text-xs text-muted">Chạm để lật thẻ</span>
-          </button>
-        ) : (
-          <div className="flex w-full flex-col items-center gap-3">
+      {!flipped ? (
+        <button type="button" onClick={() => setFlipped(true)} className="flex min-h-[22rem] w-full flex-col items-center justify-center gap-6 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm">
+          <span lang="ja" className="max-w-full break-words font-jp text-[clamp(2rem,8vw,3rem)] font-bold leading-snug">{current.word}</span>
+          <span className="text-sm text-muted">Chạm để lật thẻ</span>
+        </button>
+      ) : (
+          <div className="flex min-h-[22rem] w-full flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm">
             <p className="font-jp text-2xl font-semibold">{current.word}</p>
             <p className="text-base text-muted">{current.reading}</p>
             <p className="text-lg font-medium">{current.meaningVi}</p>
@@ -78,8 +77,7 @@ export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWor
             <PronounceButton text={current.word} />
             <button type="button" onClick={()=>setFlipped(false)} className="rounded-lg border border-border px-3 py-2 text-xs text-muted">Lật lại thẻ</button>
           </div>
-        )}
-      </div>
+      )}
 
       {flipped ? (
         <div className="grid grid-cols-3 gap-2">

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { SentenceNotebook } from "@/components/sentence-notebook";
 import { useMemo,useRef,useState } from "react";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
 import { studyLevels,studyWords,type StudyLevel } from "@/lib/study-tools";
@@ -49,6 +50,7 @@ export default function StudyToolsPage(){
   const shown=other?.level===level?other:null;
   return <div className="space-y-4">
     <div><h1 className="text-xl font-bold">Học nâng cao</h1><p className="text-sm text-muted">Tận dụng dữ liệu học tập hiện có, không dùng API AI trả phí.</p></div>
+    <SentenceNotebook />
     <div className="flex flex-wrap gap-2">{studyLevels.map(l=><button key={l} type="button" className={control+(level===l?" border-accent text-accent font-semibold":"")} aria-pressed={level===l} onClick={()=>changeLevel(l)} disabled={!!session||!!otherSession}>{l}</button>)}</div>
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <Link href={workbook} className="rounded-xl border border-accent bg-accent-soft p-3 text-sm"><strong>Shadowing & đóng vai</strong><p className="mt-1">Mở bài {level} → Giao tiếp → Shadowing & đóng vai.</p></Link>
