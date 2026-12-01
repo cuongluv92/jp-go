@@ -1,0 +1,7 @@
+"use client";
+import {pendingReview,type ReviewState} from "@/lib/foundation-review";
+const btn="rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold";
+export function FoundationReview({state,scope,onOpen,onBack}:{state:ReviewState;scope:"device"|"session";onOpen:(id:string)=>void;onBack:()=>void}){
+ const pending=pendingReview(state),all=Object.values(state);
+ return <section className="space-y-3"><button className={btn} onClick={onBack}>← Mục lục</button><h1 className="text-xl font-bold">Ôn lại lỗi sai</h1><p className="text-sm">{all.length} câu đã làm · {pending.length} câu cần ôn · {all.filter(e=>!e.pending).length} câu có lần làm gần nhất đúng</p><p className="text-xs text-muted">{scope==="device"?"Lưu trên trình duyệt theo tài khoản; không đồng bộ qua thiết bị.":"Chỉ giữ trong phiên hiện tại; trình duyệt chưa lưu theo tài khoản."} Câu bỏ trống không tính là sai. Trả lời đúng lại câu tương ứng sẽ bỏ khỏi danh sách cần ôn.</p>{!pending.length?<p>Chưa có câu cần ôn. Hãy làm bài và chấm kết quả.</p>:pending.map(e=><article key={e.id} className="space-y-1 rounded-xl border border-border p-3"><strong>{e.title}</strong><p className="text-sm">{e.prompt}</p><p className="text-sm">Đáp án mẫu: {e.answer}</p><p className="text-xs text-muted">Sai {e.wrong}/{e.attempts} lần làm</p><button className={btn} onClick={()=>onOpen(e.route)}>Mở bài luyện →</button></article>)}</section>;
+}
