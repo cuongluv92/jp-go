@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 // React's production build does not export the test renderer's act().
 const bin = fileURLToPath(new URL("../node_modules/vitest/vitest.mjs", import.meta.url));
-const run = spawnSync(process.execPath, [bin, ...["run","lib/data/n5-translation-lessons.test.ts","lib/data/n4-translation-lessons.test.ts","lib/data/grammar-conversations.test.ts","lib/data/workbook-furigana.test.ts","lib/data/workbook-runtime.test.ts","lib/japanese-text.test.ts","components/workbook-ui.test.ts","lib/data/reading-review.test.ts","components/reading-review.test.ts","lib/study-tools.test.ts","components/study-tools-ui.test.ts","lib/vocabulary-writing.test.ts","lib/foundations.test.ts","lib/kanji-sheet.test.ts","lib/foundation-listening.test.ts","components/foundation-listening-ui.test.ts","lib/kanji-sheet-strokes.test.ts"]], {
+const run = spawnSync(process.execPath, [bin, ...["run","lib/data/n5-translation-lessons.test.ts","lib/data/n4-translation-lessons.test.ts","lib/data/grammar-conversations.test.ts","lib/data/workbook-furigana.test.ts","lib/data/workbook-runtime.test.ts","lib/japanese-text.test.ts","components/workbook-ui.test.ts","lib/data/reading-review.test.ts","components/reading-review.test.ts","lib/study-tools.test.ts","components/study-tools-ui.test.ts","lib/vocabulary-writing.test.ts","lib/foundations.test.ts","lib/kanji-sheet.test.ts","lib/foundation-listening.test.ts","components/foundation-listening-ui.test.ts","lib/kanji-sheet-strokes.test.ts","lib/foundation-verbs.test.ts"]], {
   stdio: "inherit",
   env: { ...process.env, NODE_ENV: "test" },
 });
