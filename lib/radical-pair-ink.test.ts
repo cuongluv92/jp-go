@@ -15,3 +15,6 @@ it("uses explicitly selected Japanese radical variants without replacing origina
 
 import {makeRadicalRound,radicalLessons} from "./radical-practice";
 it("offers every radical as a valid quiz target with distinct choices and includes original practical examples",()=>{const round=makeRadicalRound(radicals,()=>0.37,214);expect(round).toHaveLength(214);expect(new Set(round.map(q=>q.radical.id)).size).toBe(214);for(const q of round){expect(q.choices).toHaveLength(4);expect(q.choices.filter(r=>r.id===q.radical.id)).toHaveLength(1);expect(new Set(q.choices.map(r=>r.name+" · "+r.meaning)).size).toBe(4);}expect(Object.keys(radicalLessons)).toHaveLength(34);for(const [id,lesson] of Object.entries(radicalLessons)){expect(radicals.some(r=>r.id===Number(id))).toBe(true);expect(lesson.examples).toHaveLength(2);}});
+
+import {radicalInventoryExamples} from "./radical-inventory-examples";
+it("retains sourced radical labels in the expanded inventory examples",()=>{expect(Object.keys(radicalInventoryExamples)).toHaveLength(171);for(const [id,examples] of Object.entries(radicalInventoryExamples)){expect(radicals.some(r=>r.id===Number(id))).toBe(true);expect(examples!.length).toBeGreaterThan(0);expect(examples!.length).toBeLessThanOrEqual(3);for(const e of examples!){expect(e[1]).not.toBe("阝");expect(e.every(Boolean)).toBe(true);}}});
