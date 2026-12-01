@@ -12,3 +12,6 @@ describe("expanded foundation study",()=>{
 });
 
 it("uses explicitly selected Japanese radical variants without replacing original IDs",()=>{const source=radicals.filter(r=>[63,162,174].includes(r.id));expect(radicalPrintRows(source).map(r=>r.kanji_character)).toEqual(["戶","辵","靑"]);expect(radicalPrintRows(source,true).map(r=>[r.kanji_character,r.stroke_count,r.radical])).toEqual([["戸",4,"戶"],["辶",4,"辵"],["青",8,"靑"]]);});
+
+import {makeRadicalRound,radicalLessons} from "./radical-practice";
+it("offers every radical as a valid quiz target with distinct choices and includes original practical examples",()=>{const round=makeRadicalRound(radicals,()=>0.37,214);expect(round).toHaveLength(214);expect(new Set(round.map(q=>q.radical.id)).size).toBe(214);for(const q of round){expect(q.choices).toHaveLength(4);expect(q.choices.filter(r=>r.id===q.radical.id)).toHaveLength(1);expect(new Set(q.choices.map(r=>r.name+" · "+r.meaning)).size).toBe(4);}expect(Object.keys(radicalLessons)).toHaveLength(34);for(const [id,lesson] of Object.entries(radicalLessons)){expect(radicals.some(r=>r.id===Number(id))).toBe(true);expect(lesson.examples).toHaveLength(2);}});
