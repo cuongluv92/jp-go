@@ -453,3 +453,5 @@
 - Kiểm trực tiếp 5 SVG nguồn: 日 4, 月 4, 漢 13, 語 14, 鬱 29 nét; đầy đủ số và vị trí số. Giảm ô mẫu chế độ 6 chữ xuống 18mm để dành đủ chỗ trên A4, 4/5 chữ giữ 23mm; kiểm lại CI.
 
 - CI 46573608256 @0538b76: TypeScript PASS, 205/205 test PASS; PDF 4/5 chữ PASS nhưng 6 chữ tràn (3 trang thay vì 2), chưa chạy build. Giảm padding hàng, khoảng cách, chiều cao ô viết từ 17 xuống 16mm và dòng thông tin riêng chế độ 6 chữ; giữ mẫu 18mm, không giảm số nét/hàng. Kiểm lại tất cả chế độ; không deploy.
+
+- CI 46574061600 @a3a422a PASS 205/205, TypeScript, build 32/32; 10 chữ trên 1 A4, 4/5/6 chữ chia 3/2/2 trang cho 10 chữ, Kanji dày 29 nét đen trắng và phiếu từ vựng PASS. User yêu cầu mặc định 10 chữ/trang: đổi perPage 5→10, cập nhật kiểm thử mặc định và giữ 4/5/6 tùy chọn. Chờ CI bản mới nhất, không deploy. Chưa nghiệm thu máy in thật hoặc tất cả bài dài.
