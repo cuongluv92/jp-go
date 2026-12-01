@@ -2549,6 +2549,1579 @@ const details:Record<string,Detail>={
         "url": "https://www.irodori.jpf.go.jp/en/resources.html"
       }
     ]
+  },
+  "particle-de": {
+    "intro": "で chỉ bối cảnh hoặc cách thức của sự việc, không chỉ nơi chốn. Hãy nhìn loại vị ngữ trước khi chọn で hay に.",
+    "groups": [
+      {
+        "title": "Nơi hành động ↔ nơi tồn tại",
+        "tip": "Đọc sách, làm việc dùng で; có người/vật ở một nơi thường dùng に.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "工場で働いています。",
+            "kana": "こうじょうではたらいています。",
+            "vi": "Tôi làm việc tại nhà máy.",
+            "note": "Nơi hành động."
+          },
+          {
+            "jp": "工場に事務所があります。",
+            "kana": "こうじょうにじむしょがあります。",
+            "vi": "Có văn phòng trong nhà máy.",
+            "note": "Nơi tồn tại."
+          }
+        ]
+      },
+      {
+        "title": "Phương tiện · phạm vi · nguyên nhân",
+        "tip": "で có thể chỉ công cụ, ngôn ngữ, số người cùng làm, nguyên nhân hoặc thời lượng để đạt kết quả.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "日本語で説明します。",
+            "kana": "にほんごでせつめいします。",
+            "vi": "Tôi giải thích bằng tiếng Nhật.",
+            "note": "Ngôn ngữ."
+          },
+          {
+            "jp": "二時間で作業が終わりました。",
+            "kana": "にじかんでさぎょうがおわりました。",
+            "vi": "Công việc đã xong trong hai giờ.",
+            "note": "Thời gian cần để hoàn thành."
+          },
+          {
+            "jp": "この店で一番安い商品です。",
+            "kana": "このみせでいちばんやすいしょうひんです。",
+            "vi": "Đây là món rẻ nhất trong cửa hàng này.",
+            "note": "Phạm vi so sánh."
+          }
+        ]
+      },
+      {
+        "title": "Sự kiện ある",
+        "tip": "Nơi diễn ra hội họp, lễ hội dùng で, khác nơi tồn tại của phòng họp hoặc vật.",
+        "existing": [
+          4
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "会議室で説明会があります。",
+            "kana": "かいぎしつでせつめいかいがあります。",
+            "vi": "Có buổi giải thích tại phòng họp.",
+            "note": "Sự kiện."
+          },
+          {
+            "jp": "二階に会議室があります。",
+            "kana": "にかいにかいぎしつがあります。",
+            "vi": "Có phòng họp ở tầng hai.",
+            "note": "Tồn tại."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Giải thích bằng tiếng Nhật: 日本語（　）説明する。",
+        "choices": [
+          "で",
+          "に",
+          "を"
+        ],
+        "answer": 0,
+        "why": "で đánh dấu ngôn ngữ."
+      },
+      {
+        "prompt": "Có phòng họp ở tầng 2: 二階（　）会議室がある。",
+        "choices": [
+          "で",
+          "に",
+          "へ"
+        ],
+        "answer": 1,
+        "why": "に chỉ nơi tồn tại."
+      },
+      {
+        "prompt": "二時間で終わった: で chỉ gì?",
+        "choices": [
+          "Điểm bắt đầu",
+          "Vị trí tồn tại",
+          "Thời lượng để hoàn thành"
+        ],
+        "answer": 2,
+        "why": "で biểu thị thời gian cần đạt kết quả."
+      },
+      {
+        "prompt": "Có buổi họp ở phòng này: この部屋（　）会議がある。",
+        "choices": [
+          "で",
+          "へ",
+          "を"
+        ],
+        "answer": 0,
+        "why": "Sự kiện diễn ra ở nơi dùng で."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-ga": {
+    "intro": "が xác định chủ thể hoặc đối tượng của một số vị ngữ trạng thái; は đưa chủ đề hoặc đối chiếu. Không mặc định が luôn là thông tin mới.",
+    "groups": [
+      {
+        "title": "Xác định ai/cái gì",
+        "tip": "が trả lời trọng tâm 誰が・何が và mô tả sự việc.",
+        "existing": [
+          0,
+          3
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "何が壊れましたか。",
+            "kana": "なにがこわれましたか。",
+            "vi": "Cái gì đã hỏng?",
+            "note": "Hỏi chủ thể thay đổi trạng thái."
+          },
+          {
+            "jp": "機械が壊れました。",
+            "kana": "きかいがこわれました。",
+            "vi": "Máy đã hỏng.",
+            "note": "Trả lời cái gì hỏng."
+          }
+        ]
+      },
+      {
+        "title": "Chủ đề và đối lập",
+        "tip": "は có thể đưa chủ thể hoặc đối tượng lên làm chủ đề, không giới hạn thông tin cũ.",
+        "existing": [
+          1
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "今日は私が担当します。",
+            "kana": "きょうはわたしがたんとうします。",
+            "vi": "Hôm nay tôi là người phụ trách.",
+            "note": "は chủ đề thời gian; が xác định người."
+          },
+          {
+            "jp": "肉は食べますが、魚は食べません。",
+            "kana": "にくはたべますが、さかなはたべません。",
+            "vi": "Tôi ăn thịt nhưng không ăn cá.",
+            "note": "は đối chiếu; が giữa vế là liên từ."
+          }
+        ]
+      },
+      {
+        "title": "Cảm nhận và khả năng",
+        "tip": "好き・分かる・できる thường dùng が; khả năng cũng có thể dùng を. Không cấm を tuyệt đối.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "私は音楽が好きです。",
+            "kana": "わたしはおんがくがすきです。",
+            "vi": "Tôi thích âm nhạc.",
+            "note": "が đánh dấu đối tượng sở thích."
+          },
+          {
+            "jp": "漢字が読めます。",
+            "kana": "かんじがよめます。",
+            "vi": "Tôi đọc được Kanji.",
+            "note": "が đánh dấu đối tượng khả năng."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "何が壊れた？ — 機械（　）壊れた。",
+        "choices": [
+          "が",
+          "を",
+          "で"
+        ],
+        "answer": 0,
+        "why": "が trả lời trọng tâm."
+      },
+      {
+        "prompt": "今日は私が担当する: は chỉ gì?",
+        "choices": [
+          "Người làm",
+          "Chủ đề thời gian",
+          "Đối tượng"
+        ],
+        "answer": 1,
+        "why": "今日 là chủ đề thời gian."
+      },
+      {
+        "prompt": "音楽が好き: が đánh dấu gì?",
+        "choices": [
+          "Địa điểm",
+          "Thời hạn",
+          "Đối tượng sở thích"
+        ],
+        "answer": 2,
+        "why": "好き thường có đối tượng が."
+      },
+      {
+        "prompt": "が trong 肉は食べるが、魚は食べない là?",
+        "choices": [
+          "Nối vế đối lập",
+          "Đánh dấu người ăn",
+          "Công cụ"
+        ],
+        "answer": 0,
+        "why": "が ở cuối vế nối hai mệnh đề."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-ni": {
+    "intro": "に xác định đích, điểm thời gian, vị trí tồn tại hoặc người nhận; へ chủ yếu chỉ hướng. Với động từ đi lại cả hai thường hợp lệ.",
+    "groups": [
+      {
+        "title": "Đích đến ↔ hướng",
+        "tip": "に nhấn điểm đến; へ nhấn hướng đi. Không bắt buộc phân biệt trong mọi câu 行く.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          0,
+          1
+        ],
+        "extra": [
+          {
+            "jp": "駅に着きました。",
+            "kana": "えきにつきました。",
+            "vi": "Tôi đã đến ga.",
+            "note": "着く thường dùng に chỉ điểm đến."
+          },
+          {
+            "jp": "東京へ向かいます。",
+            "kana": "とうきょうへむかいます。",
+            "vi": "Tôi hướng về Tokyo.",
+            "note": "へ chỉ hướng."
+          }
+        ]
+      },
+      {
+        "title": "Người nhận · vị trí",
+        "tip": "に đánh dấu người nhận thông tin/vật hoặc nơi có người/vật.",
+        "existing": [
+          1,
+          3
+        ],
+        "rules": [],
+        "extra": [
+          {
+            "jp": "上司に報告します。",
+            "kana": "じょうしにほうこくします。",
+            "vi": "Tôi báo cáo cho cấp trên.",
+            "note": "Đối tượng tiếp nhận."
+          },
+          {
+            "jp": "机の上に鍵があります。",
+            "kana": "つくえのうえにかぎがあります。",
+            "vi": "Có chìa khóa trên bàn.",
+            "note": "Tồn tại."
+          }
+        ]
+      },
+      {
+        "title": "Mốc thời gian",
+        "tip": "Giờ, ngày cụ thể thường có に; thời gian tương đối như 明日 thường không cần.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "月曜日に出発します。",
+            "kana": "げつようびにしゅっぱつします。",
+            "vi": "Tôi khởi hành thứ Hai.",
+            "note": "Mốc cụ thể."
+          },
+          {
+            "jp": "明日、出発します。",
+            "kana": "あした、しゅっぱつします。",
+            "vi": "Tôi khởi hành ngày mai.",
+            "note": "Thời gian tương đối."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Đã đến ga: 駅（　）着いた。",
+        "choices": [
+          "に",
+          "を",
+          "で"
+        ],
+        "answer": 0,
+        "why": "着く nhận điểm đến に."
+      },
+      {
+        "prompt": "Báo cáo cho cấp trên: 上司（　）報告する。",
+        "choices": [
+          "を",
+          "に",
+          "で"
+        ],
+        "answer": 1,
+        "why": "に đánh dấu người tiếp nhận."
+      },
+      {
+        "prompt": "Ngày mai khởi hành: cách thông thường?",
+        "choices": [
+          "明日を出発する",
+          "明日で出発する",
+          "明日、出発する"
+        ],
+        "answer": 2,
+        "why": "明日 thường không cần に."
+      },
+      {
+        "prompt": "東京に行く và 東京へ行く có thể đều đúng?",
+        "choices": [
+          "Có",
+          "Không"
+        ],
+        "answer": 0,
+        "why": "Cả hai dùng với 行く; sắc thái có thể khác."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-wo": {
+    "intro": "を thường chỉ đối tượng trực tiếp nhưng với động từ di chuyển còn chỉ nơi đi qua hoặc nơi rời khỏi.",
+    "groups": [
+      {
+        "title": "Đối tượng bị tác động",
+        "tip": "Xác định vật được đọc, mua, sửa, viết.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "資料を確認します。",
+            "kana": "しりょうをかくにんします。",
+            "vi": "Tôi kiểm tra tài liệu.",
+            "note": "Đối tượng kiểm tra."
+          },
+          {
+            "jp": "自転車を修理しました。",
+            "kana": "じてんしゃをしゅうりしました。",
+            "vi": "Tôi sửa xe đạp.",
+            "note": "Đối tượng sửa."
+          }
+        ]
+      },
+      {
+        "title": "Không gian đi qua",
+        "tip": "を với 歩く・渡る・通る chỉ tuyến đường; で chỉ nơi thực hiện hành động.",
+        "existing": [
+          1,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "廊下を歩きます。",
+            "kana": "ろうかをあるきます。",
+            "vi": "Đi dọc hành lang.",
+            "note": "Lộ trình."
+          },
+          {
+            "jp": "公園で体操します。",
+            "kana": "こうえんでたいそうします。",
+            "vi": "Tập thể dục ở công viên.",
+            "note": "Nơi hoạt động, không nhấn lộ trình."
+          }
+        ]
+      },
+      {
+        "title": "Nơi rời khỏi ↔ đích đến",
+        "tip": "出る dùng を cho nơi rời; 入る dùng に cho nơi vào.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "電車を降ります。",
+            "kana": "でんしゃをおります。",
+            "vi": "Xuống tàu.",
+            "note": "Nơi/phương tiện rời khỏi."
+          },
+          {
+            "jp": "部屋に入ります。",
+            "kana": "へやにはいります。",
+            "vi": "Vào phòng.",
+            "note": "Đích đến."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Kiểm tra tài liệu: 資料（　）確認する。",
+        "choices": [
+          "を",
+          "で",
+          "へ"
+        ],
+        "answer": 0,
+        "why": "を đánh dấu đối tượng."
+      },
+      {
+        "prompt": "廊下を歩く: を chỉ gì?",
+        "choices": [
+          "Người nhận",
+          "Tuyến đường",
+          "Thời lượng"
+        ],
+        "answer": 1,
+        "why": "Đi qua hành lang."
+      },
+      {
+        "prompt": "Vào phòng: 部屋（　）入る。",
+        "choices": [
+          "で",
+          "を",
+          "に"
+        ],
+        "answer": 2,
+        "why": "に chỉ đích."
+      },
+      {
+        "prompt": "Có を có chắc là tha động từ?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "を còn chỉ tuyến đường, điểm rời."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-to-ya": {
+    "intro": "と nối các mục được nêu, や・など liệt kê mở; と còn chỉ người cùng tham gia và nội dung trích dẫn.",
+    "groups": [
+      {
+        "title": "Liệt kê đóng ↔ mở",
+        "tip": "と nêu các mục như một nhóm; や nêu ví dụ, không cần liệt kê hết.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "りんごとみかんを買いました。",
+            "kana": "りんごとみかんをかいました。",
+            "vi": "Tôi mua táo và quýt.",
+            "note": "Hai mục được nêu cùng nhau."
+          },
+          {
+            "jp": "りんごやみかんなどを売っています。",
+            "kana": "りんごやみかんなどをうっています。",
+            "vi": "Có bán táo, quýt và các loại khác.",
+            "note": "Liệt kê mở."
+          }
+        ]
+      },
+      {
+        "title": "Cùng làm · trao đổi",
+        "tip": "と đánh dấu người cùng thực hiện hoặc đối tác tương tác, tùy động từ.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "同僚と相談します。",
+            "kana": "どうりょうとそうだんします。",
+            "vi": "Tôi bàn bạc với đồng nghiệp.",
+            "note": "Đối tác cùng trao đổi."
+          },
+          {
+            "jp": "家族と旅行します。",
+            "kana": "かぞくとりょこうします。",
+            "vi": "Tôi đi du lịch cùng gia đình.",
+            "note": "Người cùng tham gia."
+          }
+        ]
+      },
+      {
+        "title": "Trích lời và suy nghĩ",
+        "tip": "Mệnh đề thể thường＋と＋言う／思う. Không dùng や thay と.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "明日は雨だと思います。",
+            "kana": "あしたはあめだとおもいます。",
+            "vi": "Tôi nghĩ mai trời mưa.",
+            "note": "Danh từ＋だ＋と."
+          },
+          {
+            "jp": "田中さんは「行きます」と言いました。",
+            "kana": "たなかさんは「いきます」といいました。",
+            "vi": "Anh Tanaka nói: Tôi sẽ đi.",
+            "note": "Trích trực tiếp giữ lời nói."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Liệt kê ví dụ, còn loại khác: りんご（　）みかんなど。",
+        "choices": [
+          "や",
+          "へ",
+          "に"
+        ],
+        "answer": 0,
+        "why": "や liệt kê mở."
+      },
+      {
+        "prompt": "Bàn bạc với đồng nghiệp: 同僚（　）相談する。",
+        "choices": [
+          "へ",
+          "と",
+          "を"
+        ],
+        "answer": 1,
+        "why": "と chỉ đối tác trao đổi."
+      },
+      {
+        "prompt": "雨だ（　）思う。",
+        "choices": [
+          "や",
+          "など",
+          "と"
+        ],
+        "answer": 2,
+        "why": "と đánh dấu suy nghĩ."
+      },
+      {
+        "prompt": "AとB có khẳng định ngoài A, B không tồn tại gì khác?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "Chỉ nhóm các mục đang được nêu."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-no-mo": {
+    "intro": "の tạo quan hệ bổ nghĩa hoặc danh từ hóa; も thêm đối tượng tương tự, cũng có thể nhấn lượng hoặc toàn bộ phủ định.",
+    "groups": [
+      {
+        "title": "NのN · quan hệ giữa danh từ",
+        "tip": "Không chỉ sở hữu: nguồn gốc, loại, nội dung, vị trí đều có thể dùng の.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "日本の会社",
+            "kana": "にほんのかいしゃ",
+            "vi": "Công ty Nhật Bản",
+            "note": "Nguồn gốc/thuộc tính."
+          },
+          {
+            "jp": "机の上",
+            "kana": "つくえのうえ",
+            "vi": "Trên bàn",
+            "note": "Quan hệ vị trí."
+          }
+        ]
+      },
+      {
+        "title": "も · thêm và kết hợp",
+        "tip": "も có thể thay は・が・を; giữ に・で trong にも・でも khi cần.",
+        "existing": [
+          1
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "私も参加します。",
+            "kana": "わたしもさんかします。",
+            "vi": "Tôi cũng tham gia.",
+            "note": "Thêm chủ thể."
+          },
+          {
+            "jp": "大阪にも行きました。",
+            "kana": "おおさかにもいきました。",
+            "vi": "Tôi cũng đã đến Osaka.",
+            "note": "に＋も giữ đích đến."
+          },
+          {
+            "jp": "三時間も待ちました。",
+            "kana": "さんじかんもまちました。",
+            "vi": "Tôi đợi tới ba tiếng.",
+            "note": "Nhấn lượng lớn theo cảm nhận."
+          }
+        ]
+      },
+      {
+        "title": "疑問詞＋も · danh từ hóa",
+        "tip": "誰も／何も＋phủ định mang nghĩa toàn bộ phủ định. V＋の tạo cụm danh từ.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "何も食べていません。",
+            "kana": "なにもたべていません。",
+            "vi": "Tôi chưa ăn gì cả.",
+            "note": "何も＋phủ định."
+          },
+          {
+            "jp": "本を読むのが好きです。",
+            "kana": "ほんをよむのがすきです。",
+            "vi": "Tôi thích đọc sách.",
+            "note": "の danh từ hóa hành động."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "日本の会社: の chỉ gì?",
+        "choices": [
+          "Thuộc tính/nguồn gốc",
+          "Phủ định",
+          "Thời hạn"
+        ],
+        "answer": 0,
+        "why": "の nối hai danh từ."
+      },
+      {
+        "prompt": "Cũng đến Osaka: 大阪（　）行った。",
+        "choices": [
+          "をも",
+          "にも",
+          "がも"
+        ],
+        "answer": 1,
+        "why": "に＋も giữ đích đến."
+      },
+      {
+        "prompt": "何も食べなかった nghĩa là?",
+        "choices": [
+          "Ăn mọi thứ",
+          "Ăn một món",
+          "Không ăn gì"
+        ],
+        "answer": 2,
+        "why": "何も＋phủ định."
+      },
+      {
+        "prompt": "読書するのが好き: の làm gì?",
+        "choices": [
+          "Danh từ hóa",
+          "Chỉ đích",
+          "Chỉ nguyên nhân"
+        ],
+        "answer": 0,
+        "why": "の tạo cụm danh từ."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-focus": {
+    "intro": "だけ và しか đều giới hạn nhưng しか yêu cầu vị ngữ phủ định trong mẫu này. ばかり và くらい có trọng tâm khác.",
+    "groups": [
+      {
+        "title": "だけ ↔ しか",
+        "tip": "だけ dùng với khẳng định hoặc phủ định tùy nghĩa; しか＋phủ định giới hạn không còn gì khác.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "水だけ飲みました。",
+            "kana": "みずだけのみました。",
+            "vi": "Tôi chỉ uống nước.",
+            "note": "Giới hạn trung tính."
+          },
+          {
+            "jp": "水しか飲みませんでした。",
+            "kana": "みずしかのみませんでした。",
+            "vi": "Tôi không uống gì ngoài nước.",
+            "note": "Nhấn loại duy nhất."
+          }
+        ]
+      },
+      {
+        "title": "ばかり · thiên lệch hoặc vừa mới",
+        "tip": "Nばかり／Vてばかり nhấn lặp lại; Vたばかり là vừa mới theo cảm nhận.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "休みの日は寝てばかりいます。",
+            "kana": "やすみのひはねてばかりいます。",
+            "vi": "Ngày nghỉ tôi cứ ngủ suốt.",
+            "note": "Vてばかり."
+          },
+          {
+            "jp": "日本に来たばかりです。",
+            "kana": "にほんにきたばかりです。",
+            "vi": "Tôi mới đến Nhật.",
+            "note": "Vたばかり, không ấn định thời gian."
+          }
+        ]
+      },
+      {
+        "title": "くらい · ước lượng",
+        "tip": "Không phải con số chính xác; くらい／ぐらい đều dùng.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "三十分ぐらいかかります。",
+            "kana": "さんじゅっぷんぐらいかかります。",
+            "vi": "Mất khoảng 30 phút.",
+            "note": "Ước lượng."
+          },
+          {
+            "jp": "一人でできるくらい簡単です。",
+            "kana": "ひとりでできるくらいかんたんです。",
+            "vi": "Dễ đến mức có thể tự làm một mình.",
+            "note": "Mức độ."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Chỉ có nước: 水しか（　）。",
+        "choices": [
+          "ありません",
+          "あります",
+          "でした"
+        ],
+        "answer": 0,
+        "why": "しか đi với phủ định."
+      },
+      {
+        "prompt": "来たばかり nghĩa là?",
+        "choices": [
+          "Cứ đến liên tục",
+          "Vừa mới đến",
+          "Không đến"
+        ],
+        "answer": 1,
+        "why": "Vたばかり chỉ việc mới hoàn thành."
+      },
+      {
+        "prompt": "Khoảng 30 phút?",
+        "choices": [
+          "三十分こそ",
+          "三十分しか",
+          "三十分ぐらい"
+        ],
+        "answer": 2,
+        "why": "ぐらい biểu thị ước lượng."
+      },
+      {
+        "prompt": "Vてばかり nhấn gì?",
+        "choices": [
+          "Cứ lặp lại một việc",
+          "Thời hạn chót",
+          "Khả năng"
+        ],
+        "answer": 0,
+        "why": "Nhấn thiên về một hành động."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-comparison": {
+    "intro": "より đặt mốc so sánh, ほど biểu thị mức độ và cấu trúc không bằng, くらい chỉ mức độ hoặc lượng xấp xỉ.",
+    "groups": [
+      {
+        "title": "AよりBのほうが",
+        "tip": "B hơn A; có thể đưa B làm chủ đề rồi dùng Aより.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "バスより電車のほうが速いです。",
+            "kana": "バスよりでんしゃのほうがはやいです。",
+            "vi": "Tàu điện nhanh hơn xe buýt.",
+            "note": "A là mốc so sánh."
+          },
+          {
+            "jp": "電車はバスより速いです。",
+            "kana": "でんしゃはバスよりはやいです。",
+            "vi": "Tàu điện nhanh hơn xe buýt.",
+            "note": "Cùng quan hệ, trật tự khác."
+          }
+        ]
+      },
+      {
+        "title": "Aほど～ない",
+        "tip": "Chủ thể không đạt mức của A. ほど cũng có thể chỉ mức độ trong câu khẳng định.",
+        "existing": [
+          1,
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "この部屋は前の部屋ほど広くないです。",
+            "kana": "このへやはまえのへやほどひろくないです。",
+            "vi": "Phòng này không rộng bằng phòng trước.",
+            "note": "So sánh không bằng."
+          },
+          {
+            "jp": "立っていられないほど疲れました。",
+            "kana": "たっていられないほどつかれました。",
+            "vi": "Mệt đến mức không đứng nổi.",
+            "note": "Mức độ."
+          }
+        ]
+      },
+      {
+        "title": "くらい · より chỉ điểm bắt đầu",
+        "tip": "くらい thường ước lượng; より còn dùng chỉ mốc bắt đầu trong thông báo trang trọng.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "千円ぐらいです。",
+            "kana": "せんえんぐらいです。",
+            "vi": "Khoảng 1.000 yên.",
+            "note": "Ước lượng."
+          },
+          {
+            "jp": "九時より受付を開始します。",
+            "kana": "くじよりうけつけをかいしします。",
+            "vi": "Bắt đầu tiếp nhận từ 9 giờ.",
+            "note": "より chỉ thời điểm bắt đầu, không so sánh."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Tàu nhanh hơn xe buýt: バス（　）電車のほうが速い。",
+        "choices": [
+          "より",
+          "までに",
+          "しか"
+        ],
+        "answer": 0,
+        "why": "より là mốc so sánh."
+      },
+      {
+        "prompt": "前の部屋ほど広くない: nghĩa?",
+        "choices": [
+          "Rộng hơn phòng trước",
+          "Không rộng bằng phòng trước",
+          "Rộng bằng phòng trước"
+        ],
+        "answer": 1,
+        "why": "ほど＋phủ định."
+      },
+      {
+        "prompt": "九時より受付開始: より chỉ gì?",
+        "choices": [
+          "So sánh giá",
+          "Mức độ",
+          "Mốc bắt đầu"
+        ],
+        "answer": 2,
+        "why": "より có nghĩa từ trong thông báo."
+      },
+      {
+        "prompt": "ほど có bắt buộc đi với phủ định không?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "ほど cũng nêu mức độ câu khẳng định."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-emphasis": {
+    "intro": "でも gợi lựa chọn hoặc trường hợp cực hạn; さえ và こそ nhấn trọng tâm theo cách khác; って là dạng hội thoại.",
+    "groups": [
+      {
+        "title": "でも · ví dụ nhẹ hoặc cực hạn",
+        "tip": "Nでも trong lời mời là một lựa chọn. Với 子どもでも, nhấn ngay cả đối tượng đó.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "散歩でもしませんか。",
+            "kana": "さんぽでもしませんか。",
+            "vi": "Đi dạo hay làm gì đó không?",
+            "note": "Gợi một lựa chọn."
+          },
+          {
+            "jp": "初心者でも使えます。",
+            "kana": "しょしんしゃでもつかえます。",
+            "vi": "Ngay cả người mới cũng dùng được.",
+            "note": "Nêu trường hợp cực hạn."
+          }
+        ]
+      },
+      {
+        "title": "さえ ↔ こそ",
+        "tip": "さえ nêu điều tối thiểu/cực hạn, こそ nhấn chính đối tượng hoặc nguyên nhân.",
+        "existing": [
+          1,
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "名前さえ覚えていません。",
+            "kana": "なまえさえおぼえていません。",
+            "vi": "Tôi không nhớ nổi cả tên.",
+            "note": "Điều tối thiểu cũng không."
+          },
+          {
+            "jp": "今こそ始める時です。",
+            "kana": "いまこそはじめるときです。",
+            "vi": "Chính bây giờ là lúc bắt đầu.",
+            "note": "Nhấn thời điểm."
+          }
+        ]
+      },
+      {
+        "title": "って · khẩu ngữ",
+        "tip": "Dùng trích lời hoặc nêu chủ đề trong giao tiếp; văn trang trọng chọn cách tương ứng と／という／は.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "明日来るって言ってたよ。",
+            "kana": "あしたくるっていってたよ。",
+            "vi": "Người ấy nói mai sẽ đến đấy.",
+            "note": "って trích lời; ていた→てた."
+          },
+          {
+            "jp": "この言葉ってどういう意味？",
+            "kana": "このことばってどういういみ？",
+            "vi": "Từ này nghĩa là gì vậy?",
+            "note": "って nêu chủ đề thân mật."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Gợi đi dạo: 散歩（　）しませんか。",
+        "choices": [
+          "でも",
+          "しか",
+          "こそ"
+        ],
+        "answer": 0,
+        "why": "でも nêu lựa chọn."
+      },
+      {
+        "prompt": "Chính bây giờ: 今（　）始めよう。",
+        "choices": [
+          "しか",
+          "こそ",
+          "へ"
+        ],
+        "answer": 1,
+        "why": "こそ nhấn thời điểm."
+      },
+      {
+        "prompt": "名前さえ覚えていない nghĩa là?",
+        "choices": [
+          "Chỉ nhớ tên",
+          "Nhớ tên rất rõ",
+          "Ngay cả tên cũng không nhớ"
+        ],
+        "answer": 2,
+        "why": "さえ nhấn cực hạn."
+      },
+      {
+        "prompt": "Dạng trang trọng thay 来るって言った?",
+        "choices": [
+          "来ると言いました",
+          "来るや言いました",
+          "来るで言いました"
+        ],
+        "answer": 0,
+        "why": "と đánh dấu trích lời."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-complex": {
+    "intro": "Những cụm trợ từ N2 có nhiều nghĩa. Xác định chủ đề, đối tượng hướng tới, điều kiện/nguyên nhân hay tư cách.",
+    "groups": [
+      {
+        "title": "について ↔ に対して",
+        "tip": "について là về chủ đề; に対して hướng tới đối tượng, cũng có thể đối chiếu hai sự việc.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "安全対策について話し合います。",
+            "kana": "あんぜんたいさくについてはなしあいます。",
+            "vi": "Bàn bạc về biện pháp an toàn.",
+            "note": "Chủ đề bàn luận."
+          },
+          {
+            "jp": "客の苦情に対して対応しました。",
+            "kana": "きゃくのくじょうにたいしてたいおうしました。",
+            "vi": "Đã xử lý phản ánh của khách.",
+            "note": "Đối tượng phản hồi."
+          },
+          {
+            "jp": "兄は外向的なのに対して、弟は内向的です。",
+            "kana": "あにはがいこうてきなのにたいして、おとうとはないこうてきです。",
+            "vi": "Anh hướng ngoại, trái lại em hướng nội.",
+            "note": "Đối chiếu hai đặc điểm."
+          }
+        ]
+      },
+      {
+        "title": "によって · tùy, nguyên nhân, phương thức",
+        "tip": "Từ đứng trước và vị ngữ giúp phân biệt nghĩa.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "人によって考え方が違います。",
+            "kana": "ひとによってかんがえかたがちがいます。",
+            "vi": "Cách nghĩ khác nhau tùy người.",
+            "note": "Biến đổi theo đối tượng."
+          },
+          {
+            "jp": "地震によって建物が壊れました。",
+            "kana": "じしんによってたてものがこわれました。",
+            "vi": "Tòa nhà hư hại do động đất.",
+            "note": "Nguyên nhân."
+          },
+          {
+            "jp": "この装置はセンサーによって温度を測定します。",
+            "kana": "このそうちはセンサーによっておんどをそくていします。",
+            "vi": "Thiết bị này đo nhiệt độ bằng cảm biến.",
+            "note": "Phương thức; cách nói kỹ thuật."
+          }
+        ]
+      },
+      {
+        "title": "として · tư cách",
+        "tip": "Nとして chỉ vai trò hoặc lập trường, không phải đối tượng bàn luận.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "通訳として働いています。",
+            "kana": "つうやくとしてはたらいています。",
+            "vi": "Tôi làm việc với tư cách phiên dịch.",
+            "note": "Vai trò."
+          },
+          {
+            "jp": "参考資料として使います。",
+            "kana": "さんこうしりょうとしてつかいます。",
+            "vi": "Dùng làm tài liệu tham khảo.",
+            "note": "Mục đích sử dụng với tư cách một loại tài liệu."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Bàn về biện pháp an toàn: 安全対策（　）話し合う。",
+        "choices": [
+          "について",
+          "として",
+          "に応じて"
+        ],
+        "answer": 0,
+        "why": "について nêu chủ đề."
+      },
+      {
+        "prompt": "Cách nghĩ khác nhau tùy người: 人（　）違う。",
+        "choices": [
+          "として",
+          "によって",
+          "について"
+        ],
+        "answer": 1,
+        "why": "によって chỉ biến đổi tùy người."
+      },
+      {
+        "prompt": "Làm việc với tư cách phiên dịch: 通訳（　）働く。",
+        "choices": [
+          "に対して",
+          "について",
+          "として"
+        ],
+        "answer": 2,
+        "why": "として chỉ vai trò."
+      },
+      {
+        "prompt": "兄は外向的なのに対して、弟は内向的: に対して chỉ gì?",
+        "choices": [
+          "Đối chiếu",
+          "Phương thức",
+          "Tư cách"
+        ],
+        "answer": 0,
+        "why": "Hai tình hình tương phản."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      }
+    ]
+  },
+  "particle-deadline": {
+    "intro": "まで nói mốc cuối kéo dài; までに nói hạn xảy ra/hoàn thành một việc. Cả hai đều có thể đi sau danh từ thời gian hoặc mệnh đề.",
+    "groups": [
+      {
+        "title": "まで · kéo dài",
+        "tip": "Hành động hoặc trạng thái tiếp tục đến mốc cuối.",
+        "existing": [
+          0,
+          3
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "雨がやむまで待ちます。",
+            "kana": "あめがやむまでまちます。",
+            "vi": "Tôi chờ đến khi mưa tạnh.",
+            "note": "Mệnh đề＋まで."
+          },
+          {
+            "jp": "十時まで店は開いています。",
+            "kana": "じゅうじまでみせはあいています。",
+            "vi": "Cửa hàng mở đến 10 giờ.",
+            "note": "Trạng thái kéo dài."
+          }
+        ]
+      },
+      {
+        "title": "までに · hạn chót",
+        "tip": "Hành động cần xảy ra/hoàn thành trước hoặc đúng mốc.",
+        "existing": [
+          1,
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "会議が始まるまでに準備します。",
+            "kana": "かいぎがはじまるまでにじゅんびします。",
+            "vi": "Tôi chuẩn bị xong trước khi cuộc họp bắt đầu.",
+            "note": "Hạn theo sự kiện."
+          },
+          {
+            "jp": "月末までに支払います。",
+            "kana": "げつまつまでにしはらいます。",
+            "vi": "Tôi thanh toán chậm nhất cuối tháng.",
+            "note": "Hạn thanh toán."
+          }
+        ]
+      },
+      {
+        "title": "Cùng mốc, khác mục tiêu",
+        "tip": "待つ nhấn kéo dài; 来る nhấn việc đến đúng hạn.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "八時まで待ってください。",
+            "kana": "はちじまでまってください。",
+            "vi": "Hãy chờ đến 8 giờ.",
+            "note": "Kéo dài việc chờ."
+          },
+          {
+            "jp": "八時までに来てください。",
+            "kana": "はちじまでにきてください。",
+            "vi": "Hãy đến chậm nhất 8 giờ.",
+            "note": "Đến sớm hơn được."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Chờ đến mưa tạnh: 雨がやむ（　）待つ。",
+        "choices": [
+          "まで",
+          "までに",
+          "から"
+        ],
+        "answer": 0,
+        "why": "待つ kéo dài tới mốc."
+      },
+      {
+        "prompt": "Thanh toán chậm nhất cuối tháng: 月末（　）支払う。",
+        "choices": [
+          "から",
+          "までに",
+          "を"
+        ],
+        "answer": 1,
+        "why": "までに là hạn."
+      },
+      {
+        "prompt": "八時まで待つ nghĩa là?",
+        "choices": [
+          "Đến trước 8 giờ",
+          "Bắt đầu chờ lúc 8 giờ",
+          "Chờ kéo dài đến 8 giờ"
+        ],
+        "answer": 2,
+        "why": "まで chỉ điểm cuối."
+      },
+      {
+        "prompt": "までに có thể đứng sau mệnh đề?",
+        "choices": [
+          "Có",
+          "Không"
+        ],
+        "answer": 0,
+        "why": "会議が始まるまでに là ví dụ."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
+  },
+  "particle-minimum": {
+    "intro": "さえ chỉ tối thiểu/cực hạn; まで có thể mở rộng phạm vi tới trường hợp bất ngờ; こそ nhấn chính trọng tâm.",
+    "groups": [
+      {
+        "title": "さえ～ば · điều kiện tối thiểu",
+        "tip": "Chỉ cần điều kiện được nhấn là đủ theo nhận định người nói.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "住所さえ分かれば、送れます。",
+            "kana": "じゅうしょさえわかれば、おくれます。",
+            "vi": "Chỉ cần biết địa chỉ là gửi được.",
+            "note": "Điều kiện tối thiểu."
+          },
+          {
+            "jp": "時間さえあれば、行きたいです。",
+            "kana": "じかんさえあれば、いきたいです。",
+            "vi": "Chỉ cần có thời gian thì tôi muốn đi.",
+            "note": "Không khẳng định thời gian thực tế."
+          }
+        ]
+      },
+      {
+        "title": "まで ↔ さえ · bất ngờ/cực hạn",
+        "tip": "まで mở phạm vi đến đối tượng bất ngờ; さえ nhấn điều tối thiểu cũng không. Có ngữ cảnh dùng được cả hai.",
+        "existing": [
+          1,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "先生まで驚いていました。",
+            "kana": "せんせいまでおどろいていました。",
+            "vi": "Ngay cả giáo viên cũng ngạc nhiên.",
+            "note": "Phạm vi mở rộng."
+          },
+          {
+            "jp": "理由さえ分かりません。",
+            "kana": "りゆうさえわかりません。",
+            "vi": "Ngay cả lý do cũng không hiểu.",
+            "note": "Nhấn mức tối thiểu."
+          }
+        ]
+      },
+      {
+        "title": "こそ · chính điều đó",
+        "tip": "Nこそ nhấn đối tượng/thời điểm; からこそ nhấn chính vì lý do đó.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "今日こそ終わらせます。",
+            "kana": "きょうこそおわらせます。",
+            "vi": "Chính hôm nay tôi sẽ làm cho xong.",
+            "note": "Quyết tâm."
+          },
+          {
+            "jp": "大切だからこそ、慎重に考えます。",
+            "kana": "たいせつだからこそ、しんちょうにかんがえます。",
+            "vi": "Chính vì quan trọng nên tôi cân nhắc kỹ.",
+            "note": "Nhấn lý do."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Chỉ cần biết địa chỉ: 住所（　）分かれば送れる。",
+        "choices": [
+          "さえ",
+          "しか",
+          "ほど"
+        ],
+        "answer": 0,
+        "why": "さえ～ば nêu tối thiểu."
+      },
+      {
+        "prompt": "Ngay cả giáo viên cũng ngạc nhiên: 先生まで驚いた nhấn?",
+        "choices": [
+          "Thời hạn",
+          "Phạm vi bất ngờ",
+          "Người duy nhất"
+        ],
+        "answer": 1,
+        "why": "まで mở rộng phạm vi."
+      },
+      {
+        "prompt": "大切だからこそ: こそ nhấn gì?",
+        "choices": [
+          "Mốc thời gian",
+          "Phương tiện",
+          "Chính lý do"
+        ],
+        "answer": 2,
+        "why": "からこそ nhấn nguyên nhân."
+      },
+      {
+        "prompt": "さえ và まで có thể chồng lấn nghĩa?",
+        "choices": [
+          "Có",
+          "Không"
+        ],
+        "answer": 0,
+        "why": "Đều có thể nhấn trường hợp cực hạn."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 格助詞",
+        "url": "https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html"
+      },
+      {
+        "label": "TUFS · 副助詞",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+      }
+    ]
   }
 };
 export const grammarVisualIds=Object.keys(details);
