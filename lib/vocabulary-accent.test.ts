@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from "node:fs";
 import {join} from "node:path";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {accentKey,accentMora,accentShard,parseAccentShard,lookupAccent,accentLevels,accentStepPath,accentKind,loadAccents} from "@/lib/vocabulary-accent";
+import {accentKey,accentMora,accentShard,parseAccentShard,lookupAccent,accentLevels,accentStepPath,accentKind,loadAccents,accentLoadFailed} from "@/lib/vocabulary-accent";
 import {AccentDisplay} from "@/components/vocabulary-pitch";
 import {accentAliases} from "@/lib/vocabulary-accent-aliases";
 const root=join(process.cwd(),"public/pitch-accent/v1");
@@ -16,3 +16,5 @@ describe("Kanjium source integrity and conservative accent matching",()=>{
 });
 
 it("verifies every sense-guarded orthographic alias against a real source row, never a homophone fallback",()=>{const cache=new Map<number,ReturnType<typeof parseAccentShard>>();for(const [word,reading,meaningVi,target] of accentAliases){const n=accentShard(target);if(!cache.has(n))cache.set(n,parseAccentShard(readFileSync(join(root,String(n).padStart(2,"0")+".tsv"),"utf8")));const match=lookupAccent(cache.get(n)!,{word,reading,meaningVi});if(!match||match.sourceWord!==target)throw Error("Missing alias "+word+" → "+target);}const n=accentShard("葉書"),i=parseAccentShard(readFileSync(join(root,String(n).padStart(2,"0")+".tsv"),"utf8"));expect(lookupAccent(i,{word:"はがき",reading:"はがき",meaningVi:"bưu thiếp"})?.sourceWord).toBe("葉書");expect(lookupAccent(i,{word:"はがき",reading:"はがき",meaningVi:"khác nghĩa"})).toBeNull();},15000);
+
+ it("distinguishes missing dictionary entries from failed shards and uses sense-guarded alias shards",()=>{const word={word:"はがき",reading:"はがき",meaningVi:"bưu thiếp"};const shard=accentShard("葉書");expect(accentLoadFailed(word,[shard])).toBe(true);expect(accentLoadFailed(word,[])).toBe(false);expect(accentLoadFailed({word:"語",reading:"ご/ことば"},[accentShard("語")])).toBe(false);const failed=renderToStaticMarkup(createElement(AccentDisplay,{match:null,failed:true}));expect(failed).toContain("Không tải được trọng âm");expect(failed).not.toContain("Chưa có dữ liệu khớp");expect(renderToStaticMarkup(createElement(AccentDisplay,{match:null}))).toContain("Chưa có dữ liệu khớp");});

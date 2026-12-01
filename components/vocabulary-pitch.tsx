@@ -12,7 +12,8 @@ export function AccentStair({match,drop,particle=""}:{match:AccentMatch;drop:num
  const pts=accentLevels(match.mora,drop,particle);const w=8+pts.length*24;
  return <svg viewBox={"0 0 "+w+" 48"} width={Math.min(w,240)} style={{maxWidth:"100%",height:"auto",verticalAlign:"middle"}} role="img" aria-label={pts.map(p=>p.kana+":"+(p.high?"cao":"thấp")).join(" ")}><path d={accentStepPath(pts)} stroke="currentColor" strokeWidth="1.9" fill="none" strokeLinejoin="round"/>{pts.map((p,i)=><g key={i}><circle cx={16+i*24} cy={p.high?7:25} r="2.8" fill="currentColor"/><text x={16+i*24} y="43" fontSize="15" textAnchor="middle" fill="currentColor" fontFamily="Noto Sans JP, sans-serif">{p.kana}</text></g>)}</svg>;
 }
-export function AccentDisplay({match,compact=false,particle=""}:{match:AccentMatch|null|undefined;compact?:boolean;particle?:""|"が"|"を"|"に"|"で"}){
+export function AccentDisplay({match,compact=false,particle="",failed=false}:{match:AccentMatch|null|undefined;compact?:boolean;particle?:""|"が"|"を"|"に"|"で";failed?:boolean}){
+ if(!match&&failed)return <span className="text-xs text-muted">Không tải được trọng âm</span>;
  if(!match)return <span className="text-xs text-muted">Chưa có dữ liệu khớp</span>;
  return <div className={compact?"space-y-0.5":"space-y-2"}>{match.sourceWord&&<p className="text-[10px] text-muted">Cách viết đối chiếu: {match.sourceWord}</p>}{match.patterns.map((p,i)=><div className="flex flex-wrap items-center gap-x-2" key={i}><AccentStair match={match} drop={p.drop} particle={particle}/><span className="text-xs">[{p.drop}]{!compact?" "+accentKind(p.drop,match.mora.length):""}{p.tags.length?" · "+p.tags.join("・"):""}</span></div>)}</div>;
 }

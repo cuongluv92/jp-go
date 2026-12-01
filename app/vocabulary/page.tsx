@@ -8,7 +8,7 @@ import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
 import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
 import { AccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
-import { accentKey,accentNotice } from "@/lib/vocabulary-accent";
+import { accentKey,accentNotice,accentLoadFailed } from "@/lib/vocabulary-accent";
 import { vocabularyWritingOptions,defaultWritingGroup,isWritingLevel } from "@/lib/vocabulary-writing";
 import { LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
 import { filterWords, type VocabularyFilter } from "@/lib/data/selectors";
@@ -325,7 +325,7 @@ function VocabularyPageContent() {
                     {word.progress.isFavorite && <span aria-hidden>⭐</span>}
                   </div>
                   <p className="truncate text-xs leading-5 text-muted">{word.reading} · {word.meaningVi}</p>
-                  {showAccent&&!accents.loading&&<AccentDisplay compact match={accents.map[accentKey(word)]}/>}
+                  {showAccent&&!accents.loading&&<AccentDisplay compact match={accents.map[accentKey(word)]} failed={accentLoadFailed(word,accents.errors)}/>}
                 </div>
                 <StatusBadge status={word.progress.status} />
               </Link>
