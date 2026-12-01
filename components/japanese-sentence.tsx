@@ -20,6 +20,7 @@ export function JapaneseSentence({
   lookupEnabled = true,
   furiganaTokens = EMPTY_FURIGANA_TOKENS,
   compact = false,
+  evidenceRange,
   workbookLookup = false,
 }: {
   text: string;
@@ -29,6 +30,7 @@ export function JapaneseSentence({
   lookupEnabled?: boolean;
   furiganaTokens?: FuriganaToken[];
   compact?: boolean;
+  evidenceRange?: readonly [number, number];
   workbookLookup?: boolean;
 }) {
   const { words, toggleFavorite } = useVocabulary();
@@ -132,6 +134,17 @@ export function JapaneseSentence({
         <p lang="ja" className={`font-jp min-w-0 flex-1 leading-relaxed ${className}`}>
           {segments.map((segment, index) => {
             const active = activeRange && segment.start < activeRange[1] && segment.start + segment.text.length > activeRange[0];
+            const from = evidenceRange ? Math.max(0, evidenceRange[0] - segment.start) : 0;
+            const to = evidenceRange ? Math.min(segment.text.length, evidenceRange[1] - segment.start) : 0;
+            const containsStart = evidenceRange && evidenceRange[0] >= segment.start && evidenceRange[0] < segment.start + segment.text.length;
+            const renderedText = renderSegmentText(segment.text, segment.reading);
+            const content = to > from ? <>
+              {!segment.reading && segment.text.slice(0, from)}
+              <mark data-reading-evidence={containsStart || undefined} tabIndex={containsStart ? -1 : undefined} className="rounded bg-emerald-200 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100">
+                {segment.reading ? renderedText : segment.text.slice(from, to)}
+              </mark>
+              {!segment.reading && segment.text.slice(to)}
+            </> : renderedText;
             return lookupEnabled&&canLookup(segment) ? (
               <button
                 data-inline-word
@@ -141,11 +154,11 @@ export function JapaneseSentence({
                 className={`rounded px-0.5 underline decoration-dotted underline-offset-4 ${active ? "bg-amber-200 dark:bg-amber-500/20" : "hover:bg-accent-soft"}`}
                 aria-expanded={selected?.start===segment.start}
               >
-                {renderSegmentText(segment.text, segment.reading)}
+                {content}
               </button>
             ) : (
               <span key={`${segment.start}-${index}`} className={active ? "rounded bg-amber-200 dark:bg-amber-500/20" : ""}>
-                {renderSegmentText(segment.text, segment.reading)}
+                {content}
               </span>
             );
           })}

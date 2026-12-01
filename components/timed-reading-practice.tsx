@@ -1,5 +1,6 @@
 "use client";
 import { useEffect,useState } from "react";
+import { ReadingEvidencePanel } from "@/components/reading-evidence-panel";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { isChoiceQuestion,hasReadingChoices,readingScore,type ReadingReview } from "@/lib/data/reading-review-types";
 import { reviewText,type N5FuriganaMap } from "@/lib/data/n5-reading-text";
@@ -10,6 +11,7 @@ export function TimedReadingPractice({review,tokens,level}:{review:ReadingReview
   const [minutes,setMinutes]=useState({N5:5,N4:7,N3:10,N2:12}[level]);
   const [deadline,setDeadline]=useState<number|null>(null);
   const [remaining,setRemaining]=useState(0);
+  const [explaining, setExplaining] = useState<number | null>(null);
   const [submitted,setSubmitted]=useState(false);
   const [selected,setSelected]=useState<Record<number,number>>({});
   useEffect(()=>{
@@ -19,7 +21,7 @@ export function TimedReadingPractice({review,tokens,level}:{review:ReadingReview
     return()=>{clearInterval(id);document.removeEventListener("visibilitychange",tick);};
   },[deadline,submitted]);
   if(!hasReadingChoices(review))return <p className="text-sm text-muted">Bài này chưa có đủ đáp án trắc nghiệm.</p>;
-  function start(){setSelected({});setSubmitted(false);setRemaining(minutes*60);setDeadline(Date.now()+minutes*60000);}
+  function start(){setExplaining(null);setSelected({});setSubmitted(false);setRemaining(minutes*60);setDeadline(Date.now()+minutes*60000);}
   function choose(i:number,k:number){if(submitted||deadline===null)return;if(Date.now()>=deadline){setRemaining(0);setSubmitted(true);return;}setSelected(prev=>({...prev,[i]:k}));}
   const count=Object.keys(selected).length;
   return <section className="space-y-3 rounded-xl border border-border p-3">
@@ -34,8 +36,12 @@ export function TimedReadingPractice({review,tokens,level}:{review:ReadingReview
           {submitted?<><p className="text-xs font-semibold">{String.fromCharCode(65+k)} · {k===q.correctIndex?"Đúng":"Sai"}{selected[i]===k?" · Bạn đã chọn":""}</p><JapaneseSentence text={c.jp} furiganaTokens={tokens[c.jp]} workbookLookup compact/><p className="text-sm">{c.vi} — {c.explanationVi}</p></>:<label className="flex items-start gap-2 font-jp"><input type="radio" name={"timed-"+level+"-"+review.start+"-"+i} checked={selected[i]===k} onChange={()=>choose(i,k)}/><span>{String.fromCharCode(65+k)}. {c.jp}</span></label>}
         </div>)}
         {submitted&&<div className="text-sm"><p className="font-semibold">Dẫn chứng</p><JapaneseSentence text={q.evidenceJp} furiganaTokens={tokens[q.evidenceJp]} workbookLookup compact/></div>}
+        {level === "N2" && submitted && <>
+          <button type="button" className={control + " mt-2 text-accent"} aria-expanded={explaining === i} onClick={() => setExplaining(explaining === i ? null : i)}>Soi đáp án</button>
+          {explaining === i && <ReadingEvidencePanel passage={reviewText(review.passage)} tokens={tokens} question={q} number={i + 1} chosen={selected[i]} onClose={() => setExplaining(null)} />}
+        </>}
       </div>)}
-      {submitted?<button type="button" className={control} onClick={()=>{setDeadline(null);setSubmitted(false);setSelected({});}}>Làm lại</button>:<button type="button" className={control+" font-semibold"} onClick={()=>setSubmitted(true)}>Nộp bài ({count}/{review.questions.length})</button>}
+      {submitted?<button type="button" className={control} onClick={()=>{setExplaining(null);setDeadline(null);setSubmitted(false);setSelected({});}}>Làm lại</button>:<button type="button" className={control+" font-semibold"} onClick={()=>setSubmitted(true)}>Nộp bài ({count}/{review.questions.length})</button>}
     </>}
   </section>;
 }

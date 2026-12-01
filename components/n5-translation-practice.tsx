@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingEvidencePanel } from "@/components/reading-evidence-panel";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
@@ -231,6 +232,7 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
   const [showTranslation, setShowTranslation] = useState(false);
   const [selected,setSelected] = useState<Record<number,number>>({});
   const [submitted,setSubmitted] = useState(false);
+  const [explaining, setExplaining] = useState<number | null>(null);
   const [studyMode,setStudyMode] = useState(true);
   const enriched=hasReadingChoices(review);
   const multipleChoice=enriched&&format==="choice";
@@ -241,12 +243,12 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
     <h3 className="font-semibold">Đọc hiểu tổng hợp · Bài {review.start}–{groupEnd(review.start,level)}</h3>
     <p className="mt-1 text-sm text-muted">{review.title}</p>
     <div className="mt-3 flex flex-wrap gap-2" aria-label="Chế độ đọc hiểu">
-      {([["Học có hỗ trợ",true],["Tự kiểm tra",false]] as const).map(([label,value])=><button type="button" key={label} aria-pressed={studyMode===value} onClick={()=>{if(studyMode===value)return;setStudyMode(value);setSelected({});setSubmitted(false);setShow(false);setShowTranslation(false);}} className={control+(studyMode===value?" border-accent text-accent font-semibold":"")}>{label}</button>)}
+      {([["Học có hỗ trợ",true],["Tự kiểm tra",false]] as const).map(([label,value])=><button type="button" key={label} aria-pressed={studyMode===value} onClick={()=>{if(studyMode===value)return;setStudyMode(value);setSelected({});setSubmitted(false);setExplaining(null);setShow(false);setShowTranslation(false);}} className={control+(studyMode===value?" border-accent text-accent font-semibold":"")}>{label}</button>)}
     </div>
     {!studyMode&&!revealed&&<p className="mt-2 text-xs text-muted">Tra nghĩa và bản dịch được mở sau khi xem kết quả. Furigana và âm thanh vẫn có thể sử dụng.</p>}
     <ReadJapanese text={review.titleJp} tokens={tokens} lookupEnabled={lookupEnabled} compact className="text-sm"/>
     {enriched&&<div className="mt-3 flex flex-wrap gap-2" aria-label="Dạng câu hỏi đọc hiểu">
-      {([["choice","Trắc nghiệm"],["written","Tự luận"]] as const).map(([value,label])=><button type="button" key={value} aria-pressed={format===value} onClick={()=>{if(format===value)return;onFormatChange(value);setShow(false);setSelected({});setSubmitted(false);setShowTranslation(false);}} className={control+(format===value?" border-accent text-accent font-semibold":"")}>{label}</button>)}
+      {([["choice","Trắc nghiệm"],["written","Tự luận"]] as const).map(([value,label])=><button type="button" key={value} aria-pressed={format===value} onClick={()=>{if(format===value)return;onFormatChange(value);setShow(false);setSelected({});setSubmitted(false);setExplaining(null);setShowTranslation(false);}} className={control+(format===value?" border-accent text-accent font-semibold":"")}>{label}</button>)}
     </div>}
     <div className="mt-3"><ReadJapanese text={reviewText(review.passage)} tokens={tokens} lookupEnabled={lookupEnabled} className="text-base"/></div>
     {review.translationVi&&lookupEnabled&&<div className="mt-3">
@@ -268,12 +270,16 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
           </div>;
         })}
         {submitted&&<div className="mt-2 rounded-lg bg-accent-soft p-2 text-sm"><p lang="vi">{q.questionVi}</p><p className="mt-1 font-semibold">Dẫn chứng trong bài</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></div>}
+        {level === "N2" && submitted && <>
+          <button type="button" className={control + " mt-2 text-accent"} aria-expanded={explaining === i} onClick={() => setExplaining(explaining === i ? null : i)}>Soi đáp án</button>
+          {explaining === i && <ReadingEvidencePanel passage={reviewText(review.passage)} tokens={tokens} question={q} number={i + 1} chosen={selected[i]} onClose={() => setExplaining(null)} />}
+        </>}
       </div>:<>
         <textarea key={`${studyMode}:${format}:${i}`} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2" rows={2} aria-label={q.q}/>
         {show&&<div className="mt-1 rounded-lg bg-accent-soft p-2 text-sm"><ReadJapanese text={q.a} tokens={tokens} className="text-sm"/>{isChoiceQuestion(q)&&<><p lang="vi">{q.questionVi}</p><p lang="vi">{q.choices[q.correctIndex].vi} — {q.choices[q.correctIndex].explanationVi}</p><p className="mt-1 font-semibold">Dẫn chứng</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></>}</div>}
       </>}
     </div>)}
-    {multipleChoice?(submitted?<div className="mt-3 flex flex-wrap items-center gap-3"><p role="status" className="font-semibold">Kết quả: {readingScore(review,selected)}/{review.questions.length} câu đúng</p><button type="button" className={control} onClick={()=>{setSelected({});setSubmitted(false);setShowTranslation(false);}}>Làm lại</button></div>:<button type="button" disabled={!allSelected} className={control+" mt-3 font-semibold disabled:opacity-50"} onClick={()=>{if(allSelected)setSubmitted(true);}}>Kiểm tra đáp án</button>):<button type="button" className={control+" mt-3"} onClick={()=>setShow(v=>!v)}>{show?"Ẩn đáp án":"Hiện đáp án đọc hiểu"}</button>}
+    {multipleChoice?(submitted?<div className="mt-3 flex flex-wrap items-center gap-3"><p role="status" className="font-semibold">Kết quả: {readingScore(review,selected)}/{review.questions.length} câu đúng</p><button type="button" className={control} onClick={()=>{setSelected({});setSubmitted(false);setExplaining(null);setShowTranslation(false);}}>Làm lại</button></div>:<button type="button" disabled={!allSelected} className={control+" mt-3 font-semibold disabled:opacity-50"} onClick={()=>{if(allSelected)setSubmitted(true);}}>Kiểm tra đáp án</button>):<button type="button" className={control+" mt-3"} onClick={()=>setShow(v=>!v)}>{show?"Ẩn đáp án":"Hiện đáp án đọc hiểu"}</button>}
   </section>;
 }
 
