@@ -440,3 +440,5 @@
 
 ## 2026-12-01 JST — mở rộng Ôn lại nền tảng (đợt 2)
 - User yêu cầu phát triển tiếp. Giữ 19 chủ đề hiện hành, thêm 12 chủ đề: khả năng, bị động, sai khiến, thể て theo ngữ cảnh, điều kiện, は/が, thời hạn, bổ nghĩa danh từ, nối câu, cho/nhận, điện thoại và báo cáo. Tổng 31 bài, 124 câu. Ví dụ tự soạn, tham khảo Irodori/TUFS; chưa kiểm định độc lập. Giữ trạng thái kiểm tra khi xem bài gợi ý rồi quay lại. Bổ sung test số lượng và bản in bài điện thoại có đáp án. Không sửa DB/module điện; tắt Preview, CI riêng trước phát hành.
+
+- CI 46560898173 @7533f7a PASS 195/195, build 32/32, in điện thoại và regression Kanji/từ vựng PASS. Thêm 5 bài về khẩu hình, 四つ仮名, Katakana, ghép On/Kun, biến âm trợ số từ. Nguồn TUFS và 現代仮名遣い của 文化庁 cho chính tả. Tổng 36 bài/144 câu. Thêm 10 cặp luyện nghe (ngẫu nhiên một âm, chỉ chấm khi phát xong, không thu âm, không lưu server), phân biệt rõ TTS với giọng người thật. Test data/logic; cần CI mới và kiểm thật audio/mobile. Không deploy.
