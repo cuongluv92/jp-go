@@ -1,4 +1,5 @@
 "use client";
+import {AnswerInk} from "./ink-pad";
 import {useRef,useState} from "react";
 import {createPortal} from "react-dom";
 import {AccentDisplay,VocabularyPitch,useAccentBatch} from "@/components/vocabulary-pitch";
@@ -93,7 +94,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
       <p className="text-sm text-muted">Câu {index+1}/{session.length}</p>
       {writingPrompts(word,mode,showReading).map(p=><div key={p.label}><p className="text-xs text-muted">{p.label}</p><p className="text-lg font-semibold whitespace-pre-line">{p.value}</p></div>)}
       <form onSubmit={e=>{e.preventDefault();if(!composing.current)check();}} className="space-y-2">
-       <input aria-label="Nhập đáp án" lang={mode==="meaningVi"?"vi":"ja"} autoComplete="off" spellCheck={false} autoCapitalize="off" className="w-full rounded-lg border border-border bg-surface p-3 text-lg" value={answer} disabled={!!result} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={()=>{composing.current=false;}} onChange={e=>setAnswer(e.target.value)} placeholder="Nhập đáp án…"/>
+       <input aria-label="Nhập đáp án" lang={mode==="meaningVi"?"vi":"ja"} autoComplete="off" spellCheck={false} autoCapitalize="off" className="w-full rounded-lg border border-border bg-surface p-3 text-lg" value={answer} disabled={!!result} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={()=>{composing.current=false;}} onChange={e=>setAnswer(e.target.value)} placeholder="Nhập đáp án…"/><AnswerInk key={word?.id+":"+index+":"+mode} disabled={!!result}/>
        <button type="submit" disabled={!answer.trim()||!!result} className={control}>Kiểm tra</button>
        <button type="button" disabled={!!result} className={control} onClick={()=>grade(false)}>Không nhớ / Xem đáp án</button>
       </form>

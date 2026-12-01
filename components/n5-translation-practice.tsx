@@ -1,4 +1,5 @@
 "use client";
+import {AnswerInk} from "./ink-pad";
 
 import { ReadingEvidencePanel } from "@/components/reading-evidence-panel";
 import Link from "next/link";
@@ -275,7 +276,7 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
           {explaining === i && <ReadingEvidencePanel passage={reviewText(review.passage)} tokens={tokens} question={q} number={i + 1} chosen={selected[i]} onClose={() => setExplaining(null)} />}
         </>}
       </div>:<>
-        <textarea key={`${studyMode}:${format}:${i}`} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2" rows={2} aria-label={q.q}/>
+        <textarea key={`${studyMode}:${format}:${i}`} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2" rows={2} lang="ja" aria-label={q.q}/><AnswerInk key={`${level}:${review.start}:${studyMode}:${format}:${i}`}/>
         {show&&<div className="mt-1 rounded-lg bg-accent-soft p-2 text-sm"><ReadJapanese text={q.a} tokens={tokens} className="text-sm"/>{isChoiceQuestion(q)&&<><p lang="vi">{q.questionVi}</p><p lang="vi">{q.choices[q.correctIndex].vi} — {q.choices[q.correctIndex].explanationVi}</p><p className="mt-1 font-semibold">Dẫn chứng</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></>}</div>}
       </>}
     </div>)}
@@ -335,7 +336,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     </div>
     <h4 className="mt-5 text-sm font-semibold">Bài dịch của bạn</h4>
     {lesson.pairs.map((p,i) => <div key={i} className="mt-2">
-      <label className="block text-xs text-muted">{(level==="N3"||level==="N2")?"Mục dịch":"Câu"} {i+1}<textarea rows={(level==="N3"||level==="N2")?4:2} value={drafts[mode][i]} onChange={e => {const v=e.target.value;setDrafts(prev => ({...prev,[mode]:prev[mode].map((s,j)=>i===j?v:s)}));}} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2 text-sm text-foreground" lang={read ? "vi" : "ja"} /></label>
+      <label className="block text-xs text-muted">{(level==="N3"||level==="N2")?"Mục dịch":"Câu"} {i+1}<textarea rows={(level==="N3"||level==="N2")?4:2} value={drafts[mode][i]} onChange={e => {const v=e.target.value;setDrafts(prev => ({...prev,[mode]:prev[mode].map((s,j)=>i===j?v:s)}));}} className="mt-1 block w-full rounded-lg border border-border bg-surface p-2 text-sm text-foreground" lang={read ? "vi" : "ja"} /></label><AnswerInk key={`${level}:${mode}:${i}`}/>
       {showAnswers && (read ? <p className="mt-1 text-sm text-accent" lang="vi">{p.vi}</p> : <div className="mt-1 text-accent"><ReadJapanese text={p.jp} tokens={tokens} className="text-sm"/></div>)}
     </div>)}
     <button type="button" className={control + " mt-3 font-semibold text-accent"} onClick={() => setShowAnswers(v => !v)}>{showAnswers ? "Ẩn đáp án" : "Hiện đáp án tham khảo"}</button>

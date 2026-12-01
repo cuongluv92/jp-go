@@ -1,0 +1,12 @@
+import {describe,it,expect} from "vitest";
+import {radicals} from "./radicals";
+import {verbPairs} from "./foundation-pairs";
+import {contrastPairIds,pairContrast} from "./foundation-pair-contrast";
+import {inkPoint} from "@/components/ink-pad";
+import {radicalPrintRows} from "@/components/radical-workshop";
+import {kanjiSheetPages} from "./kanji-sheet";
+describe("expanded foundation study",()=>{
+ it("covers the 100 existing pair IDs, same noun and contrasting case particles",()=>{expect(contrastPairIds).toEqual(verbPairs.map(p=>p.id));for(const p of verbPairs){const c=pairContrast(p);expect(c.auto.noun).toBe(c.trans.noun);expect(c.auto.jp).toContain(c.auto.noun+"が");expect(c.trans.jp).toContain(c.trans.noun+"を");expect(c.auto.verb).not.toBe(c.trans.verb);expect(c.auto.vi).not.toBe(c.trans.vi);}});
+ it("has exactly 214 ordered traditional radical glyphs and preserves last print page",()=>{expect(radicals).toHaveLength(214);expect(new Set(radicals.map(r=>r.glyph)).size).toBe(214);radicals.forEach((r,i)=>{expect(r.id).toBe(i+1);expect(r.glyph).toBe(String.fromCodePoint(0x2f00+i).normalize("NFKC"));expect(r.meaning).toBeTruthy();});expect(Array.from({length:17},(_,i)=>radicals.filter(r=>r.strokes===i+1).length)).toEqual([6,23,31,34,23,29,20,9,11,8,6,4,4,2,1,2,1]);const pages=kanjiSheetPages(radicalPrintRows(radicals),10);expect(pages).toHaveLength(22);expect(pages.at(-1)?.map(r=>r.id)).toEqual(["211","212","213","214"]);});
+ it("scales and clamps ink points independently of device screen size",()=>{const r={left:10,top:20,width:200,height:100};expect(inkPoint(110,70,r,600,200)).toEqual({x:300,y:100});expect(inkPoint(-1,999,r,600,200)).toEqual({x:0,y:200});});
+});

@@ -1,4 +1,5 @@
 "use client";
+import {AnswerInk} from "./ink-pad";
 
 import { useState } from "react";
 import { QuizReviewText } from "@/components/quiz-review-text";
@@ -91,9 +92,11 @@ export function QuizRunner({
             disabled={typedChecked}
             autoFocus
             inputMode="text"
+            lang="ja"
             placeholder="Nhập đáp án tiếng Nhật..."
             className="rounded-xl border border-border bg-surface px-3 py-3 text-center font-jp text-lg outline-none focus:border-accent disabled:opacity-70"
           />
+          <AnswerInk key={index} disabled={typedChecked}/>
           {typedChecked && (
             <div className={`rounded-xl border p-3 text-sm ${normalizeJapaneseAnswer(typedInput) === normalizeJapaneseAnswer(item.answer!) ? "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300" : "border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300"}`}>
               <p className="font-semibold">
