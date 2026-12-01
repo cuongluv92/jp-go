@@ -7,6 +7,8 @@ import { Suspense, useMemo, useState } from "react";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
 import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
+import { AccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
+import { accentKey,accentNotice } from "@/lib/vocabulary-accent";
 import { vocabularyWritingOptions,defaultWritingGroup,isWritingLevel } from "@/lib/vocabulary-writing";
 import { LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
 import { filterWords, type VocabularyFilter } from "@/lib/data/selectors";
@@ -148,6 +150,12 @@ function VocabularyPageContent() {
 
   const headerScope = effectiveLevel ? `${effectiveLevel} · ${levelWords.length} từ` : `${visibleWords.length} từ`;
 
+  const [showAccent,setShowAccent]=useState(false);
+  const [accentPage,setAccentPage]=useState(0);
+  const accentPageCount=Math.max(1,Math.ceil(filtered.length/40));
+  const safeAccentPage=Math.min(accentPage,accentPageCount-1);
+  const visibleAccentWords=showAccent?filtered.slice(safeAccentPage*40,safeAccentPage*40+40):filtered;
+  const accents=useAccentBatch(showAccent?visibleAccentWords:[],showAccent);
   const writingOptions=useMemo(()=>collection==="current"&&isWritingLevel(effectiveLevel)?vocabularyWritingOptions(lessonOrderedWords):[],[collection,effectiveLevel,lessonOrderedWords]);
   const writingGroup=writingOptions.find(group=>group.id===writingLesson);
   if(writingLesson&&writingGroup&&isWritingLevel(effectiveLevel))return <div className="space-y-3">
@@ -301,8 +309,10 @@ function VocabularyPageContent() {
         <span>{filtered.length} từ đang hiển thị</span>
       </div>
 
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm (tối đa 40 từ/trang)</label>
+      {showAccent&&<div className="space-y-1 text-xs text-muted"><p>{accentNotice} · {accents.loading?"Đang tải…":accents.errors.length?"Có phần tải thất bại.":"Chỉ hiển thị từ khớp chữ và cách đọc."} {accents.errors.length>0&&<button className="underline" onClick={accents.retry}>Thử lại</button>}</p><div className="flex items-center gap-3"><button disabled={safeAccentPage===0} onClick={()=>setAccentPage(safeAccentPage-1)}>← Trước</button><span>{safeAccentPage+1}/{accentPageCount}</span><button disabled={safeAccentPage>=accentPageCount-1} onClick={()=>setAccentPage(safeAccentPage+1)}>Sau →</button></div></div>}
       <ul className="flex flex-col gap-2">
-        {filtered.map((word) => {
+        {visibleAccentWords.map((word) => {
           const tone = JLPT_TONES[word.jlpt];
           return (
             <li key={word.id}>
@@ -315,6 +325,7 @@ function VocabularyPageContent() {
                     {word.progress.isFavorite && <span aria-hidden>⭐</span>}
                   </div>
                   <p className="truncate text-xs leading-5 text-muted">{word.reading} · {word.meaningVi}</p>
+                  {showAccent&&!accents.loading&&<AccentDisplay compact match={accents.map[accentKey(word)]}/>}
                 </div>
                 <StatusBadge status={word.progress.status} />
               </Link>

@@ -6,6 +6,7 @@ import { MaziiLink } from "@/components/mazii-link";
 import { PersonalExamples } from "@/components/personal-examples";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { PronounceButton } from "@/components/pronounce-button";
+import { VocabularyPitch } from "@/components/vocabulary-pitch";
 import { getContextualConjugation } from "@/lib/conjugation-context";
 import { getExamplesForWord } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -78,6 +79,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
         </div>
 
         <p className="mt-3 text-lg">{word.meaningVi}</p>
+        <div className="mt-3"><VocabularyPitch key={word.id} word={word}/></div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-slate-100 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-zinc-200">

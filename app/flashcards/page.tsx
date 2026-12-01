@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { PronounceButton } from "@/components/pronounce-button";
+import { VocabularyPitch } from "@/components/vocabulary-pitch";
 import { getExamplesForWord } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
 import type { FlashcardGrade } from "@/lib/types";
@@ -78,6 +79,7 @@ export default function FlashcardsPage() {
             <p className="font-jp text-2xl font-semibold">{current.word}</p>
             <p className="text-base text-muted">{current.reading}</p>
             <p className="text-lg font-medium">{current.meaningVi}</p>
+            <div className="w-full" onClick={e=>e.stopPropagation()}><VocabularyPitch key={current.id} word={current} compact/></div>
             {getExamplesForWord(examples, current.id)
               .slice(0, 1)
               .map((example) => (
