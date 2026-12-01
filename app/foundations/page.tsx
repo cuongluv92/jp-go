@@ -14,7 +14,7 @@ import {FoundationReview} from "@/components/foundation-review";
 import {SentenceWorkshop} from "@/components/foundation-sentence-workshop";
 import {PitchWorkshop} from "@/components/foundation-pitch";
 import {FoundationBook} from "@/components/foundation-book";
-import {KanaMouthPrint} from "@/components/kana-mouth";
+import {KanaMouthWorkshop,KanaMouthPrint} from "@/components/kana-mouth";
 import {SoundLessonCards,SoundLessonPrint,soundVisualPrintCss} from "@/components/foundation-sound-visual";
 import {useFoundationReview} from "@/lib/use-foundation-review";
 import type {ReviewItem,ReviewState} from "@/lib/foundation-review";
