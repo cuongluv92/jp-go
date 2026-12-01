@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "chatgpt/foundations-real-04": false
+    }
+  }
+}
