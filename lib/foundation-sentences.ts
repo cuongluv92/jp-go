@@ -25,9 +25,33 @@ s("not-only","N2","Không chỉ giá mà chất lượng cũng quan trọng.","S
 s("depending","N2","Cách xử lý khác nhau tùy tình huống.","Giải thích quy trình.",["状況によって","対応の仕方が","異なります"],"じょうきょうによってたいおうのしかたがことなります","～によって: tùy theo.",[[1,0,2]]),
 s("regardless","N2","Bất kể kinh nghiệm, ai cũng có thể ứng tuyển.","Điều kiện tuyển dụng giả định.",["経験の有無にかかわらず","誰でも","応募できます"],"けいけんのうむにかかわらずだれでもおうぼできます","～にかかわらず: bất kể.",[[1,0,2]]),
 s("because","N2","Vì là việc quan trọng nên cần xác nhận kỹ.","Nêu lý do.",["重要なことだけに","十分な確認が","必要です"],"じゅうようなことだけにじゅうぶんなかくにんがひつようです","～だけに: chính vì đặc điểm đó."),
-s("without","N2","Không thể tiến hành nếu không có sự hợp tác của mọi người.","Nêu điều kiện cần.",["皆さんの協力なしには","進めることが","できません"],"みなさんのきょうりょくなしにはすすめることができません","～なしには～ない: nếu không có thì không thể.")
+s("without","N2","Không thể tiến hành nếu không có sự hợp tác của mọi người.","Nêu điều kiện cần.",["皆さんの協力なしには","進めることが","できません"],"みなさんのきょうりょくなしにはすすめることができません","～なしには～ない: nếu không có thì không thể."),
+s("n5-location","N5","Tôi mua rau ở siêu thị gần nhà.","Mua sắm hằng ngày.",["家の近くのスーパーで","野菜を","買います"],"いえのちかくのスーパーでやさいをかいます","で chỉ nơi hành động; を chỉ đối tượng mua.",[[1,0,2]]),
+s("n5-time","N5","Mỗi ngày tôi thức dậy lúc 6 giờ.","Nói thời gian sinh hoạt.",["毎日","六時に","起きます"],"まいにちろくじにおきます","に đánh dấu mốc giờ cụ thể.",[[1,0,2]]),
+s("n5-adjective","N5","Chiếc túi này nhỏ nhưng tiện.","Đánh giá một đồ vật.",["このかばんは","小さいですが","便利です"],"このかばんはちいさいですがべんりです","が nối hai đặc điểm tương phản.",[]),
+s("n5-family","N5","Tôi sống cùng gia đình ở Tokyo.","Giới thiệu nơi sống.",["東京で","家族と","暮らしています"],"とうきょうでかぞくとくらしています","で chỉ nơi sinh sống; と chỉ người cùng làm.",[[1,0,2]]),
+s("n5-invitation","N5","Chủ nhật này đi xem phim cùng nhau nhé?","Rủ bạn đi chơi.",["今度の日曜日","一緒に","映画を","見に行きませんか"],"こんどのにちようびいっしょにえいがをみにいきませんか","Vます bỏ ます＋に行く chỉ mục đích; ～ませんか rủ rê.",[[1,0,2,3],[0,2,1,3],[1,2,0,3],[2,0,1,3],[2,1,0,3]]),
+s("n5-price","N5","Quyển sách đó giá bao nhiêu?","Hỏi giá ở cửa hàng.",["その本は","いくら","ですか"],"そのほんはいくらですか","いくら hỏi giá; は nêu chủ đề.",[]),
+s("n4-obligation","N4","Phải gửi báo cáo trước thứ Sáu.","Nhắc hạn nộp.",["金曜日までに","報告書を","出さなければなりません"],"きんようびまでにほうこくしょをださなければなりません","までに là hạn hoàn thành; ～なければならない chỉ nghĩa vụ.",[[1,0,2]]),
+s("n4-preparation","N4","Tôi đã đặt chỗ trước khi đi du lịch.","Chuẩn bị cho chuyến đi.",["旅行の前に","ホテルを","予約しておきました"],"りょこうのまえにホテルをよやくしておきました","～ておく làm trước để chuẩn bị.",[[1,0,2]]),
+s("n4-accident","N4","Tôi lỡ để quên ô trên tàu.","Báo sự cố.",["電車の中に","傘を","忘れてしまいました"],"でんしゃのなかにかさをわすれてしまいました","～てしまう ở đây gợi tiếc nuối; に chỉ nơi để quên.",[[1,0,2]]),
+s("n4-comparison","N4","Đi tàu nhanh hơn đi xe buýt.","So sánh phương tiện.",["バスより","電車のほうが","速いです"],"バスよりでんしゃのほうがはやいです","AよりBのほうが: B hơn A.",[[1,0,2]]),
+s("n4-benefit","N4","Bạn tôi đã giải thích cách làm cho tôi.","Nói sự giúp đỡ nhận được.",["友達が","やり方を","説明してくれました"],"ともだちがやりかたをせつめいしてくれました","～てくれる nhấn lợi ích đối với người nói.",[[1,0,2]]),
+s("n4-simultaneous","N4","Tôi vừa nghe radio vừa dọn phòng.","Hai hành động cùng lúc.",["ラジオを聞きながら","部屋を","掃除します"],"ラジオをききながらへやをそうじします","ながら nối hành động phụ với hành động chính.",[]),
+s("n3-cause","N3","Do mưa lớn nên chuyến bay bị hủy.","Thông báo sự việc.",["大雨のため","予定していた便が","欠航になりました"],"おおあめのためよていしていたびんがけっこうになりました","Nのため chỉ nguyên nhân, phù hợp văn thông báo.",[[1,0,2]]),
+s("n3-result","N3","Tôi đã thử hỏi người phụ trách nhưng chưa nhận được câu trả lời.","Báo tiến độ.",["担当者に","聞いてみましたが","まだ返事が","来ていません"],"たんとうしゃにきいてみましたがまだへんじがきていません","～てみる là thử làm; ～ていない chỉ tình trạng chưa xảy ra.",[]),
+s("n3-rule","N3","Theo quy định, ở đây phải đeo thẻ nhân viên.","Giải thích nội quy.",["ここでは","社員証を","着用することになっています"],"ここではしゃいんしょうをちゃくようすることになっています","～ことになっている biểu thị quy định/sắp xếp hiện hành.",[[1,0,2]]),
+s("n3-apology","N3","Tôi xin lỗi vì đã khiến anh/chị phải chờ lâu.","Xin lỗi lịch sự.",["長い時間","お待たせして","申し訳ありません"],"ながいじかんおまたせしてもうしわけありません","お待たせする là cách nói lịch sự khi khiến người khác chờ.",[]),
+s("n3-avoid","N3","Tôi kiểm tra địa chỉ để không gửi nhầm.","Phòng tránh lỗi.",["送り先を間違えないように","発送前に","住所を","確認します"],"おくりさきをまちがえないようにはっそうまえにじゅうしょをかくにんします","～ないように nêu mục đích phòng tránh.",[[1,0,2,3],[0,2,1,3],[1,2,0,3],[2,0,1,3],[2,1,0,3]]),
+s("n3-expectation","N3","Nếu theo lịch trình, hành lý chắc đã đến rồi.","Suy luận có căn cứ.",["予定どおりなら","荷物は","もう届いているはずです"],"よていどおりならにもつはもうとどいているはずです","～はずだ diễn tả kỳ vọng, không đảm bảo thực tế.",[[1,0,2]]),
+s("n2-change","N2","Cùng với việc dân số tăng, nhu cầu nhà ở cũng đang tăng.","Mô tả xu hướng.",["人口の増加に伴い","住宅の需要も","高まりつつあります"],"じんこうのぞうかにともないじゅうたくのじゅようもたかまりつつあります","～に伴い chỉ thay đổi đi kèm; ～つつある chỉ quá trình đang diễn ra.",[[1,0,2]]),
+s("n2-concession","N2","Dù bận đến đâu, cũng không thể bỏ qua việc xác nhận cuối cùng.","Quy tắc chất lượng.",["いくら忙しくても","最終確認を","省くわけにはいきません"],"いくらいそがしくてもさいしゅうかくにんをはぶくわけにはいきません","～わけにはいかない chỉ không thể vì trách nhiệm/hoàn cảnh, không phải thiếu khả năng.",[[1,0,2]]),
+s("n2-condition","N2","Một khi đã nhận công việc, tôi muốn chịu trách nhiệm đến cuối.","Nêu quyết tâm.",["仕事を引き受けた以上","最後まで","責任を持ちたいです"],"しごとをひきうけたいじょうさいごまでせきにんをもちたいです","～以上 biểu thị tiền đề kéo theo trách nhiệm hoặc quyết tâm.",[]),
+s("n2-revision","N2","Trên cơ sở phản hồi của người dùng, chúng tôi sẽ xem xét lại phương pháp.","Kế hoạch cải tiến.",["利用者の意見を踏まえて","今後の進め方を","見直す予定です"],"りようしゃのいけんをふまえてこんごのすすめかたをみなおすよていです","～を踏まえて: căn cứ vào thông tin để ra quyết định.",[[1,0,2]]),
+s("n2-warning","N2","Nếu chỉ dựa vào kết quả lần này, có nguy cơ đưa ra kết luận sai.","Đánh giá dữ liệu.",["今回の結果だけで","判断すると","誤った結論を出すおそれがあります"],"こんかいのけっかだけではんだんするとあやまったけつろんをだすおそれがあります","～おそれがある biểu thị nguy cơ kết quả bất lợi.",[]),
+s("n2-contrast","N2","Trong khi năm ngoái doanh thu tăng, năm nay lại giảm đáng kể.","So sánh báo cáo.",["昨年は売上が伸びたのに対し","今年は","大幅に落ち込んでいます"],"さくねんはうりあげがのびたのにたいしことしはおおはばにおちこんでいます","～のに対し nêu hai tình hình tương phản.",[])
 ];
 export const sentenceText=(e:SentenceExercise,order=e.orders[0])=>order.map(i=>e.chunks[i]).join("")+"。";
-export function shuffledChunks(e:SentenceExercise,random:()=>number=Math.random){const order=e.chunks.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}if(e.orders.some(o=>o.join(",")===order.join(",")))order.reverse();return order;}
+export function shuffledChunks(e:SentenceExercise,random:()=>number=Math.random){const order=e.chunks.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}if(correctOrder(e,order)){const reversed=[...order].reverse();if(!correctOrder(e,reversed))return reversed;for(let i=0;i<order.length;i++)for(let j=i+1;j<order.length;j++){const candidate=[...order];[candidate[i],candidate[j]]=[candidate[j],candidate[i]];if(!correctOrder(e,candidate))return candidate;}}return order;}
 export const correctOrder=(e:SentenceExercise,order:readonly number[])=>e.orders.some(o=>o.join(",")===order.join(","));
 export const sentenceOptions=(e:SentenceExercise)=>e.orders.map(o=>sentenceText(e,o));

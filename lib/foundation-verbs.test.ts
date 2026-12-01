@@ -12,3 +12,6 @@ describe("contrastive verb pairs",()=>{
  it("keeps all paired readings, meanings and unique unambiguous choices",()=>{expect(verbPairs).toHaveLength(100);expect(new Set(verbPairs.map(p=>p.id)).size).toBe(verbPairs.length);for(const p of verbPairs){const a=pairExample(p,"auto"),t=pairExample(p,"trans");expect(a.answer).not.toBe(t.answer);for(const e of [a,t]){expect(e.jp.endsWith(e.answer+"。")).toBe(true);expect(e.kana.endsWith(e.reading+"。")).toBe(true);expect(e.vi.trim()).not.toBe("");expect(e.prompt).toContain("（　）");}}});
  it("builds a round with the exact selected example and both choices",()=>{const round=makePairRound(verbPairs,()=>.2);expect(round).toHaveLength(10);expect(new Set(round.map(r=>r.pair.id)).size).toBe(10);for(const r of round){expect(r.options).toContain(r.example.answer);expect(r.options).toHaveLength(2);expect(r.example).toEqual(pairExample(r.pair,r.side));}});
 });
+
+import {formGuide} from "@/lib/foundation-form-guide";
+it("provides a complete usage guide for every displayed form",()=>{expect(Object.keys(formGuide).sort()).toEqual([...formKeys].sort());for(const k of formKeys){const g=formGuide[k];expect([g.usage,g.rule,g.jp,g.kana,g.vi,g.contrast].every(s=>s.trim().length>0)).toBe(true);}});
