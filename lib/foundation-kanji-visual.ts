@@ -82,7 +82,7 @@ const details:Record<string,Detail>={
             "jp": "高い",
             "kana": "たかい",
             "vi": "Cao; đắt",
-            "note": "い là okurigana của tính từ."
+            "note": "い là okurigana; 高く・高かった là dạng biến đổi."
           },
           {
             "jp": "高さ",
@@ -100,7 +100,7 @@ const details:Record<string,Detail>={
             "jp": "入口",
             "kana": "いりぐち",
             "vi": "Lối vào",
-            "note": "Kun＋Kun, cách viết thông dụng không có okurigana."
+            "note": "入（いり）＋口（くち→ぐち）; cách viết không okurigana được phép theo 通則6."
           }
         ]
       },
@@ -253,6 +253,14 @@ const details:Record<string,Detail>={
       {
         "label": "漢字ペディア · 熟字訓",
         "url": "https://www.kanjipedia.jp/include/popup_kotoba.html"
+      },
+      {
+        "label": "漢字ペディア · định nghĩa 熟字訓",
+        "url": "https://www.kanjipedia.jp/kotoba/0003212100"
+      },
+      {
+        "label": "文化庁 · 送り仮名 通則6",
+        "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html"
       }
     ]
   },
@@ -387,13 +395,13 @@ const details:Record<string,Detail>={
             "note": "Tên địa danh."
           },
           {
-            "jp": "日本橋（東京）",
+            "jp": "日本橋",
             "kana": "にほんばし",
             "vi": "Nihonbashi, Tokyo",
             "note": "Tên khu vực Tokyo."
           },
           {
-            "jp": "日本橋（大阪）",
+            "jp": "日本橋",
             "kana": "にっぽんばし",
             "vi": "Nipponbashi, Osaka",
             "note": "Tên khu vực Osaka."
@@ -481,6 +489,14 @@ const details:Record<string,Detail>={
       {
         "label": "文化庁 · 音訓索引",
         "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/joyokanjisakuin/index.html"
+      },
+      {
+        "label": "大阪市 · 日本橋 にっぽんばし",
+        "url": "https://www.city.osaka.lg.jp/naniwa/page/0000008866.html"
+      },
+      {
+        "label": "漢字ペディア · 場 và hai cách đọc 市場",
+        "url": "https://www.kanjipedia.jp/kanji/0003516000"
       }
     ]
   },
@@ -552,7 +568,7 @@ const details:Record<string,Detail>={
             "jp": "情",
             "kana": "じょう",
             "vi": "Tình cảm (On)",
-            "note": "忄＋青; 感情（かんじょう）: cảm xúc.",
+            "note": "忄＋青; 感情（かんじょう）: cảm xúc. Còn âm セイ như 風情（ふぜい）.",
             "parts": [
               "忄",
               "青"
@@ -780,6 +796,14 @@ const details:Record<string,Detail>={
       {
         "label": "文化庁 · mẫu chữ viết tay",
         "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/joyokanjihyo_sakuin/"
+      },
+      {
+        "label": "漢字ペディア · 休",
+        "url": "https://www.kanjipedia.jp/kanji/0001375100/"
+      },
+      {
+        "label": "漢字ペディア · bộ thủ và phân loại",
+        "url": "https://www.kanjipedia.jp/include/popup_bushu.html"
       }
     ]
   },
@@ -1043,3 +1067,267 @@ export function kanjiVisualLayout(lesson:FoundationLesson){
  return {intro:d.intro,groups};
 }
 export const kanjiPracticeCharacters=["休","林","国","語","清","晴","情","十","川","三","田","近","未","末","土","士","日","目"] as const;
+
+export type KanjiRubyPart=readonly [text:string,reading?:string];
+// Curated mixed-script spans; never infer a reading from character count.
+const mixedRuby:Record<string,readonly KanjiRubyPart[]>={
+  "食べる": [
+    [
+      "食",
+      "た"
+    ],
+    [
+      "べる"
+    ]
+  ],
+  "生きる": [
+    [
+      "生",
+      "い"
+    ],
+    [
+      "きる"
+    ]
+  ],
+  "生まれる": [
+    [
+      "生",
+      "う"
+    ],
+    [
+      "まれる"
+    ]
+  ],
+  "読む": [
+    [
+      "読",
+      "よ"
+    ],
+    [
+      "む"
+    ]
+  ],
+  "読んだ": [
+    [
+      "読",
+      "よ"
+    ],
+    [
+      "んだ"
+    ]
+  ],
+  "高い": [
+    [
+      "高",
+      "たか"
+    ],
+    [
+      "い"
+    ]
+  ],
+  "高さ": [
+    [
+      "高",
+      "たか"
+    ],
+    [
+      "さ"
+    ]
+  ],
+  "大人になりました。": [
+    [
+      "大人",
+      "おとな"
+    ],
+    [
+      "になりました。"
+    ]
+  ],
+  "行く": [
+    [
+      "行",
+      "い"
+    ],
+    [
+      "く"
+    ]
+  ],
+  "日本語を勉強しています。": [
+    [
+      "日本語",
+      "にほんご"
+    ],
+    [
+      "を"
+    ],
+    [
+      "勉強",
+      "べんきょう"
+    ],
+    [
+      "しています。"
+    ]
+  ],
+  "人気の店": [
+    [
+      "人気",
+      "にんき"
+    ],
+    [
+      "の"
+    ],
+    [
+      "店",
+      "みせ"
+    ]
+  ],
+  "人気がない道": [
+    [
+      "人気",
+      "ひとけ"
+    ],
+    [
+      "がない"
+    ],
+    [
+      "道",
+      "みち"
+    ]
+  ],
+  "市場で魚を買う。": [
+    [
+      "市場",
+      "いちば"
+    ],
+    [
+      "で"
+    ],
+    [
+      "魚",
+      "さかな"
+    ],
+    [
+      "を"
+    ],
+    [
+      "買",
+      "か"
+    ],
+    [
+      "う。"
+    ]
+  ],
+  "四月一日": [
+    [
+      "四月",
+      "しがつ"
+    ],
+    [
+      "一日",
+      "ついたち"
+    ]
+  ],
+  "一日中働いた。": [
+    [
+      "一日中",
+      "いちにちじゅう"
+    ],
+    [
+      "働",
+      "はたら"
+    ],
+    [
+      "いた。"
+    ]
+  ],
+  "お名前は何とお読みしますか。": [
+    [
+      "お"
+    ],
+    [
+      "名前",
+      "なまえ"
+    ],
+    [
+      "は"
+    ],
+    [
+      "何",
+      "なん"
+    ],
+    [
+      "とお"
+    ],
+    [
+      "読",
+      "よ"
+    ],
+    [
+      "みしますか。"
+    ]
+  ],
+  "休む": [
+    [
+      "休",
+      "やす"
+    ],
+    [
+      "む"
+    ]
+  ],
+  "近い": [
+    [
+      "近",
+      "ちか"
+    ],
+    [
+      "い"
+    ]
+  ],
+  "書く": [
+    [
+      "書",
+      "か"
+    ],
+    [
+      "く"
+    ]
+  ],
+  "山道を歩く。": [
+    [
+      "山道",
+      "やまみち"
+    ],
+    [
+      "を"
+    ],
+    [
+      "歩",
+      "ある"
+    ],
+    [
+      "く。"
+    ]
+  ],
+  "台所で料理する。": [
+    [
+      "台所",
+      "だいどころ"
+    ],
+    [
+      "で"
+    ],
+    [
+      "料理",
+      "りょうり"
+    ],
+    [
+      "する。"
+    ]
+  ]
+};
+export function kanjiRuby(jp:string,kana:string):readonly KanjiRubyPart[]|null{
+ const parts=mixedRuby[jp]??(/^[\p{Script=Han}]+$/u.test(jp)?[[jp,kana] as const]:null);
+ if(!parts||parts.map(p=>p[0]).join("")!==jp||parts.map(p=>p[1]??p[0]).join("")!==kana)return null;
+ return parts;
+}
