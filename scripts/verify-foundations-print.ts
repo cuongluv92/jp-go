@@ -15,7 +15,7 @@ const dir=mkdtempSync(join(tmpdir(),"jp-foundations-print-"));
 function print(name:string,id:string,markup:string,css:string,expected:number|null,markers:string[]){
  const html=join(dir,name+".html"),pdf=join(dir,name+".pdf");writeFileSync(html,'<!doctype html><html><meta charset="utf-8"><style>'+css+'</style><body><div id="'+id+'">'+markup+'</div></body></html>');const run=spawnSync(chrome!,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,name),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});if(run.status!==0)throw Error(run.stderr);
  const info=spawnSync("pdfinfo",[pdf],{encoding:"utf8"});if(info.status!==0)throw Error(info.stderr);const pages=Number(info.stdout.match(/^Pages:\s+(\d+)/m)?.[1]);if(!Number.isFinite(pages)||pages<1||(expected!==null&&pages!==expected))throw Error(name+" unexpected pages "+pages);
- const out=spawnSync("pdftotext",[pdf,"-"],{encoding:"utf8"});if(out.status!==0)throw Error(out.stderr);for(const m of markers)if(!out.stdout.includes(m))throw Error(name+" missing "+m);
+ const out=spawnSync("pdftotext",[pdf,"-"],{encoding:"utf8"});if(out.status!==0)throw Error(out.stderr);for(const m of markers)if(m.startsWith("MUC")?out.stdout.split(m).length!==2:!out.stdout.includes(m))throw Error(name+" missing or duplicate row marker "+m);
  console.log("PRINT PASS: "+name+" / "+pages+" A4 pages / "+markers.length+" markers");
 }
 try{
