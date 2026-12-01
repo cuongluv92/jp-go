@@ -116,8 +116,8 @@ const details:Record<string,Detail>={
         "prompt": "Không biết địa chỉ (không có thông tin):",
         "choices": [
           "住所は知りません",
-          "住所はできません",
-          "住所はいません"
+          "住所はいません",
+          "住所はできません"
         ],
         "answer": 0,
         "why": "知らない là phủ định thông dụng của trạng thái biết."
@@ -135,8 +135,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Có người trong phòng họp?",
         "choices": [
-          "人ができます",
           "人があります",
+          "人ができます",
           "人がいます"
         ],
         "answer": 2,
@@ -269,41 +269,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "読んどく là dạng rút gọn của?",
         "choices": [
+          "読んでしまう",
           "読んでおく",
-          "読んでいる",
-          "読んでしまう"
+          "読んでいる"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "でおく→どく."
       },
       {
         "prompt": "飲んじゃった tương ứng?",
         "choices": [
           "飲んでおいた",
-          "飲んでしまった",
-          "飲んでいた"
+          "飲んでいた",
+          "飲んでしまった"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "でしまった→じゃった."
       },
       {
         "prompt": "帰らなきゃ nghĩa là?",
         "choices": [
-          "Đã về",
+          "Phải về",
           "Không được về",
-          "Phải về"
+          "Đã về"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "なければ được rút gọn, lược vế nghĩa vụ."
       },
       {
         "prompt": "Báo cáo khách hàng: dạng phù hợp?",
         "choices": [
-          "確認しておきます",
           "確認しとくね",
+          "確認しておきます",
           "確認しとくよ"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Dạng đầy đủ lịch sự."
       }
     ],
@@ -436,41 +436,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Khách đã đến, dùng tôn kính?",
         "choices": [
-          "お客様がいらっしゃいました",
+          "お客様が参りました",
           "お客様が伺いました",
-          "お客様が参りました"
+          "お客様がいらっしゃいました"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "いらっしゃる nâng chủ thể khách."
       },
       {
         "prompt": "Tự giới thiệu tên lịch sự?",
         "choices": [
-          "山田とおっしゃいます",
           "山田と申します",
+          "山田とおっしゃいます",
           "山田がいらっしゃいます"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "申す là 謙譲語II."
       },
       {
         "prompt": "Nói với khách về trưởng phòng phía mình đang ra ngoài?",
         "choices": [
-          "田中様は外出なさっています",
           "田中がいないよ",
-          "部長の田中は外出しております"
+          "部長の田中は外出しております",
+          "田中様は外出なさっています"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "Không nâng người thuộc phía mình khi nói với bên ngoài."
       },
       {
         "prompt": "Nhờ điền vào đây?",
         "choices": [
-          "こちらにご記入いただけますか",
           "こちらが記入しました",
-          "こちらを伺います"
+          "こちらを伺います",
+          "こちらにご記入いただけますか"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "ご〜いただけますか là lời nhờ lịch sự."
       }
     ],
@@ -601,8 +601,8 @@ const details:Record<string,Detail>={
         "prompt": "Tôi nhận quà từ bạn?",
         "choices": [
           "友達からプレゼントをもらった",
-          "友達がプレゼントをもらった",
-          "友達にプレゼントをあげた"
+          "友達にプレゼントをあげた",
+          "友達がプレゼントをもらった"
         ],
         "answer": 0,
         "why": "Người nói là người nhận."
@@ -620,8 +620,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Nhờ xem tài liệu lịch sự?",
         "choices": [
-          "見てあげますか",
           "見てくれた",
+          "見てあげますか",
           "見ていただけますか"
         ],
         "answer": 2,
@@ -767,41 +767,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Muốn xin nối máy cho Sato?",
         "choices": [
+          "佐藤様が伺います",
           "佐藤様をお願いできますか",
-          "佐藤様が申します",
-          "佐藤様が伺います"
+          "佐藤様が申します"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Xin gặp người cần trao đổi."
       },
       {
         "prompt": "Nhờ nhắn rằng Yamada đã gọi?",
         "choices": [
           "山田は電話を切ります",
-          "山田から電話があったとお伝えいただけますか",
-          "山田が外出します"
+          "山田が外出します",
+          "山田から電話があったとお伝えいただけますか"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "お伝えいただけますか nhờ chuyển lời."
       },
       {
         "prompt": "午後にこちらからかけ直します: ai gọi?",
         "choices": [
-          "Không ai",
+          "Người nói",
           "Đối tác",
-          "Người nói"
+          "Không ai"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "こちらから là phía người nói."
       },
       {
         "prompt": "Kết thúc cảm ơn khi đối phương đang bận?",
         "choices": [
-          "お忙しいところ、ありがとうございました",
           "もう電話しません",
+          "お忙しいところ、ありがとうございました",
           "早く出てください"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Lời cảm ơn phù hợp công việc."
       }
     ],
@@ -938,41 +938,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Chưa xác định nguyên nhân?",
         "choices": [
-          "原因を特定できていません",
+          "原因は絶対ありません",
           "原因を確認済みです",
-          "原因は絶対ありません"
+          "原因を特定できていません"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "Nêu rõ giới hạn xác nhận."
       },
       {
         "prompt": "届き次第 nghĩa là?",
         "choices": [
-          "Trước khi đến",
           "Ngay khi đến",
+          "Trước khi đến",
           "Không đến"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "次第 chỉ hành động tiếp theo."
       },
       {
         "prompt": "Xin hướng dẫn cách làm phần này?",
         "choices": [
-          "もう全部終わりました",
           "何も確認しません",
-          "この部分の進め方を教えていただけますか"
+          "この部分の進め方を教えていただけますか",
+          "もう全部終わりました"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "Xin hướng dẫn cụ thể, lịch sự."
       },
       {
         "prompt": "残りの二件は確認中です có nghĩa?",
         "choices": [
-          "Hai mục còn lại đang kiểm tra",
           "Hai mục đã xác nhận xong",
-          "Không có hai mục"
+          "Không có hai mục",
+          "Hai mục còn lại đang kiểm tra"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "確認中 chưa có kết quả cuối."
       }
     ],
@@ -984,6 +984,984 @@ const details:Record<string,Detail>={
       {
         "label": "文化庁 · 敬語の基本",
         "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html"
+      }
+    ]
+  },
+  "near-receive": {
+    "intro": "Phân biệt nhận từ người khác, tiếp nhận vật được chuyển đến, lấy vật và lựa chọn. Cùng một sự kiện có thể dùng nhiều động từ nhưng trọng tâm khác nhau.",
+    "groups": [
+      {
+        "title": "もらう ↔ 受け取る",
+        "tip": "もらう nhấn người nhận được cho; 受け取る nhấn việc tiếp nhận, không nhất thiết là quà.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "母から誕生日のプレゼントをもらいました。",
+            "kana": "ははからたんじょうびのプレゼントをもらいました。",
+            "vi": "Tôi được mẹ tặng quà sinh nhật.",
+            "note": "Người nhận và người tặng."
+          },
+          {
+            "jp": "宅配便を受け取りました。",
+            "kana": "たくはいびんをうけとりました。",
+            "vi": "Tôi đã nhận bưu kiện.",
+            "note": "Tiếp nhận hàng giao đến."
+          },
+          {
+            "jp": "領収書を受け取ってください。",
+            "kana": "りょうしゅうしょをうけとってください。",
+            "vi": "Xin nhận biên lai.",
+            "note": "Hành động nhận giấy tờ."
+          }
+        ]
+      },
+      {
+        "title": "取る ↔ 選ぶ",
+        "tip": "取る lấy, giữ hoặc đạt được; 選ぶ chọn trong nhiều phương án.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "休みを取ります。",
+            "kana": "やすみをとります。",
+            "vi": "Tôi xin nghỉ.",
+            "note": "取る không chỉ là cầm lấy."
+          },
+          {
+            "jp": "好きな色を選んでください。",
+            "kana": "すきないろをえらんでください。",
+            "vi": "Hãy chọn màu bạn thích.",
+            "note": "Chọn trong các màu."
+          }
+        ]
+      },
+      {
+        "title": "Nhận và giao trong cùng tình huống",
+        "tip": "Xác định chiều hành động, có thể đối chiếu 渡す với 受け取る.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "受付で書類を渡しました。",
+            "kana": "うけつけでしょるいをわたしました。",
+            "vi": "Tôi giao giấy tờ ở quầy tiếp tân.",
+            "note": "渡す là giao cho người khác."
+          },
+          {
+            "jp": "受付で書類を受け取りました。",
+            "kana": "うけつけでしょるいをうけとりました。",
+            "vi": "Tôi nhận giấy tờ ở quầy tiếp tân.",
+            "note": "Chiều nhận, không phải giao."
+          }
+        ]
+      }
+    ],
+    "dialogue": {
+      "title": "Nhận hàng tại quầy",
+      "context": "Khách đến nhận bưu kiện, nhân viên hỏi giấy tờ.",
+      "turns": [
+        {
+          "speaker": "Khách",
+          "jp": "荷物を受け取りに来ました。",
+          "kana": "にもつをうけとりにきました。",
+          "vi": "Tôi đến nhận bưu kiện."
+        },
+        {
+          "speaker": "Nhân viên",
+          "jp": "こちらの番号を確認させてください。",
+          "kana": "こちらのばんごうをかくにんさせてください。",
+          "vi": "Xin cho tôi kiểm tra mã số này."
+        },
+        {
+          "speaker": "Khách",
+          "jp": "はい、これです。",
+          "kana": "はい、これです。",
+          "vi": "Vâng, đây ạ."
+        },
+        {
+          "speaker": "Nhân viên",
+          "jp": "ありがとうございます。こちらが荷物です。",
+          "kana": "ありがとうございます。こちらがにもつです。",
+          "vi": "Cảm ơn anh/chị. Đây là bưu kiện."
+        }
+      ],
+      "tip": "受け取りに来る = đến để nhận; 渡す là phía giao vật."
+    },
+    "questions": [
+      {
+        "prompt": "Tiếp nhận bưu kiện được giao?",
+        "choices": [
+          "宅配便を受け取る",
+          "宅配便を返す",
+          "宅配便を選ぶ"
+        ],
+        "answer": 0,
+        "why": "受け取る nhấn tiếp nhận vật được chuyển đến."
+      },
+      {
+        "prompt": "Xin nghỉ phép?",
+        "choices": [
+          "休みを渡す",
+          "休みを取る",
+          "休みを返す"
+        ],
+        "answer": 1,
+        "why": "休みを取る là cách nói xin/nghỉ phép."
+      },
+      {
+        "prompt": "Chọn màu yêu thích?",
+        "choices": [
+          "色を返す",
+          "色を受け取る",
+          "色を選ぶ"
+        ],
+        "answer": 2,
+        "why": "選ぶ chọn giữa các phương án."
+      },
+      {
+        "prompt": "Giao giấy tờ cho người khác?",
+        "choices": [
+          "書類を渡す",
+          "書類を受け取る",
+          "書類をもらう"
+        ],
+        "answer": 0,
+        "why": "渡す là chiều giao."
+      }
+    ],
+    "refs": [
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/about.html"
+      }
+    ]
+  },
+  "near-teach": {
+    "intro": "Học với người hướng dẫn, tiếp thu tri thức, tra cứu và ghi nhớ là các bước khác nhau. 勉強する là cách nói học nói chung.",
+    "groups": [
+      {
+        "title": "習う ↔ 学ぶ",
+        "tip": "習う thường nhấn học với người hướng dẫn; 学ぶ nhấn điều tiếp thu, có thể học từ trải nghiệm.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "先輩に仕事を習っています。",
+            "kana": "せんぱいにしごとをならっています。",
+            "vi": "Tôi đang học công việc từ tiền bối.",
+            "note": "習う nhấn người hướng dẫn."
+          },
+          {
+            "jp": "経験から安全の大切さを学びました。",
+            "kana": "けいけんからあんぜんのたいせつさをまなびました。",
+            "vi": "Tôi học được tầm quan trọng của an toàn từ kinh nghiệm.",
+            "note": "学ぶ nhấn điều tiếp thu."
+          }
+        ]
+      },
+      {
+        "title": "調べる ↔ 覚える",
+        "tip": "調べる tìm thông tin; 覚える đưa thông tin/kỹ năng vào trí nhớ.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "分からない言葉を調べます。",
+            "kana": "わからないことばをしらべます。",
+            "vi": "Tôi tra từ chưa hiểu.",
+            "note": "Tìm nghĩa."
+          },
+          {
+            "jp": "仕事の手順を覚えました。",
+            "kana": "しごとのてじゅんをおぼえました。",
+            "vi": "Tôi đã nắm được trình tự công việc.",
+            "note": "Nhớ cách làm."
+          }
+        ]
+      },
+      {
+        "title": "勉強する・教わる",
+        "tip": "勉強する học nói chung; 教わる nhấn được người khác dạy, không giống 教える là dạy.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "毎晩、日本語を勉強しています。",
+            "kana": "まいばん、にほんごをべんきょうしています。",
+            "vi": "Tối nào tôi cũng học tiếng Nhật.",
+            "note": "Không cần nêu giáo viên."
+          },
+          {
+            "jp": "先輩に使い方を教わりました。",
+            "kana": "せんぱいにつかいかたをおそわりました。",
+            "vi": "Tôi được tiền bối chỉ cách dùng.",
+            "note": "Người nhận sự hướng dẫn."
+          },
+          {
+            "jp": "後輩に使い方を教えました。",
+            "kana": "こうはいにつかいかたをおしえました。",
+            "vi": "Tôi chỉ cách dùng cho đàn em.",
+            "note": "Người thực hiện việc dạy."
+          }
+        ]
+      }
+    ],
+    "dialogue": {
+      "title": "Học cách sử dụng phần mềm",
+      "context": "Nhân viên mới được chỉ thao tác, sau đó tự ôn lại.",
+      "turns": [
+        {
+          "speaker": "Nhân viên mới",
+          "jp": "このソフトの使い方を教えていただけますか。",
+          "kana": "このソフトのつかいかたをおしえていただけますか。",
+          "vi": "Anh/chị chỉ giúp tôi cách dùng phần mềm này được không?"
+        },
+        {
+          "speaker": "Tiền bối",
+          "jp": "もちろんです。まず説明を読みましょう。",
+          "kana": "もちろんです。まずせつめいをよみましょう。",
+          "vi": "Được chứ. Trước hết đọc hướng dẫn nhé."
+        },
+        {
+          "speaker": "Nhân viên mới",
+          "jp": "分からない言葉は自分で調べます。",
+          "kana": "わからないことばはじぶんでしらべます。",
+          "vi": "Từ chưa hiểu tôi sẽ tự tra."
+        },
+        {
+          "speaker": "Tiền bối",
+          "jp": "何度か練習すれば、手順を覚えられますよ。",
+          "kana": "なんどかれんしゅうすれば、てじゅんをおぼえられますよ。",
+          "vi": "Luyện vài lần sẽ nhớ được trình tự đấy."
+        }
+      ],
+      "tip": "教わる là được dạy; 調べる là tra cứu; 覚える là nắm được và ghi nhớ."
+    },
+    "questions": [
+      {
+        "prompt": "Học được điều quan trọng từ kinh nghiệm?",
+        "choices": [
+          "経験を渡す",
+          "経験から学ぶ",
+          "経験を忘れる"
+        ],
+        "answer": 1,
+        "why": "学ぶ có thể chỉ tiếp thu từ trải nghiệm."
+      },
+      {
+        "prompt": "Được tiền bối chỉ cách dùng?",
+        "choices": [
+          "先輩に教える",
+          "先輩を調べる",
+          "先輩に教わる"
+        ],
+        "answer": 2,
+        "why": "教わる là nhận sự hướng dẫn."
+      },
+      {
+        "prompt": "Tra từ chưa hiểu?",
+        "choices": [
+          "言葉を調べる",
+          "言葉を渡す",
+          "言葉を覚えない"
+        ],
+        "answer": 0,
+        "why": "調べる là tìm thông tin."
+      },
+      {
+        "prompt": "Nắm được trình tự công việc?",
+        "choices": [
+          "手順を忘れる",
+          "手順を覚える",
+          "手順を受け取らない"
+        ],
+        "answer": 1,
+        "why": "覚える có nghĩa ghi nhớ hoặc học được thao tác."
+      }
+    ],
+    "refs": [
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/about.html"
+      }
+    ]
+  },
+  "near-understand": {
+    "intro": "知っている là trạng thái có thông tin; 分かる là hiểu/nhận ra; できる là làm được; 覚えている là còn nhớ. Trả lời tùy câu hỏi, không dịch máy móc.",
+    "groups": [
+      {
+        "title": "知る ↔ 分かる",
+        "tip": "知る có thể chỉ thời điểm biết được; 知っている là đã biết. 分かりました có thể xác nhận vừa hiểu.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "昨日、そのニュースを知りました。",
+            "kana": "きのう、そのニュースをしりました。",
+            "vi": "Hôm qua tôi mới biết tin đó.",
+            "note": "Sự kiện biết được."
+          },
+          {
+            "jp": "使い方がよく分かりません。",
+            "kana": "つかいかたがよくわかりません。",
+            "vi": "Tôi chưa hiểu rõ cách dùng.",
+            "note": "Không hiểu."
+          },
+          {
+            "jp": "そのニュースは知りませんでした。",
+            "kana": "そのニュースはしりませんでした。",
+            "vi": "Trước đó tôi không biết tin ấy.",
+            "note": "Phủ định trạng thái biết."
+          }
+        ]
+      },
+      {
+        "title": "できる · năng lực và hoàn thành",
+        "tip": "Biết cách không bảo đảm đã làm được; できる còn chỉ việc hoàn thành.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "意味は分かりますが、まだ話せません。",
+            "kana": "いみはわかりますが、まだはなせません。",
+            "vi": "Tôi hiểu nghĩa nhưng chưa nói được.",
+            "note": "Hiểu khác khả năng."
+          },
+          {
+            "jp": "資料ができました。",
+            "kana": "しりょうができました。",
+            "vi": "Tài liệu đã làm xong.",
+            "note": "Kết quả hoàn thành."
+          }
+        ]
+      },
+      {
+        "title": "覚える ↔ 覚えている",
+        "tip": "覚えた nhấn đã ghi nhớ; 覚えている nhấn trạng thái còn nhớ. Trong công việc có thể nói chưa xác nhận thay vì suy đoán.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "電話番号を覚えました。",
+            "kana": "でんわばんごうをおぼえました。",
+            "vi": "Tôi đã ghi nhớ số điện thoại.",
+            "note": "Đã học/ghi nhớ."
+          },
+          {
+            "jp": "まだ電話番号を覚えています。",
+            "kana": "まだでんわばんごうをおぼえています。",
+            "vi": "Tôi vẫn nhớ số điện thoại.",
+            "note": "Trạng thái còn nhớ."
+          },
+          {
+            "jp": "担当者はまだ確認できていません。",
+            "kana": "たんとうしゃはまだかくにんできていません。",
+            "vi": "Tôi vẫn chưa xác nhận được người phụ trách.",
+            "note": "Nêu rõ chưa xác minh."
+          }
+        ]
+      }
+    ],
+    "dialogue": {
+      "title": "Xác nhận địa điểm hẹn",
+      "context": "Hai người trao đổi về một cửa hàng đã từng đến.",
+      "turns": [
+        {
+          "speaker": "A",
+          "jp": "駅前の店、覚えていますか。",
+          "kana": "えきまえのみせ、おぼえていますか。",
+          "vi": "Bạn còn nhớ cửa hàng trước ga không?"
+        },
+        {
+          "speaker": "B",
+          "jp": "店は覚えていますが、名前は覚えていません。",
+          "kana": "みせはおぼえていますが、なまえはおぼえていません。",
+          "vi": "Tôi nhớ cửa hàng nhưng không nhớ tên."
+        },
+        {
+          "speaker": "A",
+          "jp": "名前はさくらです。地図を送りますね。",
+          "kana": "なまえはさくらです。ちずをおくりますね。",
+          "vi": "Tên là Sakura. Tôi gửi bản đồ nhé."
+        },
+        {
+          "speaker": "B",
+          "jp": "分かりました。ありがとうございます。",
+          "kana": "わかりました。ありがとうございます。",
+          "vi": "Tôi hiểu rồi. Cảm ơn bạn."
+        }
+      ],
+      "tip": "覚えている hỏi trí nhớ, 分かりました xác nhận đã hiểu thông tin vừa nhận."
+    },
+    "questions": [
+      {
+        "prompt": "Hôm qua mới biết tin?",
+        "choices": [
+          "昨日、そのニュースがいます",
+          "昨日、そのニュースを覚えています",
+          "昨日、そのニュースを知りました"
+        ],
+        "answer": 2,
+        "why": "知った nhấn thời điểm biết được."
+      },
+      {
+        "prompt": "Tài liệu đã làm xong?",
+        "choices": [
+          "資料ができました",
+          "資料が分かりました",
+          "資料が知りました"
+        ],
+        "answer": 0,
+        "why": "できる chỉ hoàn thành."
+      },
+      {
+        "prompt": "Vẫn nhớ số điện thoại?",
+        "choices": [
+          "番号を調べています",
+          "番号を覚えています",
+          "番号を習っています"
+        ],
+        "answer": 1,
+        "why": "覚えている là còn nhớ."
+      },
+      {
+        "prompt": "Chưa xác nhận người phụ trách?",
+        "choices": [
+          "担当者は確実です",
+          "担当者は確認済みです",
+          "担当者はまだ確認できていません"
+        ],
+        "answer": 2,
+        "why": "Nêu giới hạn xác nhận."
+      }
+    ],
+    "refs": [
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/about.html"
+      }
+    ]
+  },
+  "near-finish": {
+    "intro": "終わる là kết thúc; 済む nhấn việc cần làm đã xong hoặc chỉ cần mức đó; 仕上げる hoàn thiện sản phẩm; 間に合う là kịp mốc.",
+    "groups": [
+      {
+        "title": "終わる ↔ 済む",
+        "tip": "終わる nêu sự kiện kết thúc, 済む nhấn công việc cần xử lý đã được giải quyết.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "授業が終わりました。",
+            "kana": "じゅぎょうがおわりました。",
+            "vi": "Tiết học đã kết thúc.",
+            "note": "Sự kiện kết thúc."
+          },
+          {
+            "jp": "手続きはもう済みました。",
+            "kana": "てつづきはもうすみました。",
+            "vi": "Thủ tục đã xong rồi.",
+            "note": "Không cần làm lại việc đó."
+          }
+        ]
+      },
+      {
+        "title": "仕上げる · hoàn thiện",
+        "tip": "Người thực hiện hoàn thiện sản phẩm; 仕上がる là sản phẩm hoàn thành.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "報告書を仕上げました。",
+            "kana": "ほうこくしょをしあげました。",
+            "vi": "Tôi đã hoàn thiện báo cáo.",
+            "note": "Tha động từ."
+          },
+          {
+            "jp": "報告書が仕上がりました。",
+            "kana": "ほうこくしょがしあがりました。",
+            "vi": "Báo cáo đã hoàn thiện.",
+            "note": "Tự động từ."
+          }
+        ]
+      },
+      {
+        "title": "間に合う ↔ ～で済む",
+        "tip": "間に合う là kịp mốc; ～で済む chỉ cần đến mức đó, không phải thêm.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "締め切りに間に合いませんでした。",
+            "kana": "しめきりにまにあいませんでした。",
+            "vi": "Tôi đã không kịp hạn chót.",
+            "note": "Không đạt mốc thời gian."
+          },
+          {
+            "jp": "電話で済みます。",
+            "kana": "でんわですみます。",
+            "vi": "Chỉ cần gọi điện là được.",
+            "note": "Không cần làm nhiều hơn."
+          },
+          {
+            "jp": "修理は一時間で済みました。",
+            "kana": "しゅうりはいちじかんですみました。",
+            "vi": "Việc sửa chữa chỉ mất một giờ là xong.",
+            "note": "Mức thời gian đủ để xử lý."
+          }
+        ]
+      }
+    ],
+    "dialogue": {
+      "title": "Hoàn thiện báo cáo đúng hạn",
+      "context": "Đồng nghiệp hỏi tiến độ báo cáo trước cuộc họp.",
+      "turns": [
+        {
+          "speaker": "A",
+          "jp": "報告書はもう仕上がりましたか。",
+          "kana": "ほうこくしょはもうしあがりましたか。",
+          "vi": "Báo cáo đã hoàn thiện chưa?"
+        },
+        {
+          "speaker": "B",
+          "jp": "内容の確認は済みました。あと少し修正します。",
+          "kana": "ないようのかくにんはすみました。あとすこししゅうせいします。",
+          "vi": "Đã kiểm tra xong nội dung. Tôi sẽ sửa thêm một chút."
+        },
+        {
+          "speaker": "A",
+          "jp": "三時の会議に間に合いますか。",
+          "kana": "さんじのかいぎにまにあいますか。",
+          "vi": "Có kịp cuộc họp lúc ba giờ không?"
+        },
+        {
+          "speaker": "B",
+          "jp": "はい、会議の前に提出できそうです。",
+          "kana": "はい、かいぎのまえにていしゅつできそうです。",
+          "vi": "Vâng, có vẻ tôi sẽ nộp được trước cuộc họp."
+        }
+      ],
+      "tip": "済む chỉ phần đã xong; 仕上がる chỉ báo cáo hoàn thiện; 間に合う đánh giá mốc thời gian."
+    },
+    "questions": [
+      {
+        "prompt": "Báo cáo đã hoàn thiện, chủ thể là báo cáo?",
+        "choices": [
+          "報告書が仕上がった",
+          "報告書を仕上がった",
+          "報告書が仕上げた"
+        ],
+        "answer": 0,
+        "why": "仕上がる là tự động từ."
+      },
+      {
+        "prompt": "Chỉ cần gọi điện là được?",
+        "choices": [
+          "電話が終わらない",
+          "電話で済む",
+          "電話を仕上げる"
+        ],
+        "answer": 1,
+        "why": "～で済む chỉ mức đủ."
+      },
+      {
+        "prompt": "Không kịp hạn chót?",
+        "choices": [
+          "締め切りを受け取った",
+          "締め切りを覚えた",
+          "締め切りに間に合わなかった"
+        ],
+        "answer": 2,
+        "why": "間に合う là kịp mốc."
+      },
+      {
+        "prompt": "Thủ tục đã xong, không cần làm nữa?",
+        "choices": [
+          "手続きは済んだ",
+          "手続きは始まった",
+          "手続きはまだだ"
+        ],
+        "answer": 0,
+        "why": "済む nhấn việc cần xử lý đã xong."
+      }
+    ],
+    "refs": [
+      {
+        "label": "小学館 · デジタル大辞泉「済む」",
+        "url": "https://kotobank.jp/word/%E6%B8%88%E3%82%80-543664"
+      },
+      {
+        "label": "小学館 · デジタル大辞泉「仕上げる」",
+        "url": "https://kotobank.jp/word/%E4%BB%95%E4%B8%8A%E3%81%92%E3%82%8B-515363"
+      }
+    ]
+  },
+  "mimetics-sound": {
+    "intro": "擬音語・擬声語 mô phỏng tiếng động/tiếng kêu. Học theo nguồn âm và cụm động từ; cùng từ có thể biểu thị âm thanh hoặc trạng thái.",
+    "groups": [
+      {
+        "title": "Mưa · tiếng động môi trường",
+        "tip": "ザーザー nhấn mưa mạnh; しとしと gợi mưa nhẹ liên tục; ぽつぽつ gợi giọt rơi rải rác.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "雨がしとしと降っています。",
+            "kana": "あめがしとしとふっています。",
+            "vi": "Mưa đang rơi nhẹ đều đều.",
+            "note": "Mưa nhỏ, liên tục."
+          },
+          {
+            "jp": "雨がぽつぽつ降り始めました。",
+            "kana": "あめがぽつぽつふりはじめました。",
+            "vi": "Mưa bắt đầu rơi lác đác.",
+            "note": "Giọt rơi rải rác."
+          }
+        ]
+      },
+      {
+        "title": "Tiếng gõ · tiếng động vật",
+        "tip": "と thường nối từ tượng thanh với động từ; nhiều từ cũng dùng trực tiếp hoặc với する.",
+        "existing": [
+          1,
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "猫がニャーニャー鳴いています。",
+            "kana": "ねこがニャーニャーないています。",
+            "vi": "Mèo đang kêu meo meo.",
+            "note": "Tiếng mèo."
+          },
+          {
+            "jp": "ドアがバタンと閉まりました。",
+            "kana": "ドアがバタンとしまりました。",
+            "vi": "Cửa đóng sầm lại.",
+            "note": "バタン mô phỏng tiếng đóng mạnh."
+          }
+        ]
+      },
+      {
+        "title": "Âm báo · văn phong",
+        "tip": "Có thể dùng hiragana hoặc katakana tùy từ; trong báo cáo nêu nguồn âm và hiện tượng cụ thể.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "電子レンジがピッと鳴りました。",
+            "kana": "でんしレンジがピッとなりました。",
+            "vi": "Lò vi sóng kêu bíp.",
+            "note": "Âm điện tử ngắn."
+          },
+          {
+            "jp": "警報音が鳴りました。",
+            "kana": "けいほうおんがなりました。",
+            "vi": "Âm báo đã vang lên.",
+            "note": "Mô tả trung tính hơn, không giả định nguyên nhân."
+          }
+        ]
+      }
+    ],
+    "dialogue": {
+      "title": "Nghe tiếng mưa trước khi ra ngoài",
+      "context": "Hai người ở trong nhà, nghe mưa mạnh rồi yếu dần.",
+      "turns": [
+        {
+          "speaker": "A",
+          "jp": "外はザーザー降っていますね。",
+          "kana": "そとはザーザーふっていますね。",
+          "vi": "Bên ngoài mưa ào ào nhỉ."
+        },
+        {
+          "speaker": "B",
+          "jp": "そうですね。少し待ちましょう。",
+          "kana": "そうですね。すこしまちましょう。",
+          "vi": "Đúng vậy. Chờ một chút nhé."
+        },
+        {
+          "speaker": "A",
+          "jp": "今はしとしと降っています。",
+          "kana": "いまはしとしとふっています。",
+          "vi": "Giờ mưa rơi nhẹ đều đều rồi."
+        },
+        {
+          "speaker": "B",
+          "jp": "傘を持って出かけましょう。",
+          "kana": "かさをもってでかけましょう。",
+          "vi": "Mang ô rồi ra ngoài nhé."
+        }
+      ],
+      "tip": "ザーザー và しとしと mô tả hai kiểu mưa khác nhau; không phải số đo lượng mưa."
+    },
+    "questions": [
+      {
+        "prompt": "Mưa nhẹ, rơi đều?",
+        "choices": [
+          "ぴかぴか降る",
+          "しとしと降る",
+          "ワンワン降る"
+        ],
+        "answer": 1,
+        "why": "しとしと gợi mưa nhẹ liên tục."
+      },
+      {
+        "prompt": "Cửa đóng sầm?",
+        "choices": [
+          "ニャーニャー閉まる",
+          "ぐっすり閉まる",
+          "バタンと閉まる"
+        ],
+        "answer": 2,
+        "why": "バタン mô phỏng tiếng đóng mạnh."
+      },
+      {
+        "prompt": "Tiếng mèo kêu?",
+        "choices": [
+          "ニャーニャー",
+          "ザーザー",
+          "トントン"
+        ],
+        "answer": 0,
+        "why": "ニャーニャー là tiếng mèo."
+      },
+      {
+        "prompt": "Báo cáo trung tính khi nghe âm báo?",
+        "choices": [
+          "警報の原因は絶対に分かりました",
+          "警報音が鳴りました",
+          "警報音はぐっすりです"
+        ],
+        "answer": 1,
+        "why": "Chỉ mô tả hiện tượng đã quan sát."
+      }
+    ],
+    "refs": [
+      {
+        "label": "国立国語研究所 · オノマトペ",
+        "url": "https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-236/"
+      },
+      {
+        "label": "国立国語研究所 · ざあざあ",
+        "url": "https://www2.ninjal.ac.jp/Onomatope/50_on/zaazaa.html"
+      }
+    ]
+  },
+  "mimetics-state": {
+    "intro": "擬態語 mô tả trạng thái, cách chuyển động hoặc cảm xúc mà không nhất thiết phát ra âm thanh. Học cách kết hợp に・と・する và động từ.",
+    "groups": [
+      {
+        "title": "Trạng thái bề mặt · cách ngủ",
+        "tip": "ぴかぴか là sáng bóng, ざらざら là thô ráp, ぐっすり là ngủ sâu.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "机の表面がざらざらしています。",
+            "kana": "つくえのひょうめんがざらざらしています。",
+            "vi": "Bề mặt bàn thô ráp.",
+            "note": "ざらざら mô tả cảm giác khi chạm."
+          },
+          {
+            "jp": "床をぴかぴかにしました。",
+            "kana": "ゆかをぴかぴかにしました。",
+            "vi": "Tôi lau/làm sàn sáng bóng.",
+            "note": "ぴかぴかに chỉ trạng thái kết quả."
+          }
+        ]
+      },
+      {
+        "title": "Cảm xúc · cách làm",
+        "tip": "わくわく mong chờ, いらいら bực bội, どきどき hồi hộp; ゆっくり chỉ chậm/thảnh thơi.",
+        "existing": [
+          2,
+          3,
+          4
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "面接の前はどきどきしました。",
+            "kana": "めんせつのまえはどきどきしました。",
+            "vi": "Trước phỏng vấn tôi hồi hộp.",
+            "note": "Có thể do lo hoặc háo hức."
+          },
+          {
+            "jp": "休みの日はのんびり過ごします。",
+            "kana": "やすみのひはのんびりすごします。",
+            "vi": "Ngày nghỉ tôi thư thả nghỉ ngơi.",
+            "note": "のんびり nhấn không vội vã."
+          }
+        ]
+      },
+      {
+        "title": "Chuyển động · học cả cụm",
+        "tip": "すいすい gợi chuyển động trôi chảy, ふらふら gợi không vững hoặc đi lang thang tùy câu.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "仕事がすいすい進みました。",
+            "kana": "しごとがすいすいすすみました。",
+            "vi": "Công việc tiến triển rất trôi chảy.",
+            "note": "Cách tiến triển thuận lợi."
+          },
+          {
+            "jp": "疲れてふらふら歩いていました。",
+            "kana": "つかれてふらふらあるいていました。",
+            "vi": "Vì mệt nên tôi đi loạng choạng.",
+            "note": "Chuyển động không vững."
+          }
+        ]
+      }
+    ],
+    "dialogue": {
+      "title": "Trước chuyến đi ngày mai",
+      "context": "Hai người bạn trò chuyện về chuyến đi, một người đang hồi hộp vì phải dậy sớm.",
+      "turns": [
+        {
+          "speaker": "A",
+          "jp": "明日の旅行、楽しみですね。",
+          "kana": "あしたのりょこう、たのしみですね。",
+          "vi": "Chuyến đi ngày mai đáng mong chờ nhỉ."
+        },
+        {
+          "speaker": "B",
+          "jp": "はい、わくわくしています。でも朝早いので、少しどきどきします。",
+          "kana": "はい、わくわくしています。でもあさはやいので、すこしどきどきします。",
+          "vi": "Vâng, tôi rất háo hức. Nhưng vì sáng phải dậy sớm nên hơi hồi hộp."
+        },
+        {
+          "speaker": "A",
+          "jp": "今日はゆっくり休んでください。",
+          "kana": "きょうはゆっくりやすんでください。",
+          "vi": "Hôm nay hãy nghỉ ngơi thư thả nhé."
+        },
+        {
+          "speaker": "B",
+          "jp": "そうします。ぐっすり眠れるといいですね。",
+          "kana": "そうします。ぐっすりねむれるといいですね。",
+          "vi": "Tôi sẽ làm vậy. Mong là ngủ thật ngon."
+        }
+      ],
+      "tip": "わくわく là háo hức; どきどき có thể là lo lắng; ぐっすり mô tả ngủ sâu."
+    },
+    "questions": [
+      {
+        "prompt": "Bề mặt thô ráp?",
+        "choices": [
+          "ぐっすりしている",
+          "わくわくしている",
+          "ざらざらしている"
+        ],
+        "answer": 2,
+        "why": "ざらざら mô tả cảm giác thô ráp."
+      },
+      {
+        "prompt": "Hồi hộp trước phỏng vấn?",
+        "choices": [
+          "どきどきする",
+          "ぴかぴかする",
+          "しとしとする"
+        ],
+        "answer": 0,
+        "why": "どきどき gợi tim đập nhanh/hồi hộp."
+      },
+      {
+        "prompt": "Công việc tiến triển trôi chảy?",
+        "choices": [
+          "いらいら進む",
+          "すいすい進む",
+          "ふらふら進む"
+        ],
+        "answer": 1,
+        "why": "すいすい gợi tiến triển trôi chảy."
+      },
+      {
+        "prompt": "Ngày nghỉ thư thả?",
+        "choices": [
+          "バタンと過ごす",
+          "ワンワン過ごす",
+          "のんびり過ごす"
+        ],
+        "answer": 2,
+        "why": "のんびり nhấn không vội."
+      }
+    ],
+    "refs": [
+      {
+        "label": "国立国語研究所 · オノマトペ",
+        "url": "https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-236/"
       }
     ]
   }
