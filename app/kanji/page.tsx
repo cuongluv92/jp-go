@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
 import { LessonNavigator } from "@/components/lesson-navigator";
+import { KanjiWritingPractice } from "@/components/kanji-writing-practice";
 import { SkeletonGrid } from "@/components/skeleton";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { getKanjiLevelCounts, listKanjiByLevel, type KanjiRow } from "@/lib/data/kanji-service";
@@ -44,6 +45,7 @@ function KanjiListContent() {
   const [exporting, setExporting] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedLesson, setSelectedLesson] = useState(1);
+  const [writing, setWriting] = useState(false);
 
   const filteredKanji = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("vi");
@@ -114,6 +116,7 @@ function KanjiListContent() {
   }
 
   const tone = JLPT_TONES[level];
+  if(writing&&lessonKanji.length)return <KanjiWritingPractice key={level+":"+selectedLesson} rows={lessonKanji} level={level} lesson={selectedLesson} onExit={()=>setWriting(false)}/>;
 
   return (
     <div className="flex flex-col gap-4">
@@ -189,6 +192,8 @@ function KanjiListContent() {
           title="Bài Kanji"
         />
       )}
+
+      {!query.trim()&&!loading&&lessonKanji.length>0&&<button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWriting(true)}>✎ Luyện viết & in Kanji A4<span className="block text-xs font-normal text-muted mt-1">Bài {selectedLesson} · {lessonKanji.length} chữ · ô tô mờ và ô tự viết</span></button>}
 
       {query.trim() && (
         <p className="rounded-xl border border-border bg-slate-50 dark:bg-surface-muted px-3 py-2 text-xs text-muted">

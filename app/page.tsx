@@ -143,6 +143,9 @@ export default function HomePage() {
         />
       </section>
 
+      <Link href="/foundations" className="rounded-2xl border border-accent bg-accent-soft p-4">
+        <p className="font-jp text-xs text-accent">日本語の基礎</p><p className="font-bold">Ôn lại nền tảng tiếng Nhật →</p><p className="mt-1 text-xs">Phát âm, biến âm, Kanji, ngữ pháp và giao tiếp · chọn chủ đề cần củng cố.</p>
+      </Link>
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold text-foreground">Ôn thi chứng chỉ</h2>
         <Link
