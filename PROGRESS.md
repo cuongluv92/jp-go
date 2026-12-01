@@ -520,3 +520,5 @@
 - Production 06a5bfb READY, 250 tests, TypeScript, 32 pages, 1258/1258 snapshot. Added 214 Japanese base names, 106 variant names from Kanji Alive CC BY 4.0 (321 exact joined rows; one orphan ⺍ omitted rather than guessed). 73 Unicode radical-stroke glyph examples for 43 missing IDs, exact first radical number and KanjiVG canonical filename checked. 牙/鼎/龠 base-only in chosen intersection; no JLPT assignment. Added search by kana/romaji, Japanese names in print and source license. New changes not yet built/deployed.
 
 - InkPad: larger square writing area (up to 720px on desktop/tablet), optional guides and three stroke widths without clearing ink; processes coalesced pointer samples when supported to reduce gaps, retains point cap and pen-only option. Device behavior and new tests not yet verified. No OCR or scoring claim.
+
+- User explicitly requested release of completed radical reference and ink controls. One production push, no Preview; new tests and iPad behavior still require verification.
