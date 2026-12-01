@@ -11,6 +11,7 @@ import {parseSheetStrokeSvg} from "../lib/kanji-sheet-strokes";
 import {kanjiVgSheetFixtures} from "../lib/test-fixtures/kanjivg-sheet";
 import {FoundationPrint,foundationPrintCss} from "../app/foundations/page";
 import {foundationLessons} from "../lib/foundations";
+import {comparisonLessons} from "../lib/foundation-comparison-lessons";
 import {verbPairs} from "../lib/foundation-pairs";
 import {FoundationBookPrint,foundationBookCss,bookSections} from "../components/foundation-book";
 const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(c=>spawnSync(c,["--version"],{stdio:"ignore"}).status===0);
@@ -30,5 +31,5 @@ try{
  const lesson=foundationLessons.find(l=>l.id==="nasal")!;print("foundation-nasal","foundation-print",renderToStaticMarkup(createElement(FoundationPrint,{lesson,answers:false})),foundationPrintCss,null,["shimbun","sampo","sempai","sammai"]);
  const phone=foundationLessons.find(l=>l.id==="phone-work")!;print("foundation-phone","foundation-print",renderToStaticMarkup(createElement(FoundationPrint,{lesson:phone,answers:true})),foundationPrintCss,null,["佐藤様","折り返し","かけ直します"]);
  print("foundation-book-selected","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:["sentences","pitch","scenes"],answers:true})),foundationBookCss,null,["毎朝","結果が分かり次第","尾高型","住民票","問診票"]);
- print("foundation-book-full","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:bookSections.map(s=>s.id),answers:false})),foundationBookCss,null,["JP-GO","勉強できる","結果が分かり次第","尾高型","住民票","問診票",...verbPairs.map((p,i)=>(i+1)+". "+p.auto.jp+" ↔ "+p.trans.jp)]);
+ print("foundation-book-full","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:bookSections.map(s=>s.id),answers:false})),foundationBookCss,null,["JP-GO","勉強できる","結果が分かり次第","尾高型","住民票","問診票",...verbPairs.map((p,i)=>(i+1)+". "+p.auto.jp+" ↔ "+p.trans.jp),...comparisonLessons.map(l=>l.title+" · "+l.term)]);
 }finally{rmSync(dir,{recursive:true,force:true});}

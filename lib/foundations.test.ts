@@ -2,6 +2,7 @@ import {describe,it,expect} from "vitest";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {FoundationPrint} from "@/app/foundations/page";
+import {FoundationBookPrint} from "@/components/foundation-book";
 import {foundationGroups,foundationLessons,foundationDiagnostic,diagnosticResults} from "@/lib/foundations";
 describe("foundation curriculum",()=>{
  it("has unique lessons, usable examples and one unambiguous answer per question",()=>{
@@ -26,3 +27,5 @@ describe("foundation print and diagnostic coverage",()=>{
 
 import {comparisonLessons} from "@/lib/foundation-comparison-lessons";
 it("keeps comparison questions balanced without a repeated fixed answer pattern",()=>{const qs=comparisonLessons.flatMap(l=>l.questions);expect(qs).toHaveLength(112);const counts=[0,0,0];for(const q of qs){counts[q.answer]++;expect(q.choices).toHaveLength(3);}expect(Math.max(...counts)-Math.min(...counts)).toBeLessThanOrEqual(1);expect(new Set(comparisonLessons.map(l=>l.questions.map(q=>q.answer).join(","))).size).toBeGreaterThan(8);for(const l of comparisonLessons)expect(new Set(l.questions.map(q=>q.answer)).size).toBeGreaterThan(1);});
+
+it("includes each new contrast lesson exactly once in the combined grammar and sound book",()=>{const html=renderToStaticMarkup(createElement(FoundationBookPrint,{selected:["grammar","sound"],answers:false}));for(const l of comparisonLessons){const marker=renderToStaticMarkup(createElement("h3",null,l.title," · ",l.term));expect(html.split(marker).length,"Missing or repeated printed comparison lesson "+l.id).toBe(2);}expect(html).not.toContain("<strong>Đáp án:");});
