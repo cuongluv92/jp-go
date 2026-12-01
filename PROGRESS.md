@@ -429,3 +429,5 @@
 
 ## 2026-12-01 JST — Ôn lại nền tảng tiếng Nhật (IN PROGRESS)
 - User duyệt thiết kế riêng, dùng để củng cố không gắn nhãn mất gốc. Thêm route /foundations, link home/menu nội dung, 16 chủ đề biên soạn mới, quy tắc, ví dụ, lưu ý, giọng máy có giới hạn, bài tập, chấm và in bài A4; kiểm tra nhanh phân biệt câu bỏ qua và câu sai. Tham khảo TUFS, OJAD và Japan Foundation, không lấy nội dung ZIP. Cần kiểm định nội dung, thêm phiếu viết Kanji từ kho hiện hữu và kiểm thử UI/PDF/build trước release. Không DB, không sửa module điện, không Preview.
+
+- Phiếu Kanji tích hợp đúng bài hiện tại (10 chữ theo app), 4/5/6 chữ mỗi trang, 6/8 ô, 0–3 ô tô mờ, ẩn/hiện thông tin. Nạp 2 truy vấn chỉ khi mở phiếu, không ghi DB; chỉ hiện reading/word có trạng thái ok, không bịa âm; font tô không phải nét viết. Bổ sung kiểm thử cấu trúc, phân trang và Chromium. Sửa chú thích 切符 và 休む; phân biệt 連濁 với bán đục. Chưa chạy CI; không deploy.
