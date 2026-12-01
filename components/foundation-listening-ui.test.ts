@@ -32,7 +32,7 @@ describe("foundations listening interactions",()=>{
    await click(button("Nghe chậm"));expect(current?.rate).toBe(0.7);await act(async()=>current?.onerror?.());expect(button("きて").props.disabled).toBe(true);expect(button("▶ Nghe").props.disabled).toBe(false);
    await click(button("▶ Nghe"));await act(async()=>current?.onend?.());expect(button("きて").props.disabled).toBe(false);
    await click(button("きて"));expect(JSON.stringify(view!.toJSON())).toContain("Tem thư");expect(button("きて").props.disabled).toBe(true);
-   expect(JSON.stringify(view!.toJSON())).toContain("Đúng 1");
+   expect(view!.root.findAllByType("p").some((n:Node)=>label(n).includes("Đúng 1"))).toBe(true);
    await click(button("Câu tiếp →"));expect(button("おばさん").props.disabled).toBe(true);expect(JSON.stringify(view!.toJSON())).not.toContain("Tem thư");
    await click(button("▶ Nghe"));const before=synth.cancel.mock.calls.length;await act(async()=>view!.unmount());view=undefined;expect(synth.cancel.mock.calls.length).toBeGreaterThan(before);
   }finally{if(view)await act(async()=>view!.unmount());random.mockRestore();vi.unstubAllGlobals();}
