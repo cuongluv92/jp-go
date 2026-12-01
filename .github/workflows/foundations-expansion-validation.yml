@@ -1,0 +1,32 @@
+name: Foundations expansion validation
+on:
+  push:
+    branches: [chatgpt/foundations-expansion-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:workbook
+      - name: Install PDF inspection tools and Japanese font (CI only)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-noto-cjk
+      - run: npx --no-install tsx scripts/verify-foundations-print.ts
+      - run: npx --no-install tsx scripts/verify-vocabulary-print.ts
+      - run: npm run build
