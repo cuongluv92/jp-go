@@ -1,0 +1,5 @@
+Kanjium pitch accent notation provided by Uros O. (mifunetoshiro).
+Source: https://github.com/mifunetoshiro/kanjium/blob/9ebca4589565c696e7c39e089e2e928ad65f678c/data/source_files/raw/accents.txt
+Source Git blob: adb79f07c7bfd86be1dfa0eba6b9b182c232c1d0
+124137 original TSV rows, partitioned into 64 files by FNV-1a of NFC expression. Line endings normalized; rows otherwise unchanged. This derived dataset is CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Pitch data is independent of JP-GO's original Vietnamese explanations. Multiple accent patterns may reflect variants or senses; no sense-specific guarantee without further verification.
