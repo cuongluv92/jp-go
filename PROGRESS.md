@@ -449,3 +449,5 @@
 
 ## 2026-12-01 JST — ưu tiên phiếu Kanji số thứ tự nét
 - User hoãn các mục mở rộng khác, yêu cầu chữ mẫu có số nét và màu, ô tô mờ có số nét mờ. Dùng KanjiVG pin r20260714 đã có trong app; fetch trình duyệt khi mở phiếu, giới hạn 5 đồng thời, cache 120 chữ, timeout 12s, không ghi DB. Kiểm ID/định dạng SVG, không tự tạo số/vị trí; nếu lỗi hiển thị font và cảnh báo, cho tải lại. Nét màu đậm, số tương ứng màu, ô tô xám, số xám; có bật tắt màu/số riêng. Ghi attribution CC BY-SA 3.0 mỗi trang. Tăng chữ mẫu, giữ ô trống và 4/5/6/10 chữ/trang. 5 SVG gốc thật KanjiVG làm fixture (kể cả 鬱 29 nét); test parser, màu, số, fallback, fetch, print regression. Chưa chạy CI và chưa kiểm máy in thực tế. Không sửa phần khác, không Preview/deploy.
+
+- Kiểm trực tiếp 5 SVG nguồn: 日 4, 月 4, 漢 13, 語 14, 鬱 29 nét; đầy đủ số và vị trí số. Giảm ô mẫu chế độ 6 chữ xuống 18mm để dành đủ chỗ trên A4, 4/5 chữ giữ 23mm; kiểm lại CI.

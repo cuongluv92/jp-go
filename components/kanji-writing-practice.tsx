@@ -30,6 +30,7 @@ export const kanjiSheetCss=`
 .ks-page[data-per-page="4"]{--ks-cell:24mm;--ks-glyph:48pt}
 .ks-page[data-per-page="5"]{--ks-cell:20mm;--ks-glyph:40pt}
 .ks-page[data-per-page="6"]{--ks-cell:17mm;--ks-glyph:34pt}
+.ks-page[data-per-page="6"] .ks-model{flex-basis:18mm;height:18mm;font-size:29pt}
 .ks-page[data-per-page="10"]{--ks-cell:18mm;--ks-glyph:28pt}
 .ks-page[data-per-page="10"] .ks-row{display:grid;grid-template-columns:54mm minmax(0,1fr);align-items:center;gap:2mm;padding:1mm 0}
 .ks-page[data-per-page="10"] .ks-info{font-size:8pt;line-height:1.2}
