@@ -538,3 +538,5 @@
 - Pronunciation lab: 46 standard kana in hiragana/katakana with original front-face SVG mouth pose sequences, consonant/vowel stage controls, six side-by-side comparisons, five-vowel visual quiz, contextual ん guidance, device TTS and TUFS references. Animation is schematic and independent of audio, not real video or synchronized lip motion, no grading speech. Inline in mora/consonants, direct mouth entry, A4 alphabet and 11 static diagrams. Tests added; no Preview. User asked to try implementation in app.
 
 - Added interpolated SVG mouth motion using local animation frames, reduced-motion fallback, and combined play/listen button (explicit independent timings). Static print uses final pose. No video recording or heavy asset.
+
+- Release requested trial into Production; one main update, no Preview, no DB changes. Build, actual UI and device playback still require verification.
