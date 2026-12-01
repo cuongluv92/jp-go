@@ -70,8 +70,8 @@ const layouts:Record<string,Layout>={
  "sound-people-time":{intro:"Người dùng 人, giờ dùng 時, phút dùng 分. Một số số đếm đổi cách đọc, âm ngắt hoặc bán đục. Học theo từng bảng, sau đó ghép giờ và luyện câu.",groups:[
  spec("Đếm người · 人","1・2・4 có cách đọc đặc biệt. Hỏi 何人（なんにん）.",["何人","二人で来ました。"],[0],[],people),
  spec("Giờ đồng hồ · 時","4・7・9 đọc よじ・しちじ・くじ. Hỏi 何時（なんじ）.",[],[1],[],[...hours,card("何時","なんじ","Mấy giờ?","Hỏi giờ.")]),
- spec("Phút · 分","Nhớ nhóm ぷん và っぷん; hỏi 何分（なんぷん）.",["十五分"],[2],[],[...minutes,card("何分","なんぷん","Bao nhiêu phút?","Hỏi phút."),card("三十分","さんじゅっぷん／さんじっぷん","30 phút","", "minute",30),card("四十五分","よんじゅうごふん","45 phút","","minute",45)]),
- spec("Ghép giờ và thời lượng","午前 = sáng, 午後 = chiều/tối. 時 chỉ mốc giờ, 時間 chỉ thời lượng.",["九時十分","午前七時半","四時間働きます。"],[3,4,5],[0,1],[card("七時半","しちじはん","7 giờ rưỡi","", "hour",7.5),card("午後七時半","ごごしちじはん","7 giờ rưỡi tối","","hour",7.5),card("四時間","よじかん","4 tiếng","Không phải mốc giờ."),card("十分","じゅうぶん","Đầy đủ","Khác cách đọc じゅっぷん."),card("九時から五時まで働きます。","くじからごじまではたらきます。","Tôi làm việc từ 9 giờ đến 5 giờ.","から／まで chỉ mốc."),card("休憩は十分間です。","きゅうけいはじゅっぷんかんです。","Nghỉ giải lao 10 phút.","間 chỉ thời lượng.")])]},
+ spec("Phút · 分","Nhớ nhóm ぷん và っぷん; hỏi 何分（なんぷん）.",[],[2],[],[...minutes,card("十五分","じゅうごふん","15 phút","", "minute",15,false,"15分"),card("何分","なんぷん","Bao nhiêu phút?","Hỏi phút."),card("三十分","さんじゅっぷん／さんじっぷん","30 phút","", "minute",30),card("四十五分","よんじゅうごふん","45 phút","","minute",45)]),
+ spec("Ghép giờ và thời lượng","午前 = sáng, 午後 = chiều/tối. 時 chỉ mốc giờ, 時間 chỉ thời lượng.",["四時間働きます。"],[3,4,5],[0,1],[card("九時十分","くじじゅっぷん","9 giờ 10 phút","十分 còn đọc じっぷん.", "hour",9+10/60,false,"9時10分"),card("午前七時半","ごぜんしちじはん","7 giờ rưỡi sáng","", "hour",7.5),card("七時半","しちじはん","7 giờ rưỡi","", "hour",7.5),card("午後七時半","ごごしちじはん","7 giờ rưỡi tối","","hour",7.5),card("四時間","よじかん","4 tiếng","Không phải mốc giờ."),card("十分","じゅうぶん","Đầy đủ","Khác cách đọc じゅっぷん."),card("九時から五時まで働きます。","くじからごじまではたらきます。","Tôi làm việc từ 9 giờ đến 5 giờ.","から／まで chỉ mốc."),card("休憩は十分間です。","きゅうけいはじゅっぷんかんです。","Nghỉ giải lao 10 phút.","間 chỉ thời lượng.")])]},
  "sound-same-reading":{intro:"Đồng âm khác chữ phải dựa vào nghĩa và ngữ cảnh. Một chữ cũng có thể có nhiều cách đọc. Không tự suy biến âm từ Kanji.",groups:[
  spec("Cùng âm · khác nghĩa","Nghe cả câu để biết từ nào; cao độ không luôn phân biệt.",["橋／箸／端","紙を切ります。","髪を切りました。","神に祈ります。","橋を渡ります。","箸で食べます。"],[0,1],[0]),
  spec("Cùng chữ · khác cách đọc","生物 đọc theo nghĩa; tên riêng và từ ghép có quy ước.",["生物","日本","日本語を勉強しています。","日本銀行"],[2,5]),
@@ -83,10 +83,237 @@ export function soundVisualLayout(lesson:FoundationLesson):{intro:string;groups:
  const used=new Set<number>();
  const groups=layout.groups.map(g=>{
   const cards:SoundCard[]=(g.extra??[]).map(x=>{const i=lesson.examples.findIndex((e,j)=>!used.has(j)&&e.jp===x.jp&&(e.kana===x.kana||x.kana.split("／").includes(e.kana)));if(i<0)return {...x};used.add(i);const e=lesson.examples[i];return {...x,sourceIndex:i,note:x.note||e.note};});
-  for(let i=0;i<lesson.examples.length;i++){if(used.has(i))continue;const e=lesson.examples[i];if(g.keys.includes(e.jp)||g.keys.includes(e.jp+"|"+e.kana)){cards.push({...e,sourceIndex:i});used.add(i);}}
+  for(const key of g.keys)for(let i=0;i<lesson.examples.length;i++){if(used.has(i))continue;const e=lesson.examples[i];if(key===e.jp||key===e.jp+"|"+e.kana){cards.push({...e,sourceIndex:i});used.add(i);}}
   return {title:g.title,tip:g.tip,cards,detailRules:g.rules,contrastIndexes:g.contrasts??[]};
  });
  // Retain any future new example in the final relevant group rather than silently drop it.
  for(let i=0;i<lesson.examples.length;i++)if(!used.has(i))groups[groups.length-1].cards.push({...lesson.examples[i],sourceIndex:i});
  return {intro:layout.intro,groups};
 }
+
+// Explicit kana readings for comparison tiles; no annotation text goes to speech.
+export type ContrastAudio={left:string[];right:string[];leftSlow?:boolean;rightSlow?:boolean};
+const comparisonAudio:Record<string,ContrastAudio[]>={
+  "mora": [
+    {
+      "left": [
+        "きや"
+      ],
+      "right": [
+        "きゃ"
+      ]
+    },
+    {
+      "left": [
+        "ビル"
+      ],
+      "right": [
+        "ビール"
+      ]
+    }
+  ],
+  "long-yoon": [
+    {
+      "left": [
+        "おじさん"
+      ],
+      "right": [
+        "おじいさん"
+      ]
+    },
+    {
+      "left": [
+        "びょういん"
+      ],
+      "right": [
+        "びよういん"
+      ]
+    }
+  ],
+  "sokuon": [
+    {
+      "left": [
+        "きて"
+      ],
+      "right": [
+        "きって"
+      ]
+    },
+    {
+      "left": [
+        "がっこう"
+      ],
+      "right": [
+        "がくせい"
+      ]
+    }
+  ],
+  "nasal": [
+    {
+      "left": [
+        "しんぶん"
+      ],
+      "right": [
+        "さんぽ"
+      ]
+    },
+    {
+      "left": [
+        "ほんや"
+      ],
+      "right": [
+        "ほにゃ"
+      ]
+    }
+  ],
+  "rendaku": [
+    {
+      "left": [
+        "てがみ"
+      ],
+      "right": [
+        "てくび"
+      ]
+    },
+    {
+      "left": [
+        "にほん"
+      ],
+      "right": [
+        "さんぼん",
+        "いっぽん"
+      ]
+    }
+  ],
+  "devoicing": [
+    {
+      "left": [
+        "すき"
+      ],
+      "right": [
+        "すっき"
+      ]
+    },
+    {
+      "left": [
+        "です"
+      ],
+      "right": [
+        "です"
+      ],
+      "leftSlow": true,
+      "rightSlow": false
+    }
+  ],
+  "consonants": [
+    {
+      "left": [
+        "つき"
+      ],
+      "right": [
+        "すき"
+      ]
+    },
+    {
+      "left": [
+        "しる"
+      ],
+      "right": [
+        "ひる"
+      ]
+    }
+  ],
+  "kana-variants": [
+    {
+      "left": [
+        "ちず"
+      ],
+      "right": [
+        "みかづき"
+      ]
+    },
+    {
+      "left": [
+        "じかん"
+      ],
+      "right": [
+        "はなぢ"
+      ]
+    }
+  ],
+  "loanwords": [
+    {
+      "left": [
+        "ビル"
+      ],
+      "right": [
+        "ビール"
+      ]
+    },
+    {
+      "left": [
+        "ティ"
+      ],
+      "right": [
+        "テイ"
+      ]
+    }
+  ],
+  "sound-calendar": [
+    {
+      "left": [
+        "ついたち"
+      ],
+      "right": [
+        "いちにち"
+      ]
+    },
+    {
+      "left": [
+        "いちがつ"
+      ],
+      "right": [
+        "いっかげつ"
+      ]
+    }
+  ],
+  "sound-people-time": [
+    {
+      "left": [
+        "よじ"
+      ],
+      "right": [
+        "よじかん"
+      ]
+    },
+    {
+      "left": [
+        "じゅっぷん",
+        "じっぷん"
+      ],
+      "right": [
+        "じゅうぶん"
+      ]
+    }
+  ],
+  "sound-same-reading": [
+    {
+      "left": [
+        "かみ"
+      ],
+      "right": [
+        "せいぶつ",
+        "なまもの"
+      ]
+    },
+    {
+      "left": [
+        "しんぶん"
+      ],
+      "right": [
+        "がっこう"
+      ]
+    }
+  ]
+};
+export function soundContrastAudio(id:string,index:number){return comparisonAudio[id]?.[index];}
