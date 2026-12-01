@@ -100,7 +100,7 @@ const details:Record<string,Detail>={
             "jp": "入口",
             "kana": "いりぐち",
             "vi": "Lối vào",
-            "note": "入（いり）＋口（くち→ぐち）; cách viết không okurigana được phép theo 通則6."
+            "note": "入（いり）＋口（くち→ぐち）; 入口 là cách viết thông dụng không có okurigana. Không suy ra mọi từ ghép đều bỏ okurigana."
           }
         ]
       },
@@ -259,8 +259,8 @@ const details:Record<string,Detail>={
         "url": "https://www.kanjipedia.jp/kotoba/0003212100"
       },
       {
-        "label": "文化庁 · 送り仮名 通則6",
-        "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html"
+        "label": "文化庁 · 送り仮名 通則6・通則7",
+        "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun07.html"
       }
     ]
   },
@@ -407,10 +407,10 @@ const details:Record<string,Detail>={
             "note": "Tên khu vực Osaka."
           },
           {
-            "jp": "お名前は何とお読みしますか。",
-            "kana": "おなまえはなんとおよみしますか。",
-            "vi": "Xin hỏi tên anh/chị đọc thế nào ạ?",
-            "note": "Câu hỏi lịch sự."
+            "jp": "お名前の読み方を教えていただけますか。",
+            "kana": "おなまえのよみかたをおしえていただけますか。",
+            "vi": "Anh/chị có thể cho tôi biết cách đọc tên của mình được không ạ?",
+            "note": "Lời nhờ lịch sự; hỏi cách đọc tên, không đoán âm."
           }
         ]
       }
@@ -497,6 +497,10 @@ const details:Record<string,Detail>={
       {
         "label": "漢字ペディア · 場 và hai cách đọc 市場",
         "url": "https://www.kanjipedia.jp/kanji/0003516000"
+      },
+      {
+        "label": "文化庁 · 敬語の基本",
+        "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html"
       }
     ]
   },
@@ -1240,32 +1244,6 @@ const mixedRuby:Record<string,readonly KanjiRubyPart[]>={
       "いた。"
     ]
   ],
-  "お名前は何とお読みしますか。": [
-    [
-      "お"
-    ],
-    [
-      "名前",
-      "なまえ"
-    ],
-    [
-      "は"
-    ],
-    [
-      "何",
-      "なん"
-    ],
-    [
-      "とお"
-    ],
-    [
-      "読",
-      "よ"
-    ],
-    [
-      "みしますか。"
-    ]
-  ],
   "休む": [
     [
       "休",
@@ -1323,6 +1301,39 @@ const mixedRuby:Record<string,readonly KanjiRubyPart[]>={
     ],
     [
       "する。"
+    ]
+  ],
+  "お名前の読み方を教えていただけますか。": [
+    [
+      "お"
+    ],
+    [
+      "名前",
+      "なまえ"
+    ],
+    [
+      "の"
+    ],
+    [
+      "読",
+      "よ"
+    ],
+    [
+      "み"
+    ],
+    [
+      "方",
+      "かた"
+    ],
+    [
+      "を"
+    ],
+    [
+      "教",
+      "おし"
+    ],
+    [
+      "えていただけますか。"
     ]
   ]
 };
