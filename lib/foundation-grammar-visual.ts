@@ -4122,6 +4122,2201 @@ const details:Record<string,Detail>={
         "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
       }
     ]
+  },
+  "adverb-time-extra": {
+    "intro": "Xác định đang nói một điểm trong quá khứ, thời điểm sắp tới hay cả một khoảng. Không quy đổi các từ này thành số phút cố định.",
+    "groups": [
+      {
+        "title": "すぐ ↔ さっき",
+        "tip": "すぐ chỉ ngay/sớm so với một mốc; さっき chỉ quá khứ gần. たった今 nhấn sát thời điểm nói.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "さっき資料を送りました。",
+            "kana": "さっきしりょうをおくりました。",
+            "vi": "Tôi vừa gửi tài liệu lúc nãy.",
+            "note": "Quá khứ gần."
+          },
+          {
+            "jp": "着いたらすぐ連絡します。",
+            "kana": "ついたらすぐれんらくします。",
+            "vi": "Đến nơi tôi sẽ liên lạc ngay.",
+            "note": "すぐ tính từ lúc đến."
+          }
+        ]
+      },
+      {
+        "title": "そのうち ↔ しばらく",
+        "tip": "そのうち là lúc nào đó trong tương lai, しばらく là một khoảng thời gian.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "そのうち会いましょう。",
+            "kana": "そのうちあいましょう。",
+            "vi": "Hôm nào đó gặp nhau nhé.",
+            "note": "Không hẹn thời điểm cụ thể."
+          },
+          {
+            "jp": "しばらく会っていません。",
+            "kana": "しばらくあっていません。",
+            "vi": "Đã một thời gian không gặp.",
+            "note": "Khoảng thời gian tới hiện tại."
+          }
+        ]
+      },
+      {
+        "title": "そろそろ · gần đến lúc",
+        "tip": "Gần thời điểm dự kiến hoặc nên hành động, không nhất thiết ngay lập tức.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "そろそろ会議が始まります。",
+            "kana": "そろそろかいぎがはじまります。",
+            "vi": "Sắp đến lúc cuộc họp bắt đầu.",
+            "note": "Gần thời điểm."
+          },
+          {
+            "jp": "そろそろ帰りましょう。",
+            "kana": "そろそろかえりましょう。",
+            "vi": "Đến lúc về rồi, về thôi.",
+            "note": "Gợi hành động."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Vừa gửi tài liệu lúc nãy?",
+        "choices": [
+          "さっき送った",
+          "そのうち送る",
+          "しばらく待つ"
+        ],
+        "answer": 0,
+        "why": "さっき chỉ quá khứ gần."
+      },
+      {
+        "prompt": "Sau khi đến sẽ liên lạc ngay: 着いたら（　）連絡する。",
+        "choices": [
+          "さっき",
+          "すぐ",
+          "そのうち"
+        ],
+        "answer": 1,
+        "why": "すぐ nhấn ngay sau mốc."
+      },
+      {
+        "prompt": "Một khoảng thời gian không xác định?",
+        "choices": [
+          "たった今",
+          "さっき",
+          "しばらく"
+        ],
+        "answer": 2,
+        "why": "しばらく là khoảng."
+      },
+      {
+        "prompt": "Sắp đến lúc về?",
+        "choices": [
+          "そろそろ帰ろう",
+          "さっき帰ろう",
+          "たった今帰ろう"
+        ],
+        "answer": 0,
+        "why": "そろそろ gợi gần đến lúc."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "adverb-frequency": {
+    "intro": "Tần suất là mức lặp lại tương đối, không phải phần trăm cố định. Chọn theo thói quen thực và vị ngữ khẳng định/phủ định.",
+    "groups": [
+      {
+        "title": "いつも・よく・時々・たまに",
+        "tip": "いつも thường là luôn; よく thường xuyên; 時々/たまに đôi lúc, tùy ngữ cảnh.",
+        "existing": [
+          0,
+          1,
+          2
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "よく自転車で通勤します。",
+            "kana": "よくじてんしゃでつうきんします。",
+            "vi": "Tôi thường đi làm bằng xe đạp.",
+            "note": "Tần suất."
+          },
+          {
+            "jp": "たまに弁当を作ります。",
+            "kana": "たまにべんとうをつくります。",
+            "vi": "Thỉnh thoảng tôi làm cơm hộp.",
+            "note": "Không thường xuyên."
+          }
+        ]
+      },
+      {
+        "title": "あまり・ほとんど・全然",
+        "tip": "Với phủ định: không nhiều, hầu như không, hoàn toàn không.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "あまり外食しません。",
+            "kana": "あまりがいしょくしません。",
+            "vi": "Tôi không ăn ngoài nhiều.",
+            "note": "Tần suất thấp."
+          },
+          {
+            "jp": "全然飲みません。",
+            "kana": "ぜんぜんのみません。",
+            "vi": "Tôi hoàn toàn không uống.",
+            "note": "Phủ định mạnh."
+          }
+        ]
+      },
+      {
+        "title": "Không gán tỷ lệ cứng",
+        "tip": "ほとんど cũng có thể chỉ hầu hết trong câu khẳng định; よく còn chỉ mức độ/cách thức.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "ほとんど毎日運動します。",
+            "kana": "ほとんどまいにちうんどうします。",
+            "vi": "Tôi vận động gần như mỗi ngày.",
+            "note": "ほとんど＋khẳng định."
+          },
+          {
+            "jp": "よく聞いてください。",
+            "kana": "よくきいてください。",
+            "vi": "Hãy nghe kỹ.",
+            "note": "Cách thức, không phải tần suất."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Thường đi làm bằng xe đạp?",
+        "choices": [
+          "よく自転車で通勤する",
+          "全然通勤しない",
+          "たった今通勤した"
+        ],
+        "answer": 0,
+        "why": "よく có nghĩa thường."
+      },
+      {
+        "prompt": "Không ăn ngoài nhiều?",
+        "choices": [
+          "いつも外食する",
+          "あまり外食しない",
+          "もう外食した"
+        ],
+        "answer": 1,
+        "why": "あまり＋phủ định."
+      },
+      {
+        "prompt": "ほとんど毎日: nghĩa?",
+        "choices": [
+          "Không ngày nào",
+          "Đúng một ngày",
+          "Gần như mỗi ngày"
+        ],
+        "answer": 2,
+        "why": "ほとんど chỉ gần như."
+      },
+      {
+        "prompt": "よく聞いてください nghĩa là?",
+        "choices": [
+          "Hãy nghe kỹ",
+          "Hãy thường xuyên đến",
+          "Không cần nghe"
+        ],
+        "answer": 0,
+        "why": "よく chỉ cách nghe."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "adverb-strength": {
+    "intro": "Mức độ và thái độ người nói không trùng nhau. Đặc biệt ずいぶん thường phản ánh cảm nhận, ちょっと có thể làm mềm lời nói.",
+    "groups": [
+      {
+        "title": "とても・かなり",
+        "tip": "とても nhấn mức cao; かなり nhấn đáng kể, không định lượng cố định.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "とても助かりました。",
+            "kana": "とてもたすかりました。",
+            "vi": "Tôi được giúp đỡ rất nhiều.",
+            "note": "Mức độ cao."
+          },
+          {
+            "jp": "かなり時間がかかりました。",
+            "kana": "かなりじかんがかかりました。",
+            "vi": "Mất khá nhiều thời gian.",
+            "note": "Mức đáng kể."
+          }
+        ]
+      },
+      {
+        "title": "ずいぶん・けっこう",
+        "tip": "Cảm nhận nhiều hơn dự kiến có thể đi cùng nhận xét hoặc ngạc nhiên.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "ずいぶん早く着きましたね。",
+            "kana": "ずいぶんはやくつきましたね。",
+            "vi": "Đến sớm thật nhỉ.",
+            "note": "Nhận xét chủ quan."
+          },
+          {
+            "jp": "この店はけっこう安いです。",
+            "kana": "このみせはけっこうやすいです。",
+            "vi": "Cửa hàng này khá rẻ.",
+            "note": "Mức độ khá."
+          }
+        ]
+      },
+      {
+        "title": "ちょっと · văn phong",
+        "tip": "ちょっと có thể làm nhẹ lời yêu cầu/từ chối; すごく thường dùng trong hội thoại.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "今日はちょっと難しいです。",
+            "kana": "きょうはちょっとむずかしいです。",
+            "vi": "Hôm nay hơi khó (khó thu xếp).",
+            "note": "Có thể là lời từ chối mềm."
+          },
+          {
+            "jp": "すごく楽しかったです。",
+            "kana": "すごくたのしかったです。",
+            "vi": "Vui lắm.",
+            "note": "Hội thoại."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Mất khá nhiều thời gian?",
+        "choices": [
+          "かなり時間がかかった",
+          "たまに時間がかかった",
+          "全然時間がなかった"
+        ],
+        "answer": 0,
+        "why": "かなり nhấn đáng kể."
+      },
+      {
+        "prompt": "ずいぶん早いですね có thể thể hiện?",
+        "choices": [
+          "Thời hạn bắt buộc",
+          "Cảm nhận ngạc nhiên",
+          "Phủ định"
+        ],
+        "answer": 1,
+        "why": "ずいぶん kèm cảm nhận."
+      },
+      {
+        "prompt": "Làm nhẹ lời từ chối: 今日は（　）難しいです。",
+        "choices": [
+          "たった今",
+          "いつも",
+          "ちょっと"
+        ],
+        "answer": 2,
+        "why": "ちょっと làm nhẹ."
+      },
+      {
+        "prompt": "Có thể gán phần trăm cố định cho かなり và とても?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "Mức độ tùy ngữ cảnh."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "adverb-manner": {
+    "intro": "Phân biệt độ chắc chắn/đầy đủ, làm đúng yêu cầu, ngăn nắp và tốc độ. Có nhiều trường hợp các từ đầu chồng lấn.",
+    "groups": [
+      {
+        "title": "しっかり ↔ ちゃんと",
+        "tip": "しっかり nhấn chắc/đầy đủ; ちゃんと nhấn làm đúng, thường trong hội thoại.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "説明をしっかり聞いてください。",
+            "kana": "せつめいをしっかりきいてください。",
+            "vi": "Hãy nghe kỹ lời giải thích.",
+            "note": "Chú ý đầy đủ."
+          },
+          {
+            "jp": "ちゃんと鍵をかけたよ。",
+            "kana": "ちゃんとかぎをかけたよ。",
+            "vi": "Tôi đã khóa cửa cẩn thận rồi.",
+            "note": "Đúng việc cần làm."
+          }
+        ]
+      },
+      {
+        "title": "きちんと ↔ ゆっくり",
+        "tip": "きちんと nhấn đúng quy củ; ゆっくり nhấn tốc độ/thảnh thơi.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "書類をきちんと保管します。",
+            "kana": "しょるいをきちんとほかんします。",
+            "vi": "Lưu giữ giấy tờ đúng quy củ.",
+            "note": "Ngăn nắp/đúng cách."
+          },
+          {
+            "jp": "休日はゆっくり過ごします。",
+            "kana": "きゅうじつはゆっくりすごします。",
+            "vi": "Ngày nghỉ tôi thư thả nghỉ ngơi.",
+            "note": "Thảnh thơi."
+          }
+        ]
+      },
+      {
+        "title": "Cách nói công việc",
+        "tip": "Nêu cụ thể việc cần kiểm tra thay vì chỉ nói ちゃんと. Ba từ có thể thay nhau trong một số ngữ cảnh.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "日付と名前を確認してください。",
+            "kana": "ひづけとなまえをかくにんしてください。",
+            "vi": "Hãy kiểm tra ngày tháng và tên.",
+            "note": "Yêu cầu cụ thể."
+          },
+          {
+            "jp": "きちんと記録を残します。",
+            "kana": "きちんときろくをのこします。",
+            "vi": "Tôi lưu lại hồ sơ đúng quy củ.",
+            "note": "Cách nói công việc."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Nghỉ thư thả?",
+        "choices": [
+          "ゆっくり過ごす",
+          "わざと過ごす",
+          "さっき過ごす"
+        ],
+        "answer": 0,
+        "why": "ゆっくり chỉ thảnh thơi."
+      },
+      {
+        "prompt": "ちゃんと鍵をかけたよ nghĩa là?",
+        "choices": [
+          "Chưa khóa",
+          "Đã khóa cửa đúng yêu cầu",
+          "Cố tình mở cửa"
+        ],
+        "answer": 1,
+        "why": "ちゃんと nhấn làm đúng."
+      },
+      {
+        "prompt": "Nhấn đúng quy củ: 書類を（　）保管する。",
+        "choices": [
+          "たまたま",
+          "さっき",
+          "きちんと"
+        ],
+        "answer": 2,
+        "why": "きちんと nhấn quy củ."
+      },
+      {
+        "prompt": "Trong công việc, có nên nói cụ thể mục cần kiểm tra?",
+        "choices": [
+          "Có",
+          "Không, luôn chỉ nói ちゃんと"
+        ],
+        "answer": 0,
+        "why": "Cụ thể giúp tránh mơ hồ."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "adverb-intention": {
+    "intro": "ぜひ là mong muốn/lời mời mạnh, どうしても nhấn quyết tâm hoặc không thể dù cố. わざと đối lập với たまたま; わざわざ là bỏ công.",
+    "groups": [
+      {
+        "title": "ぜひ ↔ どうしても",
+        "tip": "ぜひ khuyến khích tích cực; どうしても có thể đi với khẳng định hoặc phủ định.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "ぜひ参加したいです。",
+            "kana": "ぜひさんかしたいです。",
+            "vi": "Tôi rất muốn tham gia.",
+            "note": "Mong muốn mạnh."
+          },
+          {
+            "jp": "どうしても今日中に終わらせたいです。",
+            "kana": "どうしてもきょうじゅうにおわらせたいです。",
+            "vi": "Tôi nhất định muốn hoàn thành trong hôm nay.",
+            "note": "Quyết tâm."
+          }
+        ]
+      },
+      {
+        "title": "わざと ↔ たまたま",
+        "tip": "Hành động có chủ ý so với sự gặp gỡ/tình huống ngẫu nhiên.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "わざとゆっくり話しました。",
+            "kana": "わざとゆっくりはなしました。",
+            "vi": "Tôi cố ý nói chậm.",
+            "note": "Chủ ý, không nhất thiết xấu."
+          },
+          {
+            "jp": "たまたま同じ電車に乗りました。",
+            "kana": "たまたまおなじでんしゃにのりました。",
+            "vi": "Tình cờ đi cùng một chuyến tàu.",
+            "note": "Ngẫu nhiên."
+          }
+        ]
+      },
+      {
+        "title": "わざわざ · bỏ công",
+        "tip": "Không đồng nghĩa với cố ý làm sai; thường dùng cảm ơn vì người kia mất công.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "わざわざ来てくれてありがとう。",
+            "kana": "わざわざきてくれてありがとう。",
+            "vi": "Cảm ơn bạn đã cất công đến.",
+            "note": "Bỏ công."
+          },
+          {
+            "jp": "わざと壊したわけではありません。",
+            "kana": "わざとこわしたわけではありません。",
+            "vi": "Không phải tôi cố ý làm hỏng.",
+            "note": "Phủ định chủ ý."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Tình cờ đi cùng tàu?",
+        "choices": [
+          "たまたま同じ電車に乗った",
+          "わざと同じ電車に乗った",
+          "ぜひ同じ電車に乗った"
+        ],
+        "answer": 0,
+        "why": "たまたま chỉ ngẫu nhiên."
+      },
+      {
+        "prompt": "Cất công đến: （　）来てくれてありがとう。",
+        "choices": [
+          "さっき",
+          "わざわざ",
+          "全然"
+        ],
+        "answer": 1,
+        "why": "わざわざ nhấn bỏ công."
+      },
+      {
+        "prompt": "Nhất định muốn hoàn thành hôm nay?",
+        "choices": [
+          "たまたま終わらせたい",
+          "しばらく終わらせたい",
+          "どうしても今日中に終わらせたい"
+        ],
+        "answer": 2,
+        "why": "どうしても nhấn quyết tâm."
+      },
+      {
+        "prompt": "わざと có luôn mang nghĩa xấu?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "Chỉ chủ ý; đánh giá tùy hành động."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "adverb-inference": {
+    "intro": "Phân biệt dự đoán, niềm tin, khả năng chưa chắc và yêu cầu/cam kết. Không gán các mức xác suất số học.",
+    "groups": [
+      {
+        "title": "たぶん ↔ おそらく",
+        "tip": "Cả hai chỉ dự đoán; おそらく thường xuất hiện trong văn phong tương đối trang trọng.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "たぶん間に合います。",
+            "kana": "たぶんまにあいます。",
+            "vi": "Có lẽ sẽ kịp.",
+            "note": "Dự đoán."
+          },
+          {
+            "jp": "おそらく原因は別にあります。",
+            "kana": "おそらくげんいんはべつにあります。",
+            "vi": "Có lẽ nguyên nhân nằm ở chỗ khác.",
+            "note": "Suy đoán."
+          }
+        ]
+      },
+      {
+        "title": "きっと ↔ 必ず",
+        "tip": "きっと nhấn tin tưởng/dự đoán; 必ず dùng cho quy tắc, yêu cầu hoặc cam kết chắc chắn.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "きっとうまくいきますよ。",
+            "kana": "きっとうまくいきますよ。",
+            "vi": "Tôi tin mọi việc sẽ thuận lợi.",
+            "note": "Khích lệ, không đảm bảo."
+          },
+          {
+            "jp": "必ず確認してから提出してください。",
+            "kana": "かならずかくにんしてからていしゅつしてください。",
+            "vi": "Nhất định kiểm tra trước khi nộp.",
+            "note": "Yêu cầu bắt buộc."
+          }
+        ]
+      },
+      {
+        "title": "もしかすると · khả năng",
+        "tip": "Thường kết hợp かもしれない; không khẳng định thực tế.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "もしかすると雨が降るかもしれません。",
+            "kana": "もしかするとあめがふるかもしれません。",
+            "vi": "Có thể trời sẽ mưa.",
+            "note": "Khả năng chưa chắc."
+          },
+          {
+            "jp": "予定が変わるかもしれません。",
+            "kana": "よていがかわるかもしれません。",
+            "vi": "Kế hoạch có thể thay đổi.",
+            "note": "Không nhất thiết có もしかすると."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Nhất định kiểm tra trước khi nộp?",
+        "choices": [
+          "必ず確認してから提出してください",
+          "たぶん確認した",
+          "たまたま提出した"
+        ],
+        "answer": 0,
+        "why": "必ず nhấn yêu cầu."
+      },
+      {
+        "prompt": "きっとうまくいく là?",
+        "choices": [
+          "Đã xảy ra chắc chắn",
+          "Tin tưởng sẽ thuận lợi",
+          "Không thể xảy ra"
+        ],
+        "answer": 1,
+        "why": "きっと thể hiện niềm tin."
+      },
+      {
+        "prompt": "Khả năng chưa chắc: もしかすると雨が降る（　）。",
+        "choices": [
+          "べきだ",
+          "わけがない",
+          "かもしれない"
+        ],
+        "answer": 2,
+        "why": "かもしれない nêu khả năng."
+      },
+      {
+        "prompt": "たぶん có xác suất số cố định?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "Sắc thái phụ thuộc ngữ cảnh."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "TUFS · 推量・様態",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html"
+      }
+    ]
+  },
+  "adverb-time-change": {
+    "intro": "もう・まだ chỉ thay đổi hoặc chưa thay đổi; やっと nhấn nỗ lực/chờ đợi; とうとう nhấn kết cục.",
+    "groups": [
+      {
+        "title": "もう ↔ まだ",
+        "tip": "Khẳng định/phủ định quyết định nghĩa đã/chưa, còn/không còn.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "まだ席があります。",
+            "kana": "まだせきがあります。",
+            "vi": "Vẫn còn chỗ.",
+            "note": "Trạng thái còn."
+          },
+          {
+            "jp": "もう電車はありません。",
+            "kana": "もうでんしゃはありません。",
+            "vi": "Không còn chuyến tàu nữa.",
+            "note": "もう＋phủ định."
+          }
+        ]
+      },
+      {
+        "title": "やっと · đạt được sau chờ đợi",
+        "tip": "Có thể nhấn nhẹ nhõm hoặc vất vả; thường dùng khi kết quả mong muốn cuối cùng đạt được.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "やっと仕事が終わりました。",
+            "kana": "やっとしごとがおわりました。",
+            "vi": "Cuối cùng công việc cũng xong.",
+            "note": "Sau thời gian/nỗ lực."
+          },
+          {
+            "jp": "やっと間に合いました。",
+            "kana": "やっとまにあいました。",
+            "vi": "Cuối cùng cũng kịp.",
+            "note": "Sau khó khăn."
+          }
+        ]
+      },
+      {
+        "title": "とうとう · kết cục",
+        "tip": "Có thể là tốt hoặc xấu, nhấn kết quả cuối của quá trình.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "とうとう目標を達成しました。",
+            "kana": "とうとうもくひょうをたっせいしました。",
+            "vi": "Cuối cùng đã đạt mục tiêu.",
+            "note": "Kết quả tích cực."
+          },
+          {
+            "jp": "とうとう店が閉店しました。",
+            "kana": "とうとうみせがへいてんしました。",
+            "vi": "Cuối cùng cửa hàng đã đóng cửa.",
+            "note": "Kết cục."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Vẫn còn chỗ?",
+        "choices": [
+          "まだ席がある",
+          "もう席がない",
+          "とうとう席がない"
+        ],
+        "answer": 0,
+        "why": "まだ＋khẳng định."
+      },
+      {
+        "prompt": "Sau nhiều cố gắng cuối cùng cũng kịp: （　）間に合った。",
+        "choices": [
+          "まだ",
+          "やっと",
+          "たまたま"
+        ],
+        "answer": 1,
+        "why": "やっと nhấn nỗ lực."
+      },
+      {
+        "prompt": "とうとう có thể diễn tả?",
+        "choices": [
+          "Chỉ tiêu cực",
+          "Chỉ tích cực",
+          "Kết cục tốt hoặc xấu"
+        ],
+        "answer": 2,
+        "why": "Không cố định đánh giá."
+      },
+      {
+        "prompt": "もう電車がない nghĩa là?",
+        "choices": [
+          "Không còn tàu nữa",
+          "Tàu sắp đến",
+          "Vẫn còn tàu"
+        ],
+        "answer": 0,
+        "why": "もう＋phủ định."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "adverb-reasoning": {
+    "intro": "あえて chọn có chủ ý dù không dễ, あらかじめ làm trước, かえって nêu kết quả ngược dự kiến, むしろ điều chỉnh đánh giá/ưu tiên.",
+    "groups": [
+      {
+        "title": "あえて · chấp nhận lựa chọn khác thường",
+        "tip": "Không nhất thiết là làm trái lời khuyên; người nói chủ động lựa chọn dù có khó khăn hoặc phương án khác.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "失敗を恐れず、あえて難しい方法を選んだ。",
+            "kana": "しっぱいをおそれず、あえてむずかしいほうほうをえらんだ。",
+            "vi": "Không sợ thất bại, tôi chủ động chọn cách khó.",
+            "note": "Chấp nhận khó khăn."
+          },
+          {
+            "jp": "今はあえて何も言わないことにした。",
+            "kana": "いまはあえてなにもいわないことにした。",
+            "vi": "Lúc này tôi quyết định chủ động không nói gì.",
+            "note": "Lựa chọn có chủ ý."
+          }
+        ]
+      },
+      {
+        "title": "あらかじめ · chuẩn bị trước",
+        "tip": "Hành động diễn ra trước thời điểm cần dùng, thường gặp trong hướng dẫn/công việc.",
+        "existing": [
+          1
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "参加者にあらかじめ予定を知らせておきます。",
+            "kana": "さんかしゃにあらかじめよていをしらせておきます。",
+            "vi": "Tôi báo trước lịch trình cho người tham gia.",
+            "note": "Chuẩn bị trước."
+          },
+          {
+            "jp": "必要な書類をあらかじめ確認してください。",
+            "kana": "ひつようなしょるいをあらかじめかくにんしてください。",
+            "vi": "Hãy kiểm tra trước giấy tờ cần thiết.",
+            "note": "Yêu cầu làm trước."
+          }
+        ]
+      },
+      {
+        "title": "かえって ↔ むしろ",
+        "tip": "かえって nhấn hệ quả trái mong đợi; むしろ đưa đánh giá/ưu tiên khác. Có vùng giao nhau.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "手順を省いたら、かえって作業が増えた。",
+            "kana": "てじゅんをはぶいたら、かえってさぎょうがふえた。",
+            "vi": "Bỏ bớt bước thì trái lại việc lại nhiều hơn.",
+            "note": "Hệ quả ngược."
+          },
+          {
+            "jp": "速さより、むしろ正確さを優先したい。",
+            "kana": "はやさより、むしろせいかくさをゆうせんしたい。",
+            "vi": "Thay vì tốc độ, tôi muốn ưu tiên độ chính xác.",
+            "note": "Ưu tiên khác."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Chủ động chọn cách khó dù có lựa chọn khác: （　）難しい方法を選んだ。",
+        "choices": [
+          "あえて",
+          "あらかじめ",
+          "たまたま"
+        ],
+        "answer": 0,
+        "why": "あえて chỉ lựa chọn có chủ ý."
+      },
+      {
+        "prompt": "Báo lịch trình trước: （　）予定を知らせる。",
+        "choices": [
+          "むしろ",
+          "あらかじめ",
+          "かえって"
+        ],
+        "answer": 1,
+        "why": "あらかじめ chỉ làm trước."
+      },
+      {
+        "prompt": "Bỏ bước để nhanh nhưng việc lại tăng: （　）作業が増えた。",
+        "choices": [
+          "あらかじめ",
+          "あえて",
+          "かえって"
+        ],
+        "answer": 2,
+        "why": "かえって nhấn hệ quả ngược."
+      },
+      {
+        "prompt": "速さよりむしろ正確さ: nhấn gì?",
+        "choices": [
+          "Ưu tiên độ chính xác",
+          "Nguyên nhân bất lợi",
+          "Thời điểm trước"
+        ],
+        "answer": 0,
+        "why": "むしろ điều chỉnh ưu tiên."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      }
+    ]
+  },
+  "contrast-reason": {
+    "intro": "から và ので đều có thể nêu lý do. Khác biệt về cách trình bày và cấu trúc nối; không phân loại cứng chủ quan/khách quan.",
+    "groups": [
+      {
+        "title": "から ↔ ので",
+        "tip": "から nêu lý do trực tiếp; ので thường trình bày lý do như hoàn cảnh, có thể mềm trong xin phép.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "疲れたから、今日は休みます。",
+            "kana": "つかれたから、きょうはやすみます。",
+            "vi": "Vì mệt nên hôm nay tôi nghỉ.",
+            "note": "Lý do trực tiếp."
+          },
+          {
+            "jp": "体調が悪いので、今日は休ませてください。",
+            "kana": "たいちょうがわるいので、きょうはやすませてください。",
+            "vi": "Vì không khỏe, xin cho tôi nghỉ hôm nay.",
+            "note": "Lời giải thích khi xin phép."
+          }
+        ]
+      },
+      {
+        "title": "Danh từ・な形容詞",
+        "tip": "Dạng thường nối だから／なので; V và い形容詞 nối trực tiếp.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "静かだから、この部屋が好きです。",
+            "kana": "しずかだから、このへやがすきです。",
+            "vi": "Vì yên tĩnh nên tôi thích phòng này.",
+            "note": "な形容詞＋だから."
+          },
+          {
+            "jp": "静かなので、集中できます。",
+            "kana": "しずかなので、しゅうちゅうできます。",
+            "vi": "Vì yên tĩnh nên có thể tập trung.",
+            "note": "な形容詞＋なので."
+          }
+        ]
+      },
+      {
+        "title": "Mức lịch sự tùy cả câu",
+        "tip": "Có thể dùng dạng lịch sự trước から・ので. Chọn lời phù hợp quan hệ, không coi から luôn thô.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "準備ができましたので、始めます。",
+            "kana": "じゅんびができましたので、はじめます。",
+            "vi": "Vì đã chuẩn bị xong nên xin bắt đầu.",
+            "note": "丁寧形＋ので."
+          },
+          {
+            "jp": "危ないですから、気をつけてください。",
+            "kana": "あぶないですから、きをつけてください。",
+            "vi": "Vì nguy hiểm nên hãy cẩn thận.",
+            "note": "丁寧形＋から."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Nối 静か với ので ở dạng thường?",
+        "choices": [
+          "静かなので",
+          "静かだので",
+          "静かので"
+        ],
+        "answer": 0,
+        "why": "な形容詞＋なので."
+      },
+      {
+        "prompt": "Danh từ 休日 nối から?",
+        "choices": [
+          "休日なから",
+          "休日だから",
+          "休日からだ"
+        ],
+        "answer": 1,
+        "why": "N＋だから chỉ nguyên nhân."
+      },
+      {
+        "prompt": "Dạng lịch sự trước ので hợp lệ?",
+        "choices": [
+          "できたなで",
+          "できただので",
+          "できましたので"
+        ],
+        "answer": 2,
+        "why": "丁寧形＋ので dùng được."
+      },
+      {
+        "prompt": "から có luôn thiếu lịch sự?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "Tùy cả câu và quan hệ."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 理由",
+        "url": "https://www.coelang.tufs.ac.jp/modules/ja/gmod/contents/explanation/081.html"
+      }
+    ]
+  },
+  "contrast-cause": {
+    "intro": "ため nêu nguyên nhân hoặc mục đích; おかげで thường biểu thị biết ơn/kết quả tốt, せいで thường quy kết bất lợi.",
+    "groups": [
+      {
+        "title": "ため（に） · nguyên nhân và mục đích",
+        "tip": "Nのため hoặc V thể thường＋ため có thể chỉ nguyên nhân; mục tiêu có chủ ý là cách dùng khác.",
+        "existing": [
+          0,
+          3
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "故障のため、運転を見合わせています。",
+            "kana": "こしょうのため、うんてんをみあわせています。",
+            "vi": "Do hỏng hóc, đang tạm ngừng vận hành.",
+            "note": "Nguyên nhân thông báo."
+          },
+          {
+            "jp": "資格を取るために勉強します。",
+            "kana": "しかくをとるためにべんきょうします。",
+            "vi": "Tôi học để lấy chứng chỉ.",
+            "note": "Mục đích."
+          }
+        ]
+      },
+      {
+        "title": "おかげで ↔ せいで",
+        "tip": "Một bên thường nhấn đóng góp tốt, bên kia quy kết kết quả bất lợi.",
+        "existing": [
+          1,
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "友達のおかげで助かりました。",
+            "kana": "ともだちのおかげでたすかりました。",
+            "vi": "Nhờ bạn mà tôi được giúp đỡ.",
+            "note": "Biết ơn."
+          },
+          {
+            "jp": "寝不足のせいで集中できません。",
+            "kana": "ねぶそくのせいでしゅうちゅうできません。",
+            "vi": "Vì thiếu ngủ nên tôi không tập trung được.",
+            "note": "Bất lợi."
+          }
+        ]
+      },
+      {
+        "title": "Cấu trúc nối",
+        "tip": "N＋の; V thể thường nối trực tiếp. Không coi đánh giá tích cực/tiêu cực tuyệt đối trong câu mỉa mai.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "手伝ってくれたおかげで早く終わりました。",
+            "kana": "てつだってくれたおかげではやくおわりました。",
+            "vi": "Nhờ được giúp mà xong sớm.",
+            "note": "Vた＋おかげで."
+          },
+          {
+            "jp": "確認しなかったせいで間違えました。",
+            "kana": "かくにんしなかったせいでまちがえました。",
+            "vi": "Vì không kiểm tra nên tôi làm sai.",
+            "note": "Vなかった＋せいで."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Thông báo do hỏng hóc?",
+        "choices": [
+          "故障のため運転を見合わせる",
+          "故障こそ運転する",
+          "故障として運転する"
+        ],
+        "answer": 0,
+        "why": "Nのため nêu nguyên nhân."
+      },
+      {
+        "prompt": "Nhấn biết ơn bạn: 友達（　）助かった。",
+        "choices": [
+          "のせいで",
+          "のおかげで",
+          "について"
+        ],
+        "answer": 1,
+        "why": "おかげで thường tích cực."
+      },
+      {
+        "prompt": "Quy kết thiếu ngủ làm không tập trung: 寝不足（　）集中できない。",
+        "choices": [
+          "のおかげで",
+          "のように",
+          "のせいで"
+        ],
+        "answer": 2,
+        "why": "せいで thường bất lợi."
+      },
+      {
+        "prompt": "資格を取るために学ぶ: ために là?",
+        "choices": [
+          "Mục đích",
+          "Phủ định",
+          "Truyền đạt"
+        ],
+        "answer": 0,
+        "why": "Mục tiêu có chủ ý."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "contrast-purpose": {
+    "intro": "ために thường nêu mục tiêu chủ ý/lợi ích; ように thường nêu khả năng, tránh việc hoặc trạng thái mong muốn. Có vùng giao nhau.",
+    "groups": [
+      {
+        "title": "ために · mục tiêu/lợi ích",
+        "tip": "V từ điển có chủ ý＋ために, Nのために vì lợi ích N.",
+        "existing": [
+          0,
+          3
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "日本で働くために日本語を勉強します。",
+            "kana": "にほんではたらくためににほんごをべんきょうします。",
+            "vi": "Tôi học tiếng Nhật để làm việc ở Nhật.",
+            "note": "Mục tiêu chủ ý."
+          },
+          {
+            "jp": "健康のために歩いています。",
+            "kana": "けんこうのためにあるいています。",
+            "vi": "Tôi đi bộ vì sức khỏe.",
+            "note": "Nのために."
+          }
+        ]
+      },
+      {
+        "title": "ように · khả năng và phòng tránh",
+        "tip": "Thường dùng với thể khả năng, phủ định hoặc động từ/trạng thái khó trực tiếp kiểm soát.",
+        "existing": [
+          1,
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "聞き取れるように練習します。",
+            "kana": "ききとれるようにれんしゅうします。",
+            "vi": "Tôi luyện để nghe hiểu được.",
+            "note": "Khả năng mong muốn."
+          },
+          {
+            "jp": "遅れないように早く出ます。",
+            "kana": "おくれないようにはやくでます。",
+            "vi": "Tôi đi sớm để không trễ.",
+            "note": "Phòng tránh."
+          }
+        ]
+      },
+      {
+        "title": "ようにする ↔ ようになる",
+        "tip": "Một bên là cố gắng tạo thói quen, bên kia là trạng thái/khả năng thay đổi.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "毎日復習するようにしています。",
+            "kana": "まいにちふくしゅうするようにしています。",
+            "vi": "Tôi cố ôn mỗi ngày.",
+            "note": "Thói quen."
+          },
+          {
+            "jp": "簡単な会話ができるようになりました。",
+            "kana": "かんたんなかいわができるようになりました。",
+            "vi": "Tôi đã có thể hội thoại đơn giản.",
+            "note": "Thay đổi khả năng."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Vì sức khỏe: 健康（　）歩く。",
+        "choices": [
+          "のために",
+          "のように",
+          "をために"
+        ],
+        "answer": 0,
+        "why": "Nのために."
+      },
+      {
+        "prompt": "Để không trễ: 遅れない（　）早く出る。",
+        "choices": [
+          "そうに",
+          "ように",
+          "のに"
+        ],
+        "answer": 1,
+        "why": "～ないように phòng tránh."
+      },
+      {
+        "prompt": "Đã có thể hội thoại?",
+        "choices": [
+          "会話することにした",
+          "会話したそうだ",
+          "会話ができるようになった"
+        ],
+        "answer": 2,
+        "why": "ようになる chỉ thay đổi."
+      },
+      {
+        "prompt": "Cố ôn mỗi ngày?",
+        "choices": [
+          "毎日復習するようにしている",
+          "毎日復習したそうだ",
+          "毎日復習したばかりだ"
+        ],
+        "answer": 0,
+        "why": "ようにする tạo thói quen."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "contrast-inference": {
+    "intro": "Nhìn hình thức trước そうだ để phân biệt vẻ ngoài và truyền đạt. ようだ／みたいだ／らしい dựa vào dấu hiệu hoặc thông tin, tùy văn phong.",
+    "groups": [
+      {
+        "title": "様態そうだ ↔ 伝聞そうだ",
+        "tip": "Vます bỏ ます＋そう, Aい bỏ い＋そう chỉ dấu hiệu; thể thường＋そうだ truyền đạt.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0,
+          1
+        ],
+        "extra": [
+          {
+            "jp": "この料理はおいしそうです。",
+            "kana": "このりょうりはおいしそうです。",
+            "vi": "Món này trông ngon.",
+            "note": "Vẻ ngoài, bỏ い."
+          },
+          {
+            "jp": "この料理はおいしいそうです。",
+            "kana": "このりょうりはおいしいそうです。",
+            "vi": "Nghe nói món này ngon.",
+            "note": "Truyền đạt, giữ い."
+          },
+          {
+            "jp": "元気だそうです。",
+            "kana": "げんきだそうです。",
+            "vi": "Nghe nói vẫn khỏe.",
+            "note": "な形容詞＋だ＋そうだ."
+          }
+        ]
+      },
+      {
+        "title": "ようだ ↔ みたいだ",
+        "tip": "Cả hai có thể suy đoán từ dấu hiệu hoặc so sánh; みたいだ thân mật hơn.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "誰もいないようです。",
+            "kana": "だれもいないようです。",
+            "vi": "Có vẻ không có ai.",
+            "note": "Suy đoán."
+          },
+          {
+            "jp": "誰もいないみたいだね。",
+            "kana": "だれもいないみたいだね。",
+            "vi": "Có vẻ không có ai nhỉ.",
+            "note": "Hội thoại."
+          }
+        ]
+      },
+      {
+        "title": "らしい · thông tin gián tiếp hoặc đặc trưng",
+        "tip": "らしい có thể dự đoán dựa tin gián tiếp, hoặc chỉ nét điển hình của N.",
+        "existing": [
+          3
+        ],
+        "rules": [],
+        "extra": [
+          {
+            "jp": "明日は休みらしいです。",
+            "kana": "あしたはやすみらしいです。",
+            "vi": "Nghe đâu mai nghỉ.",
+            "note": "Thông tin gián tiếp."
+          },
+          {
+            "jp": "子どもらしい発想です。",
+            "kana": "こどもらしいはっそうです。",
+            "vi": "Đó là ý tưởng rất trẻ con.",
+            "note": "Đặc trưng điển hình, không truyền đạt."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Trông có vẻ ngon?",
+        "choices": [
+          "おいしそう",
+          "おいしいそう（様態）",
+          "おいしくそう"
+        ],
+        "answer": 0,
+        "why": "様態 bỏ い."
+      },
+      {
+        "prompt": "Nghe nói vẫn khỏe?",
+        "choices": [
+          "元気そう（伝聞）",
+          "元気だそうだ",
+          "元気なそうだ"
+        ],
+        "answer": 1,
+        "why": "な形容詞＋だ＋そうだ truyền đạt."
+      },
+      {
+        "prompt": "みたいだ thường dùng ở?",
+        "choices": [
+          "Văn pháp luật",
+          "Kính ngữ tôn kính",
+          "Hội thoại thân mật"
+        ],
+        "answer": 2,
+        "why": "みたいだ thân mật."
+      },
+      {
+        "prompt": "子どもらしい発想: らしい chỉ?",
+        "choices": [
+          "Đặc trưng điển hình",
+          "Hạn chót",
+          "Mệnh lệnh"
+        ],
+        "answer": 0,
+        "why": "Nらしい chỉ nét điển hình."
+      }
+    ],
+    "refs": [
+      {
+        "label": "TUFS · 推量・様態",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html"
+      },
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      }
+    ]
+  },
+  "contrast-decision": {
+    "intro": "ことにする nói quyết định; ことになる trình bày kết quả sắp xếp. ようにする nói cố gắng, ようになる nói thay đổi.",
+    "groups": [
+      {
+        "title": "ことにする ↔ ことになる",
+        "tip": "Tập trung lựa chọn của chủ thể hoặc kết quả quyết định, không bắt buộc quyết định phải do người khác.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "今年は受験しないことにしました。",
+            "kana": "ことしはじゅけんしないことにしました。",
+            "vi": "Tôi quyết định năm nay không thi.",
+            "note": "Quyết định cá nhân."
+          },
+          {
+            "jp": "会議は来週行うことになりました。",
+            "kana": "かいぎはらいしゅうおこなうことになりました。",
+            "vi": "Đã có quyết định tổ chức họp tuần sau.",
+            "note": "Kết quả sắp xếp."
+          }
+        ]
+      },
+      {
+        "title": "ようにする ↔ ようになる",
+        "tip": "ようにする cố gắng tạo thói quen hoặc tránh việc; ようになる mô tả thay đổi khả năng/trạng thái.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "忘れ物をしないようにしています。",
+            "kana": "わすれものをしないようにしています。",
+            "vi": "Tôi cố không quên đồ.",
+            "note": "Duy trì nỗ lực."
+          },
+          {
+            "jp": "一人でできるようになりました。",
+            "kana": "ひとりでできるようになりました。",
+            "vi": "Tôi đã có thể làm một mình.",
+            "note": "Thay đổi khả năng."
+          }
+        ]
+      },
+      {
+        "title": "ことになっている · quy định",
+        "tip": "Trình bày lịch hoặc quy định đã được thiết lập.",
+        "existing": [],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "ここでは靴を脱ぐことになっています。",
+            "kana": "ここではくつをぬぐことになっています。",
+            "vi": "Ở đây có quy định phải cởi giày.",
+            "note": "Quy định."
+          },
+          {
+            "jp": "来週、面談することになっています。",
+            "kana": "らいしゅう、めんだんすることになっています。",
+            "vi": "Đã có lịch phỏng vấn tuần sau.",
+            "note": "Lịch định trước."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Tự quyết định không thi?",
+        "choices": [
+          "受験しないことにした",
+          "受験しないそうだ",
+          "受験しないばかりだ"
+        ],
+        "answer": 0,
+        "why": "ことにする là quyết định."
+      },
+      {
+        "prompt": "Đã có sắp xếp họp tuần sau?",
+        "choices": [
+          "来週行うようにした",
+          "来週行うことになった",
+          "来週行ったばかりだ"
+        ],
+        "answer": 1,
+        "why": "ことになる nêu kết quả sắp xếp."
+      },
+      {
+        "prompt": "Đã có thể làm một mình?",
+        "choices": [
+          "一人でできることにした",
+          "一人でできるそうだ",
+          "一人でできるようになった"
+        ],
+        "answer": 2,
+        "why": "ようになる nêu thay đổi."
+      },
+      {
+        "prompt": "靴を脱ぐことになっている nghĩa là?",
+        "choices": [
+          "Có quy định cởi giày",
+          "Đã quên giày",
+          "Không thể cởi giày"
+        ],
+        "answer": 0,
+        "why": "ことになっている chỉ quy định."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "contrast-simultaneous": {
+    "intro": "Hai hành động đồng thời, cả khoảng thời gian, một sự việc trong khoảng, và tranh thủ trước khi đổi trạng thái là bốn quan hệ khác nhau.",
+    "groups": [
+      {
+        "title": "ながら・つつ · đồng thời/đối lập",
+        "tip": "V連用形＋ながら thường cùng chủ thể; つつ thường văn viết hơn, cũng có nghĩa đối lập. つつある chỉ biến đổi đang diễn ra.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0,
+          1
+        ],
+        "extra": [
+          {
+            "jp": "歩きながら電話しました。",
+            "kana": "あるきながらでんわしました。",
+            "vi": "Tôi vừa đi bộ vừa gọi điện.",
+            "note": "Đồng thời cùng người."
+          },
+          {
+            "jp": "問題を認識しつつも、対応が遅れた。",
+            "kana": "もんだいをにんしきしつつも、たいおうがおくれた。",
+            "vi": "Dù nhận thức vấn đề, việc xử lý vẫn chậm.",
+            "note": "Đối lập."
+          },
+          {
+            "jp": "利用者は増えつつあります。",
+            "kana": "りようしゃはふえつつあります。",
+            "vi": "Số người sử dụng đang tăng dần.",
+            "note": "Biến đổi tiến triển."
+          }
+        ]
+      },
+      {
+        "title": "間 ↔ 間に",
+        "tip": "間 thường nhấn suốt khoảng; 間に nhấn việc xảy ra trong khoảng đó.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "子どもが寝ている間、静かにしていました。",
+            "kana": "こどもがねているあいだ、しずかにしていました。",
+            "vi": "Suốt lúc con ngủ, tôi giữ yên lặng.",
+            "note": "Trạng thái kéo dài."
+          },
+          {
+            "jp": "子どもが寝ている間に、電話がかかってきました。",
+            "kana": "こどもがねているあいだに、でんわがかかってきました。",
+            "vi": "Trong lúc con ngủ, có điện thoại gọi đến.",
+            "note": "Sự kiện trong khoảng."
+          }
+        ]
+      },
+      {
+        "title": "うちに · trước khi trạng thái đổi",
+        "tip": "Tranh thủ điều kiện còn thuận lợi hoặc sự thay đổi xảy ra trong quá trình.",
+        "existing": [
+          3
+        ],
+        "rules": [],
+        "extra": [
+          {
+            "jp": "明るいうちに帰りましょう。",
+            "kana": "あかるいうちにかえりましょう。",
+            "vi": "Hãy về khi trời còn sáng.",
+            "note": "Trước khi tối."
+          },
+          {
+            "jp": "練習しているうちに上手になりました。",
+            "kana": "れんしゅうしているうちにじょうずになりました。",
+            "vi": "Trong quá trình luyện tập tôi dần giỏi hơn.",
+            "note": "Thay đổi trong quá trình."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Đang tăng dần: 増え（　）。",
+        "choices": [
+          "つつある",
+          "間である",
+          "ながらである"
+        ],
+        "answer": 0,
+        "why": "V連用形＋つつある."
+      },
+      {
+        "prompt": "Suốt lúc con ngủ, giữ yên lặng: 寝ている（　）、静かにしていた。",
+        "choices": [
+          "うちで",
+          "間",
+          "がてら"
+        ],
+        "answer": 1,
+        "why": "間 nhấn kéo dài xuyên suốt."
+      },
+      {
+        "prompt": "Tranh thủ khi trời còn sáng: 明るい（　）帰る。",
+        "choices": [
+          "次第",
+          "ばかりに",
+          "うちに"
+        ],
+        "answer": 2,
+        "why": "うちに nhấn điều kiện còn."
+      },
+      {
+        "prompt": "認識しつつも対応が遅れた: quan hệ?",
+        "choices": [
+          "Đối lập",
+          "Thời hạn chót",
+          "So sánh hơn"
+        ],
+        "answer": 0,
+        "why": "つつも chỉ trái với điều đã biết."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      }
+    ]
+  },
+  "contrast-advice": {
+    "intro": "Lời khuyên, chuẩn mực và nghĩa vụ không giống nhau. ほうがいい mềm hơn trong nhiều tình huống; べき có thể nghe áp đặt.",
+    "groups": [
+      {
+        "title": "ほうがいい · lời khuyên",
+        "tip": "Vたほうがいい và Vないほうがいい thường dùng cho lời khuyên cụ thể.",
+        "existing": [
+          0
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "今日は無理をしないほうがいいです。",
+            "kana": "きょうはむりをしないほうがいいです。",
+            "vi": "Hôm nay bạn không nên cố quá sức.",
+            "note": "Khuyên tránh."
+          },
+          {
+            "jp": "早めに相談したほうがいいです。",
+            "kana": "はやめにそうだんしたほうがいいです。",
+            "vi": "Nên trao đổi sớm.",
+            "note": "Lời khuyên."
+          }
+        ]
+      },
+      {
+        "title": "べき · điều nên làm",
+        "tip": "V辞書形＋べき; するべき／すべき đều dùng. Đưa đánh giá/chuẩn mực, không nhất thiết luật pháp.",
+        "existing": [
+          1
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "事実を確認すべきです。",
+            "kana": "じじつをかくにんすべきです。",
+            "vi": "Nên xác minh sự thật.",
+            "note": "Đánh giá chuẩn mực."
+          },
+          {
+            "jp": "人の意見を尊重するべきです。",
+            "kana": "ひとのいけんをそんちょうするべきです。",
+            "vi": "Nên tôn trọng ý kiến người khác.",
+            "note": "Dạng するべき."
+          }
+        ]
+      },
+      {
+        "title": "ないと ↔ なければならない",
+        "tip": "ないと（いけない） thường dùng trong hội thoại; なければならない thể hiện nghĩa vụ.",
+        "existing": [
+          2,
+          3
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "そろそろ準備しないと。",
+            "kana": "そろそろじゅんびしないと。",
+            "vi": "Phải chuẩn bị thôi.",
+            "note": "Dạng rút gọn."
+          },
+          {
+            "jp": "申請書を提出しなければなりません。",
+            "kana": "しんせいしょをていしゅつしなければなりません。",
+            "vi": "Phải nộp đơn đăng ký.",
+            "note": "Nghĩa vụ."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Khuyên không cố quá sức?",
+        "choices": [
+          "無理をしないほうがいい",
+          "無理をしたそうだ",
+          "無理をするばかりだ"
+        ],
+        "answer": 0,
+        "why": "Vない＋ほうがいい."
+      },
+      {
+        "prompt": "Cách nói する＋べき khác?",
+        "choices": [
+          "しべき",
+          "すべき",
+          "されべき"
+        ],
+        "answer": 1,
+        "why": "すべき là dạng được dùng."
+      },
+      {
+        "prompt": "Chuẩn bị thôi, dạng hội thoại nghĩa vụ?",
+        "choices": [
+          "準備したばかり",
+          "準備するそうだ",
+          "準備しないと"
+        ],
+        "answer": 2,
+        "why": "ないと rút từ ないといけない."
+      },
+      {
+        "prompt": "べき có luôn nghĩa quy định pháp luật?",
+        "choices": [
+          "Không",
+          "Có"
+        ],
+        "answer": 0,
+        "why": "Có thể là đánh giá chuẩn mực."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "国際交流基金 · いろどり",
+        "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+      }
+    ]
+  },
+  "contrast-rareru": {
+    "intro": "Một đuôi có thể có nhiều chức năng. Dựa vào chủ thể, tác nhân, ý nghĩa và tình huống để phân biệt khả năng, bị động, tôn kính, tự phát.",
+    "groups": [
+      {
+        "title": "Khả năng ↔ bị động",
+        "tip": "一段 có cùng hình thức られる. 五段 có thể khả năng riêng, như 書ける đối lập 書かれる.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0,
+          2
+        ],
+        "extra": [
+          {
+            "jp": "この映画は無料で見られます。",
+            "kana": "このえいがはむりょうでみられます。",
+            "vi": "Có thể xem phim này miễn phí.",
+            "note": "Khả năng/điều kiện."
+          },
+          {
+            "jp": "同僚に画面を見られました。",
+            "kana": "どうりょうにがめんをみられました。",
+            "vi": "Tôi bị đồng nghiệp nhìn màn hình.",
+            "note": "Bị động."
+          },
+          {
+            "jp": "書ける・書かれる",
+            "kana": "かける・かかれる",
+            "vi": "Có thể viết / được hoặc bị viết",
+            "note": "五段 có hình thức riêng."
+          }
+        ]
+      },
+      {
+        "title": "Tôn kính",
+        "tip": "Dạng れる／られる có thể nâng chủ thể được kính trọng, không phải cứ có られる là bị động.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "部長は何時に来られますか。",
+            "kana": "ぶちょうはなんじにこられますか。",
+            "vi": "Trưởng phòng sẽ đến lúc mấy giờ ạ?",
+            "note": "Trong ngữ cảnh hỏi lịch, tôn kính."
+          },
+          {
+            "jp": "先生は何とおっしゃいましたか。",
+            "kana": "せんせいはなんとおっしゃいましたか。",
+            "vi": "Thầy đã nói gì ạ?",
+            "note": "Tôn kính bằng động từ đặc biệt."
+          }
+        ]
+      },
+      {
+        "title": "Tự phát",
+        "tip": "Một số động từ tâm lý dùng れる／られる cho cảm xúc/suy nghĩ tự nảy sinh.",
+        "existing": [
+          3
+        ],
+        "rules": [],
+        "extra": [
+          {
+            "jp": "将来のことが案じられます。",
+            "kana": "しょうらいのことがあんじられます。",
+            "vi": "Tôi không khỏi lo về tương lai.",
+            "note": "Tự phát."
+          },
+          {
+            "jp": "故郷のことが思い出されます。",
+            "kana": "ふるさとのことがおもいだされます。",
+            "vi": "Quê hương tự hiện về trong trí nhớ.",
+            "note": "Tự phát."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "書く ở thể khả năng?",
+        "choices": [
+          "書ける",
+          "書かれる",
+          "書かせる"
+        ],
+        "answer": 0,
+        "why": "五段 chuyển hàng e."
+      },
+      {
+        "prompt": "同僚に画面を見られた: chức năng?",
+        "choices": [
+          "Khả năng",
+          "Bị động",
+          "Tôn kính người nói"
+        ],
+        "answer": 1,
+        "why": "Đồng nghiệp là tác nhân."
+      },
+      {
+        "prompt": "部長は何時に来られますか trong ngữ cảnh hỏi lịch?",
+        "choices": [
+          "Sai khiến",
+          "Tự phát",
+          "Tôn kính"
+        ],
+        "answer": 2,
+        "why": "Nâng chủ thể 部長."
+      },
+      {
+        "prompt": "思い出される trong 故郷のことが思い出される?",
+        "choices": [
+          "Tự phát",
+          "Sai khiến",
+          "Hạn chót"
+        ],
+        "answer": 0,
+        "why": "Ký ức tự hiện về."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      }
+    ]
+  },
+  "contrast-expectation": {
+    "intro": "Dự đoán, khả năng, kỳ vọng có căn cứ và kết luận hiểu ra là các mức nhận định khác nhau; không đồng nghĩa sự thật đã xác nhận.",
+    "groups": [
+      {
+        "title": "だろう・でしょう ↔ かもしれない",
+        "tip": "だろう／でしょう diễn tả dự đoán hoặc xác nhận tùy ngữ điệu; かもしれない nêu khả năng chưa chắc.",
+        "existing": [
+          0,
+          1
+        ],
+        "rules": [
+          0
+        ],
+        "extra": [
+          {
+            "jp": "明日は雨になるだろう。",
+            "kana": "あしたはあめになるだろう。",
+            "vi": "Có lẽ mai trời sẽ mưa.",
+            "note": "Dự đoán."
+          },
+          {
+            "jp": "予定が変わるかもしれません。",
+            "kana": "よていがかわるかもしれません。",
+            "vi": "Có thể kế hoạch thay đổi.",
+            "note": "Khả năng."
+          }
+        ]
+      },
+      {
+        "title": "はずだ · kỳ vọng có căn cứ",
+        "tip": "Dựa lịch, thông tin hoặc suy luận. Có thể không xảy ra thực tế.",
+        "existing": [
+          2
+        ],
+        "rules": [
+          1
+        ],
+        "extra": [
+          {
+            "jp": "予定では十時に着くはずです。",
+            "kana": "よていではじゅうじにつくはずです。",
+            "vi": "Theo kế hoạch thì chắc sẽ đến lúc 10 giờ.",
+            "note": "Kỳ vọng dựa lịch."
+          },
+          {
+            "jp": "来るはずだったのに、来ませんでした。",
+            "kana": "くるはずだったのに、きませんでした。",
+            "vi": "Lẽ ra sẽ đến, nhưng đã không đến.",
+            "note": "Kỳ vọng không thành."
+          }
+        ]
+      },
+      {
+        "title": "わけだ ↔ ことになる",
+        "tip": "わけだ diễn tả hiểu ra/kết luận; ことになる nêu hệ quả tính toán hoặc sắp xếp.",
+        "existing": [
+          3
+        ],
+        "rules": [
+          2
+        ],
+        "extra": [
+          {
+            "jp": "休みだったんですね。誰もいないわけですね。",
+            "kana": "やすみだったんですね。だれもいないわけですね。",
+            "vi": "À, là ngày nghỉ. Thảo nào không có ai.",
+            "note": "Hiểu ra lý do."
+          },
+          {
+            "jp": "一日二千円なら、五日で一万円ということになります。",
+            "kana": "いちにちにせんえんなら、いつかでいちまんえんということになります。",
+            "vi": "Nếu mỗi ngày 2.000 yên thì 5 ngày thành 10.000 yên.",
+            "note": "Hệ quả tính toán."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Chưa rõ có đổi lịch không?",
+        "choices": [
+          "予定が変わるかもしれない",
+          "予定が変わったことは確実だ",
+          "予定が変わるべきだ"
+        ],
+        "answer": 0,
+        "why": "かもしれない nêu khả năng."
+      },
+      {
+        "prompt": "Kỳ vọng dựa lịch: 予定では十時に着く（　）。",
+        "choices": [
+          "わけがない",
+          "はずだ",
+          "ばかりだ"
+        ],
+        "answer": 1,
+        "why": "はず dựa trên căn cứ."
+      },
+      {
+        "prompt": "À, ngày nghỉ. Thảo nào không ai: 誰もいない（　）。",
+        "choices": [
+          "はずがない",
+          "べきだ",
+          "わけだ"
+        ],
+        "answer": 2,
+        "why": "わけだ diễn tả hiểu ra."
+      },
+      {
+        "prompt": "はずだったが来なかった: điều này có thể xảy ra?",
+        "choices": [
+          "Có",
+          "Không"
+        ],
+        "answer": 0,
+        "why": "Kỳ vọng có thể khác thực tế."
+      }
+    ],
+    "refs": [
+      {
+        "label": "東京外国語大学 · 日本語文法",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/steplist.html"
+      },
+      {
+        "label": "TUFS · 推量・様態",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html"
+      }
+    ]
   }
 };
 export const grammarVisualIds=Object.keys(details);
