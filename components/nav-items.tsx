@@ -108,6 +108,7 @@ export const CONTENT_ITEMS: NavItem[] = [
   { href: "/vocabulary", label: "Từ vựng", description: "Tra cứu & học từ", icon: <BookIcon /> },
   { href: "/kanji", label: "Kanji", description: "Âm đọc & từ ghép", icon: <KanjiIcon /> },
   { href: "/grammar", label: "Ngữ pháp", description: "Mẫu câu & bài tập", icon: <GrammarIcon /> },
+  { href: "/foundations", label: "Ôn lại nền tảng", description: "Phát âm, Kanji, ngữ pháp & giao tiếp", icon: <BookIcon /> },
 ];
 
 export function isNavItemActive(pathname: string, href: string): boolean {
