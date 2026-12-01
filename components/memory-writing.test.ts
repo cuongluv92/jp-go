@@ -13,6 +13,6 @@ it("hides answers until reveal, freezes ink, self grades, skips, and retries onl
  const json=()=>JSON.stringify(view!.toJSON());
  await click("Theo thứ tự bài");expect(json()).not.toContain("猫");expect(btn("Đối chiếu đáp án").props.disabled).toBe(true);
  await act(async()=>{view!.root.findByType(InkPad).props.onStrokeCountChange(3);});expect(btn("Đối chiếu đáp án").props.disabled).toBe(false);
- await click("Đối chiếu đáp án");expect(json()).toContain("猫");expect(view!.root.findByType(InkPad).props.disabled).toBe(true);await click("Tôi viết đúng");await click("Câu tiếp theo →");expect(json()).not.toContain("犬");await click("Không nhớ / Xem mẫu");expect(json()).toContain("犬");await click("Xem kết quả");expect(json()).toContain("1/2 đúng");await click("Luyện lại mục sai");expect(json()).toContain("chó");expect(json()).not.toContain("犬");expect(btn("Đối chiếu đáp án").props.disabled).toBe(true);
+ await click("Đối chiếu đáp án");expect(json()).toContain("猫");expect(view!.root.findByType(InkPad).props.disabled).toBe(true);await click("Tôi viết đúng");await click("Câu tiếp theo →");expect(json()).not.toContain("犬");await click("Không nhớ / Xem mẫu");expect(json()).toContain("犬");await click("Xem kết quả");expect(label(view!.root.findByType("h3"))).toContain("1/2 đúng");expect(json()).toContain("犬 · cần ôn lại");await click("Luyện lại mục sai");expect(json()).toContain("chó");expect(json()).not.toContain("犬");expect(btn("Đối chiếu đáp án").props.disabled).toBe(true);
  }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
 });
