@@ -554,3 +554,15 @@
 - User explicitly authorized production release. Pre-release inspection caught and restored KanaMouthWorkshop import for the existing direct entry. No preview, no database changes, original questions unchanged. Verify production build and alias.
 
 - First production build: 268/268 tests passed but TypeScript rejected redundant sound checks within the non-sound branch (TS2367). Removed both narrowed conditions, retaining original non-sound UI. Retry production only.
+
+
+## 2026-12-01 JST — Ôn nền tảng 02 Kanji · chatgpt/foundations-kanji-02
+- Base Production/main: 662c714270c074e631c0013a09b27e91b561c4fe; READY verified via Vercel; no deployment requested. Compared actual three sound files and four Kanji lessons. 01 sound unchanged. Existing 4 lesson IDs and first 4 question indexes retained; no database changes.
+- Candidate: 18 groups, 97 cards, 40 questions (before: 19 examples, 16 questions). Shared responsive grouped cards and per-reading device speech; print lesson and book use same layout; shape uses real KanjiVG loader, existing InkPad and StrokeTutor with opt-in step playback. Paper practice includes model and empty squares; full numbered sheets remain in existing Kanji/radical workshop.
+- References: 文化庁 常用漢字表・送り仮名・字形, 漢字ペディア 部首/形声 and 日本銀行 FAQ; BOJ self-designation is not a legally fixed reading. Sources not exhaustively checked word-by-word; language review still needed.
+- Static preflight: group coverage of all base examples and valid new question/reading fields checked; added Vitest coverage and updated old fixed question totals. Full Vitest/tsc/build and device/A4/audio rendering NOT RUN (container cannot resolve GitHub, repo dependencies unavailable). Status IN PROGRESS, not release-ready. No Preview or Production deployment. Next: independent CI/local verification, fix remaining issues, then group 03.
+- vercel.json is work-branch-only guard: git.deploymentEnabled=false on chatgpt/foundations-kanji-02; retain main unaffected.
+
+- 2026-12-01 follow-up: checked live official 文化庁 音訓・送り仮名・字形, 漢字ペディア 熟字訓/部首/清晴情/未末/重箱/湯桶, BOJ FAQ and Osaka municipal 日本橋. Added direct references, clarified 情 セイ in 風情. Added ruby over 97 cards, 21 mixed-script examples manually segmented with exact text/kana round-trip; Japanese bridge names retain regional distinctions in Vietnamese and note, not in spoken string. Existing question IDs unchanged. Actual language review not exhaustive; TTS/device/print visual not verified. Container DNS still blocks clone. Added branch-only public GitHub Actions validation (standard runner, no Vercel deployment); execution result pending; do not merge workflow or guard to main.
+
+- 2026-12-01: isolated GitHub Actions run 46668371643 passed npm ci, typecheck, full Vitest and next build. User authorized per-section Production releases. Release tree excludes work-branch-only vercel.json and validation workflow; runtime code and tests match validated commit 32f2a7f. Manual device/audio/A4 checks remain unverified; verify Production alias and READY after release. No other section modified.
