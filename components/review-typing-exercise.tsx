@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { QuizReviewText } from "@/components/quiz-review-text";
+import { VocabularyPitch } from "@/components/vocabulary-pitch";
 
 import { getExamplesForWord } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -70,7 +71,7 @@ export function ReviewTypingExercise({ words, onComplete }: { words: VocabWord[]
       {result === "correct" && <p className="text-center text-sm font-medium text-emerald-700 dark:text-emerald-400">Chính xác! 🎉</p>}
       {result === "incorrect" && <p className="text-center text-sm font-medium text-rose-600">Chưa đúng — đáp án: {answer}</p>}
 
-      {result&&<QuizReviewText text={answer} revealed className="font-jp text-center text-sm"/>}
+      {result&&<><QuizReviewText text={answer} revealed className="font-jp text-center text-sm"/><VocabularyPitch key={current.id} word={current} compact defaultVisible={false}/></>}
       <button type="submit" className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition active:scale-[0.98]">
         {result ? "Câu tiếp theo →" : "Kiểm tra"}
       </button>

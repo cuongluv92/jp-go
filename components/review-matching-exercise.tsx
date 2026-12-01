@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { QuizReviewText } from "@/components/quiz-review-text";
+import { VocabularyMora } from "@/components/vocabulary-mora";
 
 import { useVocabulary } from "@/lib/data/vocabulary-context";
 import type { VocabWord } from "@/lib/types";
@@ -94,7 +95,7 @@ export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord
             const isMatched = matchedIds.has(id);
             const isSelected = selectedLeft === id;
             const isWrong = wrongPair?.[0] === id;
-            if(isMatched)return <div key={id} className="rounded-xl border border-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-3 text-left font-jp text-base font-semibold"><QuizReviewText text={word.word} revealed/></div>;
+            if(isMatched)return <div key={id} className="rounded-xl border border-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-3 text-left font-jp text-base font-semibold"><QuizReviewText text={word.word} revealed/><p className="text-xs font-normal text-muted">{word.reading}</p><VocabularyMora reading={word.reading} compact/></div>;
             return (
               <button
                 key={id}

@@ -8,6 +8,7 @@ import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
 import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
 import { AccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
+import { VocabularyMora } from "@/components/vocabulary-mora";
 import { accentKey,accentNotice,accentLoadFailed } from "@/lib/vocabulary-accent";
 import { vocabularyWritingOptions,defaultWritingGroup,isWritingLevel } from "@/lib/vocabulary-writing";
 import { LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
@@ -309,8 +310,8 @@ function VocabularyPageContent() {
         <span>{filtered.length} từ đang hiển thị</span>
       </div>
 
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm (tối đa 40 từ/trang)</label>
-      {showAccent&&<div className="space-y-1 text-xs text-muted"><p>{accentNotice} · {accents.loading?"Đang tải…":accents.errors.length?"Có phần tải thất bại.":"Chỉ hiển thị từ khớp chữ và cách đọc."} {accents.errors.length>0&&<button className="underline" onClick={accents.retry}>Thử lại</button>}</p><div className="flex items-center gap-3"><button disabled={safeAccentPage===0} onClick={()=>setAccentPage(safeAccentPage-1)}>← Trước</button><span>{safeAccentPage+1}/{accentPageCount}</span><button disabled={safeAccentPage>=accentPageCount-1} onClick={()=>setAccentPage(safeAccentPage+1)}>Sau →</button></div></div>}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm Tokyo (tối đa 40 từ/trang)</label>
+      <p className="text-xs text-muted">Mora: <span className="text-amber-700 dark:text-amber-300">っ âm ngắt</span> · <span className="text-emerald-700 dark:text-emerald-300">ん âm mũi</span> · <span className="text-violet-700 dark:text-violet-300">âm ghép</span> · <span className="text-sky-700 dark:text-sky-300">ー kéo dài / gạch chấm: có thể kéo dài</span>.</p>{showAccent&&<div className="space-y-1 text-xs text-muted"><p>{accentNotice} · {accents.loading?"Đang tải…":accents.errors.length?"Có phần tải thất bại.":"Chỉ hiển thị từ khớp chữ và cách đọc."} {accents.errors.length>0&&<button className="underline" onClick={accents.retry}>Thử lại</button>}</p><div className="flex items-center gap-3"><button disabled={safeAccentPage===0} onClick={()=>setAccentPage(safeAccentPage-1)}>← Trước</button><span>{safeAccentPage+1}/{accentPageCount}</span><button disabled={safeAccentPage>=accentPageCount-1} onClick={()=>setAccentPage(safeAccentPage+1)}>Sau →</button></div></div>}
       <ul className="flex flex-col gap-2">
         {visibleAccentWords.map((word) => {
           const tone = JLPT_TONES[word.jlpt];
@@ -324,8 +325,8 @@ function VocabularyPageContent() {
                     <span className={`hidden rounded-full border px-2 py-0.5 text-[10px] font-bold sm:inline-flex ${tone.badge}`}>{word.jlpt}</span>
                     {word.progress.isFavorite && <span aria-hidden>⭐</span>}
                   </div>
-                  <p className="truncate text-xs leading-5 text-muted">{word.reading} · {word.meaningVi}</p>
-                  {showAccent&&!accents.loading&&<AccentDisplay compact match={accents.map[accentKey(word)]} failed={accentLoadFailed(word,accents.errors)}/>}
+                  <p className="truncate text-xs leading-5 text-muted">{word.reading} · {word.meaningVi}</p><VocabularyMora reading={word.reading} compact/>
+                  {showAccent&&!accents.loading&&<AccentDisplay compact match={accents.map[accentKey(word)]} failed={accentLoadFailed(word,accents.errors)} reading={word.reading}/>}
                 </div>
                 <StatusBadge status={word.progress.status} />
               </Link>

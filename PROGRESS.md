@@ -540,3 +540,5 @@
 - Added interpolated SVG mouth motion using local animation frames, reduced-motion fallback, and combined play/listen button (explicit independent timings). Static print uses final pose. No video recording or heavy asset.
 
 - Release requested trial into Production; one main update, no Preview, no DB changes. Build, actual UI and device playback still require verification.
+
+- User approved comprehensive vocabulary mora display. Shared kana-only parser preserves hiragana/katakana, NFKC, explicit slash readings and word boundaries; marks っ/ん/ー/small kana and possible long sequences conservatively, no guessed phonetic reading or accent. Applied to vocabulary list/detail, flashcard/review via existing VocabularyPitch, typing/matching after answers, writing sheet with toggle and reading-visibility guard, writing quiz/reveal and handwriting recall. Existing exact Kanjium lookup unchanged; charts use matching original script and mora colors. TUFS references verified. No DB writes, no separate preview. Added regression tests; not executed yet.

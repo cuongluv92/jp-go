@@ -5,19 +5,20 @@ import {vocabularyMemoryItems} from "@/lib/memory-writing";
 import {useRef,useState} from "react";
 import {createPortal} from "react-dom";
 import {AccentDisplay,VocabularyPitch,useAccentBatch} from "@/components/vocabulary-pitch";
+import {VocabularyMora} from "@/components/vocabulary-mora";
 import {accentKey,accentNotice,type AccentMap} from "@/lib/vocabulary-accent";
 import {checkWritingAnswer,writingColumns,writingExpected,writingPrintLayout,writingPrintBatch,writingPrompts,type WritingColumn,type WritingMode,type WritingWord,type WritingOrientation,type WritingDensity,type WritingLevel} from "@/lib/vocabulary-writing";
 const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
 const defaultVisible:Record<WritingColumn,boolean>={word:true,reading:true,meaningVi:true};
 const modes:{key:WritingMode;label:string}[]=[{key:"word",label:"Viết tiếng Nhật"},{key:"reading",label:"Viết cách đọc"},{key:"meaningVi",label:"Nhập nghĩa Việt"}];
 const printId="vocab-writing-print";
-export function VocabularyWritingSheet({words,level="N5",lesson,lessonLabel,visible,count,startNumber=1,accents}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;visible:Record<WritingColumn,boolean>;count:number;startNumber?:number;accents?:AccentMap}){
+export function VocabularyWritingSheet({words,level="N5",lesson,lessonLabel,visible,count,startNumber=1,accents,showMora=true}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;visible:Record<WritingColumn,boolean>;count:number;startNumber?:number;accents?:AccentMap;showMora?:boolean}){
   const columns=writingColumns.filter(c=>visible[c.key]);
   return <div className="vw-sheet" lang="vi">
     <h1>{level} · {lessonLabel??"Bài "+lesson} — 語彙練習</h1><p>Họ tên: ....................................　Ngày: ....................　{words.length} từ</p>
     <table><colgroup><col style={{width:"7mm"}}/>{columns.map(c=><col key={c.key} style={{width:c.key==="meaningVi"?"24%":"17%"}}/>)}{Array.from({length:count},(_,i)=><col key={"write"+i}/>)}</colgroup>
       <thead><tr><th>STT</th>{columns.map(c=><th key={c.key}>{c.label}</th>)}{Array.from({length:count},(_,i)=><th key={i}>Lần {i+1}</th>)}</tr></thead>
-      <tbody>{words.map((w,i)=><tr key={w.id}><td>{startNumber+i}</td>{columns.map(c=><td key={c.key} lang={c.key==="meaningVi"?"vi":"ja"}>{w[c.key]}{c.key==="reading"&&accents&&<AccentDisplay compact match={accents[accentKey(w)]}/>}</td>)}{Array.from({length:count},(_,j)=><td key={j} className="vw-blank"/>)}</tr>)}</tbody>
+      <tbody>{words.map((w,i)=><tr key={w.id}><td>{startNumber+i}</td>{columns.map(c=><td key={c.key} lang={c.key==="meaningVi"?"vi":"ja"}>{w[c.key]}{c.key==="reading"&&showMora&&<VocabularyMora reading={w.reading} compact/>}{c.key==="reading"&&accents&&<AccentDisplay compact match={accents[accentKey(w)]} reading={w.reading}/>}</td>)}{Array.from({length:count},(_,j)=><td key={j} className="vw-blank"/>)}</tr>)}</tbody>
     </table>{accents&&visible.reading&&<p>{accentNotice} · /pitch-accent/v1/NOTICE.txt</p>}
   </div>;
 }
@@ -52,7 +53,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  const [density,setDensity]=useState<WritingDensity>("auto");
  const [printPart,setPrintPart]=useState<number|null>(null);
  const printed=writingPrintBatch(words,printPart);
- const [showAccent,setShowAccent]=useState(false);
+ const [showAccent,setShowAccent]=useState(false);const [showMora,setShowMora]=useState(true);
  const accentBatch=useAccentBatch(printed.words,tab==="print"&&showAccent&&visible.reading);
  const layout=writingPrintLayout(count,printed.words.length,orientation,density);
  const [mode,setMode]=useState<WritingMode>("word");
@@ -70,7 +71,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  function grade(correct:boolean){if(!word)return;setResults(prev=>({...prev,[word.id]:correct}));setResult(correct?"correct":"wrong");}
  function check(){if(!word||result||!answer.trim()||composing.current)return;const valid=checkWritingAnswer(word,mode,answer);if(valid===null)setResult("manual");else grade(valid);}
  function next(){if(result!=="correct"&&result!=="wrong")return;setIndex(i=>i+1);setAnswer("");setResult(null);composing.current=false;}
- const sheetProps={words:printed.words,level,lesson,lessonLabel:printed.part===null?lessonLabel:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,visible,count,startNumber:printed.start+1,accents:showAccent&&visible.reading&&!accentBatch.loading&&!accentBatch.errors.length?accentBatch.map:undefined};
+ const sheetProps={words:printed.words,level,lesson,lessonLabel:printed.part===null?lessonLabel:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,visible,count,showMora,startNumber:printed.start+1,accents:showAccent&&visible.reading&&!accentBatch.loading&&!accentBatch.errors.length?accentBatch.map:undefined};
  if(tab==="memory")return <MemoryWriting title={"Tự viết từ vựng "+level} square={false} items={vocabularyMemoryItems(words)} onBack={()=>setTab("quiz")}/>;
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
@@ -80,7 +81,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     <h2 className="font-semibold">Tùy chỉnh bản in</h2>
     {words.length>20&&<label className="block text-sm">Số từ mỗi lượt in<select className={control+" mt-1 block w-full"} value={printPart===null?"all":String(printed.part)} onChange={e=>setPrintPart(e.target.value==="all"?null:Number(e.target.value))}><option value="all">Cả bài ({words.length} từ)</option>{Array.from({length:printed.total},(_,i)=><option key={i} value={i}>Phần {i+1}/{printed.total} · Từ {i*20+1}–{Math.min((i+1)*20,words.length)}</option>)}</select><span className="mt-1 block text-xs text-muted">Chọn từng phần tối đa 20 từ để chữ và ô viết lớn hơn; phần cuối giữ đủ từ còn lại. Luyện nhập vẫn dùng cả bài đã chọn.</span></label>}
     {writingColumns.map(c=><label key={c.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={visible[c.key]} onChange={e=>setVisible(v=>({...v,[c.key]:e.target.checked}))}/>Hiện {c.label}</label>)}
-    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} disabled={!visible.reading} onChange={e=>setShowAccent(e.target.checked)}/>In biểu đồ trọng âm trong cột kana</label>
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showMora} disabled={!visible.reading} onChange={e=>setShowMora(e.target.checked)}/>In nhịp mora trong cột kana</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} disabled={!visible.reading} onChange={e=>setShowAccent(e.target.checked)}/>In biểu đồ trọng âm trong cột kana</label>
     {showAccent&&visible.reading&&<p className="text-xs text-muted">{accentBatch.loading?"Đang tải dữ liệu trọng âm…":accentBatch.errors.length?"Một số phần không tải được. Thử lại hoặc tắt biểu đồ để in.":"Biểu đồ có thể làm tăng số trang A4. Từ chưa khớp không tự đoán."} {accentBatch.errors.length>0&&<button className="underline" onClick={accentBatch.retry}>Thử lại</button>}</p>}
     <label className="block text-sm">Số cột luyện viết <select className={control} value={count} onChange={e=>setCount(Number(e.target.value))}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
     <div className="grid gap-2 sm:grid-cols-2"><label className="text-sm">Hướng giấy<select className={control+" mt-1 block w-full"} value={orientation} onChange={e=>setOrientation(e.target.value as WritingOrientation)}><option value="auto">Tự chọn (ưu tiên gọn)</option><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="auto">Tự động · chữ lớn khi tối đa 20 từ</option><option value="fill">Giãn đầy A4 · chữ và ô viết lớn</option><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
@@ -95,7 +96,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     {mode==="word"&&!finished&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showReading} onChange={e=>setShowReading(e.target.checked)}/>Gợi ý cách đọc (nếu khác đáp án)</label>}
     {finished?<div className="space-y-2"><p role="status">Kết quả: {session.length-wrong.length}/{session.length} đúng · {wrong.length} cần ôn</p><button type="button" className={control} disabled={!wrong.length} onClick={()=>reset(wrong)}>Ôn lại từ sai</button><button type="button" className={control} onClick={()=>reset()}>Làm lại cả bài</button></div>:<>
       <p className="text-sm text-muted">Câu {index+1}/{session.length}</p>
-      {writingPrompts(word,mode,showReading).map(p=><div key={p.label}><p className="text-xs text-muted">{p.label}</p><p className="text-lg font-semibold whitespace-pre-line">{p.value}</p></div>)}
+      {writingPrompts(word,mode,showReading).map(p=><div key={p.label}><p className="text-xs text-muted">{p.label}</p><p className="text-lg font-semibold whitespace-pre-line">{p.value}</p>{p.label==="Cách đọc"&&<VocabularyMora reading={p.value} compact/>}</div>)}
       <form onSubmit={e=>{e.preventDefault();if(!composing.current)check();}} className="space-y-2">
        <input aria-label="Nhập đáp án" lang={mode==="meaningVi"?"vi":"ja"} autoComplete="off" spellCheck={false} autoCapitalize="off" className="w-full rounded-lg border border-border bg-surface p-3 text-lg" value={answer} disabled={!!result} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={()=>{composing.current=false;}} onChange={e=>setAnswer(e.target.value)} placeholder="Nhập đáp án…"/><AnswerInk key={word?.id+":"+index+":"+mode} disabled={!!result}/>
        <button type="submit" disabled={!answer.trim()||!!result} className={control}>Kiểm tra</button>
