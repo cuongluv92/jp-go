@@ -155,7 +155,7 @@ function VocabularyPageContent() {
   const accentPageCount=Math.max(1,Math.ceil(filtered.length/40));
   const safeAccentPage=Math.min(accentPage,accentPageCount-1);
   const visibleAccentWords=showAccent?filtered.slice(safeAccentPage*40,safeAccentPage*40+40):filtered;
-  const accents=useAccentBatch(showAccent?visibleAccentWords:[],showAccent);
+  const accents=useAccentBatch(showAccent&&!writingLesson?visibleAccentWords:[],showAccent&&!writingLesson);
   const writingOptions=useMemo(()=>collection==="current"&&isWritingLevel(effectiveLevel)?vocabularyWritingOptions(lessonOrderedWords):[],[collection,effectiveLevel,lessonOrderedWords]);
   const writingGroup=writingOptions.find(group=>group.id===writingLesson);
   if(writingLesson&&writingGroup&&isWritingLevel(effectiveLevel))return <div className="space-y-3">

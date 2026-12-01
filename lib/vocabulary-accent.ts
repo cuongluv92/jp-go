@@ -1,11 +1,12 @@
 // Derived accent notation: Uros O., Kanjium, CC BY-SA 4.0.
 // Original TSV rows are preserved in public/pitch-accent/v1. See NOTICE.txt.
+import {accentAliases} from "./vocabulary-accent-aliases";
 export const accentNotice="Kanjium · Uros O. · CC BY-SA 4.0";
 export const accentLicense="/pitch-accent/v1/LICENSE.txt";
 export const accentSource="/pitch-accent/v1/NOTICE.txt";
-export type AccentInput={word:string;reading:string;dictionaryForm?:string};
+export type AccentInput={word:string;reading:string;dictionaryForm?:string;meaningVi?:string};
 export type AccentPattern={drop:number;tags:string[]};
-export type AccentMatch={reading:string;mora:string[];patterns:AccentPattern[]};
+export type AccentMatch={reading:string;mora:string[];patterns:AccentPattern[];sourceWord?:string};
 export type AccentLookup=AccentMatch|null;
 export type AccentMap=Record<string,AccentLookup>;
 export const normalizeAccentWord=(word:string)=>word.normalize("NFC").trim().replace(/[①-⑳]+$/u,"");
@@ -15,14 +16,16 @@ export function accentMora(reading:string):string[]|null{
  const out:string[]=[];for(const c of r){if(/[ぁぃぅぇぉゃゅょゎ]/u.test(c)){if(!out.length||/[っんー]$/u.test(out.at(-1)!))return null;out[out.length-1]+=c;}else out.push(c);}
  return out.length?out:null;
 }
-export function accentKey(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);return word+"\t"+reading;}
+const aliasMap=new Map(accentAliases.map(([word,reading,meaning,target])=>[word+"\t"+reading+"\t"+meaning,target]));
+export function resolvedAccentWord(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);return aliasMap.get(word+"\t"+reading+"\t"+(w.meaningVi??""))??word;}
+export function accentKey(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);return word+"\t"+reading+"\t"+resolvedAccentWord(w);}
 export function accentShard(word:string,sourceLiteral=false){let n=2166136261;for(const c of sourceLiteral?word.normalize("NFC").trim():normalizeAccentWord(word))n=Math.imul(n^c.codePointAt(0)!,16777619);return (n>>>0)%64;}
 export type AccentIndex=Map<string,AccentPattern[]>;
 export function parseAccentShard(raw:string):AccentIndex{
  const index:AccentIndex=new Map();for(const line of raw.split(/\r?\n/)){if(!line)continue;const fields=line.split("\t");if(fields.length!==3)throw Error("Invalid accent TSV");const [word,r,p]=fields;const reading=normalizeAccentReading(r||word),mora=accentMora(reading);if(!mora)continue;const spec=p.replace(/^\)/,"");if(!/^(\([^ )\s]+\))?\d+(,(\([^ )\s]+\))?\d+)*$/u.test(spec))throw Error("Invalid accent position");const key=word.normalize("NFC").trim()+"\t"+reading;const found=index.get(key)??[];let tags:string[]=[];for(const m of spec.matchAll(/(?:\(([^)]+)\))?(\d+)/g)){if(m[1]!==undefined)tags=m[1].split(";");const drop=Number(m[2]);if(drop>mora.length)continue;if(!found.some(v=>v.drop===drop&&v.tags.join(";")===tags.join(";")))found.push({drop,tags:[...tags]});}if(found.length)index.set(key,found);}
  return index;
 }
-export function lookupAccent(index:AccentIndex,w:AccentInput):AccentLookup{const reading=normalizeAccentReading(w.reading),mora=accentMora(reading);if(!mora)return null;const patterns=index.get(accentKey(w));return patterns?.length?{reading,mora,patterns}:null;}
+export function lookupAccent(index:AccentIndex,w:AccentInput):AccentLookup{const reading=normalizeAccentReading(w.reading),mora=accentMora(reading);if(!mora)return null;const sourceWord=resolvedAccentWord(w);const patterns=index.get(sourceWord+"\t"+reading);return patterns?.length?{reading,mora,patterns,...(sourceWord!==normalizeAccentWord(w.word)?{sourceWord}:{})}:null;}
 export function accentKind(drop:number,n:number){return drop===0?"平板型":n===1?"有核（1拍）":drop===1?"頭高型":drop===n?"尾高型":"中高型";}
 export function accentLevels(mora:string[],drop:number,particle="" as ""|"が"|"を"|"に"|"で"){const labels=[...mora,...(particle?[particle]:[])];return labels.map((kana,i)=>({kana,high:drop===1?i===0:i>0&&(drop===0||i<drop),particle:i>=mora.length}));}
 export function accentStepPath(levels:{high:boolean}[],width=24){if(!levels.length)return "";const y=(i:number)=>levels[i].high?7:25;return "M 4 "+y(0)+levels.map((_,i)=>" H "+(4+(i+1)*width)+(i+1<levels.length?" V "+y(i+1):"")).join("");}
@@ -33,7 +36,7 @@ export function fetchAccentShard(shard:number,fetcher:typeof fetch=fetch):Promis
  const promise=fetcher("/pitch-accent/v1/"+String(shard).padStart(2,"0")+".tsv",{signal:controller.signal,cache:"force-cache"}).then(async r=>{if(!r.ok)throw Error("Accent source unavailable");const raw=await r.text();if(!raw.includes("\t")||raw.length>250000)throw Error("Invalid shard");return parseAccentShard(raw);}).catch(err=>{cache.delete(shard);throw err;}).finally(()=>clearTimeout(timer));cache.set(shard,promise);return promise;
 }
 export async function loadAccents(words:readonly AccentInput[],getShard=fetchAccentShard,signal?:AbortSignal){
- const unique=[...new Map(words.map(w=>[accentKey(w),w])).values()];const groups=new Map<number,AccentInput[]>();for(const w of unique){if(!accentMora(w.reading))continue;const n=accentShard(w.word);groups.set(n,[...(groups.get(n)??[]),w]);}
+ const unique=[...new Map(words.map(w=>[accentKey(w),w])).values()];const groups=new Map<number,AccentInput[]>();for(const w of unique){if(!accentMora(w.reading))continue;const n=accentShard(resolvedAccentWord(w));groups.set(n,[...(groups.get(n)??[]),w]);}
  const results:AccentMap=Object.fromEntries(unique.map(w=>[accentKey(w),null]));const errors:number[]=[];const queue=[...groups];let i=0;
  await Promise.all(Array.from({length:Math.min(4,queue.length)},async()=>{while(i<queue.length&&!signal?.aborted){const [id,items]=queue[i++];try{const index=await getShard(id);if(signal?.aborted)return;for(const w of items)results[accentKey(w)]=lookupAccent(index,w);}catch{errors.push(id);}}}));return {results,errors};
 }

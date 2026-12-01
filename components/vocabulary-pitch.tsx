@@ -2,8 +2,8 @@
 import {useEffect,useMemo,useState} from "react";
 import {accentKey,accentLevels,accentKind,accentStepPath,accentNotice,accentSource,accentLicense,loadAccents,type AccentInput,type AccentMatch,type AccentMap} from "@/lib/vocabulary-accent";
 export function useAccentBatch(words:readonly AccentInput[],enabled:boolean){
- const signature=JSON.stringify(words.map(w=>[w.word,w.reading]));
- const inputs=useMemo(()=>JSON.parse(signature).map(([word,reading]:[string,string])=>({word,reading})),[signature]) as AccentInput[];
+ const signature=JSON.stringify(words.map(w=>[w.word,w.reading,w.meaningVi??""]));
+ const inputs=useMemo(()=>JSON.parse(signature).map(([word,reading,meaningVi]:[string,string,string])=>({word,reading,meaningVi})),[signature]) as AccentInput[];
  const [retry,setRetry]=useState(0);const [state,setState]=useState<{key:string;map:AccentMap;errors:number[]}>({key:"",map:{},errors:[]});const key=signature+":"+retry;
  useEffect(()=>{if(!enabled)return;const controller=new AbortController();void loadAccents(inputs,undefined,controller.signal).then(r=>{if(!controller.signal.aborted)setState({key,map:r.results,errors:r.errors});});return()=>controller.abort();},[enabled,inputs,key]);
  return {map:enabled&&state.key===key?state.map:{},loading:enabled&&state.key!==key,errors:enabled&&state.key===key?state.errors:[],retry:()=>setRetry(x=>x+1)};
@@ -14,7 +14,7 @@ export function AccentStair({match,drop,particle=""}:{match:AccentMatch;drop:num
 }
 export function AccentDisplay({match,compact=false,particle=""}:{match:AccentMatch|null|undefined;compact?:boolean;particle?:""|"が"|"を"|"に"|"で"}){
  if(!match)return <span className="text-xs text-muted">Chưa có dữ liệu khớp</span>;
- return <div className={compact?"space-y-0.5":"space-y-2"}>{match.patterns.map((p,i)=><div className="flex flex-wrap items-center gap-x-2" key={i}><AccentStair match={match} drop={p.drop} particle={particle}/><span className="text-xs">[{p.drop}]{!compact?" "+accentKind(p.drop,match.mora.length):""}{p.tags.length?" · "+p.tags.join("・"):""}</span></div>)}</div>;
+ return <div className={compact?"space-y-0.5":"space-y-2"}>{match.sourceWord&&<p className="text-[10px] text-muted">Cách viết đối chiếu: {match.sourceWord}</p>}{match.patterns.map((p,i)=><div className="flex flex-wrap items-center gap-x-2" key={i}><AccentStair match={match} drop={p.drop} particle={particle}/><span className="text-xs">[{p.drop}]{!compact?" "+accentKind(p.drop,match.mora.length):""}{p.tags.length?" · "+p.tags.join("・"):""}</span></div>)}</div>;
 }
 export function VocabularyPitch({word,defaultVisible=true,compact=false}:{word:AccentInput;defaultVisible?:boolean;compact?:boolean}){
  const [show,setShow]=useState(defaultVisible);const [particle,setParticle]=useState<""|"が"|"を"|"に"|"で">("");
