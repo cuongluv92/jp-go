@@ -1,4 +1,5 @@
 import type {KanjiSheetRow} from "./kanji-sheet";
+import {matchLimit} from "./ink-match";
 import {spellingAnswer,type WritingWord} from "./vocabulary-writing";
 export type MemoryItem={id:string;answer:string;prompt:string;hint?:string;detail?:string;strokeGlyph?:string;};
 export function concealAnswer(text:string,answer:string){const a=answer.trim();return a?text.split(a).join("□"):text;}
@@ -7,3 +8,6 @@ export function vocabularyMemoryItems(words:readonly WritingWord[]):MemoryItem[]
 export function memoryRound(items:readonly MemoryItem[],random:()=>number=Math.random){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 export type MemoryResult="correct"|"wrong";
 export function memorySummary(items:readonly MemoryItem[],results:Readonly<Record<string,MemoryResult>>){return {correct:items.filter(i=>results[i.id]==="correct").length,wrong:items.filter(i=>results[i.id]==="wrong"),unanswered:items.filter(i=>!results[i.id]).length};}
+
+/** Limit only the recognition comparison, not the number of exercises in a round. */
+export function memoryMatchGlyphs(items:readonly MemoryItem[],index:number){if(index<0||index>=items.length)return [];const start=Math.floor(index/matchLimit)*matchLimit;return [...new Set(items.slice(start,start+matchLimit).flatMap(i=>i.strokeGlyph?[i.strokeGlyph]:[]))];}

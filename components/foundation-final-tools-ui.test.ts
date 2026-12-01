@@ -2,6 +2,7 @@ import {createElement} from "react";
 import {createRequire} from "node:module";
 import {describe,it,expect,vi} from "vitest";
 import {SentenceWorkshop} from "./foundation-sentence-workshop";
+import {AnswerInk,InkPad} from "./ink-pad";
 import {PitchWorkshop} from "./foundation-pitch";
 import {FoundationBook} from "./foundation-book";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
@@ -29,3 +30,5 @@ describe("final foundation tools UI",()=>{
   }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
  });
 });
+
+it("allows handwritten sentence self-review without typed text, then clears ink on retry",async()=>{vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);let view:ReturnType<typeof create>|undefined;const result=vi.fn();try{await act(async()=>{view=create(createElement(SentenceWorkshop,{onBack:vi.fn(),onResult:result}));});const btn=(s:string)=>view!.root.findAllByType("button").find((n:Node)=>label(n)===s)!;await click(btn("Tự tạo câu"));await click(btn("✎ Bảng viết tay"));expect(btn("Kiểm tra câu").props.disabled).toBe(true);await act(async()=>{view!.root.findByType(InkPad).props.onStrokeCountChange(5);});expect(btn("Kiểm tra câu").props.disabled).toBe(false);await click(btn("Kiểm tra câu"));expect(result).not.toHaveBeenCalled();expect(JSON.stringify(view!.toJSON())).toContain("Đối chiếu câu viết tay");await click(btn("Tự đánh giá: đúng"));expect(result).toHaveBeenCalledTimes(1);await click(btn("Làm lại"));expect(btn("Kiểm tra câu").props.disabled).toBe(true);expect(view!.root.findByType(AnswerInk)).toBeDefined();}finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}});
