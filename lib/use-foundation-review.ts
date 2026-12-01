@@ -8,7 +8,7 @@ export function useFoundationReview(){
  useEffect(()=>{
   if(typeof window==="undefined")return;
   let live=true;
-  const change=(id:string|null)=>{if(!live||owner.current===id)return;owner.current=id;let next:ReviewState={};if(id){try{next=parseReview(window.localStorage.getItem(reviewStorageKey(id)));}catch{}}records.current=next;setState(next);setScope(id?"device":"session");};
+  const change=(id:string|null)=>{if(!live||owner.current===id)return;owner.current=id;let next:ReviewState={};let persistent=!!id;if(id){try{next=parseReview(window.localStorage.getItem(reviewStorageKey(id)));}catch{persistent=false;}}records.current=next;setState(next);setScope(persistent?"device":"session");};
   try{const client=createClient();const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>change(session?.user.id??null));return()=>{live=false;subscription.unsubscribe();};}catch{return()=>{live=false;};}
  },[]);
  const record=useCallback((items:readonly ReviewItem[])=>{const next=applyReview(records.current,items);records.current=next;setState(next);if(owner.current){try{window.localStorage.setItem(reviewStorageKey(owner.current),JSON.stringify(next));}catch{setScope("session");}}},[]);
