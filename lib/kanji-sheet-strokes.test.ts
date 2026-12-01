@@ -18,3 +18,6 @@ describe("KanjiVG numbered print diagrams",()=>{
 
 it("recovers an unavailable local stroke from the pinned CDN and checks exact identity",async()=>{const fixture=kanjiVgSheetFixtures["日"];const fetcher=vi.fn(async(url:string)=>({ok:!url.startsWith("/"),status:url.startsWith("/")?404:200,text:async()=>fixture})) as unknown as typeof fetch;expect(await fetchSheetStrokeFromSources("日",new AbortController().signal,fetcher)).toEqual(data);expect(fetcher).toHaveBeenCalledTimes(2);await expect(fetchSheetStrokeFromSources("月",new AbortController().signal,fetcher)).rejects.toThrow("No verified stroke diagram");});
 it("distinguishes pending, missing and valid strokes without dropping repeated characters",()=>{expect(sheetStrokeAvailability(["日","月","火","日"],{"日":data,"月":null})).toEqual({pending:["火"],missing:["月"],ready:["日"]});});
+
+import {kakeSvg} from "@/lib/test-fixtures/kanjivg-kake";
+it("parses the real 掛 SVG with its relative initial moveto and all 11 source labels",()=>{const actual=parseSheetStrokeSvg(kakeSvg,"掛");expect(actual.paths).toHaveLength(11);expect(actual.paths[2]).toMatch(/^m13\.5,67\.39/);expect(actual.numbers.map(n=>n.value)).toEqual(Array.from({length:11},(_,i)=>i+1));expect(()=>parseSheetStrokeSvg(kakeSvg.replace("m13.5,67.39","l13.5,67.39"),"掛")).toThrow();});

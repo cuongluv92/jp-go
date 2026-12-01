@@ -20,7 +20,7 @@ export function parseSheetStrokeSvg(svg:string,character:string):SheetStrokeData
  const pathGroup=svg.split('id="kvg:StrokeNumbers_'+code+'"')[0];
  const paths=Array.from(pathGroup.matchAll(/<path\b[^>]*>/g)).map(match=>{
   const tag=match[0],id=tag.match(/\bid="kvg:([0-9a-f]+)-s(\d+)"/),d=tag.match(/\bd="([^"]+)"/)?.[1];
-  if(!id||id[1]!==code||!d||!/^M[\d\s.,+\-eEACHLMQSTVZachlmqstvz]+$/.test(d))throw Error("Invalid stroke path");
+  if(!id||id[1]!==code||!d||!/^[Mm][\d\s.,+\-eEACHLMQSTVZachlmqstvz]+$/.test(d))throw Error("Invalid stroke path");
   return {index:Number(id[2]),d};
  }).sort((a,b)=>a.index-b.index);
  if(!paths.length||paths.length>64||paths.some((p,i)=>p.index!==i+1))throw Error("Incomplete stroke paths");
