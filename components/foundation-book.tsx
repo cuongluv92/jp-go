@@ -24,6 +24,9 @@ body>*:not(#foundation-book-print){display:none!important}
 #foundation-book-print p{margin:1mm 0;overflow-wrap:anywhere}
 #foundation-book-print .fb-section{break-before:page}
 #foundation-book-print .fb-section:first-of-type{break-before:auto}
+#foundation-book-print .fb-item{break-inside:avoid}
+#foundation-book-print .fb-item h3{break-after:avoid}
+#foundation-book-print a{color:inherit;text-decoration:none}
 #foundation-book-print svg{max-width:78mm;height:auto;print-color-adjust:exact}
 #foundation-book-print table{width:100%;border-collapse:collapse}
 #foundation-book-print td{border-bottom:1px solid #ddd;padding:1mm;vertical-align:top}
