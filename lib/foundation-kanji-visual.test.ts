@@ -1,0 +1,10 @@
+import {it,expect} from "vitest";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {foundationLessons} from "./foundations";
+import {kanjiVisualIds,kanjiVisualLayout} from "./foundation-kanji-visual";
+import {KanjiLessonCards,KanjiLessonPrint} from "../components/foundation-kanji-visual";
+import {FoundationBookPrint} from "../components/foundation-book";
+const lessons=foundationLessons.filter(l=>l.group==="kanji");
+it("groups every Kanji example exactly once; preserves four lessons and adds six questions each",()=>{expect(lessons).toHaveLength(4);expect(new Set(lessons.map(l=>l.id))).toEqual(new Set(kanjiVisualIds));for(const l of lessons){const layout=kanjiVisualLayout(l)!;expect(l.questions).toHaveLength(10);expect(layout.groups.flatMap(g=>g.cards.map(c=>c.sourceIndex)).sort((a,b)=>a-b)).toEqual(l.examples.map((_,i)=>i));expect(layout.groups.flatMap(g=>g.rules).sort((a,b)=>a-b)).toEqual(l.rules.map((_,i)=>i));for(const g of layout.groups)for(const c of g.cards){expect(c.jp).toBe(l.examples[c.sourceIndex].jp);expect(c.kana).toBe(l.examples[c.sourceIndex].kana);}}});
+it("uses the same cards in screen and print, only screen has audio, shape has practice",()=>{for(const lesson of lessons){const screen=renderToStaticMarkup(createElement(KanjiLessonCards,{lesson,listen:()=>{},stop:()=>{},audioStatus:""}));const print=renderToStaticMarkup(createElement(KanjiLessonPrint,{lesson}));expect(screen.match(/data-kanji-card=/g)).toHaveLength(lesson.examples.length);expect(print.match(/data-kanji-card=/g)).toHaveLength(lesson.examples.length);expect(screen).toContain("aria-label=\"Nghe ");expect(print).not.toContain("▶ Nghe");if(lesson.id==="kanji-shape"){expect(screen).toContain("luyện nét và viết tay");expect(print).toContain("Tự luyện viết");}}const book=renderToStaticMarkup(createElement(FoundationBookPrint,{selected:["kanji"]}));expect(book.match(/data-kanji-layout=/g)).toHaveLength(4);});

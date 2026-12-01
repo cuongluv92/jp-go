@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "chatgpt/foundations-kanji-02": false
+    }
+  }
+}
