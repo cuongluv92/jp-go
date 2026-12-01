@@ -11,6 +11,7 @@ import {parseSheetStrokeSvg} from "../lib/kanji-sheet-strokes";
 import {kanjiVgSheetFixtures} from "../lib/test-fixtures/kanjivg-sheet";
 import {FoundationPrint,foundationPrintCss} from "../app/foundations/page";
 import {foundationLessons} from "../lib/foundations";
+import {verbPairs} from "../lib/foundation-pairs";
 import {FoundationBookPrint,foundationBookCss,bookSections} from "../components/foundation-book";
 const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(c=>spawnSync(c,["--version"],{stdio:"ignore"}).status===0);
 if(!chrome)throw Error("Chrome unavailable");
@@ -18,7 +19,7 @@ const dir=mkdtempSync(join(tmpdir(),"jp-foundations-print-"));
 function print(name:string,id:string,markup:string,css:string,expected:number|null,markers:string[]){
  const html=join(dir,name+".html"),pdf=join(dir,name+".pdf");writeFileSync(html,'<!doctype html><html><meta charset="utf-8"><style>'+css+'</style><body><div id="'+id+'">'+markup+'</div></body></html>');const run=spawnSync(chrome!,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,name),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});if(run.status!==0)throw Error(run.stderr);
  const info=spawnSync("pdfinfo",[pdf],{encoding:"utf8"});if(info.status!==0)throw Error(info.stderr);const pages=Number(info.stdout.match(/^Pages:\s+(\d+)/m)?.[1]);if(!Number.isFinite(pages)||pages<1||(expected!==null&&pages!==expected))throw Error(name+" unexpected pages "+pages);
- const out=spawnSync("pdftotext",[pdf,"-"],{encoding:"utf8"});if(out.status!==0)throw Error(out.stderr);for(const m of markers)if(m.startsWith("MUC")?out.stdout.split(m).length!==2:!out.stdout.includes(m))throw Error(name+" missing or duplicate row marker "+m);
+ const out=spawnSync("pdftotext",[pdf,"-"],{encoding:"utf8"});if(out.status!==0)throw Error(out.stderr);const layout=spawnSync("pdftotext",["-layout",pdf,"-"],{encoding:"utf8"});if(layout.status!==0)throw Error(layout.stderr);const norm=(s:string)=>s.normalize("NFKC").replace(/\s+/gu,"");const texts=[norm(out.stdout),norm(layout.stdout)];for(const m of markers){const key=norm(m);if(m.startsWith("MUC")?out.stdout.split(m).length!==2:!texts.some(t=>t.includes(key))){const term=m.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/u)?.[0]??m;const at=texts[0].indexOf(term);console.error("PDF marker diagnostic:",JSON.stringify({pages,term,near:at>=0?texts[0].slice(Math.max(0,at-50),at+100):"not found",tail:texts[0].slice(-350)}));throw Error(name+" missing or duplicate row marker "+m);}}
  console.log("PRINT PASS: "+name+" / "+pages+" A4 pages / "+markers.length+" markers");
 }
 try{
@@ -29,5 +30,5 @@ try{
  const lesson=foundationLessons.find(l=>l.id==="nasal")!;print("foundation-nasal","foundation-print",renderToStaticMarkup(createElement(FoundationPrint,{lesson,answers:false})),foundationPrintCss,null,["shimbun","sampo","sempai","sammai"]);
  const phone=foundationLessons.find(l=>l.id==="phone-work")!;print("foundation-phone","foundation-print",renderToStaticMarkup(createElement(FoundationPrint,{lesson:phone,answers:true})),foundationPrintCss,null,["佐藤様","折り返し","かけ直します"]);
  print("foundation-book-selected","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:["sentences","pitch","scenes"],answers:true})),foundationBookCss,null,["毎朝","結果が分かり次第","尾高型","住民票","問診票"]);
- print("foundation-book-full","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:bookSections.map(s=>s.id),answers:false})),foundationBookCss,null,["JP-GO","100. 重なる","勉強できる","結果が分かり次第","尾高型","住民票","問診票"]);
+ print("foundation-book-full","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:bookSections.map(s=>s.id),answers:false})),foundationBookCss,null,["JP-GO","勉強できる","結果が分かり次第","尾高型","住民票","問診票",...verbPairs.map((p,i)=>(i+1)+". "+p.auto.jp+" ↔ "+p.trans.jp)]);
 }finally{rmSync(dir,{recursive:true,force:true});}
