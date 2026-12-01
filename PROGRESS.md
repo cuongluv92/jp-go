@@ -612,3 +612,6 @@
 - Bổ sung nội dung tự biên soạn vào luồng chung: 2 Kanji, 2 từ ghép, 3 từ vựng với 9 ví dụ, 3 mẫu ngữ pháp với 9 ví dụ và 3 câu hỏi. Sổ N1 có 3 bài dịch (12 cặp câu), 3 hội thoại và 1 bài đọc tổng hợp (3 câu, 12 giải thích lựa chọn).
 - Dùng UUID ổn định. Seed additive `20261201153809_jp_go_n1_original_starter.sql` đã chạy kiểm với rollback trước khi áp dụng. Xác nhận 3 liên kết ví dụ–ngữ pháp, 2 liên kết từ ghép–từ vựng, 6 cặp Kanji chéo cấp theo chữ viết và không có đích từ ghép mồ côi trong đợt này.
 - CI độc lập 46680791487: npm ci, typecheck, lint tệp mới, toàn bộ Vitest và Next build đều đạt. Nhánh kiểm thử được tắt Vercel deployment. Đây là đợt đầu N1, chưa đạt toàn bộ phạm vi V6.
+
+## Radical A4 print layout (2026-12-02 JST)
+- Base 01bc941 READY verified. Isolated radical-only print renderer with 5/10/15/20 per page, 6/8/10 cells per row, 0–3 trace cells, color and stroke number options, first-page preview, current/next batch/all-filtered scopes. Default 10 uses 6 wider cells and full-height grid; final page automatically uses wider density. Shared Kanji worksheet untouched. Preserves 214 IDs and stroke availability/fallback gates. CI pending; physical printer/browser pagination not yet verified. No Preview, no DB changes.

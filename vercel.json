@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "chatgpt/radical-print-a4": false
+    }
+  }
+}
