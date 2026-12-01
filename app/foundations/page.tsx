@@ -9,7 +9,7 @@ import {VerbWorkshop,PairWorkshop} from "@/components/foundation-verb-workshop";
 import {FoundationScenes} from "@/components/foundation-scenes";
 import {FoundationReview} from "@/components/foundation-review";
 import {useFoundationReview} from "@/lib/use-foundation-review";
-import type {ReviewItem} from "@/lib/foundation-review";
+import type {ReviewItem,ReviewState} from "@/lib/foundation-review";
 const button="rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold disabled:opacity-40";
 const printId="foundation-print";
 export const foundationPrintCss=`
@@ -46,10 +46,13 @@ function Diagnostic({onBack,onOpen,answers,setAnswers,graded,setGraded,onResult}
  return <section className="space-y-3"><button className={button} onClick={onBack}>← Mục lục</button><h1 className="text-xl font-bold">Kiểm tra nhanh kiến thức nền</h1><p className="text-sm text-muted">{items.length} câu, một câu mỗi chủ đề. Đây là gợi ý ôn tập, không phải đánh giá toàn diện hoặc chứng nhận JLPT.</p>{items.map(({lesson,question},i)=><Question key={lesson.id} q={question} index={i} value={answers[lesson.id]} onSelect={n=>setAnswers(a=>({...a,[lesson.id]:n}))} graded={graded}/>)}{graded?<section className="space-y-2"><h2 className="font-bold">Chủ đề nên xem lại</h2>{diagnosticResults(answers).map(r=><article key={r.group.id} className="rounded-xl border border-border p-3 space-y-2"><p className="font-semibold">{r.group.title} · {r.correct}/{r.answered} đúng · {r.total-r.answered} chưa làm</p>{r.review.map(l=><button key={l.id} className={button+" block w-full text-left"} onClick={()=>onOpen(l.id)}>Ôn: {l.title} →</button>)}{r.unanswered.map(l=><button key={l.id} className={button+" block w-full text-left"} onClick={()=>onOpen(l.id)}>Chưa kiểm tra: {l.title} →</button>)}</article>)}<button className={button} onClick={()=>{setAnswers({});setGraded(false);}}>Làm lại bài kiểm tra</button></section>:<button className={button} disabled={!Object.keys(answers).length} onClick={()=>{setGraded(true);onResult(items.map(({lesson,question:q})=>({id:"lesson:"+lesson.id+":0",title:lesson.title,prompt:q.prompt,answer:q.choices[q.answer],route:lesson.id,correct:answers[lesson.id]===q.answer,answered:answers[lesson.id]!==undefined})));}}>Xem gợi ý ôn ({Object.keys(answers).length}/{items.length})</button>}</section>;
 }
 export default function FoundationsPage(){
+ const review=useFoundationReview();
+ return <FoundationScreen key={review.scopeKey} reviewState={review.state} scope={review.scope} record={review.record}/>;
+}
+function FoundationScreen({reviewState,scope,record}:{reviewState:ReviewState;scope:"session"|"device";record:(items:readonly ReviewItem[])=>void}){
  const [active,setActive]=useState<string|null>(null);const [query,setQuery]=useState("");
  const [diagnosticAnswers,setDiagnosticAnswers]=useState<Record<string,number>>({});const [diagnosticGraded,setDiagnosticGraded]=useState(false);const [fromDiagnostic,setFromDiagnostic]=useState(false);
  const lesson=foundationLessons.find(l=>l.id===active);
- const {state:reviewState,record,scope}=useFoundationReview();
  if(active==="verb-workshop")return <VerbWorkshop onBack={()=>setActive(null)} onResult={record}/>;
  if(active==="pair-workshop")return <PairWorkshop onBack={()=>setActive(null)} onResult={record}/>;
  if(active==="scenes")return <FoundationScenes onBack={()=>setActive(null)}/>;
