@@ -1,4 +1,5 @@
 import {comparisonLessons} from "./foundation-comparison-lessons";
+import {expandSoundLesson,type SoundContrast} from "./foundation-sound-detail";
 export const foundationGroups=[
  {id:"sound",title:"01 · Phát âm và biến âm",jp:"発音",description:"Nghe đúng nhịp, hiểu sự thay đổi âm khi nói."},
  {id:"kanji",title:"02 · Hiểu và viết Kanji",jp:"漢字",description:"Ôn cách ghép chữ, âm đọc và nét viết."},
@@ -8,12 +9,12 @@ export const foundationGroups=[
 export type FoundationGroup=typeof foundationGroups[number]["id"];
 export type FoundationExample={jp:string;kana:string;vi:string;note:string};
 export type FoundationQuestion={prompt:string;choices:string[];answer:number;why:string};
-export type FoundationLesson={id:string;group:FoundationGroup;title:string;term:string;goal:string;rules:string[];examples:FoundationExample[];caution:string;questions:FoundationQuestion[];source?:string;references?:{label:string;url:string}[];category?:"particles"|"adverbs"|"contrast"|"sounds";level?:"N5"|"N4"|"N3"|"N2"};
+export type FoundationLesson={id:string;group:FoundationGroup;title:string;term:string;goal:string;rules:string[];examples:FoundationExample[];caution:string;questions:FoundationQuestion[];source?:string;references?:{label:string;url:string}[];soundContrasts?:SoundContrast[];practiceSteps?:string[];category?:"particles"|"adverbs"|"contrast"|"sounds";level?:"N5"|"N4"|"N3"|"N2"};
 const e=(jp:string,kana:string,vi:string,note:string):FoundationExample=>({jp,kana,vi,note});
 const q=(prompt:string,choices:string[],answer:number,why:string):FoundationQuestion=>({prompt,choices,answer,why});
 const tufs="https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php";
 const irodori="https://www.irodori.jpf.go.jp/en/resources.html";
-export const foundationLessons:FoundationLesson[]=[
+const baseFoundationLessons:FoundationLesson[]=[
  {id:"mora",group:"sound",category:"sounds",level:"N5",title:"Nhịp âm và khẩu hình",term:"モーラ・母音",goal:"Giữ đúng số nhịp âm, không chèn nguyên âm phụ.",
  rules:["Năm nguyên âm あ・い・う・え・お có khẩu hình tương đối ổn định. Với う, môi thường ít tròn hơn âm u tiếng Việt.","Một mora là một đơn vị nhịp; ん, っ và phần kéo dài nguyên âm đều chiếm một nhịp. Âm ghép như きゃ chỉ chiếm một nhịp.","Tập gõ từng nhịp rồi nghe lại ở tốc độ tự nhiên."],
  examples:[e("日本","にほん","Nhật Bản","に・ほ・ん: 3 nhịp"),e("切手","きって","Tem thư","き・っ・て: 3 nhịp"),e("今日","きょう","Hôm nay","きょ・う: 2 nhịp"),e("お母さん","おかあさん","Mẹ","お・か・あ・さ・ん: 5 nhịp")],caution:"Nhịp âm không đồng nghĩa với âm tiết. Không đọc っ thành tsu.",questions:[q("きょう có mấy mora?",["1","2","3"],1,"きょ là một nhịp, う kéo dài thêm một nhịp."),q("Âm nào cũng chiếm một nhịp?",["ゃ đứng sau き","っ","Dấu thanh tiếng Việt"],1,"っ biểu thị một nhịp giữ phụ âm."),q("切手（きって） có bao nhiêu mora?",["3","2","4"],0,"き・っ・て: っ cũng chiếm một mora."),q("おかあさん có mấy nhịp?",["4","6","5"],2,"お・か・あ・さ・ん: năm nhịp.")],source:tufs},
@@ -148,6 +149,7 @@ export const foundationLessons:FoundationLesson[]=[
  examples:[e("よく図書館に行きます。","よくとしょかんにいきます。","Tôi thường đến thư viện.","Tần suất"),e("たまに外食します。","たまにがいしょくします。","Thỉnh thoảng tôi ăn ngoài.","Tần suất thấp"),e("あまりテレビを見ません。","あまりテレビをみません。","Tôi không xem TV nhiều.","Mức độ/tần suất thấp"),e("今日は全然寒くありません。","きょうはぜんぜんさむくありません。","Hôm nay hoàn toàn không lạnh.","Phủ định mạnh")],caution:"よく分かりました có nghĩa đã hiểu rõ, không phải hiểu thường xuyên.",questions:[q("Thỉnh thoảng đi ăn ngoài?",["よく外食する","たまに外食する","全然外食しない"],1,"たまに là thỉnh thoảng."),q("Không xem TV nhiều?",["あまりテレビを見ない","よくテレビを見る","いつもテレビを見る"],0,"あまり kết hợp phủ định."),q("Hoàn toàn không lạnh?",["よく寒い","たまに寒い","全然寒くない"],2,"全然＋phủ định."),q("よく分かりました nghĩa là?",["Thường hiểu","Đã hiểu rõ","Không hiểu"],1,"よく có nghĩa tốt/rõ.")],source:irodori},
  ...comparisonLessons
 ];
+export const foundationLessons=baseFoundationLessons.map(expandSoundLesson);
 export function foundationDiagnostic(){return foundationLessons.map(lesson=>({lesson,question:lesson.questions[0]}));}
 export function diagnosticResults(answers:Record<string,number>){
  return foundationGroups.map(group=>{const items=foundationDiagnostic().filter(x=>x.lesson.group===group.id);const answered=items.filter(x=>answers[x.lesson.id]!==undefined);const wrong=answered.filter(x=>answers[x.lesson.id]!==x.question.answer);return {group,answered:answered.length,total:items.length,correct:answered.length-wrong.length,review:wrong.map(x=>x.lesson),unanswered:items.filter(x=>answers[x.lesson.id]===undefined).map(x=>x.lesson)};});
