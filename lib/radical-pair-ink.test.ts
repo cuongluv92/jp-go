@@ -18,3 +18,6 @@ it("offers every radical as a valid quiz target with distinct choices and includ
 
 import {radicalInventoryExamples} from "./radical-inventory-examples";
 it("retains sourced radical labels in the expanded inventory examples",()=>{expect(Object.keys(radicalInventoryExamples)).toHaveLength(171);for(const [id,examples] of Object.entries(radicalInventoryExamples)){expect(radicals.some(r=>r.id===Number(id))).toBe(true);expect(examples!.length).toBeGreaterThan(0);expect(examples!.length).toBeLessThanOrEqual(3);for(const e of examples!){expect(e[1]).not.toBe("阝");expect(e.every(Boolean)).toBe(true);}}});
+
+import {radicalNames,rareRadicalExamples} from "./radical-reference";
+it("has exact Japanese names and a sourced reference for each radical",()=>{expect(Object.keys(radicalNames)).toHaveLength(214);expect(Object.keys(rareRadicalExamples)).toHaveLength(43);for(const r of radicals){expect(radicalNames[r.id][0]).toBeTruthy();expect(radicalInventoryExamples[r.id]||rareRadicalExamples[r.id]).toBeTruthy();for(const [glyph,rs,,isBase] of rareRadicalExamples[r.id]??[]){expect(rs.split(".")[0].replace(/'/g,"")).toBe(String(r.id));if(isBase)expect(glyph).toBe(r.glyph);}}});
