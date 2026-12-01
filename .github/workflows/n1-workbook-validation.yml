@@ -20,5 +20,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint -- app/grammar/translation/n1/page.tsx app/api/grammar/n1-furigana/route.ts lib/data/n1-workbook.ts lib/data/n1-workbook.test.ts
       - run: npm run test
       - run: npm run build
