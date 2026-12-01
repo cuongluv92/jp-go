@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {makeListeningRound} from "@/lib/foundation-listening";
+import {listeningPairs,makeListeningRound} from "@/lib/foundation-listening";
 const button="rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold disabled:opacity-40";
 export function FoundationListening({onBack}:{onBack:()=>void}){
  const [round,setRound]=useState<ReturnType<typeof makeListeningRound>|null>(null);
@@ -23,7 +23,7 @@ export function FoundationListening({onBack}:{onBack:()=>void}){
   u.onerror=()=>{if(utterance.current!==u)return;utterance.current=null;setPlaying(false);setStatus("Không phát được âm thanh. Hãy thử lại.");};
   try{synth.speak(u);}catch{utterance.current=null;setPlaying(false);setStatus("Không phát được âm thanh.");}
  }
- if(!round)return <section className="space-y-3"><button className={button} onClick={onBack}>← Mục lục</button><h1 className="text-xl font-bold">Nghe phân biệt âm gần giống</h1><p className="text-sm">10 cặp luyện âm ngắt, trường âm, âm ghép và phụ âm. Mỗi lượt chọn ngẫu nhiên một trong hai từ. Nghe rồi chọn kana, xem nghĩa và giải thích.</p><p className="text-xs text-muted">Dùng giọng tổng hợp Nhật trên thiết bị; chỉ là bài luyện hỗ trợ, không phải kiểm định phát âm chuẩn hoặc chấm giọng nói. Không thu âm.</p><button className={button} onClick={start}>Bắt đầu luyện nghe</button></section>;
+ if(!round)return <section className="space-y-3"><button className={button} onClick={onBack}>← Mục lục</button><h1 className="text-xl font-bold">Nghe phân biệt âm gần giống</h1><p className="text-sm">{listeningPairs.length} cặp luyện âm ngắt, trường âm, âm ghép và phụ âm. Mỗi lượt chọn ngẫu nhiên một trong hai từ. Nghe rồi chọn kana, xem nghĩa và giải thích.</p><p className="text-xs text-muted">Dùng giọng tổng hợp Nhật trên thiết bị; chỉ là bài luyện hỗ trợ, không phải kiểm định phát âm chuẩn hoặc chấm giọng nói. Không thu âm.</p><button className={button} onClick={start}>Bắt đầu luyện nghe</button></section>;
  if(index>=round.length)return <section className="space-y-3"><h1 className="text-xl font-bold">Hoàn thành · {correct}/{round.length}</h1><p className="text-sm">Kết quả phản ánh lượt nghe bằng giọng máy này, không đánh giá toàn bộ năng lực nghe.</p><button className={button} onClick={start}>Làm lại</button><button className={button} onClick={onBack}>Về mục lục</button></section>;
  const row=round[index],p=row.pair;
  function choose(n:0|1){if(!heard||picked!==null||playing)return;setPicked(n);if(n===row.target)setCorrect(s=>s+1);}

@@ -13,6 +13,8 @@ import {FoundationPrint,foundationPrintCss} from "../app/foundations/page";
 import {foundationLessons} from "../lib/foundations";
 import {comparisonLessons} from "../lib/foundation-comparison-lessons";
 import {verbPairs} from "../lib/foundation-pairs";
+import {foundationScenes} from "../lib/foundation-scenes";
+import {pitchWords} from "../lib/foundation-pitch";
 import {FoundationBookPrint,foundationBookCss,bookSections} from "../components/foundation-book";
 const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(c=>spawnSync(c,["--version"],{stdio:"ignore"}).status===0);
 if(!chrome)throw Error("Chrome unavailable");
@@ -30,6 +32,6 @@ try{
  const dense=rows.slice(0,3).map((r,i)=>({...r,kanji_character:["漢","語","鬱"][i]}));print("kanji-dense-mono","kanji-sheet-print",renderToStaticMarkup(createElement(KanjiWritingSheet,{rows:dense,level:"N2",lesson:1,settings:{...kanjiSheetDefaults,perPage:4,strokeColors:false},strokes})),kanjiSheetCss,1,dense.map(r=>r.han_viet));
  const lesson=foundationLessons.find(l=>l.id==="nasal")!;print("foundation-nasal","foundation-print",renderToStaticMarkup(createElement(FoundationPrint,{lesson,answers:false})),foundationPrintCss,null,["shimbun","sampo","sempai","sammai"]);
  const phone=foundationLessons.find(l=>l.id==="phone-work")!;print("foundation-phone","foundation-print",renderToStaticMarkup(createElement(FoundationPrint,{lesson:phone,answers:true})),foundationPrintCss,null,["佐藤様","折り返し","かけ直します"]);
- print("foundation-book-selected","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:["sentences","pitch","scenes"],answers:true})),foundationBookCss,null,["毎朝","結果が分かり次第","尾高型","住民票","問診票"]);
+ print("foundation-book-selected","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:["sentences","pitch","scenes"],answers:true})),foundationBookCss,null,["毎朝","結果が分かり次第","尾高型","住民票","問診票",...foundationScenes.map(s=>s.title),...pitchWords.map(w=>w.jp+" · "+w.vi)]);
  print("foundation-book-full","foundation-book-print",renderToStaticMarkup(createElement(FoundationBookPrint,{selected:bookSections.map(s=>s.id),answers:false})),foundationBookCss,null,["JP-GO","勉強できる","結果が分かり次第","尾高型","住民票","問診票",...verbPairs.map((p,i)=>(i+1)+". "+p.auto.jp+" ↔ "+p.trans.jp),...comparisonLessons.map(l=>l.title+" · "+l.term)]);
 }finally{rmSync(dir,{recursive:true,force:true});}
