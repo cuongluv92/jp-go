@@ -1,5 +1,7 @@
 "use client";
 import {AnswerInk} from "./ink-pad";
+import {MemoryWriting} from "./memory-writing";
+import {vocabularyMemoryItems} from "@/lib/memory-writing";
 import {useRef,useState} from "react";
 import {createPortal} from "react-dom";
 import {AccentDisplay,VocabularyPitch,useAccentBatch} from "@/components/vocabulary-pitch";
@@ -43,7 +45,7 @@ export function writingSheetCss(count:number,rows:number,orientation:WritingOrie
 }
 `;}
 export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,onExit}:{words:WritingWord[];level?:WritingLevel;lesson:number;lessonLabel?:string;onExit:()=>void}){
- const [tab,setTab]=useState<"print"|"quiz">("print");
+ const [tab,setTab]=useState<"print"|"quiz"|"memory">("print");
  const [visible,setVisible]=useState(defaultVisible);
  const [count,setCount]=useState(3);
  const [orientation,setOrientation]=useState<WritingOrientation>("auto");
@@ -69,10 +71,11 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  function check(){if(!word||result||!answer.trim()||composing.current)return;const valid=checkWritingAnswer(word,mode,answer);if(valid===null)setResult("manual");else grade(valid);}
  function next(){if(result!=="correct"&&result!=="wrong")return;setIndex(i=>i+1);setAnswer("");setResult(null);composing.current=false;}
  const sheetProps={words:printed.words,level,lesson,lessonLabel:printed.part===null?lessonLabel:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,visible,count,startNumber:printed.start+1,accents:showAccent&&visible.reading&&!accentBatch.loading&&!accentBatch.errors.length?accentBatch.map:undefined};
+ if(tab==="memory")return <MemoryWriting title={"Tự viết từ vựng "+level} square={false} items={vocabularyMemoryItems(words)} onBack={()=>setTab("quiz")}/>;
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
   <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
-  <div className="flex gap-2"><button type="button" className={control} aria-pressed={tab==="print"} onClick={()=>setTab("print")}>Phiếu in A4</button><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button></div>
+  <div className="flex gap-2"><button type="button" className={control} aria-pressed={tab==="print"} onClick={()=>setTab("print")}>Phiếu in A4</button><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button><button type="button" className={control} onClick={()=>setTab("memory")} disabled={!words.length}>Tự viết bằng bút</button></div>
   {tab==="print"?<section className="space-y-3 rounded-xl border border-border p-3">
     <h2 className="font-semibold">Tùy chỉnh bản in</h2>
     {words.length>20&&<label className="block text-sm">Số từ mỗi lượt in<select className={control+" mt-1 block w-full"} value={printPart===null?"all":String(printed.part)} onChange={e=>setPrintPart(e.target.value==="all"?null:Number(e.target.value))}><option value="all">Cả bài ({words.length} từ)</option>{Array.from({length:printed.total},(_,i)=><option key={i} value={i}>Phần {i+1}/{printed.total} · Từ {i*20+1}–{Math.min((i+1)*20,words.length)}</option>)}</select><span className="mt-1 block text-xs text-muted">Chọn từng phần tối đa 20 từ để chữ và ô viết lớn hơn; phần cuối giữ đủ từ còn lại. Luyện nhập vẫn dùng cả bài đã chọn.</span></label>}
