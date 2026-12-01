@@ -96,21 +96,21 @@ const details:Record<string,Detail>={
       {
         "prompt": "Cửa sổ được ai đó đóng sẵn: 窓が（　）。",
         "choices": [
-          "閉まってあります",
           "閉めてあります",
+          "閉まってあります",
           "閉めています"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "閉める là tha động từ; ～てある chỉ trạng thái chuẩn bị."
       },
       {
         "prompt": "家を出る: を làm gì?",
         "choices": [
+          "Thời gian",
           "Nơi rời khỏi",
-          "Vật bị phá hỏng",
-          "Thời gian"
+          "Vật bị phá hỏng"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "出る là tự động từ chỉ rời một nơi."
       },
       {
@@ -126,10 +126,10 @@ const details:Record<string,Detail>={
       {
         "prompt": "電車が止まった có khẳng định không ai tác động?",
         "choices": [
-          "Có",
-          "Không"
+          "Không",
+          "Có"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "Câu chỉ thông báo sự kiện tàu dừng."
       }
     ],
@@ -250,28 +250,28 @@ const details:Record<string,Detail>={
       {
         "prompt": "Cốc đã vỡ: コップが（　）。",
         "choices": [
-          "割りました",
           "割れました",
-          "割らせました"
+          "割らせました",
+          "割りました"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "割れる là tự động từ."
       },
       {
         "prompt": "Hãy khóa cửa:",
         "choices": [
-          "鍵をかけてください",
           "鍵がかけてください",
+          "鍵をかけてください",
           "鍵をかかってください"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "かける nhận đối tượng 鍵."
       },
       {
         "prompt": "Đã lỡ làm vỡ cốc:",
         "choices": [
-          "コップが割る",
           "コップを割れる",
+          "コップが割る",
           "コップを割ってしまった"
         ],
         "answer": 2,
@@ -280,11 +280,11 @@ const details:Record<string,Detail>={
       {
         "prompt": "荷物を車に（　）。 Cho hành lý vào xe.",
         "choices": [
-          "入ります",
           "入れます",
+          "入ります",
           "入りました"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "入れる là tha động từ."
       }
     ],
@@ -415,29 +415,29 @@ const details:Record<string,Detail>={
       {
         "prompt": "走る ở thể て?",
         "choices": [
-          "走って",
+          "走りて",
           "走て",
-          "走りて"
+          "走って"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "走る nhóm 1; る→って."
       },
       {
         "prompt": "泳ぐ ở thể た?",
         "choices": [
+          "泳いだ",
           "泳った",
-          "泳いた",
-          "泳いだ"
+          "泳いた"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "ぐ→いだ."
       },
       {
         "prompt": "来ます đọc thế nào?",
         "choices": [
-          "こます",
+          "くます",
           "きます",
-          "くます"
+          "こます"
         ],
         "answer": 1,
         "why": "来る là bất quy tắc."
@@ -553,11 +553,11 @@ const details:Record<string,Detail>={
       {
         "prompt": "Núi cao?",
         "choices": [
+          "高く山",
           "高いな山",
-          "高い山",
-          "高く山"
+          "高い山"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "Tính từ い đứng trực tiếp trước danh từ."
       },
       {
@@ -573,21 +573,21 @@ const details:Record<string,Detail>={
       {
         "prompt": "Ga thuận tiện?",
         "choices": [
-          "便利い駅",
           "便利の駅",
-          "便利な駅"
+          "便利な駅",
+          "便利い駅"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "便利 là tính từ な."
       },
       {
         "prompt": "Rẻ và ngon?",
         "choices": [
           "安いでおいしい",
-          "安くておいしい",
-          "安なておいしい"
+          "安なておいしい",
+          "安くておいしい"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "安い→安くて."
       }
     ],
@@ -691,21 +691,21 @@ const details:Record<string,Detail>={
       {
         "prompt": "Có lễ hội diễn ra trước ga: 駅前（　）祭りがあります。",
         "choices": [
-          "に",
           "で",
+          "に",
           "を"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "Sự kiện diễn ra tại nơi dùng で."
       },
       {
         "prompt": "Hỏi giáo viên: 先生（　）質問します。",
         "choices": [
+          "へ",
           "に",
-          "を",
-          "へ"
+          "を"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "に chỉ đối tượng tiếp nhận câu hỏi."
       },
       {
@@ -721,11 +721,11 @@ const details:Record<string,Detail>={
       {
         "prompt": "Ai đã đến? 田中さん（　）来ました。",
         "choices": [
-          "を",
           "が",
-          "で"
+          "で",
+          "を"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "が trả lời trọng tâm 誰が."
       }
     ],
@@ -843,9 +843,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Hai vé giấy: 切符を（　）ください。",
         "choices": [
-          "二本",
+          "二人",
           "二枚",
-          "二人"
+          "二本"
         ],
         "answer": 1,
         "why": "枚 đếm vật mỏng phẳng."
@@ -853,21 +853,21 @@ const details:Record<string,Detail>={
       {
         "prompt": "Ba quyển sách?",
         "choices": [
-          "三冊（さんさつ）",
           "三冊（さんざつ）",
-          "三本（さんぼん）"
+          "三本（さんぼん）",
+          "三冊（さんさつ）"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "冊 là trợ số từ đếm quyển."
       },
       {
         "prompt": "Nghỉ một ngày: 一日 đọc?",
         "choices": [
-          "ついたち",
+          "いちにち",
           "いっか",
-          "いちにち"
+          "ついたち"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "Thời lượng một ngày là いちにち."
       },
       {
@@ -985,18 +985,18 @@ const details:Record<string,Detail>={
         "prompt": "Từ nào là khả năng của 泳ぐ?",
         "choices": [
           "泳がれる",
-          "泳げる",
-          "泳がせる"
+          "泳がせる",
+          "泳げる"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "ぐ→げる."
       },
       {
         "prompt": "Từ cửa sổ nhìn thấy núi: 山が（　）。",
         "choices": [
           "見える",
-          "見せる",
-          "見させる"
+          "見させる",
+          "見せる"
         ],
         "answer": 0,
         "why": "見える chỉ hiện ra trong tầm nhìn."
@@ -1005,20 +1005,20 @@ const details:Record<string,Detail>={
         "prompt": "Động từ 乗る ở thể khả năng?",
         "choices": [
           "乗られる",
-          "乗させる",
-          "乗れる"
+          "乗れる",
+          "乗させる"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "乗る là 五段."
       },
       {
         "prompt": "Trong văn chuẩn, dạng khả năng của 食べる?",
         "choices": [
-          "食べられる",
+          "食べされる",
           "食べさせる",
-          "食べされる"
+          "食べられる"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "Bỏ る thêm られる."
       }
     ],
@@ -1120,8 +1120,8 @@ const details:Record<string,Detail>={
         "prompt": "買う ở bị động?",
         "choices": [
           "買われる",
-          "買える",
-          "買わせる"
+          "買わせる",
+          "買える"
         ],
         "answer": 0,
         "why": "う→わ＋れる."
@@ -1139,8 +1139,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "雨に降られた nhấn gì?",
         "choices": [
-          "Mưa được chế tạo",
           "Có thể làm mưa",
+          "Mưa được chế tạo",
           "Người nói chịu ảnh hưởng vì mưa"
         ],
         "answer": 2,
@@ -1261,41 +1261,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "待つ ở thể sai khiến?",
         "choices": [
-          "待たせる",
           "待てる",
+          "待たせる",
           "待たれる"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "つ→た＋せる."
       },
       {
         "prompt": "Xin cho tôi giải thích?",
         "choices": [
+          "説明してください",
           "説明されてください",
-          "説明させてください",
-          "説明してください"
+          "説明させてください"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "させてください xin phép bản thân làm."
       },
       {
         "prompt": "話す ở sai khiến bị động chuẩn?",
         "choices": [
+          "話させられる",
           "話される",
-          "話させる",
-          "話させられる"
+          "話させる"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "Không dùng quy tắc rút của 書かされる cho 話す."
       },
       {
         "prompt": "自由に遊ばせる thường có sắc thái?",
         "choices": [
+          "Không biết chơi",
           "Cho phép chơi tự do",
-          "Bị cấm chơi",
-          "Không biết chơi"
+          "Bị cấm chơi"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "使役 có thể là cho phép."
       }
     ],
@@ -1404,11 +1404,11 @@ const details:Record<string,Detail>={
       {
         "prompt": "毎朝走っている biểu thị gì?",
         "choices": [
+          "Đã bỏ chạy",
           "Đang chạy ngay lúc nói luôn luôn",
-          "Thói quen",
-          "Đã bỏ chạy"
+          "Thói quen"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "毎朝 cho biết thói quen."
       },
       {
@@ -1424,21 +1424,21 @@ const details:Record<string,Detail>={
       {
         "prompt": "読んでしまう luôn có nghĩa tiếc nuối?",
         "choices": [
-          "Luôn luôn",
           "Chỉ với người khác",
-          "Không; cũng có thể là hoàn tất"
+          "Không; cũng có thể là hoàn tất",
+          "Luôn luôn"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "Sắc thái phụ thuộc ngữ cảnh."
       },
       {
         "prompt": "乗り遅れちゃった là dạng khẩu ngữ của?",
         "choices": [
-          "乗り遅れてしまった",
           "乗り遅れておいた",
-          "乗り遅れてある"
+          "乗り遅れてある",
+          "乗り遅れてしまった"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "てしまった→ちゃった."
       }
     ],
@@ -1540,21 +1540,21 @@ const details:Record<string,Detail>={
       {
         "prompt": "Quy luật: 春になる（　）、桜が咲く。 Chọn mẫu điển hình.",
         "choices": [
-          "までに",
           "と",
+          "までに",
           "のに"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "と chỉ kết quả thường xuyên."
       },
       {
         "prompt": "安い ở thể ば?",
         "choices": [
+          "安かったば",
           "安ければ",
-          "安いれば",
-          "安かったば"
+          "安いれば"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "い→ければ."
       },
       {
@@ -1570,10 +1570,10 @@ const details:Record<string,Detail>={
       {
         "prompt": "時間があれば、手伝ってください。 có tự nhiên?",
         "choices": [
-          "Có",
-          "Không bao giờ dùng ば với yêu cầu"
+          "Không bao giờ dùng ば với yêu cầu",
+          "Có"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Vế điều kiện trạng thái cho phép yêu cầu."
       }
     ],
@@ -1675,8 +1675,8 @@ const details:Record<string,Detail>={
         "prompt": "誰が作った？ — 私（　）作った。",
         "choices": [
           "が",
-          "で",
-          "を"
+          "を",
+          "で"
         ],
         "answer": 0,
         "why": "が xác định người làm."
@@ -1694,8 +1694,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "父が作った料理: が thuộc mệnh đề nào?",
         "choices": [
-          "Vị ngữ chính",
           "Trợ từ nối nhưng",
+          "Vị ngữ chính",
           "父が作った"
         ],
         "answer": 2,
@@ -1818,9 +1818,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Nộp chậm nhất thứ Sáu: 金曜日（　）出す。",
         "choices": [
-          "から",
+          "を",
           "までに",
-          "を"
+          "から"
         ],
         "answer": 1,
         "why": "までに là hạn chót."
@@ -1839,8 +1839,8 @@ const details:Record<string,Detail>={
         "prompt": "Ngày mai có họp, câu tự nhiên?",
         "choices": [
           "明日、会議があります",
-          "明日を会議があります",
-          "明日で会議があります"
+          "明日で会議があります",
+          "明日を会議があります"
         ],
         "answer": 0,
         "why": "明日 thông thường không cần に."
@@ -1938,40 +1938,40 @@ const details:Record<string,Detail>={
       {
         "prompt": "Tài liệu sẽ dùng ngày mai?",
         "choices": [
+          "明日使うの資料",
           "明日使う資料",
-          "明日使います資料",
-          "明日使うの資料"
+          "明日使います資料"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "V thể thường đứng ngay trước N."
       },
       {
         "prompt": "母が作った弁当を食べる: ai làm cơm?",
         "choices": [
           "Người ăn",
-          "母",
-          "弁当"
+          "弁当",
+          "母"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "母 là chủ thể mệnh đề 作った."
       },
       {
         "prompt": "昨日会った人が来た: ai đến?",
         "choices": [
-          "昨日",
+          "人",
           "Người nói",
-          "人"
+          "昨日"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "人が来た là câu chính."
       },
       {
         "prompt": "の có luôn thay được が trong mọi mệnh đề?",
         "choices": [
-          "Không",
-          "Có"
+          "Có",
+          "Không"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Chỉ trong một số cấu trúc bổ nghĩa; xét mơ hồ."
       }
     ],
@@ -2073,41 +2073,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Vì mưa: 雨（　）、中止です。",
         "choices": [
-          "なので",
           "のに",
+          "なので",
           "ように"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Danh từ＋なので."
       },
       {
         "prompt": "Ngủ đủ mà vẫn buồn ngủ: 十分寝た（　）、眠い。",
         "choices": [
+          "ために",
           "から",
-          "のに",
-          "ために"
+          "のに"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "のに diễn tả trái kỳ vọng."
       },
       {
         "prompt": "日本語が話せる（　）練習する。",
         "choices": [
+          "ように",
           "のに",
-          "から",
-          "ように"
+          "から"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "Khả năng mong muốn dùng ように."
       },
       {
         "prompt": "台風のため trong 電車が止まった chỉ gì?",
         "choices": [
+          "So sánh",
           "Nguyên nhân",
-          "Mục đích của tàu",
-          "So sánh"
+          "Mục đích của tàu"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "ため có thể chỉ nguyên nhân."
       }
     ],
@@ -2226,41 +2226,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "六階 và 六冊 đọc thế nào?",
         "choices": [
-          "ろっかい・ろくさつ",
+          "ろっかい・ろっさつ",
           "ろくかい・ろっさつ",
-          "ろっかい・ろっさつ"
+          "ろっかい・ろくさつ"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "階 có ngắt, 冊 không."
       },
       {
         "prompt": "Đếm sáu con mèo?",
         "choices": [
-          "ろくひき",
           "ろっぴき",
+          "ろくひき",
           "ろくびき"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "六匹 đọc ろっぴき."
       },
       {
         "prompt": "三階 có thể gặp cách đọc nào?",
         "choices": [
-          "Chỉ さんぱい",
           "Chỉ みかい",
-          "さんがい và さんかい"
+          "さんがい và さんかい",
+          "Chỉ さんぱい"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "Không loại biến thể さんかい."
       },
       {
         "prompt": "十本 có biến thể nào ngoài じゅっぽん?",
         "choices": [
-          "じっぽん",
           "じゅうぼん",
-          "とおほん"
+          "とおほん",
+          "じっぽん"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "じっぽん cũng được dùng."
       }
     ],
@@ -2371,9 +2371,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Không làm nữa: （　）しません。",
         "choices": [
-          "まだ",
+          "たった今",
           "もう",
-          "たった今"
+          "まだ"
         ],
         "answer": 1,
         "why": "もう＋phủ định."
@@ -2392,8 +2392,8 @@ const details:Record<string,Detail>={
         "prompt": "もう一杯 nghĩa là?",
         "choices": [
           "Thêm một ly",
-          "Một ly vẫn chưa có",
-          "Một ly hôm qua"
+          "Một ly hôm qua",
+          "Một ly vẫn chưa có"
         ],
         "answer": 0,
         "why": "もう có nghĩa thêm."
@@ -2502,31 +2502,31 @@ const details:Record<string,Detail>={
       {
         "prompt": "Hầu như không ăn ngoài?",
         "choices": [
+          "よく外食する",
           "ほとんど外食しない",
-          "いつも外食する",
-          "よく外食する"
+          "いつも外食する"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "ほとんど＋phủ định."
       },
       {
         "prompt": "Không khó lắm?",
         "choices": [
           "全然難しい",
-          "あまり難しくない",
-          "たまに難しくない"
+          "たまに難しくない",
+          "あまり難しくない"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "あまり＋phủ định chỉ mức độ thấp."
       },
       {
         "prompt": "よく確認してください nghĩa là?",
         "choices": [
-          "Không cần kiểm tra",
+          "Hãy kiểm tra kỹ",
           "Thỉnh thoảng kiểm tra",
-          "Hãy kiểm tra kỹ"
+          "Không cần kiểm tra"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "よく chỉ cách thức."
       },
       {
@@ -2638,41 +2638,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Giải thích bằng tiếng Nhật: 日本語（　）説明する。",
         "choices": [
-          "で",
           "に",
+          "で",
           "を"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "で đánh dấu ngôn ngữ."
       },
       {
         "prompt": "Có phòng họp ở tầng 2: 二階（　）会議室がある。",
         "choices": [
+          "へ",
           "で",
-          "に",
-          "へ"
+          "に"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "に chỉ nơi tồn tại."
       },
       {
         "prompt": "二時間で終わった: で chỉ gì?",
         "choices": [
+          "Thời lượng để hoàn thành",
           "Điểm bắt đầu",
-          "Vị trí tồn tại",
-          "Thời lượng để hoàn thành"
+          "Vị trí tồn tại"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "で biểu thị thời gian cần đạt kết quả."
       },
       {
         "prompt": "Có buổi họp ở phòng này: この部屋（　）会議がある。",
         "choices": [
+          "を",
           "で",
-          "へ",
-          "を"
+          "へ"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Sự kiện diễn ra ở nơi dùng で."
       }
     ],
@@ -2768,41 +2768,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "何が壊れた？ — 機械（　）壊れた。",
         "choices": [
-          "が",
+          "で",
           "を",
-          "で"
+          "が"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "が trả lời trọng tâm."
       },
       {
         "prompt": "今日は私が担当する: は chỉ gì?",
         "choices": [
-          "Người làm",
           "Chủ đề thời gian",
+          "Người làm",
           "Đối tượng"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "今日 là chủ đề thời gian."
       },
       {
         "prompt": "音楽が好き: が đánh dấu gì?",
         "choices": [
-          "Địa điểm",
           "Thời hạn",
-          "Đối tượng sở thích"
+          "Đối tượng sở thích",
+          "Địa điểm"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "好き thường có đối tượng が."
       },
       {
         "prompt": "が trong 肉は食べるが、魚は食べない là?",
         "choices": [
-          "Nối vế đối lập",
           "Đánh dấu người ăn",
-          "Công cụ"
+          "Công cụ",
+          "Nối vế đối lập"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "が ở cuối vế nối hai mệnh đề."
       }
     ],
@@ -2907,9 +2907,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Báo cáo cho cấp trên: 上司（　）報告する。",
         "choices": [
-          "を",
+          "で",
           "に",
-          "で"
+          "を"
         ],
         "answer": 1,
         "why": "に đánh dấu người tiếp nhận."
@@ -2927,10 +2927,10 @@ const details:Record<string,Detail>={
       {
         "prompt": "東京に行く và 東京へ行く có thể đều đúng?",
         "choices": [
-          "Có",
-          "Không"
+          "Không",
+          "Có"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Cả hai dùng với 行く; sắc thái có thể khác."
       }
     ],
@@ -3027,8 +3027,8 @@ const details:Record<string,Detail>={
         "prompt": "Kiểm tra tài liệu: 資料（　）確認する。",
         "choices": [
           "を",
-          "で",
-          "へ"
+          "へ",
+          "で"
         ],
         "answer": 0,
         "why": "を đánh dấu đối tượng."
@@ -3046,8 +3046,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Vào phòng: 部屋（　）入る。",
         "choices": [
-          "で",
           "を",
+          "で",
           "に"
         ],
         "answer": 2,
@@ -3165,9 +3165,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Bàn bạc với đồng nghiệp: 同僚（　）相談する。",
         "choices": [
-          "へ",
+          "を",
           "と",
-          "を"
+          "へ"
         ],
         "answer": 1,
         "why": "と chỉ đối tác trao đổi."
@@ -3185,10 +3185,10 @@ const details:Record<string,Detail>={
       {
         "prompt": "AとB có khẳng định ngoài A, B không tồn tại gì khác?",
         "choices": [
-          "Không",
-          "Có"
+          "Có",
+          "Không"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Chỉ nhóm các mục đang được nêu."
       }
     ],
@@ -3291,8 +3291,8 @@ const details:Record<string,Detail>={
         "prompt": "日本の会社: の chỉ gì?",
         "choices": [
           "Thuộc tính/nguồn gốc",
-          "Phủ định",
-          "Thời hạn"
+          "Thời hạn",
+          "Phủ định"
         ],
         "answer": 0,
         "why": "の nối hai danh từ."
@@ -3310,8 +3310,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "何も食べなかった nghĩa là?",
         "choices": [
-          "Ăn mọi thứ",
           "Ăn một món",
+          "Ăn mọi thứ",
           "Không ăn gì"
         ],
         "answer": 2,
@@ -3420,41 +3420,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Chỉ có nước: 水しか（　）。",
         "choices": [
-          "ありません",
           "あります",
+          "ありません",
           "でした"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "しか đi với phủ định."
       },
       {
         "prompt": "来たばかり nghĩa là?",
         "choices": [
+          "Không đến",
           "Cứ đến liên tục",
-          "Vừa mới đến",
-          "Không đến"
+          "Vừa mới đến"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "Vたばかり chỉ việc mới hoàn thành."
       },
       {
         "prompt": "Khoảng 30 phút?",
         "choices": [
+          "三十分ぐらい",
           "三十分こそ",
-          "三十分しか",
-          "三十分ぐらい"
+          "三十分しか"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "ぐらい biểu thị ước lượng."
       },
       {
         "prompt": "Vてばかり nhấn gì?",
         "choices": [
+          "Khả năng",
           "Cứ lặp lại một việc",
-          "Thời hạn chót",
-          "Khả năng"
+          "Thời hạn chót"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Nhấn thiên về một hành động."
       }
     ],
@@ -3550,31 +3550,31 @@ const details:Record<string,Detail>={
       {
         "prompt": "Tàu nhanh hơn xe buýt: バス（　）電車のほうが速い。",
         "choices": [
-          "より",
+          "しか",
           "までに",
-          "しか"
+          "より"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "より là mốc so sánh."
       },
       {
         "prompt": "前の部屋ほど広くない: nghĩa?",
         "choices": [
-          "Rộng hơn phòng trước",
           "Không rộng bằng phòng trước",
+          "Rộng hơn phòng trước",
           "Rộng bằng phòng trước"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "ほど＋phủ định."
       },
       {
         "prompt": "九時より受付開始: より chỉ gì?",
         "choices": [
-          "So sánh giá",
           "Mức độ",
-          "Mốc bắt đầu"
+          "Mốc bắt đầu",
+          "So sánh giá"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "より có nghĩa từ trong thông báo."
       },
       {
@@ -3679,41 +3679,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Gợi đi dạo: 散歩（　）しませんか。",
         "choices": [
-          "でも",
           "しか",
-          "こそ"
+          "こそ",
+          "でも"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "でも nêu lựa chọn."
       },
       {
         "prompt": "Chính bây giờ: 今（　）始めよう。",
         "choices": [
-          "しか",
           "こそ",
-          "へ"
+          "へ",
+          "しか"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "こそ nhấn thời điểm."
       },
       {
         "prompt": "名前さえ覚えていない nghĩa là?",
         "choices": [
           "Chỉ nhớ tên",
-          "Nhớ tên rất rõ",
-          "Ngay cả tên cũng không nhớ"
+          "Ngay cả tên cũng không nhớ",
+          "Nhớ tên rất rõ"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "さえ nhấn cực hạn."
       },
       {
         "prompt": "Dạng trang trọng thay 来るって言った?",
         "choices": [
-          "来ると言いました",
+          "来るで言いました",
           "来るや言いました",
-          "来るで言いました"
+          "来ると言いました"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "と đánh dấu trích lời."
       }
     ],
@@ -3822,8 +3822,8 @@ const details:Record<string,Detail>={
         "prompt": "Bàn về biện pháp an toàn: 安全対策（　）話し合う。",
         "choices": [
           "について",
-          "として",
-          "に応じて"
+          "に応じて",
+          "として"
         ],
         "answer": 0,
         "why": "について nêu chủ đề."
@@ -3841,8 +3841,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Làm việc với tư cách phiên dịch: 通訳（　）働く。",
         "choices": [
-          "に対して",
           "について",
+          "に対して",
           "として"
         ],
         "answer": 2,
@@ -3946,40 +3946,40 @@ const details:Record<string,Detail>={
       {
         "prompt": "Chờ đến mưa tạnh: 雨がやむ（　）待つ。",
         "choices": [
-          "まで",
           "までに",
+          "まで",
           "から"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "待つ kéo dài tới mốc."
       },
       {
         "prompt": "Thanh toán chậm nhất cuối tháng: 月末（　）支払う。",
         "choices": [
+          "を",
           "から",
-          "までに",
-          "を"
+          "までに"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "までに là hạn."
       },
       {
         "prompt": "八時まで待つ nghĩa là?",
         "choices": [
+          "Chờ kéo dài đến 8 giờ",
           "Đến trước 8 giờ",
-          "Bắt đầu chờ lúc 8 giờ",
-          "Chờ kéo dài đến 8 giờ"
+          "Bắt đầu chờ lúc 8 giờ"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "まで chỉ điểm cuối."
       },
       {
         "prompt": "までに có thể đứng sau mệnh đề?",
         "choices": [
-          "Có",
-          "Không"
+          "Không",
+          "Có"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "会議が始まるまでに là ví dụ."
       }
     ],
@@ -4075,31 +4075,31 @@ const details:Record<string,Detail>={
       {
         "prompt": "Chỉ cần biết địa chỉ: 住所（　）分かれば送れる。",
         "choices": [
+          "ほど",
           "さえ",
-          "しか",
-          "ほど"
+          "しか"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "さえ～ば nêu tối thiểu."
       },
       {
         "prompt": "Ngay cả giáo viên cũng ngạc nhiên: 先生まで驚いた nhấn?",
         "choices": [
           "Thời hạn",
-          "Phạm vi bất ngờ",
-          "Người duy nhất"
+          "Người duy nhất",
+          "Phạm vi bất ngờ"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "まで mở rộng phạm vi."
       },
       {
         "prompt": "大切だからこそ: こそ nhấn gì?",
         "choices": [
-          "Mốc thời gian",
+          "Chính lý do",
           "Phương tiện",
-          "Chính lý do"
+          "Mốc thời gian"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "からこそ nhấn nguyên nhân."
       },
       {
@@ -4203,41 +4203,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Vừa gửi tài liệu lúc nãy?",
         "choices": [
-          "さっき送った",
           "そのうち送る",
+          "さっき送った",
           "しばらく待つ"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "さっき chỉ quá khứ gần."
       },
       {
         "prompt": "Sau khi đến sẽ liên lạc ngay: 着いたら（　）連絡する。",
         "choices": [
+          "そのうち",
           "さっき",
-          "すぐ",
-          "そのうち"
+          "すぐ"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "すぐ nhấn ngay sau mốc."
       },
       {
         "prompt": "Một khoảng thời gian không xác định?",
         "choices": [
+          "しばらく",
           "たった今",
-          "さっき",
-          "しばらく"
+          "さっき"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "しばらく là khoảng."
       },
       {
         "prompt": "Sắp đến lúc về?",
         "choices": [
+          "たった今帰ろう",
           "そろそろ帰ろう",
-          "さっき帰ろう",
-          "たった今帰ろう"
+          "さっき帰ろう"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "そろそろ gợi gần đến lúc."
       }
     ],
@@ -4332,41 +4332,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Thường đi làm bằng xe đạp?",
         "choices": [
-          "よく自転車で通勤する",
+          "たった今通勤した",
           "全然通勤しない",
-          "たった今通勤した"
+          "よく自転車で通勤する"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "よく có nghĩa thường."
       },
       {
         "prompt": "Không ăn ngoài nhiều?",
         "choices": [
-          "いつも外食する",
           "あまり外食しない",
+          "いつも外食する",
           "もう外食した"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "あまり＋phủ định."
       },
       {
         "prompt": "ほとんど毎日: nghĩa?",
         "choices": [
-          "Không ngày nào",
           "Đúng một ngày",
-          "Gần như mỗi ngày"
+          "Gần như mỗi ngày",
+          "Không ngày nào"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "ほとんど chỉ gần như."
       },
       {
         "prompt": "よく聞いてください nghĩa là?",
         "choices": [
-          "Hãy nghe kỹ",
           "Hãy thường xuyên đến",
-          "Không cần nghe"
+          "Không cần nghe",
+          "Hãy nghe kỹ"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "よく chỉ cách nghe."
       }
     ],
@@ -4472,9 +4472,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "ずいぶん早いですね có thể thể hiện?",
         "choices": [
-          "Thời hạn bắt buộc",
+          "Phủ định",
           "Cảm nhận ngạc nhiên",
-          "Phủ định"
+          "Thời hạn bắt buộc"
         ],
         "answer": 1,
         "why": "ずいぶん kèm cảm nhận."
@@ -4492,10 +4492,10 @@ const details:Record<string,Detail>={
       {
         "prompt": "Có thể gán phần trăm cố định cho かなり và とても?",
         "choices": [
-          "Không",
-          "Có"
+          "Có",
+          "Không"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Mức độ tùy ngữ cảnh."
       }
     ],
@@ -4591,8 +4591,8 @@ const details:Record<string,Detail>={
         "prompt": "Nghỉ thư thả?",
         "choices": [
           "ゆっくり過ごす",
-          "わざと過ごす",
-          "さっき過ごす"
+          "さっき過ごす",
+          "わざと過ごす"
         ],
         "answer": 0,
         "why": "ゆっくり chỉ thảnh thơi."
@@ -4610,8 +4610,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Nhấn đúng quy củ: 書類を（　）保管する。",
         "choices": [
-          "たまたま",
           "さっき",
+          "たまたま",
           "きちんと"
         ],
         "answer": 2,
@@ -4728,9 +4728,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Cất công đến: （　）来てくれてありがとう。",
         "choices": [
-          "さっき",
+          "全然",
           "わざわざ",
-          "全然"
+          "さっき"
         ],
         "answer": 1,
         "why": "わざわざ nhấn bỏ công."
@@ -4748,10 +4748,10 @@ const details:Record<string,Detail>={
       {
         "prompt": "わざと có luôn mang nghĩa xấu?",
         "choices": [
-          "Không",
-          "Có"
+          "Có",
+          "Không"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Chỉ chủ ý; đánh giá tùy hành động."
       }
     ],
@@ -4848,8 +4848,8 @@ const details:Record<string,Detail>={
         "prompt": "Nhất định kiểm tra trước khi nộp?",
         "choices": [
           "必ず確認してから提出してください",
-          "たぶん確認した",
-          "たまたま提出した"
+          "たまたま提出した",
+          "たぶん確認した"
         ],
         "answer": 0,
         "why": "必ず nhấn yêu cầu."
@@ -4867,8 +4867,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Khả năng chưa chắc: もしかすると雨が降る（　）。",
         "choices": [
-          "べきだ",
           "わけがない",
+          "べきだ",
           "かもしれない"
         ],
         "answer": 2,
@@ -4986,9 +4986,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Sau nhiều cố gắng cuối cùng cũng kịp: （　）間に合った。",
         "choices": [
-          "まだ",
+          "たまたま",
           "やっと",
-          "たまたま"
+          "まだ"
         ],
         "answer": 1,
         "why": "やっと nhấn nỗ lực."
@@ -5007,8 +5007,8 @@ const details:Record<string,Detail>={
         "prompt": "もう電車がない nghĩa là?",
         "choices": [
           "Không còn tàu nữa",
-          "Tàu sắp đến",
-          "Vẫn còn tàu"
+          "Vẫn còn tàu",
+          "Tàu sắp đến"
         ],
         "answer": 0,
         "why": "もう＋phủ định."
@@ -5106,41 +5106,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Chủ động chọn cách khó dù có lựa chọn khác: （　）難しい方法を選んだ。",
         "choices": [
+          "たまたま",
           "あえて",
-          "あらかじめ",
-          "たまたま"
+          "あらかじめ"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "あえて chỉ lựa chọn có chủ ý."
       },
       {
         "prompt": "Báo lịch trình trước: （　）予定を知らせる。",
         "choices": [
           "むしろ",
-          "あらかじめ",
-          "かえって"
+          "かえって",
+          "あらかじめ"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "あらかじめ chỉ làm trước."
       },
       {
         "prompt": "Bỏ bước để nhanh nhưng việc lại tăng: （　）作業が増えた。",
         "choices": [
-          "あらかじめ",
+          "かえって",
           "あえて",
-          "かえって"
+          "あらかじめ"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "かえって nhấn hệ quả ngược."
       },
       {
         "prompt": "速さよりむしろ正確さ: nhấn gì?",
         "choices": [
-          "Ưu tiên độ chính xác",
           "Nguyên nhân bất lợi",
+          "Ưu tiên độ chính xác",
           "Thời điểm trước"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "むしろ điều chỉnh ưu tiên."
       }
     ],
@@ -5232,40 +5232,40 @@ const details:Record<string,Detail>={
       {
         "prompt": "Nối 静か với ので ở dạng thường?",
         "choices": [
-          "静かなので",
           "静かだので",
-          "静かので"
+          "静かので",
+          "静かなので"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "な形容詞＋なので."
       },
       {
         "prompt": "Danh từ 休日 nối から?",
         "choices": [
-          "休日なから",
           "休日だから",
-          "休日からだ"
+          "休日からだ",
+          "休日なから"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "N＋だから chỉ nguyên nhân."
       },
       {
         "prompt": "Dạng lịch sự trước ので hợp lệ?",
         "choices": [
           "できたなで",
-          "できただので",
-          "できましたので"
+          "できましたので",
+          "できただので"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "丁寧形＋ので dùng được."
       },
       {
         "prompt": "から có luôn thiếu lịch sự?",
         "choices": [
-          "Không",
-          "Có"
+          "Có",
+          "Không"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Tùy cả câu và quan hệ."
       }
     ],
@@ -5356,41 +5356,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Thông báo do hỏng hóc?",
         "choices": [
-          "故障のため運転を見合わせる",
+          "故障として運転する",
           "故障こそ運転する",
-          "故障として運転する"
+          "故障のため運転を見合わせる"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "Nのため nêu nguyên nhân."
       },
       {
         "prompt": "Nhấn biết ơn bạn: 友達（　）助かった。",
         "choices": [
-          "のせいで",
           "のおかげで",
+          "のせいで",
           "について"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "おかげで thường tích cực."
       },
       {
         "prompt": "Quy kết thiếu ngủ làm không tập trung: 寝不足（　）集中できない。",
         "choices": [
-          "のおかげで",
           "のように",
-          "のせいで"
+          "のせいで",
+          "のおかげで"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "せいで thường bất lợi."
       },
       {
         "prompt": "資格を取るために学ぶ: ために là?",
         "choices": [
-          "Mục đích",
           "Phủ định",
-          "Truyền đạt"
+          "Truyền đạt",
+          "Mục đích"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "Mục tiêu có chủ ý."
       }
     ],
@@ -5495,9 +5495,9 @@ const details:Record<string,Detail>={
       {
         "prompt": "Để không trễ: 遅れない（　）早く出る。",
         "choices": [
-          "そうに",
+          "のに",
           "ように",
-          "のに"
+          "そうに"
         ],
         "answer": 1,
         "why": "～ないように phòng tránh."
@@ -5516,8 +5516,8 @@ const details:Record<string,Detail>={
         "prompt": "Cố ôn mỗi ngày?",
         "choices": [
           "毎日復習するようにしている",
-          "毎日復習したそうだ",
-          "毎日復習したばかりだ"
+          "毎日復習したばかりだ",
+          "毎日復習したそうだ"
         ],
         "answer": 0,
         "why": "ようにする tạo thói quen."
@@ -5620,41 +5620,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Trông có vẻ ngon?",
         "choices": [
+          "おいしくそう",
           "おいしそう",
-          "おいしいそう（様態）",
-          "おいしくそう"
+          "おいしいそう（様態）"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "様態 bỏ い."
       },
       {
         "prompt": "Nghe nói vẫn khỏe?",
         "choices": [
           "元気そう（伝聞）",
-          "元気だそうだ",
-          "元気なそうだ"
+          "元気なそうだ",
+          "元気だそうだ"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "な形容詞＋だ＋そうだ truyền đạt."
       },
       {
         "prompt": "みたいだ thường dùng ở?",
         "choices": [
-          "Văn pháp luật",
+          "Hội thoại thân mật",
           "Kính ngữ tôn kính",
-          "Hội thoại thân mật"
+          "Văn pháp luật"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "みたいだ thân mật."
       },
       {
         "prompt": "子どもらしい発想: らしい chỉ?",
         "choices": [
-          "Đặc trưng điển hình",
           "Hạn chót",
+          "Đặc trưng điển hình",
           "Mệnh lệnh"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Nらしい chỉ nét điển hình."
       }
     ],
@@ -5749,41 +5749,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "Tự quyết định không thi?",
         "choices": [
-          "受験しないことにした",
           "受験しないそうだ",
-          "受験しないばかりだ"
+          "受験しないばかりだ",
+          "受験しないことにした"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "ことにする là quyết định."
       },
       {
         "prompt": "Đã có sắp xếp họp tuần sau?",
         "choices": [
-          "来週行うようにした",
           "来週行うことになった",
-          "来週行ったばかりだ"
+          "来週行ったばかりだ",
+          "来週行うようにした"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "ことになる nêu kết quả sắp xếp."
       },
       {
         "prompt": "Đã có thể làm một mình?",
         "choices": [
           "一人でできることにした",
-          "一人でできるそうだ",
-          "一人でできるようになった"
+          "一人でできるようになった",
+          "一人でできるそうだ"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "ようになる nêu thay đổi."
       },
       {
         "prompt": "靴を脱ぐことになっている nghĩa là?",
         "choices": [
-          "Có quy định cởi giày",
+          "Không thể cởi giày",
           "Đã quên giày",
-          "Không thể cởi giày"
+          "Có quy định cởi giày"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "ことになっている chỉ quy định."
       }
     ],
@@ -5885,8 +5885,8 @@ const details:Record<string,Detail>={
         "prompt": "Đang tăng dần: 増え（　）。",
         "choices": [
           "つつある",
-          "間である",
-          "ながらである"
+          "ながらである",
+          "間である"
         ],
         "answer": 0,
         "why": "V連用形＋つつある."
@@ -5904,8 +5904,8 @@ const details:Record<string,Detail>={
       {
         "prompt": "Tranh thủ khi trời còn sáng: 明るい（　）帰る。",
         "choices": [
-          "次第",
           "ばかりに",
+          "次第",
           "うちに"
         ],
         "answer": 2,
@@ -6010,31 +6010,31 @@ const details:Record<string,Detail>={
       {
         "prompt": "Khuyên không cố quá sức?",
         "choices": [
-          "無理をしないほうがいい",
           "無理をしたそうだ",
+          "無理をしないほうがいい",
           "無理をするばかりだ"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Vない＋ほうがいい."
       },
       {
         "prompt": "Cách nói する＋べき khác?",
         "choices": [
+          "されべき",
           "しべき",
-          "すべき",
-          "されべき"
+          "すべき"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "すべき là dạng được dùng."
       },
       {
         "prompt": "Chuẩn bị thôi, dạng hội thoại nghĩa vụ?",
         "choices": [
+          "準備しないと",
           "準備したばかり",
-          "準備するそうだ",
-          "準備しないと"
+          "準備するそうだ"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "ないと rút từ ないといけない."
       },
       {
@@ -6144,41 +6144,41 @@ const details:Record<string,Detail>={
       {
         "prompt": "書く ở thể khả năng?",
         "choices": [
+          "書かせる",
           "書ける",
-          "書かれる",
-          "書かせる"
+          "書かれる"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "五段 chuyển hàng e."
       },
       {
         "prompt": "同僚に画面を見られた: chức năng?",
         "choices": [
           "Khả năng",
-          "Bị động",
-          "Tôn kính người nói"
+          "Tôn kính người nói",
+          "Bị động"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "Đồng nghiệp là tác nhân."
       },
       {
         "prompt": "部長は何時に来られますか trong ngữ cảnh hỏi lịch?",
         "choices": [
-          "Sai khiến",
+          "Tôn kính",
           "Tự phát",
-          "Tôn kính"
+          "Sai khiến"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "Nâng chủ thể 部長."
       },
       {
         "prompt": "思い出される trong 故郷のことが思い出される?",
         "choices": [
-          "Tự phát",
           "Sai khiến",
+          "Tự phát",
           "Hạn chót"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Ký ức tự hiện về."
       }
     ],
@@ -6270,40 +6270,40 @@ const details:Record<string,Detail>={
       {
         "prompt": "Chưa rõ có đổi lịch không?",
         "choices": [
-          "予定が変わるかもしれない",
           "予定が変わったことは確実だ",
-          "予定が変わるべきだ"
+          "予定が変わるべきだ",
+          "予定が変わるかもしれない"
         ],
-        "answer": 0,
+        "answer": 2,
         "why": "かもしれない nêu khả năng."
       },
       {
         "prompt": "Kỳ vọng dựa lịch: 予定では十時に着く（　）。",
         "choices": [
-          "わけがない",
           "はずだ",
-          "ばかりだ"
+          "ばかりだ",
+          "わけがない"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "はず dựa trên căn cứ."
       },
       {
         "prompt": "À, ngày nghỉ. Thảo nào không ai: 誰もいない（　）。",
         "choices": [
           "はずがない",
-          "べきだ",
-          "わけだ"
+          "わけだ",
+          "べきだ"
         ],
-        "answer": 2,
+        "answer": 1,
         "why": "わけだ diễn tả hiểu ra."
       },
       {
         "prompt": "はずだったが来なかった: điều này có thể xảy ra?",
         "choices": [
-          "Có",
-          "Không"
+          "Không",
+          "Có"
         ],
-        "answer": 0,
+        "answer": 1,
         "why": "Kỳ vọng có thể khác thực tế."
       }
     ],
