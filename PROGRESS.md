@@ -552,3 +552,5 @@
 - Follow-up: preserve intended comparison order, use illustrated 15/30/45-minute and 7:30/9:10 time cards, explicit audio for all 24 non-pitch contrast pairs (no TTS used as verified Tokyo pitch). All 79 source rule indexes and 27 comparison indexes accounted for in 47 visual groups. Original source examples retained; A4 uses concise grouped explanations, full detail remains expandable online.
 
 - User explicitly authorized production release. Pre-release inspection caught and restored KanaMouthWorkshop import for the existing direct entry. No preview, no database changes, original questions unchanged. Verify production build and alias.
+
+- First production build: 268/268 tests passed but TypeScript rejected redundant sound checks within the non-sound branch (TS2367). Removed both narrowed conditions, retaining original non-sound UI. Retry production only.
