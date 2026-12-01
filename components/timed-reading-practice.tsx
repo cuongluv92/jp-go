@@ -7,8 +7,8 @@ import { reviewText,type N5FuriganaMap } from "@/lib/data/n5-reading-text";
 
 const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
 export function remainingSeconds(deadline:number,now:number){return Math.max(0,Math.ceil((deadline-now)/1000));}
-export function TimedReadingPractice({review,tokens,level}:{review:ReadingReview;tokens:N5FuriganaMap;level:"N5"|"N4"|"N3"|"N2"}){
-  const [minutes,setMinutes]=useState({N5:5,N4:7,N3:10,N2:12}[level]);
+export function TimedReadingPractice({review,tokens,level}:{review:ReadingReview;tokens:N5FuriganaMap;level:"N5"|"N4"|"N3"|"N2"|"N1"}){
+  const [minutes,setMinutes]=useState({N5:5,N4:7,N3:10,N2:12,N1:12}[level]);
   const [deadline,setDeadline]=useState<number|null>(null);
   const [remaining,setRemaining]=useState(0);
   const [explaining, setExplaining] = useState<number | null>(null);
@@ -36,7 +36,7 @@ export function TimedReadingPractice({review,tokens,level}:{review:ReadingReview
           {submitted?<><p className="text-xs font-semibold">{String.fromCharCode(65+k)} · {k===q.correctIndex?"Đúng":"Sai"}{selected[i]===k?" · Bạn đã chọn":""}</p><JapaneseSentence text={c.jp} furiganaTokens={tokens[c.jp]} workbookLookup compact/><p className="text-sm">{c.vi} — {c.explanationVi}</p></>:<label className="flex items-start gap-2 font-jp"><input type="radio" name={"timed-"+level+"-"+review.start+"-"+i} checked={selected[i]===k} onChange={()=>choose(i,k)}/><span>{String.fromCharCode(65+k)}. {c.jp}</span></label>}
         </div>)}
         {submitted&&<div className="text-sm"><p className="font-semibold">Dẫn chứng</p><JapaneseSentence text={q.evidenceJp} furiganaTokens={tokens[q.evidenceJp]} workbookLookup compact/></div>}
-        {level === "N2" && submitted && <>
+        {(level === "N2" || level === "N1") && submitted && <>
           <button type="button" className={control + " mt-2 text-accent"} aria-expanded={explaining === i} onClick={() => setExplaining(explaining === i ? null : i)}>Soi đáp án</button>
           {explaining === i && <ReadingEvidencePanel passage={reviewText(review.passage)} tokens={tokens} question={q} number={i + 1} chosen={selected[i]} onClose={() => setExplaining(null)} />}
         </>}

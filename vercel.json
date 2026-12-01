@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "chatgpt/jlpt-n1-workbook-validation": false
+    }
+  }
+}

@@ -167,11 +167,9 @@ function GrammarListContent() {
         })}
       </div>
 
-      {(level === "N5" || level === "N4" || level === "N3" || level === "N2") && (
-        <Link href={level === "N5" ? "/grammar/translation" : `/grammar/translation/${level.toLowerCase()}`} className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
-          Sổ luyện dịch {level} · Luyện viết, đọc hiểu, in A4 →
-        </Link>
-      )}
+      <Link href={level === "N5" ? "/grammar/translation" : `/grammar/translation/${level.toLowerCase()}`} className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
+        Sổ luyện dịch {level} · Luyện viết, đọc hiểu, in A4 →
+      </Link>
 
       {loadError && grammarList.length > 0 && (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
