@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import {createPortal} from "react-dom";
 import {foundationGroups,foundationLessons,foundationDiagnostic,diagnosticResults,type FoundationLesson,type FoundationQuestion} from "@/lib/foundations";
 import {speakJapanese} from "@/lib/speech";
@@ -25,7 +25,8 @@ export function FoundationPrint({lesson,answers=false}:{lesson:FoundationLesson;
  return <article><h1>{lesson.title} · <span lang="ja">{lesson.term}</span></h1><p>{lesson.goal}</p><p>Họ tên: .................................. Ngày: ....................</p><h2>Quy tắc cần nhớ</h2>{lesson.rules.map((r,i)=><p key={i}>{i+1}. {r}</p>)}<h2>Ví dụ</h2>{lesson.examples.map((x,i)=><div className="fp-example" key={i}><p lang="ja"><strong>{x.jp}</strong> （{x.kana}）</p><p>{x.vi} · {x.note}</p></div>)}<h2>Lưu ý</h2><p>{lesson.caution}</p><h2>Bài tập</h2>{lesson.questions.map((q,i)=><div className="fp-question" key={i}><p>{i+1}. {q.prompt}</p>{q.choices.map((v,j)=><p key={j}>{String.fromCharCode(65+j)}. {v}</p>)}{answers?<p><strong>Đáp án: {q.choices[q.answer]}</strong> · {q.why}</p>:<p>Đáp án: ..........</p>}</div>)}<p>JP-GO · Ôn lại nền tảng</p></article>;
 }
 function Question({q,index,value,onSelect,graded}:{q:FoundationQuestion;index:number;value:number|undefined;onSelect:(i:number)=>void;graded:boolean}){
- return <fieldset className="space-y-2 rounded-xl border border-border p-3"><legend className="px-1 text-sm font-semibold">{index+1}. {q.prompt}</legend>{q.choices.map((c,i)=><label key={i} className={"flex items-center gap-2 rounded-lg border px-3 py-2 text-sm "+(graded&&i===q.answer?"border-accent bg-accent-soft":"border-border")}><input type="radio" checked={value===i} disabled={graded} onChange={()=>onSelect(i)}/><span>{c}</span></label>)}{graded&&<p className="text-sm">{value===q.answer?"Đúng":value===undefined?"Chưa trả lời":"Cần ôn lại"} · {q.why}</p>}</fieldset>;
+ const name=useId();
+ return <fieldset className="space-y-2 rounded-xl border border-border p-3"><legend className="px-1 text-sm font-semibold">{index+1}. {q.prompt}</legend>{q.choices.map((c,i)=><label key={i} className={"flex items-center gap-2 rounded-lg border px-3 py-2 text-sm "+(graded&&i===q.answer?"border-accent bg-accent-soft":"border-border")}><input type="radio" name={name} checked={value===i} disabled={graded} onChange={()=>onSelect(i)}/><span>{c}</span></label>)}{graded&&<p className="text-sm">{value===q.answer?"Đúng":value===undefined?"Chưa trả lời":"Cần ôn lại"} · {q.why}</p>}</fieldset>;
 }
 function LessonView({lesson,onBack}:{lesson:FoundationLesson;onBack:()=>void}){
  const [answers,setAnswers]=useState<Record<number,number>>({});const [graded,setGraded]=useState(false);
