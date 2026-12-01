@@ -1,7 +1,7 @@
 import type { VocabWord } from "@/lib/types";
 import { LESSON_SIZES } from "@/lib/data/lesson-structure";
 
-export const writingLevels=["N5","N4","N3","N2"] as const;
+export const writingLevels=["N5","N4","N3","N2","N1"] as const;
 export type WritingLevel=typeof writingLevels[number];
 export function isWritingLevel(level:unknown):level is WritingLevel{return writingLevels.some(l=>l===level);}
 

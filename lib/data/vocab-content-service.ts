@@ -195,9 +195,10 @@ export async function listAllDbVocab(supabase: SupabaseClient): Promise<{ words:
         .order("level", { ascending: true })
         .order("lesson_no", { ascending: true, nullsFirst: false })
         .order("word_class", { ascending: true, nullsFirst: false })
+        .order("id")
         .range(from, to),
     ),
-    fetchAllRows<VocabExampleRow>((from, to) => supabase.from("jp_vocab_examples").select("*", { count: "exact" }).range(from, to)),
+    fetchAllRows<VocabExampleRow>((from, to) => supabase.from("jp_vocab_examples").select("*", { count: "exact" }).order("id").range(from, to)),
   ]);
 
   const examples = exampleRows.map((r) => vocabExampleRowToExample(r));

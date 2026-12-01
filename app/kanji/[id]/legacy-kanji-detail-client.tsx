@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { KanjiVocabularyLinks } from "@/components/kanji-character-links";
+
 import { KanjiQuizRunner } from "@/components/kanji-quiz-runner";
 import { KanjiStrokePractice } from "@/components/kanji-stroke-practice";
 import { KanjiCompoundPitch } from "@/components/kanji-compound-pitch";
@@ -31,7 +33,7 @@ function wordsForReading(words: KanjiWordRow[], readingId: string): KanjiWordRow
   return words.filter((w) => w.reading_id === readingId);
 }
 
-function ReadingBlock({ label, readings, words }: { label: string; readings: KanjiReadingRow[]; words: KanjiWordRow[] }) {
+function ReadingBlock({ label, readings, words, linkVocabulary }: { label: string; readings: KanjiReadingRow[]; words: KanjiWordRow[]; linkVocabulary: boolean }) {
   if (readings.length === 0) return null;
   return (
     <div>
@@ -49,7 +51,7 @@ function ReadingBlock({ label, readings, words }: { label: string; readings: Kan
               </p>
               {relatedWords.map((w) => (
                 <p key={w.id} className="mt-0.5 text-xs text-muted">
-                  <Link href={`/vocabulary?query=${encodeURIComponent(w.word_jp)}`} className="font-jp font-medium text-accent underline decoration-dotted">
+                  <Link href={linkVocabulary && w.linked_vocab_id ? `/vocabulary/${encodeURIComponent(w.linked_vocab_id)}` : `/vocabulary?query=${encodeURIComponent(w.word_jp)}`} className="font-jp font-medium text-accent underline decoration-dotted">
                     {w.word_jp}
                   </Link>
                   {w.word_furigana && ` (${w.word_furigana})`} — {w.meaning_vi}
@@ -133,8 +135,8 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
       <KanjiStrokePractice character={detail.kanji_character} userId={userId} />
       <KanjiCompoundPitch key={id} words={detail.words}/>
 
-      <ReadingBlock label="Âm Kun" readings={kunReadings} words={detail.words} />
-      <ReadingBlock label="Âm On" readings={onReadings} words={detail.words} />
+      <ReadingBlock label="Âm Kun" readings={kunReadings} words={detail.words} linkVocabulary={detail.level === "N1"} />
+      <ReadingBlock label="Âm On" readings={onReadings} words={detail.words} linkVocabulary={detail.level === "N1"} />
 
       {remainingWords.length > 0 && (
         <div>
@@ -145,7 +147,7 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
             <ul className="mt-2 flex flex-col gap-1.5">
               {remainingWords.map((w) => (
                 <li key={w.id} className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs">
-                  <Link href={`/vocabulary?query=${encodeURIComponent(w.word_jp)}`} className="font-jp text-sm font-medium text-accent underline decoration-dotted">
+                  <Link href={detail.level === "N1" && w.linked_vocab_id ? `/vocabulary/${encodeURIComponent(w.linked_vocab_id)}` : `/vocabulary?query=${encodeURIComponent(w.word_jp)}`} className="font-jp text-sm font-medium text-accent underline decoration-dotted">
                     {w.word_jp}
                   </Link>
                   {w.word_furigana && ` (${w.word_furigana})`} — <span className="text-muted">{w.meaning_vi}</span>
@@ -172,6 +174,8 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
       {detail.mnemonic_hint_vi && (
         <p className="rounded-xl border border-dashed border-border p-3 text-xs italic text-muted">💡 {detail.mnemonic_hint_vi}</p>
       )}
+
+      <KanjiVocabularyLinks character={detail.kanji_character} level={detail.level} />
 
       <div>
         <h2 className="mb-2 text-sm font-semibold text-foreground">Bài tập</h2>

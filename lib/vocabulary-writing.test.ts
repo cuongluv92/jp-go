@@ -122,13 +122,13 @@ describe("N5–N2 shared vocabulary worksheets",()=>{
   expect(noSource.map(g=>g.words.length)).toEqual([20,20,5]);
   expect(defaultWritingGroup(noSource,2)).toBe("app-2");
  });
- it("keeps N1 out of scope and renders the selected level rather than hard-coded N5",()=>{
-  for(const level of ["N5","N4","N3","N2"] as const){
+ it("includes every JLPT level and renders the selected level rather than hard-coded N5",()=>{
+  for(const level of ["N5","N4","N3","N2","N1"] as const){
    expect(isWritingLevel(level)).toBe(true);
    const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:[word],level,lesson:1,visible:{word:true,reading:true,meaningVi:true},count:3}));
    expect(html).toContain(level+" · Bài 1");
   }
-  expect(isWritingLevel("N1")).toBe(false);
+  expect(isWritingLevel("N0")).toBe(false);
  });
 });
 

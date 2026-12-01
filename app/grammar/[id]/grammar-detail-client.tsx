@@ -64,6 +64,11 @@ function ExampleList({ examples }: { examples: GrammarExampleRow[] }) {
                 className="mt-0.5 text-sm text-foreground"
               />
               <p className="text-xs text-muted">{ex.example_vi}</p>
+              {ex.linked_vocab_id && (
+                <Link href={`/vocabulary/${ex.linked_vocab_id}`} className="text-xs font-semibold text-accent">
+                  Xem từ vựng trong câu →
+                </Link>
+              )}
             </li>
           );
         })}
