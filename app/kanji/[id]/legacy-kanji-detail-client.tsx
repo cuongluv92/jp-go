@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { KanjiQuizRunner } from "@/components/kanji-quiz-runner";
 import { KanjiStrokePractice } from "@/components/kanji-stroke-practice";
+import { KanjiCompoundPitch } from "@/components/kanji-compound-pitch";
 import { MaziiLink } from "@/components/mazii-link";
 import { SkeletonDetailCard } from "@/components/skeleton";
 import { getCached, setCached } from "@/lib/data/client-cache";
@@ -130,6 +131,7 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
       </div>
 
       <KanjiStrokePractice character={detail.kanji_character} userId={userId} />
+      <KanjiCompoundPitch key={id} words={detail.words}/>
 
       <ReadingBlock label="Âm Kun" readings={kunReadings} words={detail.words} />
       <ReadingBlock label="Âm On" readings={onReadings} words={detail.words} />

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { KanjiQuizRunner } from "@/components/kanji-quiz-runner";
 import { KanjiStrokePractice } from "@/components/kanji-stroke-practice";
+import { KanjiCompoundPitch } from "@/components/kanji-compound-pitch";
 import { MaziiLink } from "@/components/mazii-link";
 import { SkeletonDetailCard } from "@/components/skeleton";
 import { getCached, setCached } from "@/lib/data/client-cache";
@@ -344,6 +345,7 @@ export function KanjiDetailClient({ id }: { id: string }) {
       </div>
 
       <KanjiStrokePractice character={detail.kanji_character} userId={userId} />
+      <KanjiCompoundPitch key={id} words={detail.words}/>
 
       <p className="rounded-xl border border-accent/20 bg-accent-soft px-3 py-2 text-xs leading-5 text-foreground/70">
         {detail.level}: ưu tiên âm đang dùng trong từ học thật. Mỗi từ liên kết hiển thị một ví dụ; âm từ điển chưa cần học được thu gọn riêng.
