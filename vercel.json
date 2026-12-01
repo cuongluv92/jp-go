@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "chatgpt/foundations-grammar-03": false
+    }
+  }
+}

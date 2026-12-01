@@ -1,3 +1,4 @@
+import {expandGrammarLesson} from "./foundation-grammar-visual";
 import {expandKanjiLesson} from "./foundation-kanji-visual";
 import {comparisonLessons} from "./foundation-comparison-lessons";
 import {expandSoundLesson,type SoundContrast} from "./foundation-sound-detail";
@@ -150,7 +151,7 @@ const baseFoundationLessons:FoundationLesson[]=[
  examples:[e("よく図書館に行きます。","よくとしょかんにいきます。","Tôi thường đến thư viện.","Tần suất"),e("たまに外食します。","たまにがいしょくします。","Thỉnh thoảng tôi ăn ngoài.","Tần suất thấp"),e("あまりテレビを見ません。","あまりテレビをみません。","Tôi không xem TV nhiều.","Mức độ/tần suất thấp"),e("今日は全然寒くありません。","きょうはぜんぜんさむくありません。","Hôm nay hoàn toàn không lạnh.","Phủ định mạnh")],caution:"よく分かりました có nghĩa đã hiểu rõ, không phải hiểu thường xuyên.",questions:[q("Thỉnh thoảng đi ăn ngoài?",["よく外食する","たまに外食する","全然外食しない"],1,"たまに là thỉnh thoảng."),q("Không xem TV nhiều?",["あまりテレビを見ない","よくテレビを見る","いつもテレビを見る"],0,"あまり kết hợp phủ định."),q("Hoàn toàn không lạnh?",["よく寒い","たまに寒い","全然寒くない"],2,"全然＋phủ định."),q("よく分かりました nghĩa là?",["Thường hiểu","Đã hiểu rõ","Không hiểu"],1,"よく có nghĩa tốt/rõ.")],source:irodori},
  ...comparisonLessons
 ];
-export const foundationLessons=baseFoundationLessons.map(expandSoundLesson).map(expandKanjiLesson);
+export const foundationLessons=baseFoundationLessons.map(expandSoundLesson).map(expandKanjiLesson).map(expandGrammarLesson);
 export function foundationDiagnostic(){return foundationLessons.map(lesson=>({lesson,question:lesson.questions[0]}));}
 export function diagnosticResults(answers:Record<string,number>){
  return foundationGroups.map(group=>{const items=foundationDiagnostic().filter(x=>x.lesson.group===group.id);const answered=items.filter(x=>answers[x.lesson.id]!==undefined);const wrong=answered.filter(x=>answers[x.lesson.id]!==x.question.answer);return {group,answered:answered.length,total:items.length,correct:answered.length-wrong.length,review:wrong.map(x=>x.lesson),unanswered:items.filter(x=>answers[x.lesson.id]===undefined).map(x=>x.lesson)};});
