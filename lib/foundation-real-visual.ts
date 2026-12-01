@@ -430,7 +430,7 @@ const details:Record<string,Detail>={
           "vi": "Tôi hiểu rồi ạ. Xin đợi anh/chị."
         }
       ],
-      "tip": "Chủ thể phía khách dùng 尊敬語 khi hỏi người đối diện, phía nhân viên không nâng đồng nghiệp của mình."
+      "tip": "Khách dùng いらっしゃる để hỏi về Tanaka bên đối tác. Nhân viên nói với khách về đồng nghiệp phía mình nên dùng 田中は…おります, không nâng Tanaka bằng 尊敬語."
     },
     "questions": [
       {
@@ -1061,9 +1061,9 @@ const details:Record<string,Detail>={
             "note": "渡す là giao cho người khác."
           },
           {
-            "jp": "受付で書類を受け取りました。",
-            "kana": "うけつけでしょるいをうけとりました。",
-            "vi": "Tôi nhận giấy tờ ở quầy tiếp tân.",
+            "jp": "担当者から資料を受け取りました。",
+            "kana": "たんとうしゃからしりょうをうけとりました。",
+            "vi": "Tôi đã nhận tài liệu từ người phụ trách.",
             "note": "Chiều nhận, không phải giao."
           }
         ]
@@ -1164,10 +1164,10 @@ const details:Record<string,Detail>={
         ],
         "extra": [
           {
-            "jp": "先輩に仕事を習っています。",
-            "kana": "せんぱいにしごとをならっています。",
-            "vi": "Tôi đang học công việc từ tiền bối.",
-            "note": "習う nhấn người hướng dẫn."
+            "jp": "先生に日本語を習っています。",
+            "kana": "せんせいににほんごをならっています。",
+            "vi": "Tôi đang học tiếng Nhật với giáo viên.",
+            "note": "習う nhấn học với người hướng dẫn."
           },
           {
             "jp": "経験から安全の大切さを学びました。",
@@ -1392,10 +1392,10 @@ const details:Record<string,Detail>={
             "note": "Trạng thái còn nhớ."
           },
           {
-            "jp": "担当者はまだ確認できていません。",
-            "kana": "たんとうしゃはまだかくにんできていません。",
-            "vi": "Tôi vẫn chưa xác nhận được người phụ trách.",
-            "note": "Nêu rõ chưa xác minh."
+            "jp": "担当者が誰か、まだ確認できていません。",
+            "kana": "たんとうしゃがだれか、まだかくにんできていません。",
+            "vi": "Tôi vẫn chưa xác nhận được ai là người phụ trách.",
+            "note": "Nêu rõ thông tin chưa xác minh, không biến thành kết luận."
           }
         ]
       }
@@ -1463,11 +1463,11 @@ const details:Record<string,Detail>={
         "why": "覚えている là còn nhớ."
       },
       {
-        "prompt": "Chưa xác nhận người phụ trách?",
+        "prompt": "Vẫn chưa xác nhận được ai là người phụ trách?",
         "choices": [
           "担当者は確実です",
           "担当者は確認済みです",
-          "担当者はまだ確認できていません"
+          "担当者が誰か、まだ確認できていません"
         ],
         "answer": 2,
         "why": "Nêu giới hạn xác nhận."

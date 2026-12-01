@@ -591,3 +591,16 @@
 - 2026-12-01: added static inline ruby to all 175 real examples/dialogue turns containing kanji; 3 kana-only entries need none. 3 ambiguous anchors manually resolved; verified text/kana round-trip, not independent lexical proof. Both screen and print use same annotations. New test cases cover 133 cards, 45 dialogue turns, all 96 questions and no audio controls in print. Branch-only CI added; no Preview. Manual A4/audio and full independent language review still unverified. Production unchanged until independent CI success.
 
 - 2026-12-02 JST: isolated CI 46674317230 completed successfully: npm ci, TypeScript, 629/629 tests, 268/268 workbook subset, Next build, 32/32 static pages and 1258/1258 stroke assets. Confirmed original base curriculum unchanged except expansion import/map. Four foundation groups now have expanded content; 76 lessons and 616 questions. User authorized section-by-section release. Release excludes branch-only guard/workflow; runtime/test files match tested commit aaa9d60. Full independent linguistic audit and actual device audio/A4 visual checks remain open; verify Production READY and alias after push.
+
+## Foundation independent audit · batch 1 (IN PROGRESS) · 2026-12-02 JST
+- Production baseline 1010883 READY. Re-read actual data: 4 Kanji visual lesson specs, 12 sound detail specs, all 47 grammar + 12 real lesson examples scanned for same-lesson duplicates; reviewed selected questions and Japanese usage. No claim of complete 76-lesson semantic audit. Two duplicate grammar/real examples replaced without changing counts. Fixed plausible distractors in two particle exercises, explicit agent of name-reading request, ambiguous confirmation of person in charge, misleading keigo dialogue explanation and over-specific okurigana rule attribution. Used Bunka official keigo chapter 2/4 and okurigana rules 6/7; neither rule explicitly lists 入口, so no specific rule claim. All example, question and lesson counts preserved; checked duplicate-free 654 grammar/real examples, added regression tests. Ruby exact-match entries updated. No Preview, no Production change. Continue independent audit before batch release; CI NOT RUN; actual devices and A4 not verified.
+- transitivity: 窓が閉まっています。 → 鍵がかかっています。
+- particles: nhiễu へ → が
+- particle-to-ya: nhiễu へ → が; làm rõ cùng
+- near-receive: 受付で書類を受け取りました。 → 担当者から資料を受け取りました。
+- near-teach: 先輩に仕事を習っています。 → 先生に日本語を習っています。
+- near-understand: 担当者はまだ確認できていません。 → 担当者が誰か、まだ確認できていません。
+- near-understand: câu hỏi chưa rõ chủ thể → xác nhận ai là người phụ trách
+- keigo: giải thích nhầm chủ thể → nêu đúng người được tôn kính
+- compound-readings: お名前は何とお読みしますか。 → お名前の読み方を教えていただけますか。
+- kanji-reading: gán cụ thể 通則6 không đủ căn cứ → mô tả cách viết thực tế, giữ nguồn quy tắc chung

@@ -44,10 +44,10 @@ const details:Record<string,Detail>={
         ],
         "extra": [
           {
-            "jp": "窓が閉まっています。",
-            "kana": "まどがしまっています。",
-            "vi": "Cửa sổ đang đóng.",
-            "note": "Trạng thái; không biết ai đóng."
+            "jp": "鍵がかかっています。",
+            "kana": "かぎがかかっています。",
+            "vi": "Cửa đang khóa.",
+            "note": "鍵がかかる chỉ trạng thái đã khóa, không nêu người khóa."
           },
           {
             "jp": "窓が閉めてあります。",
@@ -701,12 +701,12 @@ const details:Record<string,Detail>={
       {
         "prompt": "Hỏi giáo viên: 先生（　）質問します。",
         "choices": [
-          "へ",
+          "が",
           "に",
           "を"
         ],
         "answer": 1,
-        "why": "に chỉ đối tượng tiếp nhận câu hỏi."
+        "why": "に đánh dấu người tiếp nhận câu hỏi; へ cũng có thể chỉ hướng trong một số ngữ cảnh nên không dùng làm phương án nhiễu."
       },
       {
         "prompt": "道を歩く, を chỉ gì?",
@@ -3163,11 +3163,11 @@ const details:Record<string,Detail>={
         "why": "や liệt kê mở."
       },
       {
-        "prompt": "Bàn bạc với đồng nghiệp: 同僚（　）相談する。",
+        "prompt": "Bàn bạc cùng đồng nghiệp: 同僚（　）相談する。",
         "choices": [
           "を",
           "と",
-          "へ"
+          "が"
         ],
         "answer": 1,
         "why": "と chỉ đối tác trao đổi."
