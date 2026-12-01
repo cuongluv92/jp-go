@@ -146,6 +146,7 @@ export default function HomePage() {
         />
       </section>
 
+      <div className="grid grid-cols-2 gap-2"><Link href="/foundations?section=radicals" className="rounded-2xl border border-accent bg-accent-soft p-3"><span className="block font-jp text-lg">部首</span><strong>214 bộ thủ</strong><span className="block text-xs">Luyện viết · A4 →</span></Link><Link href="/foundations?section=pair-workshop" className="rounded-2xl border border-accent bg-accent-soft p-3"><span className="block font-jp text-lg">自動詞・他動詞</span><strong>100 cặp động từ</strong><span className="block text-xs">Đối chiếu · luyện tập →</span></Link></div>
       <Link href="/foundations" className="rounded-2xl border border-accent bg-accent-soft p-4">
         <p className="font-jp text-xs text-accent">日本語の基礎</p><p className="font-bold">Ôn lại nền tảng tiếng Nhật →</p><p className="mt-1 text-xs">Phát âm, biến âm, Kanji, ngữ pháp và giao tiếp · chọn chủ đề cần củng cố.</p>
       </Link>

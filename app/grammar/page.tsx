@@ -139,6 +139,7 @@ function GrammarListContent() {
         </button>
       </div>
 
+      <Link href="/foundations?section=pair-workshop" className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">自動詞・他動詞 · Kho 100 cặp động từ →</Link>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {JLPT_LEVELS.map((lv) => {
           const count = countsByLevel?.[lv] ?? 0;

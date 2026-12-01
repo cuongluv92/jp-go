@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState,type PointerEvent,type ReactNode} from "react";
+import type {InkDrawing} from "@/lib/ink-match";
 type Point={x:number;y:number};
 type Stroke=Point[];
 export const inkLimit=12000;
@@ -7,12 +8,13 @@ export function inkPoint(x:number,y:number,rect:{left:number;top:number;width:nu
  return {x:Math.max(0,Math.min(width,(x-rect.left)/Math.max(1,rect.width)*width)),y:Math.max(0,Math.min(height,(y-rect.top)/Math.max(1,rect.height)*height))};
 }
 const btn="rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium disabled:opacity-40";
-export function InkPad({square=false,guide,label="Bảng viết tay",disabled=false,expectedStrokes,onStrokeCountChange}:{square?:boolean;guide?:ReactNode;label?:string;disabled?:boolean;expectedStrokes?:number;onStrokeCountChange?:(count:number)=>void}){
+export function InkPad({square=false,guide,label="Bảng viết tay",disabled=false,expectedStrokes,onStrokeCountChange,onInkChange}:{square?:boolean;guide?:ReactNode;label?:string;disabled?:boolean;expectedStrokes?:number;onStrokeCountChange?:(count:number)=>void;onInkChange?:(drawing:InkDrawing)=>void}){
  const width=square?300:600,height=square?300:200;
  const [strokes,setStrokes]=useState<Stroke[]>([]),[penOnly,setPenOnly]=useState(false),[redo,setRedo]=useState<Stroke[]>([]),[large,setLarge]=useState(false),[grid,setGrid]=useState(true),[weight,setWeight]=useState(3.5);
  const active=useRef<{id:number;points:Stroke}|null>(null);
  const total=useRef(0);
  useEffect(()=>{onStrokeCountChange?.(strokes.length);},[onStrokeCountChange,strokes.length]);
+ useEffect(()=>{onInkChange?.(strokes);},[onInkChange,strokes]);
  function point(e:PointerEvent<SVGSVGElement>){return inkPoint(e.clientX,e.clientY,e.currentTarget.getBoundingClientRect(),width,height);}
  function start(e:PointerEvent<SVGSVGElement>){if(disabled||active.current||total.current>=inkLimit||(penOnly&&e.pointerType!=="pen")||(e.pointerType==="mouse"&&e.button!==0))return;e.preventDefault();setRedo([]);const points=[point(e)];try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}active.current={id:e.pointerId,points};total.current++;setStrokes(s=>[...s,points]);}
  function move(e:PointerEvent<SVGSVGElement>){const a=active.current;if(!a||a.id!==e.pointerId||disabled||total.current>=inkLimit)return;e.preventDefault();const rect=e.currentTarget.getBoundingClientRect();const samples=e.nativeEvent.getCoalescedEvents?.()??[];const incoming=samples.length?samples:[e.nativeEvent];const points=[...a.points];for(const sample of incoming){if(total.current>=inkLimit)break;const p=inkPoint(sample.clientX,sample.clientY,rect,width,height),last=points.at(-1)!;if(Math.hypot(p.x-last.x,p.y-last.y)<1)continue;points.push(p);total.current++;}if(points.length===a.points.length)return;a.points=points;setStrokes(s=>[...s.slice(0,-1),points]);}

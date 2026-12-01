@@ -1,0 +1,6 @@
+import {it,expect} from "vitest";
+import {inkDistance,rankInk,normalizeInk,matchLimit} from "./ink-match";
+import {foundationEntry,foundationEntries} from "./foundation-entry";
+const horizontal=[[{x:0,y:0},{x:10,y:0}]],vertical=[[{x:0,y:0},{x:0,y:10}]],cross=[...horizontal,...vertical];
+it("matches translated scaled shapes, distinguishes direction, rejects empty or point-only ink",()=>{expect(inkDistance(horizontal,[[{x:20,y:30},{x:120,y:30}]] )!).toBeCloseTo(0,6);expect(inkDistance(horizontal,vertical)!).toBeGreaterThan(.1);expect(inkDistance(horizontal,cross)!).toBeGreaterThan(0);expect(normalizeInk([[{x:0,y:0}]])).toEqual([]);expect(inkDistance([],horizontal)).toBeNull();expect(rankInk(horizontal,[{glyph:"丨",drawing:vertical},{glyph:"一",drawing:horizontal}])[0].glyph).toBe("一");expect(rankInk(horizontal,Array.from({length:matchLimit+1},(_,i)=>({glyph:String(i),drawing:horizontal})))).toEqual([]);});
+it("accepts only explicit workshop deep links",()=>{expect(foundationEntry("radicals")).toBe("radicals");expect(foundationEntry("pair-workshop")).toBe("pair-workshop");expect(foundationEntry("transitivity")).toBeNull();expect(foundationEntry(null)).toBeNull();expect(foundationEntries.radicals).toBe("/foundations?section=radicals");});

@@ -140,6 +140,7 @@ function KanjiListContent() {
         </button>
       </div>
 
+      <Link href="/foundations?section=radicals" className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">部首 · 214 bộ thủ — học, viết tay và in A4 →</Link>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {JLPT_LEVELS.map((lv) => {
           const count = countsByLevel?.[lv] ?? 0;
