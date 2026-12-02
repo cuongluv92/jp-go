@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
+import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { KanjiWritingPractice } from "@/components/kanji-writing-practice";
 import { SkeletonGrid } from "@/components/skeleton";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { getKanjiLevelCounts, listKanjiByLevel, type KanjiRow } from "@/lib/data/kanji-service";
-import { getLessonCount, LESSON_SIZES, sliceLesson } from "@/lib/data/lesson-structure";
+import { catalogLessonHref, clampLesson, readLessonNumber, getLessonCount, LESSON_SIZES, sliceLesson } from "@/lib/data/lesson-structure";
 import { createClient } from "@/lib/supabase/client";
 import { JLPT_LEVELS, type JlptLevel } from "@/lib/types";
 import { JLPT_TONES } from "@/lib/ui/jlpt-styles";
@@ -25,7 +26,7 @@ function kanjiListCacheKey(level: JlptLevel): string {
 
 export default function KanjiListPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<p role="status">Đang mở kho học…</p>}>
       <KanjiListContent />
     </Suspense>
   );
@@ -42,9 +43,11 @@ function KanjiListContent() {
   const [kanjiList, setKanjiList] = useState<KanjiRow[]>(initialCached?.kanjiList ?? []);
   const [countsByLevel, setCountsByLevel] = useState<Record<JlptLevel, number> | null>(initialCached?.countsByLevel ?? null);
   const [loading, setLoading] = useState(!initialCached);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [exporting, setExporting] = useState(false);
   const [query, setQuery] = useState("");
-  const [selectedLesson, setSelectedLesson] = useState(1);
+  const [selectedLesson, setSelectedLesson] = useState(() => readLessonNumber(searchParams.get("lesson")));
   const [writing, setWriting] = useState(false);
 
   const filteredKanji = useMemo(() => {
@@ -75,13 +78,17 @@ function KanjiListContent() {
       setLoading(false);
       setCached<KanjiListCachedData>(kanjiListCacheKey(level), { kanjiList: list, countsByLevel: counts });
     }
-    void load();
+    void load().catch(() => {
+      if (!cancelled) { setLoadError(true); setLoading(false); }
+    });
     return () => {
       cancelled = true;
     };
-  }, [level]);
+  }, [level, loadAttempt]);
 
   function selectLevel(newLevel: JlptLevel) {
+    if (level === newLevel) return;
+    setLoadError(false);
     const cached = getCached<KanjiListCachedData>(kanjiListCacheKey(newLevel));
     setSelectedLesson(1);
     setQuery("");
@@ -202,9 +209,17 @@ function KanjiListContent() {
         </p>
       )}
 
+      {loadError && <div role="status" className="rounded-xl border border-border bg-surface p-3 text-sm">
+        Không tải được kho Kanji.{" "}
+        <button className="min-h-11 font-semibold text-accent" type="button" onClick={() => {
+          setLoadError(false);
+          setLoading(kanjiList.length === 0);
+          setLoadAttempt(value => value + 1);
+        }}>Thử lại</button>
+      </div>}
       {loading ? (
         <SkeletonGrid count={20} />
-      ) : kanjiList.length === 0 ? (
+      ) : loadError && kanjiList.length === 0 ? null : kanjiList.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">
           Chưa có nội dung Kanji cho cấp {level}.
         </p>
@@ -213,18 +228,11 @@ function KanjiListContent() {
           Không tìm thấy Kanji phù hợp.
         </p>
       ) : (
-        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-4">
           {displayedKanji.map((k) => (
             <li key={k.id}>
-              <Link
-                href={`/kanji/${k.id}`}
-                className="group relative flex flex-col items-center gap-1 overflow-hidden rounded-xl border border-border bg-surface px-2 py-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-white/15 hover:shadow-md active:scale-[0.97]"
-              >
-                <span className={`absolute inset-x-0 top-0 h-1 ${tone.dot}`} aria-hidden />
-                <span className="font-jp mt-1 text-2xl font-semibold transition group-hover:text-accent">{k.kanji_character}</span>
-                <span className="text-[11px] font-semibold text-foreground/80">{k.han_viet}</span>
-                <span className="line-clamp-1 text-[10px] leading-4 text-muted">{k.meaning_vi_summary}</span>
-              </Link>
+              <CatalogCard href={catalogLessonHref(`/kanji/${encodeURIComponent(k.id)}`, query.trim() ? 1 : clampLesson(selectedLesson, kanjiList.length, LESSON_SIZES.kanji))}
+                title={k.kanji_character} subtitle={k.han_viet} meaning={k.meaning_vi_summary} accent={tone.dot} centered />
             </li>
           ))}
         </ul>

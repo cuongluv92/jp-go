@@ -63,10 +63,12 @@ export function JapaneseSentence({
       setActiveRange(null);
       return;
     }
+    setAudioError(false);
     setSpeaking(true);
     setActiveRange([0, text.length]);
     stopRef.current = speakJapanese(text, {
       rate,
+      onError: () => setAudioError(true),
       onBoundary: (index, length) => setActiveRange([index, index + length]),
       onEnd: () => {
         setSpeaking(false);
@@ -163,11 +165,12 @@ export function JapaneseSentence({
             );
           })}
         </p>
-        {!compact&&<div className="flex flex-wrap items-center gap-2">{!practice && <button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent">
+        {!compact&&<div className="flex flex-wrap items-center gap-2">{!practice && <button type="button" aria-label={speaking ? "Dừng phát âm" : "Nghe tiếng Nhật"} onClick={toggleSpeech} className="min-h-11 min-w-11 shrink-0 rounded-lg border border-border px-2 py-1 text-xs font-semibold text-accent focus-visible:outline-2 focus-visible:outline-accent">
           {speaking ? "■" : "🔊"}
         </button>}
         <button
           type="button"
+          aria-label="Hiện cách đọc Furigana"
           aria-pressed={showFurigana}
           onClick={() => setShowFurigana((value) => !value)}
           className={`shrink-0 rounded-lg border px-2 py-1 text-xs font-semibold ${showFurigana ? "border-accent bg-accent-soft text-accent" : "border-border text-muted"}`}
@@ -184,6 +187,7 @@ export function JapaneseSentence({
           <option value={1}>1×</option>
           <option value={1.2}>1.2×</option>
         </select>
+        {!practice && audioError && <span role="status" className="text-xs text-muted">Không phát được âm thanh. Thử lại.</span>}
         {lookupEnabled && ranges.length > 0 && <button className="rounded-lg border border-border px-2 py-1 text-xs" aria-pressed={practice} onClick={() => {
           stopRef.current?.(); setPractice(!practice);
         }}>Nghe từng câu</button>}</div>}

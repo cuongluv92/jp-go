@@ -4,6 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { catalogLessonHref, LESSON_SIZES } from "@/lib/data/lesson-structure";
+import { useVocabulary } from "@/lib/data/vocabulary-context";
+import { getVocabularyCollection } from "@/lib/data/vocabulary-collections";
+import { sortWordsForLessons } from "@/lib/data/vocabulary-lesson-order";
 import { fetchAllRows } from "@/lib/data/supabase-pagination";
 import { createClient } from "@/lib/supabase/client";
 
@@ -51,57 +55,43 @@ async function loadDbNeighbors(kind: "grammar" | "kanji", id: string): Promise<N
 
   const index = rows.findIndex((row) => row.id === id);
   if (index < 0) return { previous: null, next: null };
-  const previous = rows[index - 1];
-  const next = rows[index + 1];
-  return {
-    previous: previous?.id ? { href: `${config.href}/${previous.id}`, label: String(previous[config.label] ?? "Bài trước") } : null,
-    next: next?.id ? { href: `${config.href}/${next.id}`, label: String(next[config.label] ?? "Bài tiếp") } : null,
-  };
-}
-
-async function loadVocabularyNeighbors(id: string): Promise<NeighborState> {
-  const supabase = createClient();
-  const { data: current } = await supabase.from("jp_vocab").select("id, level, word_jp").eq("id", id).maybeSingle();
-  if (current) {
-    const rows = await fetchAllRows<{ id: string; word_jp: string }>((from, to) =>
-      supabase.from("jp_vocab").select("id, word_jp, created_at", { count: "exact" })
-        .eq("level", current.level).order("created_at").order("id").range(from, to)
-    );
-    if (rows.length) {
-      const index = rows.findIndex((row) => row.id === id);
-      if (index >= 0) {
-        const previous = rows[index - 1];
-        const next = rows[index + 1];
-        return {
-          previous: previous ? { href: `/vocabulary/${previous.id}`, label: previous.word_jp } : null,
-          next: next ? { href: `/vocabulary/${next.id}`, label: next.word_jp } : null,
-        };
-      }
-    }
+  function neighbor(position: number): NeighborLink | null {
+    const row = rows[position];
+    if (!row?.id) return null;
+    const lesson = Math.floor(position / LESSON_SIZES[kind]) + 1;
+    return { href: catalogLessonHref(`${config.href}/${encodeURIComponent(row.id)}`, lesson), label: row[config.label] ?? "Chuyển bài" };
   }
-
-  const [{ sampleWords }, { getVocabularyCollection }] = await Promise.all([
-    import("@/lib/data/sample-words"),
-    import("@/lib/data/vocabulary-collections"),
-  ]);
-  const currentStatic = sampleWords.find((word) => word.id === id);
-  if (!currentStatic) return { previous: null, next: null };
-  const collection = getVocabularyCollection(currentStatic);
-  const peers = sampleWords.filter((word) => !word.isHidden && getVocabularyCollection(word) === collection);
-  const index = peers.findIndex((word) => word.id === id);
-  const previous = peers[index - 1];
-  const next = peers[index + 1];
-  return {
-    previous: previous ? { href: `/vocabulary/${previous.id}`, label: previous.word } : null,
-    next: next ? { href: `/vocabulary/${next.id}`, label: next.word } : null,
-  };
+  return { previous: neighbor(index - 1), next: neighbor(index + 1) };
 }
 
 export function DetailQuickNavigator({ variant }: { variant: Variant }) {
   const pathname = usePathname();
+  return <DetailNavigation key={pathname} variant={variant} />;
+}
+
+function DetailNavigation({ variant }: { variant: Variant }) {
+  const pathname = usePathname();
   const route = useMemo(() => parseDetailRoute(pathname), [pathname]);
+  const { words } = useVocabulary();
+  const vocabularyNeighbors = useMemo(() => {
+    if (variant !== "bottom" || route?.kind !== "vocabulary") return null;
+    const word = words.find(item => item.id === route.id);
+    if (!word) return null;
+    const collection = getVocabularyCollection(word);
+    const ordered = sortWordsForLessons(words.filter(item => !item.isHidden &&
+      item.jlpt === word.jlpt && getVocabularyCollection(item) === collection));
+    const index = ordered.findIndex(item => item.id === word.id);
+    if (index < 0) return null;
+    function neighbor(position: number): NeighborLink | null {
+      const item = ordered[position];
+      if (!item) return null;
+      const lesson = Math.floor(position / LESSON_SIZES.vocabulary) + 1;
+      return { href: catalogLessonHref(`/vocabulary/${encodeURIComponent(item.id)}`, lesson), label: item.word };
+    }
+    return { previous: neighbor(index - 1), next: neighbor(index + 1) };
+  }, [route, variant, words]);
   const [sections, setSections] = useState<SectionLink[]>([]);
-  const [neighbors, setNeighbors] = useState<NeighborState>({ previous: null, next: null });
+  const [dbNeighbors, setNeighbors] = useState<NeighborState>({ previous: null, next: null });
 
   useEffect(() => {
     if (variant !== "top" || !route) { setSections([]); return; }
@@ -130,15 +120,13 @@ export function DetailQuickNavigator({ variant }: { variant: Variant }) {
   }, [route, variant]);
 
   useEffect(() => {
-    if (variant !== "bottom" || !route) { setNeighbors({ previous: null, next: null }); return; }
-    const activeRoute = route;
+    if (variant !== "bottom" || !route || route.kind === "vocabulary") return;
+    const { kind, id } = route;
     let cancelled = false;
 
     async function load() {
       try {
-        const value = activeRoute.kind === "vocabulary"
-          ? await loadVocabularyNeighbors(activeRoute.id)
-          : await loadDbNeighbors(activeRoute.kind, activeRoute.id);
+        const value = await loadDbNeighbors(kind, id);
         if (!cancelled) setNeighbors(value);
       } catch {
         if (!cancelled) setNeighbors({ previous: null, next: null });
@@ -173,6 +161,7 @@ export function DetailQuickNavigator({ variant }: { variant: Variant }) {
     );
   }
 
+  const neighbors = vocabularyNeighbors ?? dbNeighbors;
   if (!neighbors.previous && !neighbors.next) return null;
   return (
     <nav aria-label="Chuyển bài" className="mt-7 grid grid-cols-2 gap-3 border-t border-border/80 pt-5">

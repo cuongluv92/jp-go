@@ -118,13 +118,10 @@ export async function getKanjiLevelCounts(supabase: SupabaseClient): Promise<Rec
 
 /** Danh sách kanji của 1 cấp độ, sắp theo thứ tự tạo (khớp thứ tự trong PDF nguồn). */
 export async function listKanjiByLevel(supabase: SupabaseClient, level: JlptLevel): Promise<KanjiRow[]> {
-  const { data, error } = await supabase
-    .from("jp_kanji")
-    .select("*")
-    .eq("level", level)
-    .order("created_at", { ascending: true });
-  if (error) throw error;
-  return (data ?? []) as KanjiRow[];
+  return fetchAllRows<KanjiRow>((from, to) =>
+    supabase.from("jp_kanji").select("*", { count: "exact" }).eq("level", level)
+      .order("created_at").order("id").range(from, to)
+  );
 }
 
 /** Tra nhanh nhiều kanji theo id — dùng để hiện tên/mặt chữ kanji trong danh sách "Hôm nay" của lộ trình. */

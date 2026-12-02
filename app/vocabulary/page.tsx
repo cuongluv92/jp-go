@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 
+import { sortWordsForLessons } from "@/lib/data/vocabulary-lesson-order";
+import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
 import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
@@ -12,7 +14,7 @@ import { AccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
 import { VocabularyMora } from "@/components/vocabulary-mora";
 import { accentKey,accentNotice,accentLoadFailed } from "@/lib/vocabulary-accent";
 import { vocabularyWritingOptions,defaultWritingGroup,isWritingLevel } from "@/lib/vocabulary-writing";
-import { LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
+import { catalogLessonHref, clampLesson, readLessonNumber, LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
 import { filterWords, type VocabularyFilter } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
 import { getVocabularyCollection, VOCABULARY_COLLECTIONS } from "@/lib/data/vocabulary-collections";
@@ -42,26 +44,9 @@ const LEARNER_PART_OF_SPEECH_LABELS: Record<PartOfSpeech, string> = {
   unclassified: "Chưa phân loại",
 };
 
-function sortWordsForLessons(words: VocabWord[]): VocabWord[] {
-  return words
-    .map((word, index) => ({ word, index }))
-    .sort((a, b) => {
-      const lessonA = a.word.lessonNo ?? Number.MAX_SAFE_INTEGER;
-      const lessonB = b.word.lessonNo ?? Number.MAX_SAFE_INTEGER;
-      if (lessonA !== lessonB) return lessonA - lessonB;
-
-      const pageA = a.word.sourcePage ?? Number.MAX_SAFE_INTEGER;
-      const pageB = b.word.sourcePage ?? Number.MAX_SAFE_INTEGER;
-      if (pageA !== pageB) return pageA - pageB;
-
-      return a.index - b.index;
-    })
-    .map(({ word }) => word);
-}
-
 export default function VocabularyPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<p role="status">Đang mở kho học…</p>}>
       <VocabularyPageRoute />
     </Suspense>
   );
@@ -92,7 +77,7 @@ function VocabularyPageContent() {
     ...(initialQuery ? { query: initialQuery } : {}),
   });
   const [viewMode, setViewMode] = useState<VocabularyViewMode>("lesson");
-  const [selectedLesson, setSelectedLesson] = useState(1);
+  const [selectedLesson, setSelectedLesson] = useState(() => readLessonNumber(searchParams.get("lesson")));
   const [writingLesson,setWritingLesson]=useState<string|null>(null);
   const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState<PartOfSpeechSelection>("all");
 
@@ -314,29 +299,26 @@ function VocabularyPageContent() {
 
 
       <p className="text-xs text-muted">Mora: <span className="text-amber-700 dark:text-amber-300">っ âm ngắt</span> · <span className="text-emerald-700 dark:text-emerald-300">ん âm mũi</span> · <span className="text-violet-700 dark:text-violet-300">âm ghép</span> · <span className="text-sky-700 dark:text-sky-300">ー kéo dài / gạch chấm: có thể kéo dài</span>.</p>{showAccent&&<div className="space-y-1 text-xs text-muted"><p>{accentNotice} · {accents.loading?"Đang tải…":accents.errors.length?"Có phần tải thất bại.":"Chỉ hiển thị từ khớp chữ và cách đọc."} {accents.errors.length>0&&<button className="underline" onClick={accents.retry}>Thử lại</button>}</p><div className="flex items-center gap-3"><button disabled={safeAccentPage===0} onClick={()=>setAccentPage(safeAccentPage-1)}>← Trước</button><span>{safeAccentPage+1}/{accentPageCount}</span><button disabled={safeAccentPage>=accentPageCount-1} onClick={()=>setAccentPage(safeAccentPage+1)}>Sau →</button></div></div>}
-      <ul className="flex flex-col gap-2">
+      <ul className="grid gap-2 sm:grid-cols-2">
         {visibleAccentWords.map((word) => {
           const tone = JLPT_TONES[word.jlpt];
           return (
             <li key={word.id}>
-              <Link href={`/vocabulary/${word.id}`} className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-border bg-surface py-3 pl-5 pr-4 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-white/15 hover:shadow-md active:scale-[0.99]">
-                <span className={`absolute inset-y-0 left-0 w-1 ${tone.dot}`} aria-hidden />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-jp truncate text-base font-semibold transition group-hover:text-accent">{word.word}</p>
-                    <span className={`hidden rounded-full border px-2 py-0.5 text-[10px] font-bold sm:inline-flex ${tone.badge}`}>{word.jlpt}</span>
-                    {word.progress.isFavorite && <span aria-hidden>⭐</span>}
-                  </div>
-                  <p className="truncate text-xs leading-5 text-muted">{word.reading} · {word.meaningVi}</p><VocabularyMora reading={word.reading} compact/>
-                  {showAccent&&!accents.loading&&<AccentDisplay compact match={accents.map[accentKey(word)]} failed={accentLoadFailed(word,accents.errors)} reading={word.reading}/>}
-                </div>
-                <StatusBadge status={word.progress.status} />
-              </Link>
+              <CatalogCard href={catalogLessonHref(`/vocabulary/${encodeURIComponent(word.id)}`, viewMode === "lesson" && !queryActive ? clampLesson(selectedLesson, lessonOrderedWords.length, LESSON_SIZES.vocabulary) : 1)}
+                title={word.word} subtitle={word.reading} meaning={word.meaningVi} accent={tone.dot}
+                badge={<div className="flex flex-wrap items-center gap-1.5">
+                  {word.progress.isFavorite && <span aria-label="Yêu thích">★</span>}
+                  {!effectiveLevel && <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${tone.badge}`}>{word.jlpt}</span>}
+                  <StatusBadge status={word.progress.status} />
+                </div>}>
+                <VocabularyMora reading={word.reading} compact/>
+                {showAccent && !accents.loading && <AccentDisplay compact match={accents.map[accentKey(word)]} failed={accentLoadFailed(word,accents.errors)} reading={word.reading}/>}
+              </CatalogCard>
             </li>
           );
         })}
         {filtered.length === 0 && (
-          <li className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted" role="status">{catalogState === "loading" ? "Đang tải từ vựng…" : catalogState === "error" ? <>Chưa tải đủ kho từ. <button className="underline" onClick={retryCatalog}>Thử lại</button></> : queryActive ? "Không tìm thấy từ phù hợp. Hãy thử cách đọc hoặc nghĩa khác." : "Chưa có từ phù hợp với lựa chọn này."}</li>
+          <li className="col-span-full rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted" role="status">{catalogState === "loading" ? "Đang tải từ vựng…" : catalogState === "error" ? <>Chưa tải đủ kho từ. <button className="underline" onClick={retryCatalog}>Thử lại</button></> : queryActive ? "Không tìm thấy từ phù hợp. Hãy thử cách đọc hoặc nghĩa khác." : "Chưa có từ phù hợp với lựa chọn này."}</li>
         )}
       </ul>
     </div>

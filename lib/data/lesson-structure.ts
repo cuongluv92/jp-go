@@ -33,3 +33,14 @@ export function sliceLesson<T>(items: T[], lesson: number, lessonSize: number): 
   const range = getLessonRange(items.length, lesson, lessonSize);
   return items.slice(range.startIndex, range.endIndex);
 }
+
+export function readLessonNumber(value: string | null): number {
+  if (!value || !/^\d+$/.test(value)) return 1;
+  const lesson = Number(value);
+  return Number.isSafeInteger(lesson) && lesson > 0 ? lesson : 1;
+}
+
+export function catalogLessonHref(href: string, lesson: number): string {
+  if (lesson <= 1) return href;
+  return `${href}${href.includes("?") ? "&" : "?"}lesson=${lesson}`;
+}
