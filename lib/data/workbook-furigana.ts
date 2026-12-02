@@ -411,10 +411,11 @@ function reviewedReadingChecks(text: string, level: string): FuriganaToken[] {
   return checks;
 }
 
-// Reviewed compounds omitted by the tokenizer in N4/N2.
+// Reviewed compounds omitted by the tokenizer in N4/N2/N1.
+// 耐荷重 (たいかじゅう): https://ibicon.co.jp/glossary/
 export function reviewedCompoundOverrides(text: string): FuriganaToken[] {
-  const readings: Record<string,string> = { "試着室": "しちゃくしつ", "試着": "しちゃく", "二択": "にたく" };
-  return Array.from(text.matchAll(/試着室|試着|二択/gu), m => ({surface:m[0],reading:readings[m[0]],start:m.index!}));
+  const readings: Record<string,string> = { "試着室": "しちゃくしつ", "試着": "しちゃく", "二択": "にたく", "耐荷重": "たいかじゅう" };
+  return Array.from(text.matchAll(/試着室|試着|二択|耐荷重/gu), m => ({surface:m[0],reading:readings[m[0]],start:m.index!}));
 }
 
 export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {

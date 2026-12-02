@@ -679,3 +679,23 @@ describe("Batch 46: actual ところ, わけ, まい and きり contexts",()=>{
     expect(g(reviewedN4Gloss,"料理に一時間もかかるんです。","かかる","かかる")?.meaning).toContain("tốn thời gian");
   });
 });
+
+
+describe("N1 corpus release regressions", () => {
+  it("keeps the lexical expression 何かと intact and restores the missing compound 耐荷重", () => {
+    const text = "何かとご迷惑。耐荷重。";
+    const tokenizer = { tokenize: () => [
+      { surface_form: "何かと", reading: "ナニカト", pos: "副詞" },
+      { surface_form: "ご", reading: "ゴ", pos: "接頭詞" },
+      { surface_form: "迷惑", reading: "メイワク", pos: "名詞" },
+      { surface_form: "。", reading: "*", pos: "記号" },
+      { surface_form: "耐", reading: "*", pos: "名詞" },
+      { surface_form: "荷重", reading: "カジュウ", pos: "名詞" },
+      { surface_form: "。", reading: "*", pos: "記号" },
+    ] };
+    const tokens = makeWorkbookFurigana(tokenizer as never, [text], "N1")[text];
+    expect(tokens.map(x => [x.surface, x.reading])).toEqual([["何かと","なにかと"],["迷惑","めいわく"],["耐荷重","たいかじゅう"]]);
+    expect(auditFuriganaCoverage(text, tokens)).toMatchObject({ missing: [], invalid: 0, overlaps: 0 });
+    expect(reviewedPolysemyOverrides("何か聞いた。").map(x => x.surface)).toEqual(["何か"]);
+  });
+});

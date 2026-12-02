@@ -40,11 +40,11 @@ export function reviewedPolysemyOverrides(text:string): FuriganaToken[] {
     if(reading)out.push({surface,reading,start});
   }
   const counters:Record<string,string>={"何か月":"なんかげつ","何度":"なんど","何回":"なんかい","何年":"なんねん","何軒":"なんげん","何枠":"なんわく"};
-  for(const m of text.matchAll(/何か月|何度|何回|何年|何軒|何枠|何でも|何より|何も|何か(?!ら)|何(?=を|が|に|から|の|です|でしょう)/gu)){
+  for(const m of text.matchAll(/何か月|何度|何回|何年|何軒|何枠|何でも|何より|何も|何かと(?=ご迷惑)|何か(?!ら)|何(?=を|が|に|から|の|です|でしょう)/gu)){
     const surface=m[0],start=m.index!,after=text.slice(start+surface.length);
     // Keep a longer compound, such as 何もかも, out of this narrow rule.
     if(surface==="何も"&&after.startsWith("かも"))continue;
-    const reading=counters[surface]??({"何でも":"なんでも","何より":"なにより","何も":"なにも","何か":"なにか"} as Record<string,string>)[surface]??(/^(の|です|でしょう)/u.test(after)?"なん":"なに");
+    const reading=counters[surface]??({"何でも":"なんでも","何より":"なにより","何も":"なにも","何か":"なにか","何かと":"なにかと"} as Record<string,string>)[surface]??(/^(の|です|でしょう)/u.test(after)?"なん":"なに");
     out.push({surface,reading,start});
   }
   return out;
@@ -77,6 +77,8 @@ const fixed: Record<string,string> = {
   "何でも:なんでも":"Bất cứ điều gì, cái gì cũng…",
   "何も:なにも":"Gì cả; đi cùng phủ định: không … gì.",
   "何より:なにより":"Hơn hết, trên hết.",
+  "何かと:なにかと":"Về nhiều mặt, vì nhiều việc (trong lời xin lỗi hoặc nhờ giúp đỡ).",
+  "耐荷重:たいかじゅう":"Tải trọng tối đa có thể chịu được.",
 };
 export function workbookContextMeaning(text: string, surface: string, start: number, reading: string): string | undefined {
   if(!Number.isInteger(start)||start<0||text.slice(start,start+surface.length)!==surface)return undefined;
