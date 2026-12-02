@@ -14,7 +14,7 @@ describe("final foundation tools UI",()=>{
   try{await act(async()=>{view=create(createElement(SentenceWorkshop,{onBack:vi.fn(),onResult:result}));});const btn=(s:string)=>view!.root.findAllByType("button").find((n:Node)=>label(n)===s)!;
    expect(btn("Kiểm tra câu").props.disabled).toBe(true);await click(btn("毎朝"));await click(btn("毎朝"));await click(btn("コーヒーを"));await click(btn("毎朝"));await click(btn("飲みます"));await click(btn("Kiểm tra câu"));expect(result.mock.calls[0][0][0]).toMatchObject({id:"sentence:daily:order",correct:true});
    await click(btn("Tự tạo câu"));await act(async()=>view!.root.findByType("textarea").props.onChange({target:{value:"毎朝コーヒーを飲んでいます。"}}));await click(btn("Kiểm tra câu"));expect(result).toHaveBeenCalledTimes(1);await click(btn("Tự đánh giá: đúng"));expect(result).toHaveBeenCalledTimes(2);
-   await act(async()=>view!.root.findByType("select").props.onChange({target:{value:"N2"}}));expect(JSON.stringify(view!.toJSON())).toContain("Ngay khi có kết quả");expect(JSON.stringify(view!.toJSON())).not.toContain("毎朝コーヒーを飲みます");
+   await act(async()=>view!.root.findByProps({"aria-label":"Mức luyện"}).props.onChange({target:{value:"N2"}}));expect(JSON.stringify(view!.toJSON())).toContain("Ngay khi có kết quả");expect(JSON.stringify(view!.toJSON())).not.toContain("毎朝コーヒーを飲みます");
   }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
  });
  it("toggles particle visibility and records only answered accent questions",async()=>{
