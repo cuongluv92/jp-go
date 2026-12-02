@@ -9,7 +9,7 @@ import {KanjiWritingSheet,kanjiSheetCss} from "../components/kanji-writing-pract
 import {kanjiSheetDefaults,type KanjiSheetRow} from "../lib/kanji-sheet";
 import {parseSheetStrokeSvg} from "../lib/kanji-sheet-strokes";
 import {kanjiVgSheetFixtures} from "../lib/test-fixtures/kanjivg-sheet";
-import {FoundationPrint,foundationPrintCss} from "../app/foundations/page";
+import {FoundationPrint,foundationPrintCss} from "../components/foundation-print";
 import {foundationLessons} from "../lib/foundations";
 import {comparisonLessons} from "../lib/foundation-comparison-lessons";
 import {verbPairs} from "../lib/foundation-pairs";

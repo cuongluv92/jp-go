@@ -1,4 +1,5 @@
 "use client";
+import { StudyToolPanel } from "@/components/study-tool-panel";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -141,7 +142,28 @@ export default function ProgressPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-bold">Tiến độ học tập</h1>
-        <p className="mt-1 text-sm text-muted">Tổng hợp lộ trình, từ vựng, kanji và kết quả luyện tập — theo dữ liệu thật.</p>
+        <StudyToolPanel title="Thống kê theo cấp độ và từ loại" icon="chart" label="Chi tiết thống kê"><div className="space-y-4">      <section>
+        <h2 className="mb-2 text-sm font-semibold">Theo cấp độ JLPT</h2>
+        <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
+          {Object.entries(stats.byLevel).map(([level, count]) => (
+            <BarRow key={level} label={level} count={count ?? 0} max={maxLevelCount} />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-2 text-sm font-semibold">Theo loại từ</h2>
+        <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
+          {Object.entries(stats.byPartOfSpeech).map(([pos, count]) => (
+            <BarRow
+              key={pos}
+              label={PART_OF_SPEECH_LABELS[pos as keyof typeof PART_OF_SPEECH_LABELS]}
+              count={count ?? 0}
+              max={maxPosCount}
+            />
+          ))}
+        </div>
+      </section></div></StudyToolPanel>
       </div>
 
       <StudyPassport
@@ -287,34 +309,13 @@ export default function ProgressPage() {
         )}
       </section>
 
-      <section>
-        <h2 className="mb-2 text-sm font-semibold">Theo cấp độ JLPT</h2>
-        <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
-          {Object.entries(stats.byLevel).map(([level, count]) => (
-            <BarRow key={level} label={level} count={count ?? 0} max={maxLevelCount} />
-          ))}
-        </div>
-      </section>
 
-      <section>
-        <h2 className="mb-2 text-sm font-semibold">Theo loại từ</h2>
-        <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
-          {Object.entries(stats.byPartOfSpeech).map(([pos, count]) => (
-            <BarRow
-              key={pos}
-              label={PART_OF_SPEECH_LABELS[pos as keyof typeof PART_OF_SPEECH_LABELS]}
-              count={count ?? 0}
-              max={maxPosCount}
-            />
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
 
 function BarRow({ label, count, max }: { label: string; count: number; max: number }) {
-  const pct = Math.max(4, (count / max) * 100);
+  const pct = (count / max) * 100;
   return (
     <div>
       <div className="mb-1 flex items-center justify-between text-xs">

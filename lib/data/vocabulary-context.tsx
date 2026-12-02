@@ -30,7 +30,11 @@ import type { FlashcardGrade, LearningProgress, LearningStatus, VocabExample, Vo
  * sửa nội dung N3 trong state React (mất khi tải lại trang) — riêng cho N3,
  * chưa áp dụng cho từ nạp từ DB, đây là giới hạn đã biết, không phải lỗi.
  */
+type LoadState = "loading" | "ready" | "error";
+
 interface VocabularyContextValue {
+  catalogState: LoadState;
+  retryCatalog: () => void;
   words: VocabWord[];
   archivedWords: VocabWord[];
   examples: VocabExample[];
@@ -109,6 +113,17 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
   // Keep loaded vocabulary and unsaved edits when returning from a reader.
   if (!isReaderRoute && !hasRequestedVocabulary) setHasRequestedVocabulary(true);
 
+  const [staticState, setStaticState] = useState<LoadState>("loading");
+  const [dbState, setDbState] = useState<LoadState>("loading");
+  const [staticAttempt, retryStatic] = useState(0);
+  const [dbAttempt, retryDb] = useState(0);
+  const catalogState = staticState === "loading" || dbState === "loading" ? "loading"
+    : staticState === "error" || dbState === "error" ? "error" : "ready";
+  const retryCatalog = useCallback(() => {
+    if (staticState === "error") { setStaticState("loading"); retryStatic(n => n + 1); }
+    if (dbState === "error") { setDbState("loading"); retryDb(n => n + 1); }
+  }, [staticState, dbState]);
+
   const [words, setWords] = useState<VocabWord[]>([]);
   const [examples, setExamples] = useState<VocabExample[]>([]);
   const userIdRef = useRef<string | null>(null);
@@ -151,11 +166,11 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
       ]);
     }
 
-    void loadStaticN3();
+    void loadStaticN3().then(() => { if (!cancelled) setStaticState("ready"); }, () => { if (!cancelled) setStaticState("error"); });
     return () => {
       cancelled = true;
     };
-  }, [hasRequestedVocabulary]);
+  }, [hasRequestedVocabulary, staticAttempt]);
 
   // Nạp từ vựng nội dung DB (N5 trở đi, xem vocab-content-service.ts) và gộp
   // vào cùng danh sách với N3 JSON tĩnh, để mọi UI/luyện tập/ôn tập hiện có
@@ -173,7 +188,8 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
     async function loadDbVocab() {
       try {
         const { words: dbWords, examples: dbExamples } = await listAllDbVocab(supabase);
-        if (cancelled || dbWords.length === 0) return;
+        if (cancelled) return;
+        if (!dbWords.length) { setDbState("ready"); return; }
 
         const {
           data: { user },
@@ -196,7 +212,9 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
         setExamples((prev) => [
           ...new Map([...prev, ...dbExamples].map((example) => [`${example.vocabId}:${example.exampleNo}`, example])).values(),
         ]);
+        setDbState("ready");
       } catch (error) {
+        if (!cancelled) setDbState("error");
         // Không để 1 lần fetch lỗi (mạng chập chờn, Supabase tạm gián đoạn...)
         // âm thầm khiến từ vựng N5+ biến mất khỏi app cả phiên — log ra để
         // còn thấy trong console khi debug, N3 tĩnh vẫn hoạt động bình thường.
@@ -208,7 +226,7 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [hasRequestedVocabulary]);
+  }, [hasRequestedVocabulary, dbAttempt]);
 
   const syncProgress = useCallback((wordId: string, progress: LearningProgress, isHidden: boolean) => {
     const userId = userIdRef.current;
@@ -295,8 +313,9 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
   const activeWords = useMemo(() => words.filter((word) => getVocabularyCollection(word) !== "n2-chua-dat"), [words]);
   const archivedWords = useMemo(() => words.filter((word) => getVocabularyCollection(word) === "n2-chua-dat"), [words]);
 
-  const value = useMemo(
+  const value = useMemo<VocabularyContextValue>(
     () => ({
+      catalogState, retryCatalog,
       words: activeWords,
       archivedWords,
       examples,
@@ -309,7 +328,7 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
       setHidden,
       upsertExamples,
     }),
-    [activeWords, archivedWords, examples, getWordById, toggleFavorite, setStatus, gradeFlashcard, addWord, updateWord, setHidden, upsertExamples],
+    [catalogState, retryCatalog, activeWords, archivedWords, examples, getWordById, toggleFavorite, setStatus, gradeFlashcard, addWord, updateWord, setHidden, upsertExamples],
   );
 
   return <VocabularyContext.Provider value={value}>{children}</VocabularyContext.Provider>;

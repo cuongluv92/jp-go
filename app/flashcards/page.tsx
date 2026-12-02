@@ -11,7 +11,7 @@ import { useVocabulary } from "@/lib/data/vocabulary-context";
 import type { FlashcardGrade } from "@/lib/types";
 
 export default function FlashcardsPage() {
-  const { words, examples, gradeFlashcard } = useVocabulary();
+  const { words, examples, gradeFlashcard, catalogState, retryCatalog } = useVocabulary();
 
   const deck = useMemo(() => words.filter((w) => !w.isHidden && w.progress.status !== "da_nho"), [words]);
 
@@ -20,6 +20,8 @@ export default function FlashcardsPage() {
   const [sessionCount, setSessionCount] = useState(0);
 
   if (deck.length === 0) {
+    if (catalogState === "loading") return <p role="status">Đang tải thẻ học…</p>;
+    if (catalogState === "error") return <p role="status">Chưa tải đủ kho thẻ. <button className="underline" onClick={retryCatalog}>Thử lại</button></p>;
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
         <p className="text-4xl">🎉</p>

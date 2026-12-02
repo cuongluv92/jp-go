@@ -1,4 +1,5 @@
 "use client";
+import { StudyToolPanel } from "@/components/study-tool-panel";
 import {AnswerInk} from "./ink-pad";
 import {MemoryWriting} from "./memory-writing";
 import {vocabularyMemoryItems} from "@/lib/memory-writing";
@@ -75,10 +76,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  if(tab==="memory")return <MemoryWriting title={"Tự viết từ vựng "+level} square={false} items={vocabularyMemoryItems(words)} onBack={()=>setTab("quiz")}/>;
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
-  <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
-  <div className="flex gap-2"><button type="button" className={control} aria-pressed={tab==="print"} onClick={()=>setTab("print")}>Phiếu in A4</button><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button><button type="button" className={control} onClick={()=>setTab("memory")} disabled={!words.length}>Tự viết bằng bút</button></div>
-  {tab==="print"?<section className="space-y-3 rounded-xl border border-border p-3">
-    <h2 className="font-semibold">Tùy chỉnh bản in</h2>
+  <div className="flex items-start justify-between gap-2">  <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1>{tab==="print" && <StudyToolPanel title="In phiếu từ vựng A4" icon="print"><div className="space-y-3">
     {words.length>20&&<label className="block text-sm">Số từ mỗi lượt in<select className={control+" mt-1 block w-full"} value={printPart===null?"all":String(printed.part)} onChange={e=>setPrintPart(e.target.value==="all"?null:Number(e.target.value))}><option value="all">Cả bài ({words.length} từ)</option>{Array.from({length:printed.total},(_,i)=><option key={i} value={i}>Phần {i+1}/{printed.total} · Từ {i*20+1}–{Math.min((i+1)*20,words.length)}</option>)}</select><span className="mt-1 block text-xs text-muted">Chọn từng phần tối đa 20 từ để chữ và ô viết lớn hơn; phần cuối giữ đủ từ còn lại. Luyện nhập vẫn dùng cả bài đã chọn.</span></label>}
     {writingColumns.map(c=><label key={c.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={visible[c.key]} onChange={e=>setVisible(v=>({...v,[c.key]:e.target.checked}))}/>Hiện {c.label}</label>)}
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showMora} disabled={!visible.reading} onChange={e=>setShowMora(e.target.checked)}/>In nhịp mora trong cột kana</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} disabled={!visible.reading} onChange={e=>setShowAccent(e.target.checked)}/>In biểu đồ trọng âm trong cột kana</label>
@@ -87,8 +85,12 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     <div className="grid gap-2 sm:grid-cols-2"><label className="text-sm">Hướng giấy<select className={control+" mt-1 block w-full"} value={orientation} onChange={e=>setOrientation(e.target.value as WritingOrientation)}><option value="auto">Tự chọn (ưu tiên gọn)</option><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="auto">Tự động · chữ lớn khi tối đa 20 từ</option><option value="fill">Giãn đầy A4 · chữ và ô viết lớn</option><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
     {!Object.values(visible).some(Boolean)&&<p className="text-xs text-muted">Đã ẩn hết gợi ý: phiếu trắng chỉ còn số thứ tự và ô viết.</p>}
     <p className="text-xs text-muted">A4 {layout.orientation==="landscape"?"ngang":"dọc"} · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printed.words.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
-    <style>{writingSheetCss(count,printed.words.length,orientation,density)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
+
     <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!printed.words.length||accentBatch.loading||(showAccent&&visible.reading&&accentBatch.errors.length>0)} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
+</div></StudyToolPanel>}</div><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
+  <div className="flex gap-2"><button type="button" className={control} aria-pressed={tab==="print"} onClick={()=>setTab("print")}>Phiếu in A4</button><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button><button type="button" className={control} onClick={()=>setTab("memory")} disabled={!words.length}>Tự viết bằng bút</button></div>
+  {tab==="print"?<section className="space-y-3 rounded-xl border border-border p-3">
+    <style>{writingSheetCss(count,printed.words.length,orientation,density)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
     {typeof document!=="undefined"&&createPortal(<div id={printId}><VocabularyWritingSheet {...sheetProps}/></div>,document.body)}
   </section>:<section className="space-y-3 rounded-xl border border-border p-3">
     <div className="flex flex-wrap gap-2">{modes.map(m=><button key={m.key} type="button" className={control} aria-pressed={mode===m.key} onClick={()=>{if(mode!==m.key){setMode(m.key);reset();}}}>{m.label}</button>)}</div>

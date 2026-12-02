@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { fetchAllRows } from "@/lib/data/supabase-pagination";
 import { createClient } from "@/lib/supabase/client";
 
 type DetailKind = "vocabulary" | "grammar" | "kanji";
@@ -16,7 +17,7 @@ interface NeighborState { previous: NeighborLink | null; next: NeighborLink | nu
 
 function parseDetailRoute(pathname: string): { kind: DetailKind; id: string } | null {
   const match = pathname.match(/^\/(vocabulary|grammar|kanji)\/([^/?#]+)$/);
-  return match ? { kind: match[1] as DetailKind, id: decodeURIComponent(match[2]) } : null;
+  return match && !(match[1] === "grammar" && match[2] === "translation") ? { kind: match[1] as DetailKind, id: decodeURIComponent(match[2]) } : null;
 }
 
 function compactLabel(value: string): string {
@@ -25,14 +26,14 @@ function compactLabel(value: string): string {
 }
 
 function visibleHeading(element: Element): element is HTMLElement {
-  return element instanceof HTMLElement && element.offsetParent !== null && Boolean(element.textContent?.trim());
+  return element instanceof HTMLElement && !element.closest("dialog") && element.offsetParent !== null && Boolean(element.textContent?.trim());
 }
 
 async function loadDbNeighbors(kind: "grammar" | "kanji", id: string): Promise<NeighborState> {
   const supabase = createClient();
   const db = supabase as unknown as {
     from: (table: string) => {
-      select: (columns: string) => any;
+      select: (columns: string, options?: {count: "exact"}) => any;
     };
   };
   const config = kind === "grammar"
@@ -43,9 +44,10 @@ async function loadDbNeighbors(kind: "grammar" | "kanji", id: string): Promise<N
   const current = currentRaw as DynamicRow | null;
   if (currentError || !current?.level) return { previous: null, next: null };
 
-  const { data: rowsRaw, error: listError } = await db.from(config.table).select(`id, ${config.label}, created_at`).eq("level", current.level).order("created_at", { ascending: true }).limit(1000);
-  const rows = (rowsRaw ?? []) as DynamicRow[];
-  if (listError) return { previous: null, next: null };
+  const rows = await fetchAllRows<DynamicRow>((from, to) =>
+    db.from(config.table).select(`id, ${config.label}, created_at`, { count: "exact" })
+      .eq("level", current.level).order("created_at").order("id").range(from, to)
+  );
 
   const index = rows.findIndex((row) => row.id === id);
   if (index < 0) return { previous: null, next: null };
@@ -61,8 +63,11 @@ async function loadVocabularyNeighbors(id: string): Promise<NeighborState> {
   const supabase = createClient();
   const { data: current } = await supabase.from("jp_vocab").select("id, level, word_jp").eq("id", id).maybeSingle();
   if (current) {
-    const { data: rows, error } = await supabase.from("jp_vocab").select("id, word_jp, created_at").eq("level", current.level).order("created_at", { ascending: true }).limit(1000);
-    if (!error && rows) {
+    const rows = await fetchAllRows<{ id: string; word_jp: string }>((from, to) =>
+      supabase.from("jp_vocab").select("id, word_jp, created_at", { count: "exact" })
+        .eq("level", current.level).order("created_at").order("id").range(from, to)
+    );
+    if (rows.length) {
       const index = rows.findIndex((row) => row.id === id);
       if (index >= 0) {
         const previous = rows[index - 1];
@@ -110,7 +115,7 @@ export function DetailQuickNavigator({ variant }: { variant: Variant }) {
       const headings = Array.from(main!.querySelectorAll("h2, h3")).filter(visibleHeading);
       headings.forEach((heading, index) => {
         const label = heading.textContent?.replace(/\s+/g, " ").trim();
-        if (!label || seen.has(label) || nextSections.length >= 6) return;
+        if (!label || seen.has(label)) return;
         seen.add(label);
         if (!heading.id) heading.id = `detail-section-${activeRoute.kind}-${index}`;
         nextSections.push({ id: heading.id, label: compactLabel(label) });
@@ -148,19 +153,22 @@ export function DetailQuickNavigator({ variant }: { variant: Variant }) {
 
   if (variant === "top") {
     if (sections.length < 2) return null;
-    // Offset theo layout mode qua CSS (globals.css .detail-quick-nav-top):
-    // desktop mode có main tự scroll riêng (không có header bên trong) nên
-    // top:0 là đủ; mobile mode (kể cả xem trên màn rộng) vẫn scroll chung
-    // trang với header sticky top-0 nên cần chừa đúng --app-header-h để
-    // không đè lên header.
     return (
-      <nav aria-label="Mục lục bài học" className="detail-quick-nav-top z-20 mb-4 hidden items-center gap-1.5 overflow-x-auto rounded-2xl border border-border/90 bg-white/95 p-2 shadow-sm backdrop-blur-xl dark:bg-surface/95 md:flex">
-        <span className="shrink-0 px-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Trong bài</span>
-        {sections.map((section) => (
-          <button key={section.id} type="button" onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: "smooth", block: "start" })} className="shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-foreground/75 transition hover:bg-accent-soft hover:text-accent">
-            {section.label}
-          </button>
-        ))}
+      <nav aria-label="Mục lục bài học" className="mb-3">
+        <label className="flex items-center gap-2 text-sm">
+          Trong bài
+          <select className="min-h-11 min-w-0 max-w-full rounded-xl border border-border bg-surface px-2"
+            value="" onChange={event => {
+              const heading = document.getElementById(event.target.value);
+              if (!heading) return;
+              heading.tabIndex = -1;
+              heading.focus({preventScroll:true});
+              heading.scrollIntoView({block:"center"});
+            }}>
+            <option value="" disabled>Đi tới mục…</option>
+            {sections.map(section => <option key={section.id} value={section.id}>{section.label}</option>)}
+          </select>
+        </label>
       </nav>
     );
   }

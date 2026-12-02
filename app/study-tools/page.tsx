@@ -49,13 +49,15 @@ export default function StudyToolsPage(){
   const workbook=level==="N5"?"/grammar/translation":"/grammar/translation/"+level.toLowerCase();
   const shown=other?.level===level?other:null;
   return <div className="space-y-4">
-    <div><h1 className="text-xl font-bold">Học nâng cao</h1><p className="text-sm text-muted">Tận dụng dữ liệu học tập hiện có, không dùng API AI trả phí.</p></div>
+    <div><h1 className="text-xl font-bold">Học nâng cao</h1><p className="text-sm text-muted">Ôn từ đã lưu, luyện lại mục hay sai hoặc mở bài tập theo cấp độ.</p></div>
+    {!session && !otherSession && <>
     <SentenceNotebook />
     <div className="flex flex-wrap gap-2">{studyLevels.map(l=><button key={l} type="button" className={control+(level===l?" border-accent text-accent font-semibold":"")} aria-pressed={level===l} onClick={()=>changeLevel(l)} disabled={!!session||!!otherSession}>{l}</button>)}</div>
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      <Link href={workbook} className="rounded-xl border border-accent bg-accent-soft p-3 text-sm"><strong>Shadowing & đóng vai</strong><p className="mt-1">Mở bài {level} → Giao tiếp → Shadowing & đóng vai.</p></Link>
-      <Link href={workbook} className="rounded-xl border border-border bg-surface p-3 text-sm"><strong>Đọc hiểu tính giờ</strong><p className="mt-1">Mở bài {level} → Đọc hiểu tổng hợp → Thi thử tính giờ.</p></Link>
+      <Link href={workbook+"?mode=conversation"} className="rounded-xl border border-accent bg-accent-soft p-3 text-sm"><strong>Shadowing & đóng vai</strong><p className="mt-1">Vào bài hội thoại {level}.</p></Link>
+      <Link href={workbook+"?mode=timed"} className="rounded-xl border border-border bg-surface p-3 text-sm"><strong>Đọc hiểu tính giờ</strong><p className="mt-1">Mở bài đọc tổng hợp {level}.</p></Link>
     </div>
+    </>}
     {session?<section className="space-y-2"><button type="button" className={control} onClick={()=>setSession(null)}>Thoát phiên ôn</button><ReviewFlashcardExercise words={session} onComplete={()=>setSession(null)}/></section>:otherSession?<section className="space-y-2"><button type="button" className={control} onClick={()=>{setOtherSession(null);setOther(null);}}>Thoát phiên ôn</button>{otherSession.type==="kanji"?<KanjiReviewSession userId={otherSession.userId} kanjiIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>:<GrammarReviewSession userId={otherSession.userId} grammarIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>}</section>:<>
       <div className="flex gap-2 flex-wrap"><button type="button" className={control} aria-pressed={tab==="favorite"} onClick={()=>{setTab("favorite");setPage(0);}}>Sổ từ ({favoriteCount})</button><button type="button" className={control} aria-pressed={tab==="weak"} onClick={()=>{setTab("weak");setPage(0);}}>Điểm yếu ({weakCount})</button></div>
       <section className="space-y-3 rounded-xl border border-border p-3">
