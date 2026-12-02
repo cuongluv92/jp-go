@@ -630,3 +630,14 @@ Bảng công cụ dùng dialog gốc của trình duyệt, vùng bấm 44 px và
 Tham khảo hành động học chính từ [Duolingo](https://blog.duolingo.com/time-spent-learning-well/), tùy chọn phiên từ [WaniKani](https://knowledge.wanikani.com/wanikani/app-settings/), tự chọn ôn từ [Bunpro](https://bunpro.jp/support/using-bunpro/Introduction-to-Cram) và cách rút gọn danh sách lịch từ [Renshuu](https://app.renshuu.org/forums/topics/11353/renshuu_updates_-_February_2024/platest).
 
 Trạng thái phát hành: kiểm thử cục bộ, chưa tạo Preview hay bản Production mới. Diff không có migration, nội dung bài học hoặc tệp hai module điện.
+
+## Đợt UX 2 · Mục 2 · Kho học, chi tiết bài và Flashcard · 2026-12-02 JST
+
+Đợt UX 1 đã lên Production tại `d47c3c798fecc8db7300e37b6737b6f4cc4ae381`. Mục này xuất phát từ đúng bản đó.
+
+- Từ vựng, Kanji và Ngữ pháp dùng chung kiểu thẻ, giữ nghĩa dài và điều chỉnh số cột theo độ rộng. Ngữ pháp tìm được theo mẫu và nghĩa trong cấp đang chọn. Kho và chi tiết Kanji phân biệt lỗi tải với nội dung rỗng và có nút thử lại. Chi tiết từ vựng phân biệt đang tải, lỗi và không tìm thấy.
+- Liên kết danh sách → chi tiết → danh sách ghi số bài vào URL. Liên kết trước/sau dùng cùng thứ tự với danh sách, giữ số bài khi qua ranh giới bài. Từ vựng đi theo thứ tự bài và tập từ hiện hành. Kanji và ngữ pháp dùng phân trang.
+- Chi tiết từ vựng và Flashcard phát âm theo cách đọc lưu trong kho. Kanji có nút nghe riêng cho từng âm On/Kun. Ví dụ giữ cơ chế tra nghĩa và furigana hiện hành, nút âm thanh có trạng thái dừng hoặc lỗi.
+- Flashcard có lọc JLPT, nút lật dùng bàn phím, phần tra từ độc lập và chuyển đúng sang thẻ kế tiếp sau khi đánh dấu đã nhớ.
+
+Kiểm thử trên nhánh `work/japanese-learning-ux-2` với tự triển khai Vercel tắt. Dùng dữ liệu Supabase giả lập cho các luồng tương tác để tránh ghi vào tài khoản đang học. Triển khai Production và phát âm bằng giọng Nhật trên thiết bị thật chờ nghiệm thu. Nhánh chỉ chứa mục 2, không sửa dữ liệu nội dung hay hai module điện.

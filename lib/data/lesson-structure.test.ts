@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clampLesson, getLessonCount, getLessonRange, LESSON_SIZES, sliceLesson } from "@/lib/data/lesson-structure";
+import { catalogLessonHref, readLessonNumber, clampLesson, getLessonCount, getLessonRange, LESSON_SIZES, sliceLesson } from "@/lib/data/lesson-structure";
 
 describe("lesson structure", () => {
   it("uses balanced learning sizes", () => {
@@ -23,6 +23,16 @@ describe("lesson structure", () => {
   it("clamps invalid lesson numbers safely", () => {
     expect(clampLesson(0, 41, 20)).toBe(1);
     expect(clampLesson(99, 41, 20)).toBe(3);
+  });
+
+  it("round-trips catalog lesson links and ignores invalid deep links", () => {
+    const href = catalogLessonHref("/vocabulary?level=N1", 19);
+    expect(new URL(href, "https://example.test").searchParams.get("level")).toBe("N1");
+    expect(readLessonNumber(new URL(href, "https://example.test").searchParams.get("lesson"))).toBe(19);
+    expect(catalogLessonHref("/kanji", 1)).toBe("/kanji");
+    for (const value of [null, "0", "-2", "1.5", "NaN", "99999999999999999"]) {
+      expect(readLessonNumber(value)).toBe(1);
+    }
   });
 
   it("slices items without dropping the final remainder", () => {

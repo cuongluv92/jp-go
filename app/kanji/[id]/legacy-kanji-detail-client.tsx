@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { PronounceButton } from "@/components/pronounce-button";
+import { CatalogBackLink } from "@/components/catalog-back-link";
 import { useEffect, useState } from "react";
 
 import { KanjiVocabularyLinks } from "@/components/kanji-character-links";
@@ -43,12 +45,15 @@ function ReadingBlock({ label, readings, words, linkVocabulary }: { label: strin
           const relatedWords = wordsForReading(words, r.id).slice(0, 2);
           return (
             <div key={r.id} className="rounded-xl border border-border bg-surface px-3 py-2">
-              <p className="font-jp text-lg font-semibold">
+              <div className="flex items-center justify-between gap-2">
+              <p lang="ja" className="min-w-0 break-words font-jp text-lg font-semibold">
                 {r.reading_kana}
                 {r.review_status === "needs_review" && (
                   <span className="ml-2 align-middle text-[10px] font-normal text-amber-600 dark:text-amber-400">cần kiểm tra lại</span>
                 )}
               </p>
+              <PronounceButton text={r.reading_kana} reading={r.reading_kana.replace(/[.・－-]/g, "")} />
+              </div>
               {relatedWords.map((w) => (
                 <p key={w.id} className="mt-0.5 text-xs text-muted">
                   <Link href={linkVocabulary && w.linked_vocab_id ? `/vocabulary/${encodeURIComponent(w.linked_vocab_id)}` : `/vocabulary?query=${encodeURIComponent(w.word_jp)}`} className="font-jp font-medium text-accent underline decoration-dotted">
@@ -71,6 +76,8 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
   const [detail, setDetail] = useState<KanjiDetail | null>(cached?.detail ?? null);
   const [userId, setUserId] = useState<string | null>(cached?.userId ?? null);
   const [loading, setLoading] = useState(!cached);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [showAllWords, setShowAllWords] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
   const [quizResult, setQuizResult] = useState<{ correct: number; total: number } | null>(null);
@@ -89,11 +96,13 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
       setLoading(false);
       setCached<KanjiDetailCachedData>(legacyKanjiDetailCacheKey(id), { detail: data, userId: user?.id ?? null });
     }
-    void load();
+    void load().catch(() => {
+      if (!cancelled) { setLoadError(true); setLoading(false); }
+    });
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, attempt]);
 
   async function handleQuizFinish(correct: number, total: number) {
     setQuizResult({ correct, total });
@@ -104,6 +113,16 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
   }
 
   if (loading) return <SkeletonDetailCard />;
+  if (loadError && !detail) return (
+    <div role="status" className="rounded-xl border border-border bg-surface p-4 text-sm">
+      Không tải được chi tiết Kanji.{" "}
+      <button type="button" className="min-h-11 font-semibold text-accent" onClick={() => {
+        setLoadError(false);
+        setLoading(true);
+        setAttempt(value => value + 1);
+      }}>Thử lại</button>
+    </div>
+  );
   if (!detail) return <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">Không tìm thấy kanji.</p>;
 
   const kunReadings = detail.readings.filter((r) => r.reading_type === "kun");
@@ -115,12 +134,10 @@ export function LegacyKanjiDetailClient({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link href={`/kanji?level=${detail.level}`} className="text-xs font-medium text-accent">
-        ← Danh sách Kanji {detail.level}
-      </Link>
+      <CatalogBackLink href={`/kanji?level=${detail.level}`} label={`Danh sách Kanji ${detail.level}`} />
 
       <div className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-surface p-6 text-center shadow-sm">
-        <span className="font-jp text-6xl font-bold">{detail.kanji_character}</span>
+        <h1 lang="ja" className="font-jp text-6xl font-bold">{detail.kanji_character}</h1>
         <span className="text-sm font-semibold text-accent">{detail.han_viet}</span>
         {detail.meaning_vi_summary && <span className="text-sm text-muted">{detail.meaning_vi_summary}</span>}
         {(detail.stroke_count || detail.radical) && (

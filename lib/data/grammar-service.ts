@@ -1,3 +1,4 @@
+import { fetchAllRows } from "@/lib/data/supabase-pagination";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { JlptLevel } from "@/lib/types";
@@ -123,13 +124,10 @@ export async function getGrammarLevelCounts(supabase: SupabaseClient): Promise<R
 
 /** Danh sách mẫu ngữ pháp của 1 cấp độ, sắp theo thứ tự tạo (khớp thứ tự trong PDF nguồn). */
 export async function listGrammarByLevel(supabase: SupabaseClient, level: JlptLevel): Promise<GrammarRow[]> {
-  const { data, error } = await supabase
-    .from("jp_grammar")
-    .select("*")
-    .eq("level", level)
-    .order("created_at", { ascending: true });
-  if (error) throw error;
-  return (data ?? []) as GrammarRow[];
+  return fetchAllRows<GrammarRow>((from, to) =>
+    supabase.from("jp_grammar").select("*", { count: "exact" }).eq("level", level)
+      .order("created_at").order("id").range(from, to)
+  );
 }
 
 /** Tra nhanh nhiều mẫu ngữ pháp theo id — dùng để hiện tên mẫu trong danh sách "Hôm nay" của lộ trình. */

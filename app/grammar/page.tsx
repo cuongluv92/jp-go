@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
+import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { SkeletonRows } from "@/components/skeleton";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { getGrammarLevelCounts, listGrammarByLevel, type GrammarRow } from "@/lib/data/grammar-service";
-import { getLessonCount, LESSON_SIZES, sliceLesson } from "@/lib/data/lesson-structure";
+import { catalogLessonHref, clampLesson, readLessonNumber, getLessonCount, LESSON_SIZES, sliceLesson } from "@/lib/data/lesson-structure";
 import { createClient } from "@/lib/supabase/client";
 import { JLPT_LEVELS, type JlptLevel } from "@/lib/types";
 import { JLPT_TONES } from "@/lib/ui/jlpt-styles";
@@ -24,7 +25,7 @@ function grammarListCacheKey(level: JlptLevel): string {
 
 export default function GrammarListPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<p role="status">Đang mở kho học…</p>}>
       <GrammarListContent />
     </Suspense>
   );
@@ -43,8 +44,9 @@ function GrammarListContent() {
   const [loading, setLoading] = useState(!initialCached);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [query, setQuery] = useState("");
   const [exporting, setExporting] = useState(false);
-  const [selectedLesson, setSelectedLesson] = useState(1);
+  const [selectedLesson, setSelectedLesson] = useState(() => readLessonNumber(searchParams.get("lesson")));
 
   useEffect(() => {
     let cancelled = false;
@@ -74,6 +76,7 @@ function GrammarListContent() {
     const cached = getCached<GrammarListCachedData>(grammarListCacheKey(newLevel));
     setLoadError(null);
     setSelectedLesson(1);
+    setQuery("");
     if (cached) {
       setGrammarList(cached.grammarList);
       setCountsByLevel(cached.countsByLevel);
@@ -116,6 +119,11 @@ function GrammarListContent() {
     () => sliceLesson(grammarList, selectedLesson, LESSON_SIZES.grammar),
     [grammarList, selectedLesson],
   );
+
+  const search = query.trim().normalize("NFKC").toLocaleLowerCase("vi");
+  const results = search ? grammarList.filter(row =>
+    [row.grammar_pattern, row.meaning_vi].some(text => text.normalize("NFKC").toLocaleLowerCase("vi").includes(search))
+  ) : displayedGrammar;
 
   return (
     <div className="flex flex-col gap-4">
@@ -180,7 +188,11 @@ function GrammarListContent() {
         </div>
       )}
 
-      {grammarList.length > 0 && !loading && (
+      <input type="search" aria-label="Tìm ngữ pháp" placeholder={`Tìm mẫu hoặc nghĩa trong ${level}`}
+        className="min-h-11 w-full rounded-xl border border-border bg-surface px-4 text-sm focus-visible:outline-2 focus-visible:outline-accent"
+        value={query} onChange={event => setQuery(event.target.value)} />
+
+      {!search && grammarList.length > 0 && !loading && (
         <LessonNavigator
           totalItems={grammarList.length}
           lessonSize={LESSON_SIZES.grammar}
@@ -204,23 +216,18 @@ function GrammarListContent() {
         <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">
           Chưa có nội dung Ngữ pháp cho cấp {level}.
         </p>
+      ) : results.length === 0 ? (
+        <p role="status" className="rounded-xl border border-dashed border-border p-4 text-sm text-muted">Không tìm thấy mẫu phù hợp trong {level}.</p>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {displayedGrammar.map((g, index) => {
-            const absoluteIndex = (selectedLesson - 1) * LESSON_SIZES.grammar + index + 1;
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {results.map((g, index) => {
+            const activeLesson = clampLesson(selectedLesson, grammarList.length, LESSON_SIZES.grammar);
+            const absoluteIndex = (activeLesson - 1) * LESSON_SIZES.grammar + index + 1;
             return (
               <li key={g.id}>
-                <Link
-                  href={`/grammar/${g.id}`}
-                  className="group relative flex flex-col gap-0.5 overflow-hidden rounded-xl border border-border bg-surface py-3 pl-5 pr-4 shadow-sm transition hover:border-slate-300 dark:hover:border-white/15 hover:shadow-md active:scale-[0.98]"
-                >
-                  <span className={`absolute inset-y-0 left-0 w-1 ${tone.dot}`} aria-hidden />
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-jp min-w-0 text-base font-semibold transition group-hover:text-accent">{g.grammar_pattern}</span>
-                    <span className="shrink-0 text-[10px] font-bold text-muted">#{absoluteIndex}</span>
-                  </div>
-                  <span className="text-xs leading-5 text-muted">{g.meaning_vi}</span>
-                </Link>
+                <CatalogCard href={catalogLessonHref(`/grammar/${encodeURIComponent(g.id)}`, query.trim() ? 1 : activeLesson)}
+                  title={g.grammar_pattern} meaning={g.meaning_vi} accent={tone.dot}
+                  badge={!query.trim() && <span className="text-xs text-muted">#{absoluteIndex}</span>} />
               </li>
             );
           })}

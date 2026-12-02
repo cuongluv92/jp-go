@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CatalogBackLink } from "@/components/catalog-back-link";
 
 import { VocabularyGrammarLinks } from "@/components/vocabulary-grammar-links";
 import { VocabularyKanjiLinks } from "@/components/kanji-character-links";
@@ -37,13 +38,16 @@ const EXAMPLE_TYPE_LABELS: Record<ExampleType, string> = {
 };
 
 export function VocabularyDetailClient({ id }: { id: string }) {
-  const { getWordById, toggleFavorite, setStatus, examples: allExamples } = useVocabulary();
+  const { getWordById, toggleFavorite, setStatus, examples: allExamples, catalogState, retryCatalog } = useVocabulary();
   const word = getWordById(id);
 
   if (!word) {
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
-        <p className="text-sm text-muted">Không tìm thấy từ vựng này.</p>
+        <p role="status" className="text-sm text-muted">
+          {catalogState === "loading" ? "Đang tải từ vựng…" : catalogState === "error" ? "Chưa tải được từ vựng. Hãy thử lại." : "Không tìm thấy từ vựng này."}
+        </p>
+        {catalogState === "error" && <button type="button" className="min-h-11 font-semibold text-accent" onClick={retryCatalog}>Thử lại</button>}
         <Link href="/vocabulary" className="text-sm font-medium text-accent">
           ← Về kho từ vựng
         </Link>
@@ -62,9 +66,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-5 pb-6">
-      <Link href={collection.href} className="text-sm text-muted">
-        ← {collection.label}
-      </Link>
+      <CatalogBackLink href={collection.id === "current" ? `/vocabulary?level=${word.jlpt}` : collection.href} label={`Danh sách ${collection.label} ${collection.id === "current" ? word.jlpt : ""}`.trim()} />
       {collection.id === "n2-chua-dat" && (
         <p className="rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300">
           N2 chưa đạt · Bản lưu để tra lại, đang chờ bộ N2 thay thế.
@@ -73,11 +75,11 @@ export function VocabularyDetailClient({ id }: { id: string }) {
 
       <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-jp text-3xl font-bold">{word.word}</p>
+          <div className="min-w-0">
+            <h1 lang="ja" className="break-words font-jp text-3xl font-bold">{word.word}</h1>
             <p className="mt-1 text-base text-muted">{word.reading}</p>
           </div>
-          <PronounceButton text={word.word} />
+          <PronounceButton text={word.word} reading={word.reading} />
         </div>
 
         <p className="mt-3 text-lg">{word.meaningVi}</p>
@@ -97,6 +99,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
         <div className="mt-4 flex gap-2">
           <button
             type="button"
+            aria-pressed={word.progress.isFavorite}
             onClick={() => toggleFavorite(word.id)}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-medium transition ${
               word.progress.isFavorite
@@ -120,6 +123,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
             <button
               key={opt.value}
               type="button"
+              aria-pressed={word.progress.status === opt.value}
               onClick={() => setStatus(word.id, opt.value)}
               className={`rounded-xl border px-2 py-2 text-xs font-medium transition ${
                 word.progress.status === opt.value
@@ -133,7 +137,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+      {(word.usageNote.trim() || word.particlePatterns.length || word.collocations.length || conjugation || notes.length) ? <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
         <h2 className="text-sm font-semibold">Cách dùng</h2>
         <dl className="mt-3 flex flex-col gap-3 text-sm">
           <UsageListRow label="Trợ từ / mẫu thường đi kèm" items={word.particlePatterns} />
@@ -153,7 +157,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
             </div>
           )}
         </dl>
-      </section>
+      </section> : null}
 
       <VocabularyKanjiLinks surface={word.word} level={word.jlpt} />
 

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { PronounceButton } from "@/components/pronounce-button";
+import { CatalogBackLink } from "@/components/catalog-back-link";
 import { useEffect, useState } from "react";
 
 import { JapaneseSentence } from "@/components/japanese-sentence";
@@ -201,7 +203,10 @@ function ReadingBlock({
                     <span className="ml-2 align-middle font-sans text-[10px] font-normal text-amber-600 dark:text-amber-400">cần kiểm tra lại</span>
                   )}
                 </p>
-                {totalRelatedWords > 0 && <span className="shrink-0 text-[10px] font-medium text-muted">{totalRelatedWords} từ</span>}
+                <div className="flex shrink-0 items-center gap-2">
+                  {totalRelatedWords > 0 && <span className="text-xs text-muted">{totalRelatedWords} từ</span>}
+                  <PronounceButton text={reading.reading_kana} reading={reading.reading_kana.replace(/[.・－-]/g, "")} />
+                </div>
               </div>
 
               {relatedWords.length > 0 && (
@@ -237,6 +242,8 @@ export function KanjiDetailClient({ id }: { id: string }) {
   const [linkedVocabById, setLinkedVocabById] = useState<Record<string, LinkedVocabPreview>>(cached?.linkedVocabById ?? {});
   const [examplesByVocabId, setExamplesByVocabId] = useState<Record<string, LinkedVocabExample[]>>(cached?.examplesByVocabId ?? {});
   const [loading, setLoading] = useState(!cached);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [showAllWords, setShowAllWords] = useState(false);
   const [showExtendedReadings, setShowExtendedReadings] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
@@ -291,11 +298,13 @@ export function KanjiDetailClient({ id }: { id: string }) {
       });
     }
 
-    void load();
+    void load().catch(() => {
+      if (!cancelled) { setLoadError(true); setLoading(false); }
+    });
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, attempt]);
 
   async function handleQuizFinish(correct: number, total: number) {
     setQuizResult({ correct, total });
@@ -306,6 +315,16 @@ export function KanjiDetailClient({ id }: { id: string }) {
   }
 
   if (loading) return <SkeletonDetailCard />;
+  if (loadError && !detail) return (
+    <div role="status" className="rounded-xl border border-border bg-surface p-4 text-sm">
+      Không tải được chi tiết Kanji.{" "}
+      <button type="button" className="min-h-11 font-semibold text-accent" onClick={() => {
+        setLoadError(false);
+        setLoading(true);
+        setAttempt(value => value + 1);
+      }}>Thử lại</button>
+    </div>
+  );
   if (!detail) return <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">Không tìm thấy kanji.</p>;
 
   const enhancedN3 = detail.level === "N3";
@@ -328,12 +347,10 @@ export function KanjiDetailClient({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link href={`/kanji?level=${detail.level}`} className="text-xs font-medium text-accent">
-        ← Danh sách Kanji {detail.level}
-      </Link>
+      <CatalogBackLink href={`/kanji?level=${detail.level}`} label={`Danh sách Kanji ${detail.level}`} />
 
       <div className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-surface p-6 text-center shadow-sm">
-        <span className="font-jp text-6xl font-bold">{detail.kanji_character}</span>
+        <h1 lang="ja" className="font-jp text-6xl font-bold">{detail.kanji_character}</h1>
         <span className="text-sm font-semibold text-accent">{detail.han_viet}</span>
         {detail.meaning_vi_summary && <span className="text-sm text-muted">{detail.meaning_vi_summary}</span>}
         {(detail.stroke_count || detail.radical) && (

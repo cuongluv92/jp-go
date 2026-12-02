@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CatalogBackLink } from "@/components/catalog-back-link";
 import { useEffect, useState } from "react";
 
 import { GrammarQuizRunner } from "@/components/grammar-quiz-runner";
@@ -80,7 +81,7 @@ function ExampleList({ examples }: { examples: GrammarExampleRow[] }) {
 function UsageBlock({ usage, examples }: { usage: GrammarUsageRow; examples: GrammarExampleRow[] }) {
   return (
     <div className="rounded-xl border border-border bg-surface p-3">
-      <p className="text-sm font-semibold text-foreground">{usage.meaning}</p>
+      <h2 className="text-sm font-semibold text-foreground">{usage.meaning}</h2>
       {usage.connection && (
         <p className="mt-1 text-xs text-muted">
           <span className="font-medium text-foreground">Cách nối:</span> <span className="font-jp">{usage.connection}</span>
@@ -168,9 +169,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link href={`/grammar?level=${detail.level}`} className="text-xs font-medium text-accent">
-        ← Danh sách Ngữ pháp {detail.level}
-      </Link>
+      <CatalogBackLink href={`/grammar?level=${detail.level}`} label={`Danh sách Ngữ pháp ${detail.level}`} />
 
       {loadError && (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
@@ -182,7 +181,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
       )}
 
       <div className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-surface p-6 text-center shadow-sm">
-        <span className="font-jp text-2xl font-bold">{detail.grammar_pattern}</span>
+        <h1 lang="ja" className="break-words font-jp text-2xl font-bold">{detail.grammar_pattern}</h1>
         <span className="text-sm text-muted">{detail.meaning_vi}</span>
         {detail.register && <span className="mt-1 text-xs text-accent">{detail.register}</span>}
         <MaziiLink kind="grammar" query={detail.grammar_pattern} className="mt-2 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-accent" />
@@ -196,6 +195,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
 
       {!hasMultipleUsages && (detail.connection || detail.usage) && (
         <div className="rounded-xl border border-border bg-surface p-3">
+          <h2 className="mb-2 text-sm font-semibold">Cách dùng và ví dụ</h2>
           {detail.connection && (
             <p className="text-xs text-muted">
               <span className="font-medium text-foreground">Cách nối:</span> <span className="font-jp">{detail.connection}</span>
