@@ -1,9 +1,11 @@
 "use client";
+import { StudyToolPanel } from "@/components/study-tool-panel";
 import {AnswerInk} from "./ink-pad";
 
 import { ReadingEvidencePanel } from "@/components/reading-evidence-panel";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { SpeakingWorkshop } from "@/components/speaking-workshop";
 import { TimedReadingPractice } from "@/components/timed-reading-practice";
@@ -162,11 +164,11 @@ function PrintConversation({ lesson, conversation, level, bilingual, tokens, fur
   </section>;
 }
 
-function ConversationPractice({ conversation, tokens, lesson }: { conversation: ConversationLesson; tokens: N5FuriganaMap; lesson: N5TranslationLesson }) {
+function ConversationPractice({ conversation, tokens, lesson, openWorkshop = false }: { conversation: ConversationLesson; tokens: N5FuriganaMap; lesson: N5TranslationLesson; openWorkshop?: boolean }) {
   const [showTranslation,setShowTranslation] = useState(false);
   const [rate,setRate] = useState<JapaneseSpeechRate>(1);
   const [playing,setPlaying] = useState(false);
-  const [workshop,setWorkshop] = useState(false);
+  const [workshop,setWorkshop] = useState(openWorkshop);
   const stop = useRef<(() => void) | null>(null);
   useEffect(()=>()=>{stop.current?.();},[]);
   function playAll() {
@@ -286,10 +288,12 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
   </section>;
 }
 
-export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }: { lesson: N5TranslationLesson; meaning?: string; workbook?: boolean; level?: WorkbookLevel }) {
+export function N5TranslationPractice({ lesson, workbook = false, level = "N5", initialMode = "write", startTimed = false }: {
+  lesson: N5TranslationLesson; meaning?: string; workbook?: boolean; level?: WorkbookLevel; initialMode?: Mode; startTimed?: boolean;
+}) {
   const { lessons, reviews, conversations } = curriculum[level];
   const conversation = conversations.find(c=>c.id===lesson.id);
-  const [mode, setMode] = useState<Mode>("write");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [vocab, setVocab] = useState(true);
   const [grammar, setGrammar] = useState(true);
   const [showAnswers, setShowAnswers] = useState(false);
@@ -297,7 +301,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
   const [printKind, setPrintKind] = useState<PrintKind>("questions");
   const [printFurigana, setPrintFurigana] = useState(true);
   const [readingFormat,setReadingFormat] = useState<ReadingFormat>("choice");
-  const [timedReading,setTimedReading]=useState(false);
+  const [timedReading,setTimedReading]=useState(startTimed);
   const [tokens, setTokens] = useState<N5FuriganaMap>(cachedTokens[level] ?? emptyTokens);
   const [tokenError, setTokenError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -318,7 +322,17 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={true} onTimedChange={setTimedReading}/>
   </section>;
   return <section className="rounded-2xl border border-border bg-surface p-4">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
+    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3><StudyToolPanel title="In A4 / Lưu PDF" icon="print">
+      <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
+        <label className="text-xs">Nội dung<select aria-label="Nội dung" className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
+      </div>
+      {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
+      <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={printFurigana} onChange={e=>setPrintFurigana(e.target.checked)} /> In kèm furigana tiếng Nhật</label>
+      {printFurigana && !tokensReady && <p className="mt-1 text-xs text-muted">Để in ngay khi chưa tải xong, bỏ chọn furigana.</p>}
+      <button type="button" disabled={!mounted || (printFurigana && !tokensReady)} onClick={() => window.print()} className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50">In A4 / Lưu PDF</button>
+    </StudyToolPanel>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
     <ReadJapanese text={lesson.titleJp} tokens={tokens} compact className="text-sm text-muted"/>
     {level === "N4" && <p className="mt-1 text-xs text-muted">Giai đoạn {Math.ceil(lesson.number / 23)}/4 · {lesson.pairs.length} mục dịch</p>}
     {level === "N3" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=90?2:3}/3 · {lesson.pairs.length} mục dịch (mỗi mục gồm nhiều câu)</p>}
@@ -326,7 +340,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     <div className="my-4 flex flex-wrap gap-2" aria-label="Chế độ luyện tập">
       {([["write","Luyện viết"],["read","Luyện đọc"],["conversation","Giao tiếp"]] as const).map(([value,label]) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => {setMode(value);setShowAnswers(false);}} className={control + (mode === value ? " border-accent text-accent font-semibold" : "")}>{label}</button>)}
     </div>
-    {mode === "conversation" ? (conversation ? <ConversationPractice key={conversation.id} conversation={conversation} tokens={tokens} lesson={lesson}/> : <p className="text-sm text-muted">Bài này chưa có hội thoại.</p>) : <>
+    {mode === "conversation" ? (conversation ? <ConversationPractice key={conversation.id} conversation={conversation} tokens={tokens} lesson={lesson} openWorkshop={initialMode === "conversation"}/> : <p className="text-sm text-muted">Bài này chưa có hội thoại.</p>) : <>
     <h4 className="font-semibold text-sm">{read ? "Đoạn văn tiếng Nhật" : "Đoạn văn tiếng Việt"}</h4>
     {read ? <div className="mt-2"><ReadJapanese text={passageText(lesson,true)} tokens={tokens} className="text-base"/></div> : <p lang="vi" className="mt-2 whitespace-pre-line leading-relaxed text-sm">{passageText(lesson,false)}</p>}
     {(read || showAnswers || review || printFurigana) && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
@@ -346,18 +360,6 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
     {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={timedReading} onTimedChange={setTimedReading}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
-    <div className="mt-5 border-t border-border pt-4">
-      <h4 className="text-sm font-semibold">In A4 / Lưu PDF</h4>
-      <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
-        <label className="text-xs">Nội dung<select className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
-      </div>
-      {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
-      <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={printFurigana} onChange={e=>setPrintFurigana(e.target.checked)} /> In kèm furigana tiếng Nhật</label>
-      {printFurigana && !tokensReady && <p className="mt-1 text-xs text-muted">Để in ngay khi chưa tải xong, bỏ chọn furigana.</p>}
-      <button type="button" disabled={!mounted || (printFurigana && !tokensReady)} onClick={() => window.print()} className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50">In A4 / Lưu PDF</button>
-    </div>
     {mounted && createPortal(<div id="n5-print-root"><style>{printCss}</style>{answerModes.flatMap(answers => printable.flatMap(l => {
       if (mode === "conversation") {
         const dialogue = conversations.find(c=>c.id===l.id);
@@ -370,19 +372,36 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5" }
 }
 
 export function N5TranslationWorkbook({ level = "N5" }: { level?: WorkbookLevel }) {
-  const { lessons, reviews } = curriculum[level];
-  const [number, setNumber] = useState(1);
+  return <Suspense fallback={<p role="status">Đang mở sổ luyện dịch…</p>}><WorkbookEntry level={level}/></Suspense>;
+}
+
+function WorkbookEntry({ level }: { level: WorkbookLevel }) {
+  const entry = useSearchParams().get("mode");
+  return <WorkbookLessons key={entry} level={level} entry={entry}/>;
+}
+
+function WorkbookLessons({ level, entry }: { level: WorkbookLevel; entry: string | null }) {
+  const { lessons, reviews, conversations } = curriculum[level];
+  const firstReview = entry === "timed" ? reviews.find(hasReadingChoices) : undefined;
+  const firstDialogue = entry === "conversation" ? lessons.find(lesson => conversations.some(c => c.id === lesson.id)) : undefined;
+  const [number, setNumber] = useState(firstReview ? groupEnd(firstReview.start, level) : firstDialogue?.number ?? 1);
+  const [directEntry, setDirectEntry] = useState(true);
+  function changeLesson(next: number) {
+    if (next === number) return;
+    setDirectEntry(false);
+    setNumber(next);
+  }
   const lesson = lessons[number - 1];
   return <div className="flex flex-col gap-4">
     <Link href={`/grammar?level=${level}`} className="text-xs font-semibold text-accent">← Ngữ pháp {level}</Link>
     <header className="workbook-heading"><span lang="ja" aria-hidden="true">読</span><div><h1 className="text-2xl font-bold">Sổ luyện dịch {level}</h1>
     <p className="text-sm text-muted">{lessons.length} bài · {lessons.reduce((n,l)=>n+l.pairs.length,0)} {(level==="N3"||level==="N2")?"mục dịch":"câu"} · {reviews.length} bài đọc hiểu tổng hợp</p></div></header>
-    <label className="text-sm font-semibold">Chọn bài<select value={number} onChange={e => setNumber(Number(e.target.value))} className={control + " mt-1 block w-full"}>{lessons.map(l => <option key={l.id} value={l.number}>{l.number}. {l.title} · {l.pattern}</option>)}</select></label>
+    <label className="text-sm font-semibold">Chọn bài<select value={number} onChange={e => changeLesson(Number(e.target.value))} className={control + " mt-1 block w-full"}>{lessons.map(l => <option key={l.id} value={l.number}>{l.number}. {l.title} · {l.pattern}</option>)}</select></label>
     <div className="flex justify-between gap-2">
-      <button type="button" className={control} disabled={number===1} onClick={()=>setNumber(n=>n-1)}>← Bài trước</button>
+      <button type="button" className={control} disabled={number===1} onClick={()=>changeLesson(number-1)}>← Bài trước</button>
       <Link href={"/grammar/"+lesson.id} className={control + " text-accent"}>Lý thuyết</Link>
-      <button type="button" className={control} disabled={number===lessons.length} onClick={()=>setNumber(n=>n+1)}>Bài sau →</button>
+      <button type="button" className={control} disabled={number===lessons.length} onClick={()=>changeLesson(number+1)}>Bài sau →</button>
     </div>
-    <N5TranslationPractice key={lesson.id} lesson={lesson} level={level} workbook />
+    <N5TranslationPractice key={lesson.id} lesson={lesson} level={level} workbook initialMode={directEntry && firstDialogue ? "conversation" : "write"} startTimed={directEntry && !!firstReview} />
   </div>;
 }

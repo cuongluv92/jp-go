@@ -165,6 +165,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
     <>
       <TopHeader desktopMode={false} onToggleDesktop={toggleLayoutMode} onOpenMenu={() => setMobileMenuOpen(true)} />
       <main className={`${styles.mobileMain} mx-auto w-full flex-1 px-4 pb-24 pt-4 ${isDenkenExamCatalog ? "max-w-6xl" : "max-w-md sm:max-w-lg"}`}>
+        <DetailQuickNavigator variant="top" />
         {children}
         <DetailQuickNavigator variant="bottom" />
       </main>

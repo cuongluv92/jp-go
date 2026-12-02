@@ -117,6 +117,20 @@ export default function HomePage() {
         )}
       </section>
 
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-foreground">Khám phá nội dung</h2>
+          <span className="text-xs text-muted">Chọn cấp độ</span>
+        </div>
+        <LevelChips level={selectedLevel} onChange={setSelectedLevel} />
+        <SectionTiles
+          level={selectedLevel}
+          vocabCount={levelCounts[selectedLevel]}
+          kanjiCount={kanjiCountForLevel}
+          grammarCount={grammarCountForLevel}
+        />
+      </section>
+
       <section className="grid grid-cols-3 gap-2">
         <Link href="/vocabulary?collection=tango-n3" className="rounded-xl border border-border bg-surface px-2 py-2 text-center">
           <span className="font-jp block text-xs font-bold">単語 N3</span>
@@ -130,20 +144,6 @@ export default function HomePage() {
           <span className="font-jp block text-xs font-bold">JLPT N1</span>
           <span className="mt-0.5 block text-[10px] text-muted">Sổ luyện dịch</span>
         </Link>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-foreground">Khám phá nội dung</h2>
-          <span className="text-xs text-muted">Chọn cấp độ</span>
-        </div>
-        <LevelChips level={selectedLevel} onChange={setSelectedLevel} />
-        <SectionTiles
-          level={selectedLevel}
-          vocabCount={levelCounts[selectedLevel]}
-          kanjiCount={kanjiCountForLevel}
-          grammarCount={grammarCountForLevel}
-        />
       </section>
 
       <div className="grid grid-cols-2 gap-2"><Link href="/foundations?section=radicals" className="rounded-2xl border border-accent bg-accent-soft p-3"><span className="block font-jp text-lg">部首</span><strong>214 bộ thủ</strong><span className="block text-xs">Luyện viết · A4 →</span></Link><Link href="/foundations?section=pair-workshop" className="rounded-2xl border border-accent bg-accent-soft p-3"><span className="block font-jp text-lg">自動詞・他動詞</span><strong>100 cặp động từ</strong><span className="block text-xs">Đối chiếu · luyện tập →</span></Link></div>

@@ -1,4 +1,5 @@
 "use client";
+import { StudyToolPanel } from "@/components/study-tool-panel";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -72,7 +73,7 @@ function VocabularyPageRoute() {
 }
 
 function VocabularyPageContent() {
-  const { words } = useVocabulary();
+  const { words, catalogState, retryCatalog } = useVocabulary();
   const searchParams = useSearchParams();
   const initialLevel = searchParams.get("level");
   const requestedCollection = searchParams.get("collection");
@@ -173,6 +174,22 @@ function VocabularyPageContent() {
       <div>
         <div className="flex items-center gap-2.5">
           <h1 className="text-xl font-bold">{collection === "current" ? "Kho từ vựng" : currentCollection.label}</h1>
+          <StudyToolPanel title="Bộ lọc và hiển thị từ vựng" icon="settings" label={filter.status ? LEARNING_STATUS_LABELS[filter.status] : "Bộ lọc"}><div className="space-y-4">      <div className="flex flex-wrap gap-3">
+        {collection === "current" && (
+          <SelectChip
+            label="Cấp độ"
+            value={filter.level}
+            options={JLPT_LEVELS.map((level) => ({ value: level, label: level }))}
+            onChange={changeLevel}
+          />
+        )}
+        <SelectChip
+          label="Trạng thái"
+          value={filter.status}
+          options={Object.entries(LEARNING_STATUS_LABELS).map(([value, label]) => ({ value, label }))}
+          onChange={(value) => setFilter((current) => ({ ...current, status: (value as LearningStatus) || undefined }))}
+        />
+      </div>      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm Tokyo (tối đa 40 từ/trang)</label></div></StudyToolPanel>
           {effectiveLevel && (
             <span className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold ${JLPT_TONES[effectiveLevel].badge}`}>{effectiveLevel}</span>
           )}
@@ -210,7 +227,7 @@ function VocabularyPageContent() {
           type="search"
           value={filter.query ?? ""}
           onChange={(event) => setFilter((current) => ({ ...current, query: event.target.value }))}
-          placeholder="Tìm theo từ, cách đọc hoặc nghĩa..."
+          aria-label="Tìm từ vựng" placeholder="Tìm theo từ, cách đọc hoặc nghĩa..."
           className="w-full rounded-xl border border-border bg-surface py-2.5 pl-9 pr-3 text-sm shadow-sm outline-none transition focus:border-accent"
         />
       </div>
@@ -232,22 +249,7 @@ function VocabularyPageContent() {
         </button>
       </div>
 
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {collection === "current" && (
-          <SelectChip
-            label="Cấp độ"
-            value={filter.level}
-            options={JLPT_LEVELS.map((level) => ({ value: level, label: level }))}
-            onChange={changeLevel}
-          />
-        )}
-        <SelectChip
-          label="Trạng thái"
-          value={filter.status}
-          options={Object.entries(LEARNING_STATUS_LABELS).map(([value, label]) => ({ value, label }))}
-          onChange={(value) => setFilter((current) => ({ ...current, status: (value as LearningStatus) || undefined }))}
-        />
-      </div>
+
 
       {viewMode === "lesson" && !queryActive && effectiveLevel && (
         <LessonNavigator
@@ -310,7 +312,7 @@ function VocabularyPageContent() {
         <span>{filtered.length} từ đang hiển thị</span>
       </div>
 
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm Tokyo (tối đa 40 từ/trang)</label>
+
       <p className="text-xs text-muted">Mora: <span className="text-amber-700 dark:text-amber-300">っ âm ngắt</span> · <span className="text-emerald-700 dark:text-emerald-300">ん âm mũi</span> · <span className="text-violet-700 dark:text-violet-300">âm ghép</span> · <span className="text-sky-700 dark:text-sky-300">ー kéo dài / gạch chấm: có thể kéo dài</span>.</p>{showAccent&&<div className="space-y-1 text-xs text-muted"><p>{accentNotice} · {accents.loading?"Đang tải…":accents.errors.length?"Có phần tải thất bại.":"Chỉ hiển thị từ khớp chữ và cách đọc."} {accents.errors.length>0&&<button className="underline" onClick={accents.retry}>Thử lại</button>}</p><div className="flex items-center gap-3"><button disabled={safeAccentPage===0} onClick={()=>setAccentPage(safeAccentPage-1)}>← Trước</button><span>{safeAccentPage+1}/{accentPageCount}</span><button disabled={safeAccentPage>=accentPageCount-1} onClick={()=>setAccentPage(safeAccentPage+1)}>Sau →</button></div></div>}
       <ul className="flex flex-col gap-2">
         {visibleAccentWords.map((word) => {
@@ -334,7 +336,7 @@ function VocabularyPageContent() {
           );
         })}
         {filtered.length === 0 && (
-          <li className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted">Chưa có dữ liệu ở mục này.</li>
+          <li className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted" role="status">{catalogState === "loading" ? "Đang tải từ vựng…" : catalogState === "error" ? <>Chưa tải đủ kho từ. <button className="underline" onClick={retryCatalog}>Thử lại</button></> : queryActive ? "Không tìm thấy từ phù hợp. Hãy thử cách đọc hoặc nghĩa khác." : "Chưa có từ phù hợp với lựa chọn này."}</li>
         )}
       </ul>
     </div>

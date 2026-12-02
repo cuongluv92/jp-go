@@ -265,13 +265,13 @@ export default function ReviewPage() {
       {tab === "due" ? (
         loading ? (
           <SkeletonRows count={5} />
-        ) : sessionWords.length === 0 && dueKanji.length === 0 && dueGrammar.length === 0 && duePersonal.length === 0 ? (
+        ) : schedules.length === 0 && sessionWords.length === 0 && dueKanji.length === 0 && dueGrammar.length === 0 && duePersonal.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">
-            Không có lịch ôn nào đến hạn. Tiếp tục học để tạo lịch ôn mới, hoặc sang tab &quot;Tự chọn ôn tập&quot; để ôn bất cứ lúc nào.
+            Hôm nay chưa có mục đến hạn. <button className="min-h-11 font-semibold text-accent underline" onClick={() => setTab("custom")}>Chọn nội dung để ôn</button>
           </p>
         ) : (
           <>
-            {sessionWords.length > 0 && (
+            {(schedules.length > 0 || sessionWords.length > 0) && (
               <section>
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-foreground">Từ vựng ({sessionWords.length} từ đến hạn)</h2>
@@ -285,7 +285,7 @@ export default function ReviewPage() {
                   <p className="mb-2 text-xs text-muted">{individualDueWords.length} từ được đưa lại theo kết quả đúng/sai cá nhân.</p>
                 )}
                 {schedules.length > 0 && (
-                  <ul className="flex flex-col gap-2">
+                  <details><summary className="cursor-pointer py-3 text-sm font-semibold">Chọn lịch từ vựng</summary><ul className="flex flex-col gap-2">
                     {schedules.map((s) => {
                       const planLabel = s.study_day?.plan ? s.study_day.plan.name?.trim() || `Lộ trình ${s.study_day.plan.jlpt_level}` : null;
                       return (
@@ -303,7 +303,7 @@ export default function ReviewPage() {
                         </li>
                       );
                     })}
-                  </ul>
+                  </ul></details>
                 )}
                 <div className="mt-3 grid grid-cols-1 gap-2">
                   <button
@@ -342,7 +342,7 @@ export default function ReviewPage() {
                     {selectedKanji.size === dueKanji.length ? "Bỏ chọn tất cả" : "Chọn tất cả"}
                   </button>
                 </div>
-                <ul className="flex flex-wrap gap-2">
+                <details><summary className="cursor-pointer py-3 text-sm font-semibold">Chọn Kanji</summary><ul className="flex flex-wrap gap-2">
                   {dueKanji.map((k) => (
                     <li key={k.kanji_id}>
                       <label
@@ -356,7 +356,7 @@ export default function ReviewPage() {
                       </label>
                     </li>
                   ))}
-                </ul>
+                </ul></details>
                 <button
                   type="button"
                   disabled={selectedKanji.size === 0}
@@ -376,7 +376,7 @@ export default function ReviewPage() {
                     {selectedGrammar.size === dueGrammar.length ? "Bỏ chọn tất cả" : "Chọn tất cả"}
                   </button>
                 </div>
-                <ul className="flex flex-col gap-2">
+                <details><summary className="cursor-pointer py-3 text-sm font-semibold">Chọn mẫu ngữ pháp</summary><ul className="flex flex-col gap-2">
                   {dueGrammar.map((g) => (
                     <li key={g.grammar_id}>
                       <label
@@ -392,7 +392,7 @@ export default function ReviewPage() {
                       </label>
                     </li>
                   ))}
-                </ul>
+                </ul></details>
                 <button
                   type="button"
                   disabled={selectedGrammar.size === 0}

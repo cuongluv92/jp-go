@@ -1,4 +1,5 @@
 "use client";
+import { StudyToolPanel } from "@/components/study-tool-panel";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -364,7 +365,7 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
         </div>
       </div>
 
-      <div>
+      <StudyToolPanel title="Tùy chọn buổi luyện" icon="settings" label={questionCount+" câu · "+selectedKinds.length+" dạng"}><div className="space-y-4">      <div>
         <h2 className="mb-2 text-sm font-semibold">Số câu</h2>
         <div className="grid grid-cols-3 gap-2">
           {[10, 15, 20].map((count) => (
@@ -402,7 +403,7 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
           })}
         </div>
         <p className="mt-2 text-xs text-muted">Có thể chọn một mục để luyện sâu hoặc nhiều mục để luyện xen kẽ.</p>
-      </fieldset>
+      </fieldset></div></StudyToolPanel>
 
       <div className="rounded-xl border border-dashed border-border p-3 text-xs leading-relaxed text-muted">
         Buổi luyện chỉ lấy các mục đã chọn và luân phiên dạng câu để giảm lặp. Hệ thống chỉ dùng nội dung có đủ dữ liệu, không tự bịa đáp án.
