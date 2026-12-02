@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { SegmentedTabs } from "@/components/segmented-tabs";
 import { StudyPlanPanel } from "@/components/study-plan-panel";
@@ -17,11 +18,19 @@ type Tab = "current" | "new";
  *     rời trang — xong quay lại tab "Học tiếp" với dữ liệu mới luôn.
  */
 export default function PlanPage() {
+  return <Suspense fallback={<p role="status">Đang mở lộ trình…</p>}><PlanPageContent /></Suspense>;
+}
+
+function PlanPageContent() {
+  const router = useRouter();
+  const planId = useSearchParams().get("plan");
   const [tab, setTab] = useState<Tab>("current");
   const [panelKey, setPanelKey] = useState(0);
 
   function handlePlanCreated() {
     clearCached("study-plan-panel-data");
+    clearCached("home-page-data");
+    if (planId) router.replace("/plan");
     setPanelKey((k) => k + 1);
     setTab("current");
   }
@@ -42,7 +51,7 @@ export default function PlanPage() {
         ]}
       />
 
-      {tab === "current" ? <StudyPlanPanel key={panelKey} /> : <StudyPlanWizard onCreated={handlePlanCreated} />}
+      {tab === "current" ? <StudyPlanPanel key={`${planId}:${panelKey}`} initialPlanId={planId} onCreate={() => setTab("new")} /> : <StudyPlanWizard onCreated={handlePlanCreated} />}
     </div>
   );
 }

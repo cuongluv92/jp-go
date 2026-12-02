@@ -126,7 +126,7 @@ function PlanSwitcherChip({
  * số ngày đã hoàn thành để biết đang chậm/đúng/vượt tiến độ, và cho phép
  * đổi tên hoặc dừng lộ trình ngay tại chỗ.
  */
-export function StudyPlanPanel() {
+export function StudyPlanPanel({ initialPlanId, onCreate }: { initialPlanId: string | null; onCreate: () => void }) {
   const { words } = useVocabulary();
   const [now] = useState(() => Date.now());
   const cached = getCached<CachedData>(CACHE_KEY);
@@ -137,13 +137,16 @@ export function StudyPlanPanel() {
   const [todayKanji, setTodayKanji] = useState<KanjiRow[]>(cached?.todayKanji ?? []);
   const [todayGrammar, setTodayGrammar] = useState<GrammarRow[]>(cached?.todayGrammar ?? []);
   const [completedCounts, setCompletedCounts] = useState<Record<string, number>>(cached?.completedCounts ?? {});
-  const [loading, setLoading] = useState(!cached);
+  const [loading, setLoading] = useState(!cached || Boolean(initialPlanId && cached.selectedPlanId !== initialPlanId));
   const [switching, setSwitching] = useState(false);
   const [completingDayId, setCompletingDayId] = useState<string | null>(null);
   const [subTab, setSubTab] = useState<SubTab>("overview");
   const [renaming, setRenaming] = useState(false);
   const [renameValue, setRenameValue] = useState("");
   const [archiving, setArchiving] = useState(false);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [showAllDays, setShowAllDays] = useState(false);
 
   useEffect(() => {
@@ -152,10 +155,14 @@ export function StudyPlanPanel() {
     async function load() {
       const supabase = createClient();
       const {
-        data: { user },
+        data: { user }, error: authError,
       } = await supabase.auth.getUser();
+      if (authError && authError.name !== "AuthSessionMissingError") throw authError;
       if (!user || cancelled) {
         if (!cancelled) {
+          setPlans([]);
+          setSelectedPlanId(null);
+          setUserId(null);
           setLoading(false);
           setCached<CachedData>(CACHE_KEY, {
             userId: null,
@@ -170,13 +177,13 @@ export function StudyPlanPanel() {
         return;
       }
       setUserId(user.id);
-      const nextPlans = await listActiveStudyPlans(supabase, user.id);
+      const nextPlans = await listActiveStudyPlans(supabase, user.id, true);
       if (cancelled) return;
-      const stillValid = nextPlans.find((p) => p.id === selectedPlanId);
+      const stillValid = nextPlans.find((p) => p.id === (initialPlanId ?? selectedPlanId));
       const targetPlan = stillValid ?? nextPlans[0] ?? null;
       const otherPlans = nextPlans.filter((p) => p.id !== targetPlan?.id);
       const [nextDays, otherCounts] = await Promise.all([
-        targetPlan ? getStudyPlanDays(supabase, targetPlan.id) : Promise.resolve([] as StudyDayRow[]),
+        targetPlan ? getStudyPlanDays(supabase, targetPlan.id, true) : Promise.resolve([] as StudyDayRow[]),
         Promise.all(otherPlans.map((p) => countCompletedStudyDays(supabase, p.id))),
       ]);
       if (cancelled) return;
@@ -209,42 +216,51 @@ export function StudyPlanPanel() {
       });
     }
 
-    void load();
+    void load().catch(() => {
+      if (!cancelled) { setLoadFailed(true); setLoading(false); }
+    });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [attempt, initialPlanId]);
 
   const plan = plans.find((p) => p.id === selectedPlanId) ?? null;
 
   async function switchPlan(planId: string) {
-    if (planId === selectedPlanId || !userId) return;
+    if (planId === selectedPlanId || !userId || switching || completingDayId) return;
+    setError("");
+    setShowAllDays(false);
     setSwitching(true);
     setSubTab("overview");
-    const supabase = createClient();
-    const nextDays = await getStudyPlanDays(supabase, planId);
-    const todayDay = nextDays.find((d) => d.completed_at === null) ?? null;
-    const [nextTodayKanji, nextTodayGrammar] = await Promise.all([
-      loadTodayKanji(supabase, todayDay?.kanji_ids ?? []),
-      loadTodayGrammar(supabase, todayDay?.grammar_ids ?? []),
-    ]);
-    const nextCounts = { ...completedCounts, [planId]: nextDays.filter((d) => d.completed_at !== null).length };
-    setSelectedPlanId(planId);
-    setDays(nextDays);
-    setTodayKanji(nextTodayKanji);
-    setTodayGrammar(nextTodayGrammar);
-    setCompletedCounts(nextCounts);
-    setSwitching(false);
-    setCached<CachedData>(CACHE_KEY, {
-      userId,
-      plans,
-      selectedPlanId: planId,
-      days: nextDays,
-      todayKanji: nextTodayKanji,
-      todayGrammar: nextTodayGrammar,
-      completedCounts: nextCounts,
-    });
+    try {
+      const supabase = createClient();
+      const nextDays = await getStudyPlanDays(supabase, planId, true);
+      const todayDay = nextDays.find((d) => d.completed_at === null) ?? null;
+      const [nextTodayKanji, nextTodayGrammar] = await Promise.all([
+        loadTodayKanji(supabase, todayDay?.kanji_ids ?? []),
+        loadTodayGrammar(supabase, todayDay?.grammar_ids ?? []),
+      ]);
+      const nextCounts = { ...completedCounts, [planId]: nextDays.filter((d) => d.completed_at !== null).length };
+      setSelectedPlanId(planId);
+      setDays(nextDays);
+      setTodayKanji(nextTodayKanji);
+      setTodayGrammar(nextTodayGrammar);
+      setCompletedCounts(nextCounts);
+      setCached<CachedData>(CACHE_KEY, {
+        userId,
+        plans,
+        selectedPlanId: planId,
+        days: nextDays,
+        todayKanji: nextTodayKanji,
+        todayGrammar: nextTodayGrammar,
+        completedCounts: nextCounts,
+      });
+    } catch {
+      setError("Chưa tải được lộ trình đã chọn. Hãy chọn lại để thử.");
+    } finally {
+      setSwitching(false);
+    }
   }
 
   const todayDay = days.find((d) => d.completed_at === null) ?? null;
@@ -278,31 +294,37 @@ export function StudyPlanPanel() {
    * trong 1 lần ngồi học, thay vì bị khoá cứng chỉ 1 ngày mỗi lần.
    */
   async function handleCompleteDay(day: StudyDayRow) {
-    if (!userId || !plan) return;
+    if (!userId || !plan || completingDayId || switching) return;
     setCompletingDayId(day.id);
-    const supabase = createClient();
-    await completeStudyDay(supabase, userId, day);
-    const nextDays = await getStudyPlanDays(supabase, plan.id);
-    const nextTodayDay = nextDays.find((d) => d.completed_at === null) ?? null;
-    const [nextTodayKanji, nextTodayGrammar] = await Promise.all([
-      loadTodayKanji(supabase, nextTodayDay?.kanji_ids ?? []),
-      loadTodayGrammar(supabase, nextTodayDay?.grammar_ids ?? []),
-    ]);
-    const nextCounts = { ...completedCounts, [plan.id]: nextDays.filter((d) => d.completed_at !== null).length };
-    setDays(nextDays);
-    setTodayKanji(nextTodayKanji);
-    setTodayGrammar(nextTodayGrammar);
-    setCompletedCounts(nextCounts);
-    setCompletingDayId(null);
-    setCached<CachedData>(CACHE_KEY, {
-      userId,
-      plans,
-      selectedPlanId: plan.id,
-      days: nextDays,
-      todayKanji: nextTodayKanji,
-      todayGrammar: nextTodayGrammar,
-      completedCounts: nextCounts,
-    });
+    setError("");
+    try {
+      const supabase = createClient();
+      await completeStudyDay(supabase, userId, day);
+      const nextDays = await getStudyPlanDays(supabase, plan.id, true);
+      const nextTodayDay = nextDays.find((d) => d.completed_at === null) ?? null;
+      const [nextTodayKanji, nextTodayGrammar] = await Promise.all([
+        loadTodayKanji(supabase, nextTodayDay?.kanji_ids ?? []),
+        loadTodayGrammar(supabase, nextTodayDay?.grammar_ids ?? []),
+      ]);
+      const nextCounts = { ...completedCounts, [plan.id]: nextDays.filter((d) => d.completed_at !== null).length };
+      setDays(nextDays);
+      setTodayKanji(nextTodayKanji);
+      setTodayGrammar(nextTodayGrammar);
+      setCompletedCounts(nextCounts);
+      setCached<CachedData>(CACHE_KEY, {
+        userId,
+        plans,
+        selectedPlanId: plan.id,
+        days: nextDays,
+        todayKanji: nextTodayKanji,
+        todayGrammar: nextTodayGrammar,
+        completedCounts: nextCounts,
+      });
+    } catch {
+      setError("Chưa xác nhận được tiến độ. Bấm Đã học xong để thử lại.");
+    } finally {
+      setCompletingDayId(null);
+    }
   }
 
   function startRename() {
@@ -313,13 +335,18 @@ export function StudyPlanPanel() {
 
   async function handleSaveRename() {
     if (!plan) return;
-    const supabase = createClient();
-    await renameStudyPlan(supabase, plan.id, renameValue);
-    const nextName = renameValue.trim().length > 0 ? renameValue.trim() : null;
-    const nextPlans = plans.map((p) => (p.id === plan.id ? { ...p, name: nextName } : p));
-    setPlans(nextPlans);
-    setRenaming(false);
-    setCached<CachedData>(CACHE_KEY, { userId, plans: nextPlans, selectedPlanId, days, todayKanji, todayGrammar, completedCounts });
+    setError("");
+    try {
+      const supabase = createClient();
+      await renameStudyPlan(supabase, plan.id, renameValue);
+      const nextName = renameValue.trim().length > 0 ? renameValue.trim() : null;
+      const nextPlans = plans.map((p) => (p.id === plan.id ? { ...p, name: nextName } : p));
+      setPlans(nextPlans);
+      setRenaming(false);
+      setCached<CachedData>(CACHE_KEY, { userId, plans: nextPlans, selectedPlanId, days, todayKanji, todayGrammar, completedCounts });
+    } catch {
+      setError("Chưa đổi được tên lộ trình. Hãy thử lại.");
+    }
   }
 
   async function handleArchive() {
@@ -327,49 +354,64 @@ export function StudyPlanPanel() {
     const ok = window.confirm(`Dừng lộ trình "${planDisplayName(plan)}"? Bạn có thể tạo lộ trình mới bất cứ lúc nào.`);
     if (!ok) return;
     setArchiving(true);
-    const supabase = createClient();
-    await archiveStudyPlan(supabase, plan.id);
-    const remainingPlans = plans.filter((p) => p.id !== plan.id);
-    const nextPlan = remainingPlans[0] ?? null;
-    const nextDays = nextPlan ? await getStudyPlanDays(supabase, nextPlan.id) : [];
-    const nextTodayDay = nextDays.find((d) => d.completed_at === null) ?? null;
-    const [nextTodayKanji, nextTodayGrammar] = await Promise.all([
-      loadTodayKanji(supabase, nextTodayDay?.kanji_ids ?? []),
-      loadTodayGrammar(supabase, nextTodayDay?.grammar_ids ?? []),
-    ]);
-    const nextCounts = { ...completedCounts };
-    delete nextCounts[plan.id];
-    if (nextPlan) nextCounts[nextPlan.id] = nextDays.filter((d) => d.completed_at !== null).length;
-    setPlans(remainingPlans);
-    setSelectedPlanId(nextPlan?.id ?? null);
-    setDays(nextDays);
-    setTodayKanji(nextTodayKanji);
-    setTodayGrammar(nextTodayGrammar);
-    setCompletedCounts(nextCounts);
-    setArchiving(false);
-    setCached<CachedData>(CACHE_KEY, {
-      userId,
-      plans: remainingPlans,
-      selectedPlanId: nextPlan?.id ?? null,
-      days: nextDays,
-      todayKanji: nextTodayKanji,
-      todayGrammar: nextTodayGrammar,
-      completedCounts: nextCounts,
-    });
+    setError("");
+    try {
+      const supabase = createClient();
+      await archiveStudyPlan(supabase, plan.id);
+      const remainingPlans = plans.filter((p) => p.id !== plan.id);
+      const nextPlan = remainingPlans[0] ?? null;
+      const nextDays = nextPlan ? await getStudyPlanDays(supabase, nextPlan.id, true) : [];
+      const nextTodayDay = nextDays.find((d) => d.completed_at === null) ?? null;
+      const [nextTodayKanji, nextTodayGrammar] = await Promise.all([
+        loadTodayKanji(supabase, nextTodayDay?.kanji_ids ?? []),
+        loadTodayGrammar(supabase, nextTodayDay?.grammar_ids ?? []),
+      ]);
+      const nextCounts = { ...completedCounts };
+      delete nextCounts[plan.id];
+      if (nextPlan) nextCounts[nextPlan.id] = nextDays.filter((d) => d.completed_at !== null).length;
+      setPlans(remainingPlans);
+      setSelectedPlanId(nextPlan?.id ?? null);
+      setDays(nextDays);
+      setTodayKanji(nextTodayKanji);
+      setTodayGrammar(nextTodayGrammar);
+      setCompletedCounts(nextCounts);
+      setCached<CachedData>(CACHE_KEY, {
+        userId,
+        plans: remainingPlans,
+        selectedPlanId: nextPlan?.id ?? null,
+        days: nextDays,
+        todayKanji: nextTodayKanji,
+        todayGrammar: nextTodayGrammar,
+        completedCounts: nextCounts,
+      });
+    } catch {
+      setError("Chưa cập nhật được lộ trình. Hãy tải lại trang để kiểm tra.");
+    } finally {
+      setArchiving(false);
+    }
   }
 
-  if (loading) return <p className="text-sm text-muted">Đang tải...</p>;
+  if (loading) return <p role="status" className="text-sm text-muted">Đang tải lộ trình…</p>;
 
-  if (!plan) {
-    return (
-      <p className="text-sm text-muted">
-        Bạn chưa có lộ trình học. Chuyển sang tab &quot;Chọn lộ trình mới&quot; để bắt đầu.
-      </p>
-    );
-  }
+  if (loadFailed) return (
+    <p role="alert" className="rounded-xl border border-border bg-surface p-4 text-sm">
+      Chưa tải được lộ trình. <button type="button" className="min-h-11 font-semibold text-accent underline"
+        onClick={() => { setLoadFailed(false); setLoading(true); setAttempt((n) => n + 1); }}>Thử lại</button>
+    </p>
+  );
+
+  if (!plan) return (
+    <section className="rounded-xl border border-dashed border-border p-4 text-sm">
+      <p className="text-muted">{userId ? "Bạn chưa có lộ trình học." : "Đăng nhập để lưu lộ trình và học tiếp trên các thiết bị."}</p>
+      {userId
+        ? <button type="button" className="mt-2 min-h-11 font-semibold text-accent" onClick={onCreate}>Tạo lộ trình →</button>
+        : <Link href="/login" className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent">Đăng nhập →</Link>}
+    </section>
+  );
 
   return (
     <div className="flex flex-col gap-3">
+      {error && <p role="alert" className="rounded-xl border border-border p-3 text-sm text-rose-600">{error}</p>}
       {plans.length > 1 && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {plans.map((p) => (
@@ -483,7 +525,9 @@ export function StudyPlanPanel() {
 
           {subTab === "overview" && (
             <div className="flex flex-col gap-3">
-              {!todayDay ? (
+              {!days.length ? (
+                <p role="status" className="rounded-xl border border-border p-4 text-sm text-muted">Lộ trình này chưa có ngày học.</p>
+              ) : !todayDay ? (
                 <p className="rounded-2xl border border-dashed border-border bg-surface px-4 py-6 text-center text-sm text-muted">
                   🎉 Bạn đã hoàn thành toàn bộ lộ trình {plan.jlpt_level}! Sang tab &quot;Chọn lộ trình mới&quot; để tiếp tục
                   với lộ trình khác.
@@ -494,14 +538,26 @@ export function StudyPlanPanel() {
                     Hôm nay (ngày {todayDay.day_number}): {todayDay.word_ids.length} từ vựng · {todayDay.kanji_ids.length}{" "}
                     kanji · {todayDay.grammar_ids.length} điểm ngữ pháp
                   </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {([
+                      ["vocab", "Từ vựng", todayDay.word_ids.length],
+                      ["kanji", "Kanji", todayDay.kanji_ids.length],
+                      ["grammar", "Ngữ pháp", todayDay.grammar_ids.length],
+                    ] as const).filter(([, , count]) => count > 0).map(([section, label]) => (
+                      <button type="button" key={section} onClick={() => setSubTab(section)}
+                        className="min-h-11 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground">
+                        Học {label} →
+                      </button>
+                    ))}
                   <button
                     type="button"
                     onClick={() => void handleCompleteDay(todayDay)}
                     disabled={completingDayId !== null}
-                    className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition disabled:opacity-60"
+                    className="min-h-11 rounded-xl border border-border px-3 text-sm font-semibold text-muted disabled:opacity-60"
                   >
                     {completingDayId === todayDay.id ? "Đang lưu..." : "Đã học xong"}
                   </button>
+                  </div>
                 </div>
               )}
 

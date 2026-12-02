@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { QuizReviewText } from "@/components/quiz-review-text";
 import { VocabularyMora } from "@/components/vocabulary-mora";
 
-import { useVocabulary } from "@/lib/data/vocabulary-context";
+import { useReviewSave } from "@/lib/hooks/use-review-save";
 import type { VocabWord } from "@/lib/types";
 
 const ROUND_SIZE = 6;
@@ -20,7 +20,7 @@ function shuffle<T>(arr: T[]): T[] {
 
 /** Mini game nối từ ↔ nghĩa, chia thành từng đợt tối đa {@link ROUND_SIZE} cặp. */
 export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord[]; onComplete: () => void }) {
-  const { gradeFlashcard } = useVocabulary();
+  const { save, saving, saveError } = useReviewSave();
   const rounds = useMemo(() => {
     const chunks: VocabWord[][] = [];
     for (let i = 0; i < words.length; i += ROUND_SIZE) chunks.push(words.slice(i, i + ROUND_SIZE));
@@ -41,7 +41,7 @@ export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord
   const byId = new Map(round.map((w) => [w.id, w]));
 
   function handlePick(side: "left" | "right", id: string) {
-    if (matchedIds.has(id)) return;
+    if (saving || matchedIds.has(id)) return;
     setWrongPair(null);
 
     if (side === "left") {
@@ -53,9 +53,9 @@ export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord
     if (selectedLeft) evaluate(selectedLeft, id);
   }
 
-  function evaluate(leftId: string, rightId: string) {
+  async function evaluate(leftId: string, rightId: string) {
     if (leftId === rightId) {
-      gradeFlashcard(leftId, struggledIds.has(leftId) ? "kho" : "da_nho");
+      if (!await save(leftId, struggledIds.has(leftId) ? "kho" : "da_nho")) return;
       const nextMatched = new Set(matchedIds);
       nextMatched.add(leftId);
       setMatchedIds(nextMatched);
@@ -85,6 +85,8 @@ export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord
 
   return (
     <div className="flex flex-col gap-4">
+      {saving && <p role="status" className="text-sm text-muted">Đang lưu kết quả…</p>}
+      {saveError && <p role="alert" className="text-sm text-rose-600">Chưa lưu được kết quả. Hãy thử lại thao tác vừa rồi.</p>}
       <p className="text-xs text-muted">
         Đợt {roundIndex + 1} / {rounds.length} — đã ghép {matchedIds.size}/{round.length}
       </p>
@@ -100,7 +102,7 @@ export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord
               <button
                 key={id}
                 type="button"
-                disabled={isMatched}
+                disabled={isMatched || saving}
                 onClick={() => handlePick("left", id)}
                 className={`rounded-xl border px-3 py-3 text-left font-jp text-base font-semibold transition ${
                   isMatched
@@ -127,7 +129,7 @@ export function ReviewMatchingExercise({ words, onComplete }: { words: VocabWord
               <button
                 key={id}
                 type="button"
-                disabled={isMatched}
+                disabled={isMatched || saving}
                 onClick={() => handlePick("right", id)}
                 className={`rounded-xl border px-3 py-3 text-left text-sm transition ${
                   isMatched

@@ -9,6 +9,7 @@ import { StatCard } from "@/components/stat-card";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { getGrammarLevelCounts } from "@/lib/data/grammar-service";
 import { getKanjiLevelCounts } from "@/lib/data/kanji-service";
+import { getDueWords } from "@/lib/data/selectors";
 import { getDueReviewCount } from "@/lib/data/review-service";
 import { getStudyPlanDays, listActiveStudyPlans, type StudyDayRow, type StudyPlanRow } from "@/lib/data/study-plan-service";
 import { getVocabularyCollection } from "@/lib/data/vocabulary-collections";
@@ -60,12 +61,12 @@ export default function HomePage() {
       }
       const [plans, nextDueCount] = await Promise.all([
         listActiveStudyPlans(supabase, user.id),
-        getDueReviewCount(supabase, user.id),
+        getDueReviewCount(supabase, user.id).catch(() => 0),
       ]);
       if (cancelled) return;
-      const nextPlan = plans[0] ?? null;
       const allDays = (await Promise.all(plans.map((p) => getStudyPlanDays(supabase, p.id)))).flat();
       if (cancelled) return;
+      const nextPlan = plans.find((entry) => allDays.some((day) => day.plan_id === entry.id && !day.completed_at)) ?? plans[0] ?? null;
       setPlan(nextPlan);
       setDays(allDays);
       setDueCount(nextDueCount);
@@ -84,6 +85,8 @@ export default function HomePage() {
     };
   }, []);
 
+  const nextDay = plan ? days.find((day) => day.plan_id === plan.id && !day.completed_at) : null;
+  const hasDue = dueCount > 0 || getDueWords(words).some((word) => !word.isHidden);
   const completedDays = days.filter((d) => d.completed_at !== null);
   const planProgressPercent = days.length > 0 ? Math.round((completedDays.length / days.length) * 100) : 0;
   const streak = computeStreak(completedDays.map((d) => d.completed_at as string));
@@ -107,12 +110,12 @@ export default function HomePage() {
       <section className="rounded-2xl border border-border bg-gradient-to-br from-accent-soft to-surface p-4 @min-[42rem]:p-5">
         <h1 className="text-xl font-bold tracking-tight text-foreground">Buổi học hôm nay</h1>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href="/plan" className="inline-flex min-h-11 items-center gap-2 rounded-xl border-b-[3px] border-black/20 bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-sm active:translate-y-px">
-            {plan ? "Tiếp tục lộ trình" : "Mở lộ trình học"} <span aria-hidden>→</span>
+          <Link href={plan ? `/plan?plan=${encodeURIComponent(plan.id)}` : "/plan"} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-b-[3px] border-black/20 bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-sm active:translate-y-px">
+            {nextDay ? `Học tiếp ${plan?.jlpt_level} · Ngày ${nextDay.day_number}` : "Mở lộ trình học"} <span aria-hidden>→</span>
           </Link>
-          {dueCount > 0 && (
+          {hasDue && (
             <Link href="/review" className="inline-flex min-h-11 items-center rounded-xl border border-accent/30 bg-surface px-3 text-sm font-semibold text-accent">
-              Ôn ngay · {dueCount} mục đến hạn
+              Ôn đến hạn →
             </Link>
           )}
         </div>
@@ -123,7 +126,7 @@ export default function HomePage() {
         <div className="grid grid-cols-2 gap-2">
           <HomeTile href="/practice" title="Luyện tập" />
           <HomeTile href="/flashcards" title="Flashcard" />
-          <HomeTile href="/review" title="Ôn tập" detail={dueCount ? `${dueCount} mục đến hạn` : undefined} />
+          <HomeTile href="/review" title="Ôn tập" detail={hasDue ? "Có mục đến hạn" : undefined} />
           <HomeTile href="/study-tools" title="Học nâng cao" />
         </div>
       </section>

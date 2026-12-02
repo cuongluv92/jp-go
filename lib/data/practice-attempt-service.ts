@@ -30,16 +30,18 @@ export async function getRecentPracticeAttempts(
   since.setDate(since.getDate() - (days - 1));
   since.setHours(0, 0, 0, 0);
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("jp_practice_attempts")
     .select("taken_at, score_total, total_questions")
     .eq("user_id", userId)
     .gte("taken_at", since.toISOString())
     .order("taken_at", { ascending: true });
 
+  if (error) throw error;
+
   const byDate = new Map<string, { correct: number; total: number }>();
   for (const row of (data ?? []) as { taken_at: string; score_total: number; total_questions: number }[]) {
-    const dateKey = row.taken_at.slice(0, 10);
+    const dateKey = toLocalDate(new Date(row.taken_at));
     const existing = byDate.get(dateKey) ?? { correct: 0, total: 0 };
     existing.correct += row.score_total;
     existing.total += row.total_questions;
@@ -50,11 +52,15 @@ export async function getRecentPracticeAttempts(
   for (let i = days - 1; i >= 0; i -= 1) {
     const d = new Date(now);
     d.setDate(d.getDate() - i);
-    const dateKey = d.toISOString().slice(0, 10);
+    const dateKey = toLocalDate(d);
     const entry = byDate.get(dateKey) ?? { correct: 0, total: 0 };
     result.push({ date: dateKey, ...entry });
   }
   return result;
+}
+
+function toLocalDate(date: Date) {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
 export async function savePracticeAttempt(

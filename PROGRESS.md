@@ -666,3 +666,11 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Phần tiếng Nhật tự mở giao diện desktop từ 1024 px khi người dùng chưa từng chọn chế độ. Giữ tùy chọn đã lưu và chế độ mặc định của các tuyến điện. Không đổi bố cục khung giữa phiên khi chỉnh kích thước cửa sổ.
 - Icon in nằm ngoài cùng bên phải hàng tiêu đề ở các kho, phiếu luyện viết và sổ luyện dịch. Khi đang viết, nút ở đầu phiếu mở thẳng tùy chọn A4. Các điểm in bộ thủ, ôn nền tảng và giáo trình tiếp tục nằm bên phải.
 - Đã kiểm bằng Chromium ở 320, 390, 820, 1024, 1280 và 1440 px. Kiểm lưới, vị trí icon, chuyển từ luyện viết sang in, Escape trả focus, giao diện tối và tùy chọn chế độ đã lưu. TypeScript, 641 Vitest, 272 test workbook, 1258 sơ đồ nét và build 34/34 đạt. Dữ liệu kiểm cục bộ là giả lập. Không sửa bài học, dữ liệu người dùng hoặc hai module điện.
+
+## UX 4 · Học tiếp, ôn đến hạn, lỗi sai và tiến độ · 2026-12-02 JST
+
+- Trang chủ chọn lộ trình còn ngày chưa học, hiển thị cấp/ngày và mở đúng lộ trình. Màn lộ trình có nút vào nhóm nội dung ngay cạnh ngày học. Tiến độ có liên kết riêng cho từng lộ trình và lối vào lịch sử luyện đề 7 ngày. Thống kê ngày lấy theo múi giờ trình duyệt, gồm kiểm tra qua nửa đêm giờ Nhật.
+- Ôn tập và Tiến độ mở thẳng danh sách lỗi sai. Khi bắt đầu ôn từ, cố định danh sách câu và lịch tương ứng. Lật thẻ, nhập và nối từ chỉ chuyển câu sau khi lưu thành công. Nếu cập nhật lịch thất bại, chỉ thử lại phần lưu lịch. Lịch thiếu từ không được đánh dấu đã ôn xong.
+- Ôn Kanji và ngữ pháp dùng chung màn kết quả, báo lỗi khi tải câu hỏi và chỉ gửi lại các mục chưa xác nhận lưu. Giữ ngưỡng chấm và lịch SRS hiện có.
+- Ngày học chỉ hiện hoàn thành sau khi cập nhật thành công. Dùng khóa ngày/giai đoạn hiện có để thử lại hai lịch ôn mà không sinh trùng. Lỗi tải lộ trình, ôn và lịch sử có nút thử lại. Không đổi công thức SRS, migrate DB, sửa nội dung bài hoặc tệp hai module điện.
+- Kiểm TypeScript, build 34/34, 641 Vitest, 272 test workbook và 1.258 sơ đồ nét. Kiểm Chromium desktop/mobile với tài khoản và DB giả lập, bao gồm lỗi rồi thử lại khi lưu ngày học, từng thẻ, Kanji, ngữ pháp và lịch ôn, không bỏ câu khi SRS đổi, nhập IME, từ thiếu đáp án điền khuyết, nối từ, điều hướng lỗi sai và lịch sử giờ Nhật. Kiểm ghi tiến độ bằng tài khoản thật trên Production chưa thực hiện.

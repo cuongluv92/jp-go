@@ -12,7 +12,7 @@ import { getDueGrammarForReview, getGrammarProgressStats, type GrammarProgressSt
 import { getDueKanjiForReview, getKanjiProgressStats, type KanjiProgressStats } from "@/lib/data/kanji-service";
 import { getRecentPracticeAttempts, type PracticeDayResult } from "@/lib/data/practice-attempt-service";
 import { getDueReviewSchedules } from "@/lib/data/review-service";
-import { computeStats } from "@/lib/data/selectors";
+import { computeStats, getDueWords } from "@/lib/data/selectors";
 import { getStudyPlanDays, listActiveStudyPlans, type StudyDayRow, type StudyPlanRow } from "@/lib/data/study-plan-service";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
 import { createClient } from "@/lib/supabase/client";
@@ -69,6 +69,8 @@ export default function ProgressPage() {
   const [grammarStats, setGrammarStats] = useState<GrammarProgressStats>(cached?.grammarStats ?? EMPTY_GRAMMAR_STATS);
   const [practiceHistory, setPracticeHistory] = useState<PracticeDayResult[]>(cached?.practiceHistory ?? []);
   const [loading, setLoading] = useState(!cached);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -76,15 +78,25 @@ export default function ProgressPage() {
     async function load() {
       const supabase = createClient();
       const {
-        data: { user },
+        data: { user }, error: authError,
       } = await supabase.auth.getUser();
+      if (authError && authError.name !== "AuthSessionMissingError") throw authError;
       if (!user || cancelled) {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setPlans([]);
+          setDueVocabCount(0);
+          setDueKanjiCount(0);
+          setDueGrammarCount(0);
+          setKanjiStats(EMPTY_KANJI_STATS);
+          setGrammarStats(EMPTY_GRAMMAR_STATS);
+          setPracticeHistory([]);
+          setLoading(false);
+        }
         return;
       }
 
       const [activePlans, dueSchedules, dueKanji, kStats, dueGrammar, gStats, history] = await Promise.all([
-        listActiveStudyPlans(supabase, user.id),
+        listActiveStudyPlans(supabase, user.id, true),
         getDueReviewSchedules(supabase, user.id),
         getDueKanjiForReview(supabase, user.id),
         getKanjiProgressStats(supabase, user.id),
@@ -95,7 +107,7 @@ export default function ProgressPage() {
       if (cancelled) return;
 
       const plansWithDays = await Promise.all(
-        activePlans.map(async (plan) => ({ plan, days: await getStudyPlanDays(supabase, plan.id) })),
+        activePlans.map(async (plan) => ({ plan, days: await getStudyPlanDays(supabase, plan.id, true) })),
       );
       if (cancelled) return;
 
@@ -119,16 +131,19 @@ export default function ProgressPage() {
       });
     }
 
-    void load();
+    void load().catch(() => {
+      if (!cancelled) { setLoadError(true); setLoading(false); }
+    });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   const visible = words.filter((w) => !w.isHidden);
   const stats = computeStats(visible);
 
-  const totalDueCount = dueVocabCount + dueKanjiCount + dueGrammarCount;
+  const dueWordCount = getDueWords(visible).length;
+  const hasDue = dueWordCount + dueVocabCount + dueKanjiCount + dueGrammarCount > 0;
   const totalPlanDays = plans.reduce((sum, p) => sum + p.plan.total_days, 0);
   const totalCompletedDays = plans.reduce((sum, p) => sum + p.days.filter((d) => d.completed_at !== null).length, 0);
   const overallPlanPercent = totalPlanDays > 0 ? Math.round((totalCompletedDays / totalPlanDays) * 100) : 0;
@@ -140,7 +155,7 @@ export default function ProgressPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
+      <div className="flex items-start justify-between gap-2">
         <h1 className="text-xl font-bold">Tiến độ học tập</h1>
         <StudyToolPanel title="Thống kê theo cấp độ và từ loại" icon="chart"><div className="space-y-4">      <section>
         <h2 className="mb-2 text-sm font-semibold">Theo cấp độ JLPT</h2>
@@ -166,38 +181,30 @@ export default function ProgressPage() {
       </section></div></StudyToolPanel>
       </div>
 
+      {loadError ? (
+        <p role="alert" className="rounded-xl border border-border p-4 text-sm">Chưa tải được tiến độ và lịch sử.{" "}
+          <button type="button" className="min-h-11 font-semibold text-accent underline"
+            onClick={() => { setLoadError(false); setLoading(true); setAttempt((n) => n + 1); }}>Thử lại</button>
+        </p>
+      ) : loading ? <SkeletonRows count={3} /> : <>
+      <div className="grid grid-cols-2 gap-2 @min-[37rem]:grid-cols-4">
+        <Link href="/plan" className="flex min-h-11 items-center rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-accent">Học tiếp →</Link>
+        <Link href="/review" className="flex min-h-11 items-center rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-accent">
+          {hasDue ? "Ôn đến hạn →" : "Mở ôn tập →"}
+        </Link>
+        <Link href="/study-tools?tab=weak" className="flex min-h-11 items-center rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-accent">Luyện lại lỗi sai →</Link>
+        <a href="#practice-history" className="flex min-h-11 items-center rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-accent">Lịch sử luyện tập ↓</a>
+      </div>
       <StudyPassport
         completedDays={totalCompletedDays}
         learnedWords={stats.learned}
         practiceDays={practiceHistory.filter((day) => day.total > 0).length}
-        loading={loading}
+        loading={false}
       />
-
-      <Link href="/study-tools" className="rounded-xl border border-accent bg-accent-soft p-3 text-sm font-semibold text-accent">Sổ từ và phân tích điểm yếu →</Link>
-      {totalDueCount > 0 && (
-        <Link
-          href="/review"
-          className="flex items-center justify-between gap-3 rounded-2xl bg-accent-soft px-4 py-3.5 text-accent transition active:scale-[0.99]"
-        >
-          <div>
-            <p className="text-sm font-bold">🔔 {totalDueCount} mục đang đến hạn ôn tập</p>
-            <p className="mt-0.5 text-xs text-accent/75">
-              {dueVocabCount > 0 && `${dueVocabCount} lịch từ vựng`}
-              {dueVocabCount > 0 && dueKanjiCount > 0 && " · "}
-              {dueKanjiCount > 0 && `${dueKanjiCount} kanji`}
-              {(dueVocabCount > 0 || dueKanjiCount > 0) && dueGrammarCount > 0 && " · "}
-              {dueGrammarCount > 0 && `${dueGrammarCount} ngữ pháp`}
-            </p>
-          </div>
-          <span className="shrink-0 rounded-lg bg-white dark:bg-surface px-3 py-1.5 text-xs font-semibold shadow-sm">Ôn ngay →</span>
-        </Link>
-      )}
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-foreground">Lộ trình đang học</h2>
-        {loading ? (
-          <SkeletonRows count={2} rowClassName="h-20" />
-        ) : plans.length === 0 ? (
+        {plans.length === 0 ? (
           <Link
             href="/plan"
             className="block rounded-2xl border border-dashed border-border p-4 text-center text-sm text-muted transition active:scale-[0.99]"
@@ -222,7 +229,7 @@ export default function ProgressPage() {
                 return (
                   <li key={plan.id}>
                     <Link
-                      href="/plan"
+                      href={`/plan?plan=${encodeURIComponent(plan.id)}`}
                       className="block rounded-2xl border border-border bg-surface px-4 py-3 shadow-sm transition active:scale-[0.99]"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -278,18 +285,20 @@ export default function ProgressPage() {
           <StatCard label="Từ đã học" value={stats.learned + stats.learning} hint={`/${stats.total} từ`} />
           <StatCard label="Từ đã nhớ" value={stats.learned} />
           <StatCard label="Chưa bắt đầu" value={stats.notStarted} />
-          <StatCard label="Lịch ôn từ vựng đến hạn" value={dueVocabCount} hint="theo lộ trình, xem ở Ôn tập" />
+          <StatCard label="Từ vựng đến hạn" value={dueWordCount} hint={dueVocabCount ? `Thêm ${dueVocabCount} lịch theo lộ trình` : undefined} />
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-2 text-sm font-semibold">Kết quả luyện tập 7 ngày qua</h2>
+      <section id="practice-history" tabIndex={-1} className="scroll-mt-16">
+        <h2 className="mb-2 text-sm font-semibold">Lịch sử luyện tập · 7 ngày</h2>
+        {hasAnyPractice ? (
         <div className="flex items-end justify-between gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
           {practiceHistory.map((day) => {
-            const heightPct = day.total === 0 ? 4 : Math.max(6, (day.total / maxDailyTotal) * 100);
+            const heightPct = day.total === 0 ? 0 : Math.max(6, (day.total / maxDailyTotal) * 100);
             const accuracyPct = day.total === 0 ? 0 : Math.round((day.correct / day.total) * 100);
             return (
-              <div key={day.date} className="flex flex-1 flex-col items-center gap-1">
+              <div key={day.date} className="flex flex-1 flex-col items-center gap-1" title={`${day.date} · ${day.correct}/${day.total} câu đúng`}>
+                <span className="sr-only">{day.date} · {day.correct}/{day.total} câu đúng</span>
                 <span className="text-[10px] text-muted">{day.total > 0 ? `${accuracyPct}%` : ""}</span>
                 <div className="flex h-24 w-full items-end">
                   <div
@@ -302,14 +311,13 @@ export default function ProgressPage() {
             );
           })}
         </div>
-        {!hasAnyPractice && !loading && (
-          <p className="mt-2 text-xs text-muted">
-            Chưa có bài luyện đề nào trong 7 ngày qua. Sang mục Luyện tập để bắt đầu.
+        ) : (
+          <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted">
+            Chưa có bài luyện đề trong 7 ngày qua. <Link href="/practice" className="inline-flex min-h-11 items-center font-semibold text-accent">Luyện tập ngay →</Link>
           </p>
         )}
       </section>
-
-
+      </>}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { PronounceButton } from "@/components/pronounce-button";
 import { VocabularyPitch } from "@/components/vocabulary-pitch";
 import { getExamplesForWord } from "@/lib/data/selectors";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
+import { useReviewSave } from "@/lib/hooks/use-review-save";
 import type { FlashcardGrade, VocabWord } from "@/lib/types";
 
 const TONE_STYLES = {
@@ -15,11 +16,12 @@ const TONE_STYLES = {
   emerald: "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
 };
 
-function GradeButton({ label, tone, onClick }: { label: string; tone: keyof typeof TONE_STYLES; onClick: () => void }) {
+function GradeButton({ label, tone, onClick, disabled }: { disabled: boolean; label: string; tone: keyof typeof TONE_STYLES; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       className={`raised-action rounded-xl border px-2 py-3 text-sm font-semibold transition active:scale-[0.97] ${TONE_STYLES[tone]}`}
     >
       {label}
@@ -27,9 +29,10 @@ function GradeButton({ label, tone, onClick }: { label: string; tone: keyof type
   );
 }
 
-/** Kiểu bài ôn tập "Lật thẻ" — dùng lại flow chấm SM-2 sẵn có (`gradeFlashcard`). */
+/** Lật thẻ và lưu điểm SM-2 trước khi chuyển sang từ tiếp theo. */
 export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWord[]; onComplete: () => void }) {
-  const { examples, gradeFlashcard } = useVocabulary();
+  const { examples } = useVocabulary();
+  const { save, saving, saveError } = useReviewSave();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
@@ -44,13 +47,14 @@ export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWor
     setIndex((i) => i + 1);
   }
 
-  function handleGrade(grade: FlashcardGrade) {
-    gradeFlashcard(current.id, grade);
-    next();
+  async function handleGrade(grade: FlashcardGrade) {
+    if (await save(current.id, grade)) next();
   }
 
   return (
     <div className="flex flex-col gap-4">
+      {saving && <p role="status" className="text-sm text-muted">Đang lưu kết quả…</p>}
+      {saveError && <p role="alert" className="text-sm text-rose-600">Chưa lưu được kết quả. Hãy thử lại thao tác vừa rồi.</p>}
       <p className="text-xs text-muted">
         Thẻ {index + 1} / {words.length}
       </p>
@@ -75,15 +79,15 @@ export function ReviewFlashcardExercise({ words, onComplete }: { words: VocabWor
                 </div>
               ))}
             <PronounceButton text={current.word} />
-            <button type="button" onClick={()=>setFlipped(false)} className="rounded-lg border border-border px-3 py-2 text-xs text-muted">Lật lại thẻ</button>
+            <button type="button" disabled={saving} onClick={()=>setFlipped(false)} className="rounded-lg border border-border px-3 py-2 text-xs text-muted">Lật lại thẻ</button>
           </div>
       )}
 
       {flipped ? (
         <div className="grid grid-cols-3 gap-2">
-          <GradeButton label="Chưa nhớ" tone="rose" onClick={() => handleGrade("chua_nho")} />
-          <GradeButton label="Khó" tone="amber" onClick={() => handleGrade("kho")} />
-          <GradeButton label="Đã nhớ" tone="emerald" onClick={() => handleGrade("da_nho")} />
+          <GradeButton disabled={saving} label="Chưa nhớ" tone="rose" onClick={() => handleGrade("chua_nho")} />
+          <GradeButton disabled={saving} label="Khó" tone="amber" onClick={() => handleGrade("kho")} />
+          <GradeButton disabled={saving} label="Đã nhớ" tone="emerald" onClick={() => handleGrade("da_nho")} />
         </div>
       ) : (
         <button type="button" onClick={next} className="rounded-xl border border-border py-2.5 text-sm text-muted">

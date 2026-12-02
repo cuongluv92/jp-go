@@ -41,35 +41,38 @@ export interface StudyPlanItems {
  * N3 cùng lúc, hoặc 2 lộ trình giống hệt nhau cho 2 người dùng chung tài
  * khoản). Sắp xếp mới nhất trước.
  */
-export async function listActiveStudyPlans(supabase: SupabaseClient, userId: string): Promise<StudyPlanRow[]> {
-  const { data: plans } = await supabase
+export async function listActiveStudyPlans(supabase: SupabaseClient, userId: string, strict = false): Promise<StudyPlanRow[]> {
+  const { data: plans, error } = await supabase
     .from("jp_study_plans")
     .select("*")
     .eq("user_id", userId)
     .eq("is_active", true)
     .order("created_at", { ascending: false });
 
+  if (strict && error) throw error;
   return (plans ?? []) as StudyPlanRow[];
 }
 
 /** Toàn bộ các ngày đã sinh cho 1 lộ trình cụ thể. */
-export async function getStudyPlanDays(supabase: SupabaseClient, planId: string): Promise<StudyDayRow[]> {
-  const { data: days } = await supabase
+export async function getStudyPlanDays(supabase: SupabaseClient, planId: string, strict = false): Promise<StudyDayRow[]> {
+  const { data: days, error } = await supabase
     .from("jp_study_days")
     .select("*")
     .eq("plan_id", planId)
     .order("day_number", { ascending: true });
 
+  if (strict && error) throw error;
   return (days ?? []) as StudyDayRow[];
 }
 
 /** Số ngày đã hoàn thành của 1 lộ trình — dùng để hiển thị % tiến độ trên chip chuyển lộ trình mà không cần tải toàn bộ `word_ids`/`kanji_ids` của mọi lộ trình. */
 export async function countCompletedStudyDays(supabase: SupabaseClient, planId: string): Promise<number> {
-  const { count } = await supabase
+  const { count, error } = await supabase
     .from("jp_study_days")
     .select("id", { count: "exact", head: true })
     .eq("plan_id", planId)
     .not("completed_at", "is", null);
+  if (error) throw error;
   return count ?? 0;
 }
 
@@ -150,7 +153,6 @@ export async function createStudyPlan(
  */
 export async function completeStudyDay(supabase: SupabaseClient, userId: string, studyDay: StudyDayRow): Promise<void> {
   const now = new Date();
-  await supabase.from("jp_study_days").update({ completed_at: now.toISOString() }).eq("id", studyDay.id);
 
   const inFuture = (days: number) => {
     const d = new Date(now);
@@ -158,8 +160,14 @@ export async function completeStudyDay(supabase: SupabaseClient, userId: string,
     return d.toISOString().slice(0, 10);
   };
 
-  await supabase.from("jp_review_schedules").insert([
+  const { error: scheduleError } = await supabase.from("jp_review_schedules").upsert([
     { user_id: userId, study_day_id: studyDay.id, stage: 5, scheduled_date: inFuture(5) },
     { user_id: userId, study_day_id: studyDay.id, stage: 15, scheduled_date: inFuture(15) },
-  ]);
+  ], { onConflict: "study_day_id,stage", ignoreDuplicates: true });
+  if (scheduleError) throw scheduleError;
+
+  const { error } = await supabase.from("jp_study_days")
+    .update({ completed_at: now.toISOString() })
+    .eq("id", studyDay.id).eq("user_id", userId).is("completed_at", null);
+  if (error) throw error;
 }

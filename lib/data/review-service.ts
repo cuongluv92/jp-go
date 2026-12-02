@@ -9,6 +9,7 @@ export async function getDueReviewCount(supabase: SupabaseClient, userId: string
       .is("completed_at", null).lte("scheduled_date", timestamp.slice(0, 10)),
     supabase.from("jp_kanji_progress").select("kanji_id,jp_kanji!inner(kanji_character)", options)
       .eq("user_id", userId).lte("next_review_at", timestamp),
+    supabase.from("jp_personal_examples").select("id", options).eq("user_id", userId).lte("next_review_at", timestamp),
     supabase.from("jp_grammar_reviews").select("grammar_id,jp_grammar!inner(grammar_pattern)", options)
       .eq("user_id", userId).lte("next_review_at", timestamp),
   ]);
@@ -44,7 +45,7 @@ export async function getDueReviewSchedules(
   now: Date = new Date(),
 ): Promise<ReviewScheduleRow[]> {
   const today = now.toISOString().slice(0, 10);
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("jp_review_schedules")
     .select("*, study_day:jp_study_days(day_number, word_ids, plan:jp_study_plans(name, jlpt_level))")
     .eq("user_id", userId)
@@ -52,11 +53,14 @@ export async function getDueReviewSchedules(
     .lte("scheduled_date", today)
     .order("scheduled_date", { ascending: true });
 
+  if (error) throw error;
   return (data ?? []) as unknown as ReviewScheduleRow[];
 }
 
 /** Đánh dấu hoàn thành 1 lượt ôn tập (đã chọn 1 hoặc nhiều lịch để gộp thành 1 buổi). */
 export async function completeReviewSchedules(supabase: SupabaseClient, ids: string[]): Promise<void> {
   if (ids.length === 0) return;
-  await supabase.from("jp_review_schedules").update({ completed_at: new Date().toISOString() }).in("id", ids);
+  const { error } = await supabase.from("jp_review_schedules")
+    .update({ completed_at: new Date().toISOString() }).in("id", ids).is("completed_at", null);
+  if (error) throw error;
 }

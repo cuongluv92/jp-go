@@ -245,12 +245,14 @@ export async function gradeGrammarReview(
   grammarId: string,
   correct: boolean,
 ): Promise<void> {
-  const { data: existing } = await supabase
+  const { data: existing, error: existingError } = await supabase
     .from("jp_grammar_reviews")
     .select("*")
     .eq("user_id", userId)
     .eq("grammar_id", grammarId)
     .maybeSingle();
+
+  if (existingError) throw existingError;
 
   const row = existing as GrammarReviewRow | null;
   const correctCount = (row?.correct_count ?? 0) + (correct ? 1 : 0);
@@ -267,7 +269,7 @@ export async function gradeGrammarReview(
   const nextReviewAt = new Date();
   nextReviewAt.setDate(nextReviewAt.getDate() + days);
 
-  await supabase.from("jp_grammar_reviews").upsert(
+  const { error } = await supabase.from("jp_grammar_reviews").upsert(
     {
       user_id: userId,
       grammar_id: grammarId,
@@ -279,6 +281,7 @@ export async function gradeGrammarReview(
     },
     { onConflict: "user_id,grammar_id" },
   );
+  if (error) throw error;
 }
 
 export interface DueGrammarRow {

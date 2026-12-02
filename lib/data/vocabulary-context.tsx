@@ -41,6 +41,7 @@ interface VocabularyContextValue {
   getWordById: (id: string) => VocabWord | undefined;
   toggleFavorite: (id: string) => void;
   setStatus: (id: string, status: LearningStatus) => void;
+  saveReviewGrade: (id: string, grade: FlashcardGrade) => Promise<void>;
   gradeFlashcard: (id: string, grade: FlashcardGrade) => void;
   addWord: (word: VocabWord) => void;
   updateWord: (id: string, patch: Partial<VocabWord>) => void;
@@ -283,6 +284,21 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
     [syncProgress],
   );
 
+  const saveReviewGrade = useCallback(async (id: string, grade: FlashcardGrade) => {
+    const word = words.find((entry) => entry.id === id);
+    if (!word) throw new Error("Không tìm thấy từ đang ôn.");
+    const progress = applyFlashcardGrade(word.progress, grade);
+    const userId = userIdRef.current;
+    if (userId) {
+      const { error } = await createClient().from("jp_word_progress")
+        .upsert(progressToRow(userId, id, progress, word.isHidden ?? false), { onConflict: "user_id,word_id" });
+      if (error) throw error;
+    }
+    setWords((current) => current.map((entry) => entry.id === id
+      ? { ...entry, progress: { ...progress, isFavorite: entry.progress.isFavorite } }
+      : entry));
+  }, [words]);
+
   const addWord = useCallback((word: VocabWord) => {
     setWords((prev) => [word, ...prev]);
   }, []);
@@ -323,12 +339,13 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
       toggleFavorite,
       setStatus,
       gradeFlashcard,
+      saveReviewGrade,
       addWord,
       updateWord,
       setHidden,
       upsertExamples,
     }),
-    [catalogState, retryCatalog, activeWords, archivedWords, examples, getWordById, toggleFavorite, setStatus, gradeFlashcard, addWord, updateWord, setHidden, upsertExamples],
+    [catalogState, retryCatalog, activeWords, archivedWords, examples, getWordById, toggleFavorite, setStatus, gradeFlashcard, saveReviewGrade, addWord, updateWord, setHidden, upsertExamples],
   );
 
   return <VocabularyContext.Provider value={value}>{children}</VocabularyContext.Provider>;

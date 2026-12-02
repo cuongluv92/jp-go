@@ -106,6 +106,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [quizStarted, setQuizStarted] = useState(false);
+  const [quizSaveError, setQuizSaveError] = useState(false);
   const [quizResult, setQuizResult] = useState<{ correct: number; total: number } | null>(null);
 
   useEffect(() => {
@@ -143,9 +144,14 @@ export function GrammarDetailClient({ id }: { id: string }) {
 
   async function handleQuizFinish(correct: number, total: number) {
     setQuizResult({ correct, total });
+    setQuizSaveError(false);
     if (userId) {
       const supabase = createClient();
-      await gradeGrammarReview(supabase, userId, id, correct > total / 2);
+      try {
+        await gradeGrammarReview(supabase, userId, id, correct > total / 2);
+      } catch {
+        setQuizSaveError(true);
+      }
     }
   }
 
@@ -254,6 +260,10 @@ export function GrammarDetailClient({ id }: { id: string }) {
             <p className="text-sm font-semibold">
               Đúng {quizResult.correct}/{quizResult.total}
             </p>
+            {quizSaveError && <p role="alert" className="text-sm text-rose-600">
+              Chưa lưu được lịch ôn. <button type="button" className="min-h-11 font-semibold text-accent underline"
+                onClick={() => void handleQuizFinish(quizResult.correct, quizResult.total)}>Thử lại</button>
+            </p>}
             <button
               type="button"
               onClick={() => {

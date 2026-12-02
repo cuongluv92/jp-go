@@ -36,7 +36,7 @@ interface ReviewCachedData {
 }
 
 export default function ReviewPage() {
-  const { words } = useVocabulary();
+  const { words, catalogState, retryCatalog } = useVocabulary();
   const cached = getCached<ReviewCachedData>(REVIEW_CACHE_KEY);
   const [userId, setUserId] = useState<string | null>(cached?.userId ?? null);
   const [schedules, setSchedules] = useState<ReviewScheduleRow[]>(cached?.schedules ?? []);
@@ -47,7 +47,11 @@ export default function ReviewPage() {
   const [selectedKanji, setSelectedKanji] = useState<Set<string>>(new Set((cached?.dueKanji ?? []).map((k) => k.kanji_id)));
   const [selectedGrammar, setSelectedGrammar] = useState<Set<string>>(new Set((cached?.dueGrammar ?? []).map((g) => g.grammar_id)));
   const [loading, setLoading] = useState(!cached);
-  const [mode, setMode] = useState<ExerciseMode | null>(null);
+  const [session, setSession] = useState<{ mode: ExerciseMode; words: VocabWord[]; scheduleIds: string[] } | null>(null);
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "failed">("idle");
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [notice, setNotice] = useState("");
   const [kanjiSessionIds, setKanjiSessionIds] = useState<string[] | null>(null);
   const [grammarSessionIds, setGrammarSessionIds] = useState<string[] | null>(null);
   const [tab, setTab] = useState<Tab>("due");
@@ -62,10 +66,16 @@ export default function ReviewPage() {
     async function load() {
       const supabase = createClient();
       const {
-        data: { user },
+        data: { user }, error: authError,
       } = await supabase.auth.getUser();
+      if (authError && authError.name !== "AuthSessionMissingError") throw authError;
       if (!user || cancelled) {
         if (!cancelled) {
+          setUserId(null);
+          setSchedules([]);
+          setDueKanji([]);
+          setDueGrammar([]);
+          setDuePersonal([]);
           setLoading(false);
           setCached<ReviewCachedData>(REVIEW_CACHE_KEY, {
             userId: null,
@@ -102,11 +112,16 @@ export default function ReviewPage() {
       });
     }
 
-    void load();
+    void load().catch(() => {
+      if (!cancelled) {
+        setLoadError(true);
+        setLoading(false);
+      }
+    });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   function toggleSelected(id: string) {
     setSelected((prev) => {
@@ -152,47 +167,44 @@ export default function ReviewPage() {
   const individualDueWords = getDueWords(words).filter((word) => !word.isHidden);
   const sessionWords = Array.from(new Map([...scheduledWords, ...individualDueWords].map((word) => [word.id, word])).values());
 
-  async function refreshDue(nextUserId: string) {
-    const supabase = createClient();
+  function refreshDue() {
+    setLoadError(false);
     setLoading(true);
-    const [due, dueK, dueG, dueP] = await Promise.all([
-      getDueReviewSchedules(supabase, nextUserId),
-      getDueKanjiForReview(supabase, nextUserId),
-      getDueGrammarForReview(supabase, nextUserId),
-      listDuePersonalExamples(supabase, nextUserId),
-    ]);
-    setSchedules(due);
-    setSelected(new Set(due.map((s) => s.id)));
-    setDueKanji(dueK);
-    setSelectedKanji(new Set(dueK.map((k) => k.kanji_id)));
-    setDueGrammar(dueG);
-    setDuePersonal(dueP);
-    setSelectedGrammar(new Set(dueG.map((g) => g.grammar_id)));
-    setLoading(false);
-    setCached<ReviewCachedData>(REVIEW_CACHE_KEY, {
-      userId: nextUserId,
-      schedules: due,
-      dueKanji: dueK,
-      dueGrammar: dueG,
-      duePersonal: dueP,
-    });
+    setAttempt((n) => n + 1);
+  }
+
+  function startVocabSession(mode: ExerciseMode) {
+    const available = new Set(sessionWords.map((word) => word.id));
+    const scheduleIds = schedules.filter((schedule) => {
+      const ids = schedule.study_day?.word_ids ?? [];
+      return selected.has(schedule.id) && ids.length > 0 && ids.every((id) => available.has(id));
+    }).map((schedule) => schedule.id);
+    setNotice("");
+    setSession({ mode, words: sessionWords, scheduleIds });
   }
 
   async function handleExerciseComplete() {
-    const supabase = createClient();
-    await completeReviewSchedules(supabase, Array.from(selected));
-    setMode(null);
-    if (userId) await refreshDue(userId);
+    if (!session || saveState === "saving") return;
+    setSaveState("saving");
+    try {
+      await completeReviewSchedules(createClient(), session.scheduleIds);
+      setSession(null);
+      setSaveState("idle");
+      setNotice(`Hoàn thành ${session.words.length} từ.`);
+      if (userId) refreshDue();
+    } catch {
+      setSaveState("failed");
+    }
   }
 
-  async function handleKanjiSessionComplete() {
+  function handleKanjiSessionComplete() {
     setKanjiSessionIds(null);
-    if (userId) await refreshDue(userId);
+    if (userId) refreshDue();
   }
 
-  async function handleGrammarSessionComplete() {
+  function handleGrammarSessionComplete() {
     setGrammarSessionIds(null);
-    if (userId) await refreshDue(userId);
+    if (userId) refreshDue();
   }
 
   // ---- Phiên đang chạy (ưu tiên hiển thị trước mọi thứ khác) ----
@@ -205,15 +217,26 @@ export default function ReviewPage() {
     return <GrammarReviewSession userId={userId} grammarIds={grammarSessionIds} onComplete={() => void handleGrammarSessionComplete()} />;
   }
 
-  if (mode && sessionWords.length > 0) {
+  if (saveState !== "idle") return (
+    <section className="rounded-xl border border-border bg-surface p-4">
+      <h1 className="text-xl font-bold">Hoàn thành phiên ôn</h1>
+      {saveState === "saving" ? <p role="status" className="mt-2 text-sm text-muted">Đang cập nhật lịch ôn…</p> : <>
+        <p role="alert" className="mt-2 text-sm text-rose-600">Đã lưu kết quả từng từ. Chưa cập nhật được lịch của lộ trình.</p>
+        <button type="button" className="mt-3 min-h-11 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-foreground"
+          onClick={() => void handleExerciseComplete()}>Thử lưu lịch ôn lại</button>
+      </>}
+    </section>
+  );
+
+  if (session) {
     return (
       <div className="flex flex-col gap-4">
-        <button type="button" onClick={() => setMode(null)} className="self-start text-xs text-muted">
+        <button type="button" onClick={() => setSession(null)} className="self-start text-xs text-muted">
           ← Quay lại
         </button>
-        {mode === "flashcard" && <ReviewFlashcardExercise words={sessionWords} onComplete={handleExerciseComplete} />}
-        {mode === "typing" && <ReviewTypingExercise words={sessionWords} onComplete={handleExerciseComplete} />}
-        {mode === "matching" && <ReviewMatchingExercise words={sessionWords} onComplete={handleExerciseComplete} />}
+        {session.mode === "flashcard" && <ReviewFlashcardExercise words={session.words} onComplete={handleExerciseComplete} />}
+        {session.mode === "typing" && <ReviewTypingExercise words={session.words} onComplete={handleExerciseComplete} />}
+        {session.mode === "matching" && <ReviewMatchingExercise words={session.words} onComplete={handleExerciseComplete} />}
       </div>
     );
   }
@@ -245,13 +268,11 @@ export default function ReviewPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
+      <header className="flex flex-wrap items-start justify-between gap-2">
         <h1 className="text-xl font-bold">Ôn tập</h1>
-        <Link href="/study-tools" className="mt-2 inline-block text-sm font-semibold text-accent">Sổ từ cá nhân và điểm yếu →</Link>
-        <p className="mt-1 text-sm text-muted">
-          SRS cá nhân đưa từ sai hoặc khó quay lại sớm; lịch 1-5-15 của lộ trình vẫn được gộp vào cùng buổi ôn. Bạn cũng có thể tự chọn nội dung bất cứ lúc nào.
-        </p>
-      </div>
+        <Link href="/study-tools?tab=weak" className="inline-flex min-h-11 items-center rounded-xl border border-accent/35 px-3 text-sm font-semibold text-accent">Luyện lại lỗi sai →</Link>
+      </header>
+      {notice && <p role="status" className="text-sm font-medium text-accent">{notice}</p>}
 
       <SegmentedTabs
         value={tab}
@@ -265,14 +286,23 @@ export default function ReviewPage() {
       {tab === "due" ? (
         loading ? (
           <SkeletonRows count={5} />
+        ) : loadError || catalogState === "error" ? (
+          <p role="alert" className="rounded-xl border border-border p-4 text-sm">Chưa tải đủ nội dung ôn tập.{" "}
+            <button type="button" className="min-h-11 font-semibold text-accent underline" onClick={() => {
+              if (catalogState === "error") retryCatalog();
+              refreshDue();
+            }}>Thử lại</button>
+          </p>
+        ) : catalogState === "loading" ? (
+          <SkeletonRows count={3} />
         ) : schedules.length === 0 && sessionWords.length === 0 && dueKanji.length === 0 && dueGrammar.length === 0 && duePersonal.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted">
             Hôm nay chưa có mục đến hạn. <button className="min-h-11 font-semibold text-accent underline" onClick={() => setTab("custom")}>Chọn nội dung để ôn</button>
           </p>
         ) : (
-          <>
+          <div className="grid items-start gap-3 @min-[46rem]:grid-cols-2">
             {(schedules.length > 0 || sessionWords.length > 0) && (
-              <section>
+              <section className="min-w-0 rounded-2xl border border-border bg-surface p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-foreground">Từ vựng ({sessionWords.length} từ đến hạn)</h2>
                   {schedules.length > 0 && (
@@ -305,11 +335,14 @@ export default function ReviewPage() {
                     })}
                   </ul></details>
                 )}
-                <div className="mt-3 grid grid-cols-1 gap-2">
+                {schedules.length > 0 && sessionWords.length === 0 && (
+                  <p className="text-xs text-muted">Chọn lịch có từ khả dụng hoặc chuyển sang Tự chọn ôn tập.</p>
+                )}
+                <div className="mt-3 grid gap-2 @min-[46rem]:grid-cols-2">
                   <button
                     type="button"
                     disabled={sessionWords.length === 0}
-                    onClick={() => setMode("flashcard")}
+                    onClick={() => startVocabSession("flashcard")}
                     className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
                   >
                     Lật thẻ ({sessionWords.length} từ)
@@ -317,7 +350,7 @@ export default function ReviewPage() {
                   <button
                     type="button"
                     disabled={sessionWords.length === 0}
-                    onClick={() => setMode("typing")}
+                    onClick={() => startVocabSession("typing")}
                     className="rounded-xl border border-accent px-4 py-3 text-sm font-semibold text-accent disabled:opacity-50"
                   >
                     Nghĩ trước rồi viết tiếng Nhật
@@ -325,7 +358,7 @@ export default function ReviewPage() {
                   <button
                     type="button"
                     disabled={sessionWords.length === 0}
-                    onClick={() => setMode("matching")}
+                    onClick={() => startVocabSession("matching")}
                     className="rounded-xl border border-accent px-4 py-3 text-sm font-semibold text-accent disabled:opacity-50"
                   >
                     Nối từ – nghĩa
@@ -335,7 +368,7 @@ export default function ReviewPage() {
             )}
 
             {dueKanji.length > 0 && (
-              <section>
+              <section className="min-w-0 rounded-2xl border border-border bg-surface p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-foreground">Kanji ({dueKanji.length} kanji đến hạn)</h2>
                   <button type="button" onClick={toggleSelectAllKanji} className="text-xs font-medium text-accent">
@@ -369,7 +402,7 @@ export default function ReviewPage() {
             )}
 
             {dueGrammar.length > 0 && (
-              <section>
+              <section className="min-w-0 rounded-2xl border border-border bg-surface p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-foreground">Ngữ pháp ({dueGrammar.length} mẫu đến hạn)</h2>
                   <button type="button" onClick={toggleSelectAllGrammar} className="text-xs font-medium text-accent">
@@ -404,8 +437,8 @@ export default function ReviewPage() {
               </section>
             )}
 
-            {duePersonal.length > 0 && userId && <PersonalExampleReviewSection initialExamples={duePersonal} userId={userId} />}
-          </>
+            {duePersonal.length > 0 && userId && <PersonalExampleReviewSection key={attempt} initialExamples={duePersonal} userId={userId} />}
+          </div>
         )
       ) : (
         <CustomReviewPicker
