@@ -143,20 +143,23 @@ export default function HomePage() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="text-sm font-semibold text-foreground">Bộ từ vựng</h2>
+        <div className="grid grid-cols-3 gap-2">
+          <HomeTile href="/vocabulary?collection=tango-n3" title="Tango N3" detail={`${tangoN3Count} từ`} />
+          <HomeTile href="/vocabulary?level=N2" title="Từ vựng N2" detail={`${levelCounts.N2} từ`} />
+          <div className="flex min-h-12 min-w-0 flex-col justify-center gap-0.5 rounded-xl border border-dashed border-border bg-surface-muted px-3 py-2">
+            <span className="break-words text-sm font-semibold">Tango N1</span>
+            <span className="text-xs text-muted">Chưa có nội dung</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="text-sm font-semibold text-foreground">Ôn nền tảng</h2>
         <div className="grid grid-cols-2 gap-2">
           <HomeTile href="/foundations" title="Ôn nền tảng" detail="Phát âm, ngữ pháp, giao tiếp" />
           <HomeTile href="/foundations?section=radicals" title="214 bộ thủ" detail="Luyện viết · in A4" />
           <HomeTile href="/foundations?section=pair-workshop" title="100 cặp động từ" detail="Tự động từ · tha động từ" />
-        </div>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-sm font-semibold text-foreground">Tài liệu theo cấp</h2>
-        <div className="grid grid-cols-3 gap-2">
-          <HomeTile href="/vocabulary?collection=tango-n3" title="Tango N3" detail={`${tangoN3Count} từ`} />
-          <HomeTile href="/vocabulary?level=N2" title="Từ vựng N2" detail={`${levelCounts.N2} từ`} />
-          <HomeTile href="/grammar/translation/n1" title="JLPT N1" detail="Sổ luyện dịch" />
         </div>
       </section>
 

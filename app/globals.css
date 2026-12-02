@@ -389,3 +389,10 @@ html[data-jp-layout="desktop"][data-jp-page="generic"] main > div {
   font: 600 1.65rem var(--font-jp);
 }
 .workbook-with-notebook:has([data-timed-reading]) > .notebook-panel { display: none; }
+
+
+@media screen {
+  html:has(dialog[data-study-overlay][open]) {
+    overflow: hidden;
+  }
+}

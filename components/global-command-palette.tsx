@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -27,6 +27,8 @@ const QUICK_LINKS: CommandResult[] = [
   { id: "page-grammar", kind: "page", badge: "文", primary: "Ngữ pháp", secondary: "Mẫu câu, cách dùng và bài tập", href: "/grammar" },
   { id: "page-practice", kind: "page", badge: "練", primary: "Luyện tập", secondary: "Bài tập tổng hợp theo cấp độ", href: "/practice" },
   { id: "page-review", kind: "page", badge: "復", primary: "Ôn tập", secondary: "Nội dung đến hạn ôn", href: "/review" },
+  { id: "page-foundations", kind: "page", badge: "基", primary: "Ôn nền tảng", secondary: "Phát âm, bộ thủ, Kanji và giao tiếp", href: "/foundations" },
+  { id: "page-mistakes", kind: "page", badge: "復", primary: "Luyện lại lỗi sai", secondary: "Sổ từ và điểm yếu", href: "/study-tools?tab=weak" },
   {
     id: "page-exam",
     kind: "page",
@@ -64,136 +66,147 @@ function kindLabel(kind: CommandKind): string {
 
 export function GlobalCommandPalette({ open, onClose }: GlobalCommandPaletteProps) {
   const router = useRouter();
+  const listId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const requestIdRef = useRef(0);
+  const activeRow = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<CommandResult[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [search, setSearch] = useState<{ term: string; rows: CommandResult[]; failed: boolean }>();
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const term = normalizeSearchTerm(query);
+  const visibleResults = term ? (search?.term === term ? search.rows : []) : QUICK_LINKS;
+  const loading = Boolean(term && search?.term !== term);
+  const failed = Boolean(term && search?.term === term && search.failed);
+  const activeResult = visibleResults[selectedIndex];
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    if (!open) return;
-    setQuery("");
-    setResults([]);
-    setLoading(false);
-    setSelectedIndex(0);
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
-    return () => window.cancelAnimationFrame(frame);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open && !dialog.open) {
+      dialog.showModal();
+      inputRef.current?.focus({ preventScroll: true });
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
-    const term = normalizeSearchTerm(query);
-    if (!term) {
-      setResults([]);
-      setLoading(false);
-      return;
-    }
-
-    const currentRequestId = ++requestIdRef.current;
+    if (!open || !term) return;
+    let cancelled = false;
     const timer = window.setTimeout(async () => {
-      setLoading(true);
-      const supabase = createClient();
-      const pattern = `%${term}%`;
+      try {
+        const supabase = createClient();
+        const pattern = `%${term}%`;
 
-      const [vocabResult, kanjiResult, grammarResult] = await Promise.all([
-        supabase
-          .from("jp_vocab")
-          .select("id, level, word_jp, reading_furigana, meaning_vi")
-          .or(`word_jp.ilike.${pattern},reading_furigana.ilike.${pattern},meaning_vi.ilike.${pattern},level.ilike.${pattern}`)
-          .limit(7),
-        supabase
-          .from("jp_kanji")
-          .select("id, level, kanji_character, han_viet, meaning_vi_summary")
-          .or(`kanji_character.ilike.${pattern},han_viet.ilike.${pattern},meaning_vi_summary.ilike.${pattern},level.ilike.${pattern}`)
-          .limit(6),
-        supabase
-          .from("jp_grammar")
-          .select("id, level, grammar_pattern, meaning_vi")
-          .or(`grammar_pattern.ilike.${pattern},meaning_vi.ilike.${pattern},level.ilike.${pattern}`)
-          .limit(7),
-      ]);
+        const [vocabResult, kanjiResult, grammarResult] = await Promise.all([
+          supabase
+            .from("jp_vocab")
+            .select("id, level, word_jp, reading_furigana, meaning_vi")
+            .or(`word_jp.ilike.${pattern},reading_furigana.ilike.${pattern},meaning_vi.ilike.${pattern},level.ilike.${pattern}`)
+            .limit(7),
+          supabase
+            .from("jp_kanji")
+            .select("id, level, kanji_character, han_viet, meaning_vi_summary")
+            .or(`kanji_character.ilike.${pattern},han_viet.ilike.${pattern},meaning_vi_summary.ilike.${pattern},level.ilike.${pattern}`)
+            .limit(6),
+          supabase
+            .from("jp_grammar")
+            .select("id, level, grammar_pattern, meaning_vi")
+            .or(`grammar_pattern.ilike.${pattern},meaning_vi.ilike.${pattern},level.ilike.${pattern}`)
+            .limit(7),
+        ]);
 
-      if (currentRequestId !== requestIdRef.current) return;
+        if (cancelled) return;
 
-      const nextResults: CommandResult[] = [];
-      for (const row of vocabResult.data ?? []) {
-        nextResults.push({
-          id: `vocab-${row.id}`,
-          kind: "vocab",
-          badge: "語",
-          primary: String(row.word_jp ?? ""),
-          secondary: [row.reading_furigana, row.meaning_vi, row.level].filter(Boolean).join(" · "),
-          href: `/vocabulary/${row.id}`,
-        });
+        const nextResults: CommandResult[] = [];
+        for (const row of vocabResult.data ?? []) {
+          nextResults.push({
+            id: `vocab-${row.id}`,
+            kind: "vocab",
+            badge: "語",
+            primary: String(row.word_jp ?? ""),
+            secondary: [row.reading_furigana, row.meaning_vi, row.level].filter(Boolean).join(" · "),
+            href: `/vocabulary/${row.id}`,
+          });
+        }
+        for (const row of kanjiResult.data ?? []) {
+          nextResults.push({
+            id: `kanji-${row.id}`,
+            kind: "kanji",
+            badge: String(row.kanji_character ?? "漢"),
+            primary: String(row.kanji_character ?? ""),
+            secondary: [row.han_viet, row.meaning_vi_summary, row.level].filter(Boolean).join(" · "),
+            href: `/kanji/${row.id}`,
+          });
+        }
+        for (const row of grammarResult.data ?? []) {
+          nextResults.push({
+            id: `grammar-${row.id}`,
+            kind: "grammar",
+            badge: "文",
+            primary: String(row.grammar_pattern ?? ""),
+            secondary: [row.meaning_vi, row.level].filter(Boolean).join(" · "),
+            href: `/grammar/${row.id}`,
+          });
+        }
+
+        nextResults.sort((a, b) => resultScore(a, term) - resultScore(b, term));
+        setSearch({ term, rows: nextResults.slice(0, 14), failed: [vocabResult, kanjiResult, grammarResult].some((result) => Boolean(result.error)) });
+      } catch {
+        if (!cancelled) setSearch({ term, rows: [], failed: true });
       }
-      for (const row of kanjiResult.data ?? []) {
-        nextResults.push({
-          id: `kanji-${row.id}`,
-          kind: "kanji",
-          badge: String(row.kanji_character ?? "漢"),
-          primary: String(row.kanji_character ?? ""),
-          secondary: [row.han_viet, row.meaning_vi_summary, row.level].filter(Boolean).join(" · "),
-          href: `/kanji/${row.id}`,
-        });
-      }
-      for (const row of grammarResult.data ?? []) {
-        nextResults.push({
-          id: `grammar-${row.id}`,
-          kind: "grammar",
-          badge: "文",
-          primary: String(row.grammar_pattern ?? ""),
-          secondary: [row.meaning_vi, row.level].filter(Boolean).join(" · "),
-          href: `/grammar/${row.id}`,
-        });
-      }
-
-      nextResults.sort((a, b) => resultScore(a, term) - resultScore(b, term));
-      setResults(nextResults.slice(0, 14));
-      setSelectedIndex(0);
-      setLoading(false);
     }, 160);
 
-    return () => window.clearTimeout(timer);
-  }, [open, query]);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [open, term, retry]);
 
-  const visibleResults = useMemo(() => (normalizeSearchTerm(query) ? results : QUICK_LINKS), [query, results]);
+  useEffect(() => {
+    activeRow.current?.scrollIntoView({ block: "nearest" });
+  }, [activeResult]);
+
+  function close() {
+    setQuery("");
+    setSearch(undefined);
+    setSelectedIndex(-1);
+    dialogRef.current?.close();
+    onClose();
+  }
 
   function openResult(result: CommandResult) {
-    onClose();
+    close();
     router.push(result.href);
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      onClose();
-      return;
-    }
-    if (visibleResults.length === 0) return;
+    if (event.nativeEvent.isComposing || event.keyCode === 229 || !visibleResults.length) return;
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setSelectedIndex((index) => (index + 1) % visibleResults.length);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setSelectedIndex((index) => (index - 1 + visibleResults.length) % visibleResults.length);
+      setSelectedIndex((index) => index <= 0 ? visibleResults.length - 1 : index - 1);
     } else if (event.key === "Enter") {
       event.preventDefault();
-      openResult(visibleResults[Math.min(selectedIndex, visibleResults.length - 1)]);
+      openResult(activeResult ?? visibleResults[0]);
     }
   }
 
-  if (!open) return null;
-
   return (
-    <div className="fixed inset-0 z-[80] flex items-start justify-center bg-slate-950/35 px-4 pt-[10vh] backdrop-blur-sm" onMouseDown={onClose}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Tìm kiếm toàn app"
-        className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/70 bg-surface shadow-[0_28px_80px_-24px_rgba(15,23,42,0.55)] dark:border-white/10"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
+    <dialog
+      ref={dialogRef}
+      data-study-overlay
+      aria-label="Tìm kiếm toàn app"
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+      onKeyDown={(event) => event.stopPropagation()}
+      className="fixed inset-x-0 top-auto bottom-0 m-0 w-full max-w-none overflow-hidden rounded-t-3xl border border-border bg-surface p-0 text-foreground shadow-xl backdrop:bg-slate-950/50 sm:inset-x-4 sm:top-[8dvh] sm:bottom-auto sm:mx-auto sm:max-w-2xl sm:rounded-3xl"
+    >
+      <div>
         <div className="flex items-center gap-3 border-b border-border px-5 py-4">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5 shrink-0 text-muted">
             <circle cx="11" cy="11" r="7" />
@@ -202,37 +215,56 @@ export function GlobalCommandPalette({ open, onClose }: GlobalCommandPaletteProp
           <input
             ref={inputRef}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              if (normalizeSearchTerm(event.target.value) !== term) {
+                setSearch(undefined);
+                setSelectedIndex(-1);
+              }
+            }}
+            role="combobox"
+            aria-label="Từ khóa tìm kiếm"
+            aria-autocomplete="list"
+            aria-expanded={open}
+            aria-controls={listId}
+            aria-activedescendant={activeResult ? listId + "-" + activeResult.id : undefined}
             onKeyDown={handleKeyDown}
             placeholder="Tìm từ vựng, Kanji, ngữ pháp..."
             className="min-w-0 flex-1 bg-transparent text-base font-medium outline-none placeholder:text-muted/70"
           />
-          {loading ? (
-            <span className="text-xs font-medium text-muted">Đang tìm...</span>
-          ) : (
-            <kbd className="rounded-lg border border-border bg-slate-50 dark:bg-surface-muted px-2 py-1 text-[10px] font-semibold text-muted">ESC</kbd>
-          )}
+          <button type="button" aria-label="Đóng tìm kiếm" onClick={close}
+            className="min-h-11 min-w-11 shrink-0 rounded-xl border border-border text-xl text-muted">×</button>
         </div>
 
-        <div className="max-h-[58vh] overflow-y-auto p-2.5">
-          {!normalizeSearchTerm(query) && (
+        <div className="max-h-[min(58dvh,30rem)] overflow-y-auto overscroll-contain p-2.5">
+          {loading && <p role="status" className="p-3 text-sm text-muted">Đang tìm…</p>}
+          {failed && <div role="status" className="px-3 py-2 text-sm text-muted">
+            Chưa tải được {visibleResults.length ? "một phần kết quả" : "kết quả"}.{" "}
+            <button type="button" className="min-h-11 font-semibold text-accent underline"
+              onClick={() => { setSearch(undefined); setSelectedIndex(-1); setRetry((n) => n + 1); inputRef.current?.focus(); }}>Thử lại</button>
+          </div>}
+          {!term && (
             <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Đi nhanh</p>
           )}
-          {normalizeSearchTerm(query) && !loading && visibleResults.length === 0 && (
+          {term && !loading && !failed && visibleResults.length === 0 && (
             <div className="px-5 py-10 text-center">
               <p className="text-sm font-semibold text-foreground">Không tìm thấy kết quả</p>
               <p className="mt-1 text-xs text-muted">Thử từ Nhật, cách đọc, nghĩa tiếng Việt hoặc cấp độ như N3.</p>
             </div>
           )}
 
-          <ul className="flex flex-col gap-1">
+          <ul id={listId} role="listbox" aria-label="Kết quả tìm kiếm" className="flex flex-col gap-1">
             {visibleResults.map((result, index) => {
               const active = index === selectedIndex;
               return (
-                <li key={result.id}>
+                <li key={result.id} role="presentation">
                   <button
                     type="button"
-                    onMouseMove={() => setSelectedIndex(index)}
+                    ref={active ? activeRow : undefined}
+                    id={listId + "-" + result.id}
+                    role="option"
+                    aria-selected={active}
+                    tabIndex={-1}
                     onClick={() => openResult(result)}
                     className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition ${active ? "bg-accent-soft" : "hover:bg-slate-50 dark:hover:bg-surface-muted"}`}
                   >
@@ -251,11 +283,10 @@ export function GlobalCommandPalette({ open, onClose }: GlobalCommandPaletteProp
           </ul>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-slate-50/80 px-5 py-2.5 text-[10px] font-medium text-muted dark:bg-white/5">
-          <span>↑↓ chọn · Enter mở · Esc đóng</span>
-          <span>Tìm xuyên Từ vựng · Kanji · Ngữ pháp</span>
+        <div className="min-h-2 border-t border-border bg-slate-50/80 px-5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium text-muted sm:py-2.5 dark:bg-white/5">
+          <span className="hidden sm:inline">↑↓ chọn · Enter mở · Esc đóng</span>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

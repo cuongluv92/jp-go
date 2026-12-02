@@ -350,7 +350,56 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="mb-2 text-sm font-semibold">Chọn cấp độ</h2>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold">Chọn cấp độ</h2>
+            <p className="text-xs text-muted">{questionCount} câu · {selectedKinds.length} mục luyện</p>
+          </div>
+          <StudyToolPanel title="Tùy chọn buổi luyện" icon="settings">
+            <div className="space-y-4">
+              <div>
+                <h2 className="mb-2 text-sm font-semibold">Số câu</h2>
+                <div className="grid grid-cols-3 gap-2">
+                  {[10, 15, 20].map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      aria-pressed={questionCount === count}
+                      onClick={() => setQuestionCount(count)}
+                      className={`rounded-xl border py-2 text-sm font-semibold ${questionCount === count ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface"}`}
+                    >
+                      {count} câu
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold">Chọn mục muốn luyện</legend>
+                <div className="grid gap-2 min-[420px]:grid-cols-2">
+                  {ALL_SKILL_KINDS.map((kind) => {
+                    const active = selectedKinds.includes(kind);
+                    return (
+                      <button
+                        key={kind}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleKind(kind)}
+                        className={`rounded-xl border p-3 text-left transition ${active ? "border-accent bg-accent-soft" : "border-border bg-surface"}`}
+                      >
+                        <span className={`block text-sm font-semibold ${active ? "text-accent" : "text-foreground"}`}>
+                          {active ? "✓ " : ""}{SKILL_KIND_LABELS[kind]}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-muted">{SKILL_KIND_DESCRIPTIONS[kind]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-xs text-muted">Có thể chọn một mục để luyện sâu hoặc nhiều mục để luyện xen kẽ.</p>
+              </fieldset>
+            </div>
+          </StudyToolPanel>
+        </div>
         <div className="grid grid-cols-5 gap-2">
           {JLPT_LEVELS.map((item) => (
             <button
@@ -366,50 +415,6 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
             </button>
           ))}
         </div>
-      </div>
-
-      <StudyToolPanel title="Tùy chọn buổi luyện" icon="settings"><div className="space-y-4">      <div>
-        <h2 className="mb-2 text-sm font-semibold">Số câu</h2>
-        <div className="grid grid-cols-3 gap-2">
-          {[10, 15, 20].map((count) => (
-            <button
-              key={count}
-              type="button"
-              onClick={() => setQuestionCount(count)}
-              className={`rounded-xl border py-2 text-sm font-semibold ${questionCount === count ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface"}`}
-            >
-              {count} câu
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <fieldset>
-        <legend className="mb-2 text-sm font-semibold">Chọn mục muốn luyện</legend>
-        <div className="grid gap-2 @min-[25rem]:grid-cols-2 @min-[48rem]:grid-cols-3 @min-[66rem]:grid-cols-4">
-          {ALL_SKILL_KINDS.map((kind) => {
-            const active = selectedKinds.includes(kind);
-            return (
-              <button
-                key={kind}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleKind(kind)}
-                className={`rounded-xl border p-3 text-left transition ${active ? "border-accent bg-accent-soft" : "border-border bg-surface"}`}
-              >
-                <span className={`block text-sm font-semibold ${active ? "text-accent" : "text-foreground"}`}>
-                  {active ? "✓ " : ""}{SKILL_KIND_LABELS[kind]}
-                </span>
-                <span className="mt-0.5 block text-xs text-muted">{SKILL_KIND_DESCRIPTIONS[kind]}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-xs text-muted">Có thể chọn một mục để luyện sâu hoặc nhiều mục để luyện xen kẽ.</p>
-      </fieldset></div></StudyToolPanel>
-
-      <div className="rounded-xl border border-dashed border-border p-3 text-xs leading-relaxed text-muted">
-        Buổi luyện chỉ lấy các mục đã chọn và luân phiên dạng câu để giảm lặp. Hệ thống chỉ dùng nội dung có đủ dữ liệu, không tự bịa đáp án.
       </div>
 
       <button type="button" onClick={generate} className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground">

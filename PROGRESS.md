@@ -674,3 +674,10 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Ôn Kanji và ngữ pháp dùng chung màn kết quả, báo lỗi khi tải câu hỏi và chỉ gửi lại các mục chưa xác nhận lưu. Giữ ngưỡng chấm và lịch SRS hiện có.
 - Ngày học chỉ hiện hoàn thành sau khi cập nhật thành công. Dùng khóa ngày/giai đoạn hiện có để thử lại hai lịch ôn mà không sinh trùng. Lỗi tải lộ trình, ôn và lịch sử có nút thử lại. Không đổi công thức SRS, migrate DB, sửa nội dung bài hoặc tệp hai module điện.
 - Kiểm TypeScript, build 34/34, 641 Vitest, 272 test workbook và 1.258 sơ đồ nét. Kiểm Chromium desktop/mobile với tài khoản và DB giả lập, bao gồm lỗi rồi thử lại khi lưu ngày học, từng thẻ, Kanji, ngữ pháp và lịch ôn, không bỏ câu khi SRS đổi, nhập IME, từ thiếu đáp án điền khuyết, nối từ, điều hướng lỗi sai và lịch sử giờ Nhật. Kiểm ghi tiến độ bằng tài khoản thật trên Production chưa thực hiện.
+
+## UX · Rà soát điều hướng, tìm kiếm và nhóm Tango · 2026-12-02 JST
+
+- Trang chủ đưa nhóm Bộ từ vựng lên trước Ôn nền tảng. Tango N3 vẫn mở bộ hiện hành. Từ vựng N2 giữ đúng bộ JLPT đang dùng. Tango N1 trở lại ô chờ, ghi rõ chưa có nội dung và không dẫn sang Sổ luyện dịch. Sổ luyện dịch vẫn truy cập từ Ngữ pháp N1. Đợt này không thêm dữ liệu Tango N1.
+- Menu dạng điện thoại mở được ở khung tablet và có lối tìm Từ vựng, Kanji, Ngữ pháp ở đầu menu. Menu và tìm kiếm dùng dialog gốc, với Escape, đóng bằng nút, giữ phím Tab trong bảng, trả focus và cuộn riêng. Kết quả tìm đang chọn tự cuộn vào tầm nhìn, phản hồi cũ không ghi đè truy vấn mới và nếu một nguồn lỗi vẫn hiện kết quả của nguồn còn lại.
+- Nút tùy chọn buổi luyện nằm bên phải hàng tiêu đề, số câu và số mục đã chọn hiện ngay bên dưới. Sửa giao diện trên khung tiếng Nhật dùng chung, không chỉnh dữ liệu, bài học hoặc các tuyến của hai module điện.
+- TypeScript, build 34/34 và 641 Vitest đạt. Kiểm Chromium tại 320, 390, 820 (tối) và 1440 px, gồm thứ tự Tango, ô chờ N1, Escape/focus, bàn phím tìm kiếm, phản hồi chậm và lỗi một phần, cấu hình buổi luyện và kiểm tràn ngang ở các trang chính. Thiết bị thật và máy in vật lý chưa được kiểm trong đợt này.

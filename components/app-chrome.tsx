@@ -89,7 +89,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
       const commandK = (event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === "k";
       const slashSearch = event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !isTyping;
 
-      if (commandK || slashSearch) {
+      if ((commandK || slashSearch) && !document.querySelector("dialog[open]")) {
         event.preventDefault();
         setCommandOpen(true);
       }
@@ -175,7 +175,9 @@ export function AppChrome({ children }: { children: ReactNode }) {
         <DetailQuickNavigator variant="bottom" />
       </main>
       <BottomNav desktopMode={false} />
-      <MobileNavDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <MobileNavDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)}
+        onSearch={isElectricalPage ? undefined : () => { setMobileMenuOpen(false); setCommandOpen(true); }} />
+      <GlobalCommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
     </>
   );
 }
