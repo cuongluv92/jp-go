@@ -38,10 +38,10 @@ function examplesForUsage(examples: GrammarExampleRow[], usageId: string | null)
   return examples.filter((e) => e.usage_id === usageId).sort((a, b) => a.example_no - b.example_no);
 }
 
-function ExampleList({ examples }: { examples: GrammarExampleRow[] }) {
+function ExampleList({ examples, showCoverageHint = true }: { examples: GrammarExampleRow[]; showCoverageHint?: boolean }) {
   return (
     <div className="mt-2">
-      {examples.length < 3 && (
+      {showCoverageHint && examples.length < 3 && (
         <p className="mb-2 rounded-lg border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/10 p-2 text-[11px] text-amber-900 dark:text-amber-200">
           Mới có {examples.length}/3 ngữ cảnh đã kiểm tra; chưa tự điền câu còn thiếu.
         </p>
@@ -224,6 +224,13 @@ export function GrammarDetailClient({ id }: { id: string }) {
         </div>
       )}
 
+      {hasMultipleUsages && rootExamples.some((ex) => ex.linked_vocab_id) && (
+        <div className="rounded-xl border border-border bg-surface p-3">
+          <h2 className="text-sm font-semibold text-foreground">Ví dụ liên kết từ vựng</h2>
+          <ExampleList examples={rootExamples.filter((ex) => ex.linked_vocab_id)} showCoverageHint={false} />
+        </div>
+      )}
+
       {hasNotesBlock && (
         <div className="rounded-xl border border-amber-200 dark:border-amber-500/25 bg-amber-50 dark:bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
           {detail.notes && !hasMultipleUsages && <p className="whitespace-pre-line">{detail.notes}</p>}
@@ -242,7 +249,11 @@ export function GrammarDetailClient({ id }: { id: string }) {
         <h2 className="mb-2 text-sm font-semibold text-foreground">Bài tập</h2>
         {translationLesson ? (
           <N5TranslationPractice key={translationLesson.id} lesson={translationLesson} level={detail.level === "N1" ? "N1" : detail.level === "N2" ? "N2" : detail.level === "N3" ? "N3" : detail.level === "N4" ? "N4" : "N5"} meaning={detail.meaning_vi} />
-        ) : detail.questions.length === 0 ? (
+        ) : null}
+        {translationLesson && detail.level === "N1" && detail.questions.length > 0 && (
+          <h3 className="mb-2 mt-4 text-xs font-semibold text-foreground">Trắc nghiệm củng cố</h3>
+        )}
+        {translationLesson && (detail.level !== "N1" || detail.questions.length === 0) ? null : detail.questions.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-3 text-xs text-muted">Chưa có bài tập.</p>
         ) : !quizStarted ? (
           <button
