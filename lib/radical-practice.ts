@@ -7,6 +7,6 @@ export const radicalLessons:Record<number,RadicalLesson>=Object.fromEntries(rows
 export type RadicalQuestion={radical:Radical;choices:Radical[]};
 const label=(r:Radical)=>r.name+" · "+r.meaning;
 function shuffle<T>(items:readonly T[],random:()=>number){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-export function makeRadicalRound(pool:readonly Radical[],random:()=>number=Math.random,limit=10):RadicalQuestion[]{
- return shuffle(pool,random).slice(0,limit).map(radical=>{const seen=new Set([label(radical)]);const distractors:Radical[]=[];for(const r of shuffle(radicals,random)){if(seen.has(label(r)))continue;seen.add(label(r));distractors.push(r);if(distractors.length===3)break;}return {radical,choices:shuffle([radical,...distractors],random)};});
+export function makeRadicalRound(pool:readonly Radical[],random:()=>number=Math.random,limit=10,shuffleTargets=true):RadicalQuestion[]{
+ return (shuffleTargets?shuffle(pool,random):[...pool]).slice(0,limit).map(radical=>{const seen=new Set([label(radical)]);const distractors:Radical[]=[];for(const r of shuffle(radicals,random)){if(seen.has(label(r)))continue;seen.add(label(r));distractors.push(r);if(distractors.length===3)break;}return {radical,choices:shuffle([radical,...distractors],random)};});
 }

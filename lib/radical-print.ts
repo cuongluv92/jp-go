@@ -6,4 +6,4 @@ export function radicalPrintPages<T>(rows:readonly T[],perPage:RadicalPrintSize)
 export function radicalPrintDensity(length:number):RadicalPrintSize{return length<=5?5:length<=10?10:length<=15?15:20;}
 export function radicalPrintCellCount(length:number,copies:RadicalPrintSettings["copies"]){return copies*(radicalPrintDensity(length)===5?2:1);}
 export type RadicalPrintScope="visible"|"batch"|"all";
-export function radicalPrintSelection<T>(rows:readonly T[],page:number,scope:RadicalPrintScope,perPage:RadicalPrintSize){const start=Math.max(0,page)*10;return scope==="all"?rows:rows.slice(start,start+(scope==="visible"?10:perPage));}
+export function radicalPrintSelection<T>(rows:readonly T[],page:number,scope:RadicalPrintScope,perPage:RadicalPrintSize,visibleSize=10){const size=Math.max(1,Math.floor(visibleSize));const start=Math.max(0,page)*size;return scope==="all"?rows:rows.slice(start,start+(scope==="visible"?size:perPage));}
