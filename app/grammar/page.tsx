@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
-import { StudyIconButton } from "@/components/study-tool-panel";
+import { StudyIconButton, StudyIconLink } from "@/components/study-tool-panel";
 import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { SkeletonRows } from "@/components/skeleton";
@@ -115,6 +115,7 @@ function GrammarListContent() {
   }
 
   const tone = JLPT_TONES[level];
+  const workbookHref = level === "N5" ? "/grammar/translation" : `/grammar/translation/${level.toLowerCase()}`;
   const lessonCount = getLessonCount(grammarList.length, LESSON_SIZES.grammar);
   const displayedGrammar = useMemo(
     () => sliceLesson(grammarList, selectedLesson, LESSON_SIZES.grammar),
@@ -138,8 +139,11 @@ function GrammarListContent() {
             {grammarList.length} mẫu · {lessonCount} bài · khoảng {LESSON_SIZES.grammar} mẫu/bài
           </p>
         </div>
-        <StudyIconButton title={exporting ? "Đang xuất Excel" : "Xuất Excel"} icon="download"
-          onClick={handleExport} disabled={exporting} aria-busy={exporting} />
+        <div className="flex gap-1.5">
+          <StudyIconLink title={`In sổ luyện dịch ${level}`} icon="print" href={workbookHref+"?mode=print"} />
+          <StudyIconButton title={exporting ? "Đang xuất Excel" : "Xuất Excel"} icon="download"
+            onClick={handleExport} disabled={exporting} aria-busy={exporting} />
+        </div>
       </div>
 
       <Link href="/foundations?section=pair-workshop" className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">自動詞・他動詞 · Kho 100 cặp động từ →</Link>
@@ -170,8 +174,8 @@ function GrammarListContent() {
         })}
       </div>
 
-      <Link href={level === "N5" ? "/grammar/translation" : `/grammar/translation/${level.toLowerCase()}`} className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
-        Sổ luyện dịch {level} · Luyện viết, đọc hiểu, in A4 →
+      <Link href={workbookHref} className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
+        Sổ luyện dịch {level} · Luyện viết và đọc hiểu →
       </Link>
 
       {loadError && grammarList.length > 0 && (

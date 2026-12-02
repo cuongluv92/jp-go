@@ -288,8 +288,8 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
   </section>;
 }
 
-export function N5TranslationPractice({ lesson, workbook = false, level = "N5", initialMode = "write", startTimed = false }: {
-  lesson: N5TranslationLesson; meaning?: string; workbook?: boolean; level?: WorkbookLevel; initialMode?: Mode; startTimed?: boolean;
+export function N5TranslationPractice({ lesson, workbook = false, level = "N5", initialMode = "write", startTimed = false, openPrint = false }: {
+  lesson: N5TranslationLesson; meaning?: string; workbook?: boolean; level?: WorkbookLevel; initialMode?: Mode; startTimed?: boolean; openPrint?: boolean;
 }) {
   const { lessons, reviews, conversations } = curriculum[level];
   const conversation = conversations.find(c=>c.id===lesson.id);
@@ -324,7 +324,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
     <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={true} onTimedChange={setTimedReading}/>
   </section>;
   return <section className="rounded-2xl border border-border bg-surface p-4">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3><StudyToolPanel title="In A4 / Lưu PDF" icon="print">
+    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3><StudyToolPanel title="In A4 / Lưu PDF" icon="print" initiallyOpen={openPrint}>
       <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
@@ -406,6 +406,6 @@ function WorkbookLessons({ level, entry }: { level: WorkbookLevel; entry: string
       <Link href={"/grammar/"+lesson.id} className={control + " text-accent"}>Lý thuyết</Link>
       <button type="button" className={control} disabled={number===lessons.length} onClick={()=>changeLesson(number+1)}>Bài sau →</button>
     </div>
-    <N5TranslationPractice key={lesson.id} lesson={lesson} level={level} workbook initialMode={directEntry && firstDialogue ? "conversation" : "write"} startTimed={directEntry && !!firstReview} />
+    <N5TranslationPractice key={lesson.id} lesson={lesson} level={level} workbook initialMode={directEntry && firstDialogue ? "conversation" : "write"} startTimed={directEntry && !!firstReview} openPrint={directEntry && entry === "print"} />
   </div>;
 }

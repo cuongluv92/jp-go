@@ -649,3 +649,5 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Đặt icon máy in và bút cạnh tiêu đề kho Từ vựng/Kanji. Icon máy in mở ngay bảng tùy chọn, icon bút vào luyện trực tiếp. Bộ thủ có cả hai công cụ ở đầu trang. Đưa lối in giáo trình tổng hợp lên đầu Ôn nền tảng. Các điểm in còn lại gồm phiếu từng bài nền tảng và Sổ luyện dịch N5–N1.
 - Từ vựng chọn phần 10/15/20 từ hoặc cả bài, ẩn số thứ tự và họ tên/ngày. Kanji có mẫu đầy đủ, chữ lớn và tự nhớ cách đọc. Bộ thủ có mẫu mặc định, chữ lớn và đen trắng để ôn nhanh. Sổ luyện dịch có chữ lớn và tùy chọn kèm Đọc hiểu tổng hợp. Giáo trình có A4 dọc/ngang, chữ lớn, chọn chuyên đề và kèm đáp án.
 - Đồng bộ icon cho Xuất Excel, bộ lọc từ vựng/bộ thủ, tùy chọn buổi luyện và thống kê chi tiết. Giữ nhãn truy cập trên mọi nút icon. Giữ nút bắt đầu bài, nghe và chấm bài có nhãn trực tiếp.
+
+- Hậu kiểm Production ở `bec957684a40d0e7145a85d356d6b816c09df61e` đã mở được bảng in Từ vựng, Kanji và Sổ luyện dịch. Bổ sung icon máy in ngay ở đầu danh sách Ngữ pháp N5–N1, mở thẳng bảng in của sổ đúng cấp độ. Đường dẫn học Sổ luyện dịch vẫn mở ở chế độ học mặc định.

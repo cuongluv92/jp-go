@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, type ComponentPropsWithRef, type ReactNode } from "react";
 import styles from "./study-tool-panel.module.css";
 
@@ -13,12 +14,22 @@ const paths = {
 
 type StudyIcon = keyof typeof paths;
 
+function ToolIcon({ icon }: { icon: StudyIcon }) {
+  return <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[icon]}/></svg>;
+}
+
+export function StudyIconLink({ title, icon, href }: { title: string; icon: StudyIcon; href: string }) {
+  return <Link href={href} className={styles.tool} aria-label={title} title={title} prefetch={false}>
+    <ToolIcon icon={icon} />
+  </Link>;
+}
+
 export function StudyIconButton({ title, icon, children, ...props }: ComponentPropsWithRef<"button"> & {
   title: string; icon: StudyIcon;
 }) {
   return <button type="button" className={styles.tool} aria-label={title} title={title} {...props}>
-    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[icon]}/></svg>
+    <ToolIcon icon={icon} />
     {children}
   </button>;
 }
