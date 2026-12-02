@@ -42,7 +42,10 @@ export function AppChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isLoginPage = pathname === "/login";
   const isDenkenExamCatalog = pathname === "/denken/kakomon";
-  const [layoutMode, setLayoutMode] = useState<LayoutMode>("mobile");
+  const [preferredLayout, setPreferredLayout] = useState<LayoutMode | null>(null);
+  const [wideScreen, setWideScreen] = useState(false);
+  const isElectricalPage = getPageKind(pathname) === "exam";
+  const layoutMode = preferredLayout ?? (wideScreen && !isElectricalPage ? "desktop" : "mobile");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -52,12 +55,14 @@ export function AppChrome({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
+    // Chọn khi mở app để việc đổi chiều rộng không làm mất bài đang làm.
+    setWideScreen(window.matchMedia("(min-width: 1024px)").matches);
     try {
       const savedMode = window.localStorage.getItem(LAYOUT_STORAGE_KEY);
-      if (savedMode === "desktop" || savedMode === "mobile") setLayoutMode(savedMode);
+      if (savedMode === "desktop" || savedMode === "mobile") setPreferredLayout(savedMode);
       setSidebarCollapsed(window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1");
     } catch {
-      // localStorage có thể bị chặn; khi đó chỉ dùng chế độ mặc định.
+      // Chế độ tự động vẫn dùng được khi localStorage bị chặn.
     }
   }, []);
 
@@ -103,7 +108,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
 
   function toggleLayoutMode() {
     const nextMode: LayoutMode = isDesktopMode ? "mobile" : "desktop";
-    setLayoutMode(nextMode);
+    setPreferredLayout(nextMode);
     if (nextMode === "mobile") setCommandOpen(false);
     try {
       window.localStorage.setItem(LAYOUT_STORAGE_KEY, nextMode);
@@ -150,7 +155,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
           {/* Sidebar chỉ đóng/mở qua nút gạt ☰ ở TopHeader (toggleSidebar) -
               không tự đóng khi bấm 1 mục điều hướng, theo yêu cầu người dùng. */}
           {!sidebarCollapsed && <BottomNav desktopMode />}
-          <main className={`${styles.desktopMain} min-w-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-6 lg:px-8`}>
+          <main className={`${styles.desktopMain} ${isElectricalPage ? "" : "@container"} min-w-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-6 lg:px-8`}>
             <DetailQuickNavigator variant="top" />
             {children}
             <DetailQuickNavigator variant="bottom" />
@@ -164,7 +169,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
   return (
     <>
       <TopHeader desktopMode={false} onToggleDesktop={toggleLayoutMode} onOpenMenu={() => setMobileMenuOpen(true)} />
-      <main className={`${styles.mobileMain} mx-auto w-full flex-1 px-4 pb-24 pt-4 ${isDenkenExamCatalog ? "max-w-6xl" : "max-w-md sm:max-w-lg"}`}>
+      <main className={`${styles.mobileMain} ${isElectricalPage ? "" : "@container"} mx-auto w-full flex-1 px-4 pb-24 pt-4 ${isDenkenExamCatalog ? "max-w-6xl" : "max-w-md sm:max-w-lg"}`}>
         <DetailQuickNavigator variant="top" />
         {children}
         <DetailQuickNavigator variant="bottom" />

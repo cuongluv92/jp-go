@@ -52,15 +52,15 @@ export default function StudyToolsPage(){
   return <div className="space-y-4">
     <div><h1 className="text-xl font-bold">Học nâng cao</h1><p className="text-sm text-muted">Ôn từ đã lưu, luyện lại mục hay sai hoặc mở bài tập theo cấp độ.</p></div>
     {!session && !otherSession && <>
-    <SentenceNotebook />
     <div className="flex flex-wrap gap-2">{studyLevels.map(l=><button key={l} type="button" className={control+(level===l?" border-accent text-accent font-semibold":"")} aria-pressed={level===l} onClick={()=>changeLevel(l)} disabled={!!session||!!otherSession}>{l}</button>)}</div>
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <div className="grid grid-cols-2 gap-2 @min-[40rem]:grid-cols-3">
       <Link href={workbook+"?mode=conversation"} className="rounded-xl border border-accent bg-accent-soft p-3 text-sm"><strong>Shadowing & đóng vai</strong><p className="mt-1">Vào bài hội thoại {level}.</p></Link>
       <Link href={workbook+"?mode=timed"} className="rounded-xl border border-border bg-surface p-3 text-sm"><strong>Đọc hiểu tính giờ</strong><p className="mt-1">Mở bài đọc tổng hợp {level}.</p></Link>
       <Link href={foundationEntries.listening} className="rounded-xl border border-border bg-surface p-3 text-sm">
         <strong>Luyện nghe phân biệt âm</strong><p className="mt-1">Nghe và phân biệt các cặp âm tiếng Nhật dễ nhầm.</p>
       </Link>
     </div>
+    <SentenceNotebook />
     </>}
     {session?<section className="space-y-2"><button type="button" className={control} onClick={()=>setSession(null)}>Thoát phiên ôn</button><ReviewFlashcardExercise words={session} onComplete={()=>setSession(null)}/></section>:otherSession?<section className="space-y-2"><button type="button" className={control} onClick={()=>{setOtherSession(null);setOther(null);}}>Thoát phiên ôn</button>{otherSession.type==="kanji"?<KanjiReviewSession userId={otherSession.userId} kanjiIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>:<GrammarReviewSession userId={otherSession.userId} grammarIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>}</section>:<>
       <div className="flex gap-2 flex-wrap"><button type="button" className={control} aria-pressed={tab==="favorite"} onClick={()=>{setTab("favorite");setPage(0);}}>Sổ từ ({favoriteCount})</button><button type="button" className={control} aria-pressed={tab==="weak"} onClick={()=>{setTab("weak");setPage(0);}}>Điểm yếu ({weakCount})</button></div>

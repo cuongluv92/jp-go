@@ -186,73 +186,6 @@ html[data-jp-layout="desktop"] main button {
   -webkit-tap-highlight-color: transparent;
 }
 
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.8fr);
-  gap: 20px;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(1) {
-  grid-column: 1 / -1;
-  margin: 0;
-  min-height: 178px;
-  border-radius: 28px;
-  padding: 30px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(1) h1 {
-  font-size: 1.75rem;
-  line-height: 2.15rem;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(2) {
-  grid-column: 1 / -1;
-  gap: 12px;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(2) > * {
-  min-height: 72px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-radius: 16px;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(2) > a:hover {
-  transform: translateY(-2px);
-  border-color: rgba(67, 56, 202, 0.3);
-  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.35);
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(3) {
-  grid-column: 1;
-  grid-row: 3 / span 2;
-  align-self: stretch;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--surface) 95%, transparent);
-  padding: 24px;
-  box-shadow: 0 16px 38px -30px rgba(15, 23, 42, 0.35);
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(4),
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(5) {
-  grid-column: 2;
-  align-self: start;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(4) {
-  grid-row: 3;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(5) {
-  grid-row: 4;
-}
-
 /* Dashboard: full width but capped so stat cards don't stretch absurdly
    wide on ultra-wide monitors - the grid columns below do the real work of
    using the extra space. */
@@ -269,14 +202,6 @@ html[data-jp-layout="desktop"][data-jp-page="progress"] main > div {
 html[data-jp-layout="desktop"][data-jp-page="exam"] main > div {
   width: 100%;
   max-width: 1600px;
-}
-
-/* List pages: use the extra horizontal space instead of stretching one row. */
-html[data-jp-layout="desktop"][data-jp-page="vocabulary"] main > div > ul,
-html[data-jp-layout="desktop"][data-jp-page="grammar"] main > div > ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
 }
 
 html[data-jp-layout="desktop"][data-jp-page="vocabulary"] main > div > ul > li,
@@ -298,16 +223,6 @@ html[data-jp-layout="desktop"][data-jp-page="grammar"] main > div > ul > li > a:
   transform: translateY(-2px);
   border-color: rgba(67, 56, 202, 0.28);
   box-shadow: 0 14px 30px -22px rgba(15, 23, 42, 0.42);
-}
-
-html[data-jp-layout="desktop"][data-jp-page="vocabulary"] main > div > ul > li:only-child,
-html[data-jp-layout="desktop"][data-jp-page="grammar"] main > div > ul > li:only-child {
-  grid-column: 1 / -1;
-}
-
-html[data-jp-layout="desktop"][data-jp-page="kanji"] main > div > ul {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
 }
 
 html[data-jp-layout="desktop"][data-jp-page="kanji"] main > div > ul > li > a {
@@ -407,21 +322,6 @@ html[data-jp-layout="desktop"][data-jp-page="generic"] main > div {
   animation-name: kanji-stroke-draw;
   animation-timing-function: ease-in-out;
   animation-fill-mode: both;
-}
-
-@media (max-width: 980px) {
-  html[data-jp-layout="desktop"][data-jp-page="home"] main > div {
-    grid-template-columns: 1fr;
-  }
-
-  html[data-jp-layout="desktop"][data-jp-page="home"] main > div > section:nth-of-type(n) {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  html[data-jp-layout="desktop"][data-jp-page="kanji"] main > div > ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

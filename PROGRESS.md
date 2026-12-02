@@ -659,3 +659,10 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Hội thoại và Shadowing hiển thị lỗi phát giọng mẫu. Khi bắt đầu thu, Shadowing dừng giọng mẫu trước khi xin quyền micro. Cơ chế thu âm vẫn cục bộ.
 - Ba trình bài tập dùng xử lý bàn phím chung. Gõ tiếng Nhật chỉ được chấm sau khi hoàn tất chuyển chữ. Sau khi chấm, bàn phím chuyển tới phản hồi. Chu kỳ ghi kết quả và lịch ôn tiếp tục dùng logic hiện hành.
 - Đã chạy 641 test, TypeScript và build cục bộ. Chromium kiểm kích thước 390, 820 và 1440 px với dữ liệu Supabase và phương tiện giả lập, gồm nộp bài một phần, nhảy tới dẫn chứng, phát lại âm đúng và lỗi micro. Giọng Nhật và micro vật lý cần tự kiểm trên thiết bị. Đợt này thay đổi giao diện và thao tác, không sửa nội dung bài học hay tính năng đề thi điện.
+
+## UX desktop · Bố cục thẻ và vị trí in · 2026-12-02 JST
+
+- Tạm dừng mục 4 để sửa giao diện máy tính. Trang chủ dùng hai cột khi vùng nội dung đủ rộng, đưa Luyện tập, Flashcard, Ôn tập và Học nâng cao lên đầu. Kho Từ vựng, Kanji, Ngữ pháp và Ôn nền tảng phân cột theo chiều rộng thực của nội dung. Bỏ các quy tắc CSS cũ ép hàng dài hoặc số cột cố định.
+- Phần tiếng Nhật tự mở giao diện desktop từ 1024 px khi người dùng chưa từng chọn chế độ. Giữ tùy chọn đã lưu và chế độ mặc định của các tuyến điện. Không đổi bố cục khung giữa phiên khi chỉnh kích thước cửa sổ.
+- Icon in nằm ngoài cùng bên phải hàng tiêu đề ở các kho, phiếu luyện viết và sổ luyện dịch. Khi đang viết, nút ở đầu phiếu mở thẳng tùy chọn A4. Các điểm in bộ thủ, ôn nền tảng và giáo trình tiếp tục nằm bên phải.
+- Đã kiểm bằng Chromium ở 320, 390, 820, 1024, 1280 và 1440 px. Kiểm lưới, vị trí icon, chuyển từ luyện viết sang in, Escape trả focus, giao diện tối và tùy chọn chế độ đã lưu. TypeScript, 641 Vitest, 272 test workbook, 1258 sơ đồ nét và build 34/34 đạt. Dữ liệu kiểm cục bộ là giả lập. Không sửa bài học, dữ liệu người dùng hoặc hai module điện.

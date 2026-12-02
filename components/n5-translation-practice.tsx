@@ -329,7 +329,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
     <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={true} onTimedChange={setTimedReading}/>
   </section>;
   return <section className="rounded-2xl border border-border bg-surface p-4">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3><StudyToolPanel title="In A4 / Lưu PDF" icon="print" initiallyOpen={openPrint}>
+    <div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div><StudyToolPanel title="In A4 / Lưu PDF" icon="print" initiallyOpen={openPrint}>
       <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
@@ -341,7 +341,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
       <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={printLarge} onChange={event=>setPrintLarge(event.target.checked)} /> Chữ lớn</label>
       {printFurigana && !tokensReady && <p className="mt-1 text-xs text-muted">Để in ngay khi chưa tải xong, bỏ chọn furigana.</p>}
       <button type="button" disabled={!mounted || (printFurigana && !tokensReady)} onClick={() => window.print()} className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50">In A4 / Lưu PDF</button>
-    </StudyToolPanel>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
+    </StudyToolPanel></div>
     <ReadJapanese text={lesson.titleJp} tokens={tokens} compact className="text-sm text-muted"/>
     {level === "N4" && <p className="mt-1 text-xs text-muted">Giai đoạn {Math.ceil(lesson.number / 23)}/4 · {lesson.pairs.length} mục dịch</p>}
     {level === "N3" && <p className="mt-1 text-xs text-muted">Giai đoạn {lesson.number<=40?1:lesson.number<=90?2:3}/3 · {lesson.pairs.length} mục dịch (mỗi mục gồm nhiều câu)</p>}

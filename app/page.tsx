@@ -103,25 +103,33 @@ export default function HomePage() {
   const grammarCountForLevel = grammarCounts?.[selectedLevel] ?? 0;
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="rounded-3xl border border-border bg-gradient-to-br from-accent-soft to-surface p-5 sm:p-6">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Buổi học hôm nay</h1>
-        <Link href="/plan" className="mt-4 inline-flex min-h-12 items-center gap-3 rounded-xl border-b-[3px] border-black/20 bg-accent px-5 font-semibold text-accent-foreground shadow-sm active:translate-y-px">
-          <span>{plan ? "Tiếp tục lộ trình" : "Mở lộ trình học"}</span><span aria-hidden>→</span>
-        </Link>
-        {dueCount > 0 && (
-          <Link href="/review" className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-accent-soft px-3.5 py-2.5 text-sm font-semibold text-accent transition active:scale-[0.98]">
-            <span>🔔 {dueCount} mục đang đến hạn ôn tập</span>
-            <span className="text-xs">Ôn ngay →</span>
+    <div className="mx-auto grid max-w-6xl gap-4 @min-[42rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <section className="rounded-2xl border border-border bg-gradient-to-br from-accent-soft to-surface p-4 @min-[42rem]:p-5">
+        <h1 className="text-xl font-bold tracking-tight text-foreground">Buổi học hôm nay</h1>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href="/plan" className="inline-flex min-h-11 items-center gap-2 rounded-xl border-b-[3px] border-black/20 bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-sm active:translate-y-px">
+            {plan ? "Tiếp tục lộ trình" : "Mở lộ trình học"} <span aria-hidden>→</span>
           </Link>
-        )}
+          {dueCount > 0 && (
+            <Link href="/review" className="inline-flex min-h-11 items-center rounded-xl border border-accent/30 bg-surface px-3 text-sm font-semibold text-accent">
+              Ôn ngay · {dueCount} mục đến hạn
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold text-foreground">Luyện nhanh</h2>
+        <div className="grid grid-cols-2 gap-2">
+          <HomeTile href="/practice" title="Luyện tập" />
+          <HomeTile href="/flashcards" title="Flashcard" />
+          <HomeTile href="/review" title="Ôn tập" detail={dueCount ? `${dueCount} mục đến hạn` : undefined} />
+          <HomeTile href="/study-tools" title="Học nâng cao" />
+        </div>
       </section>
 
       <section className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-foreground">Khám phá nội dung</h2>
-          <span className="text-xs text-muted">Chọn cấp độ</span>
-        </div>
+        <h2 className="text-sm font-semibold text-foreground">Kho học JLPT</h2>
         <LevelChips level={selectedLevel} onChange={setSelectedLevel} />
         <SectionTiles
           level={selectedLevel}
@@ -131,59 +139,50 @@ export default function HomePage() {
         />
       </section>
 
-      <section className="grid grid-cols-3 gap-2">
-        <Link href="/vocabulary?collection=tango-n3" className="rounded-xl border border-border bg-surface px-2 py-2 text-center">
-          <span className="font-jp block text-xs font-bold">単語 N3</span>
-          <span className="mt-0.5 block text-[10px] text-muted">{tangoN3Count}</span>
-        </Link>
-        <Link href="/vocabulary?level=N2" className="rounded-xl border border-border bg-surface px-2 py-2 text-center">
-          <span className="font-jp block text-xs font-bold">単語 N2</span>
-          <span className="mt-0.5 block text-[10px] text-muted">{levelCounts.N2}</span>
-        </Link>
-        <Link href="/grammar/translation/n1" className="rounded-xl border border-border bg-surface px-2 py-2 text-center">
-          <span className="font-jp block text-xs font-bold">JLPT N1</span>
-          <span className="mt-0.5 block text-[10px] text-muted">Sổ luyện dịch</span>
-        </Link>
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold text-foreground">Ôn nền tảng</h2>
+        <div className="grid grid-cols-2 gap-2">
+          <HomeTile href="/foundations" title="Ôn nền tảng" detail="Phát âm, ngữ pháp, giao tiếp" />
+          <HomeTile href="/foundations?section=radicals" title="214 bộ thủ" detail="Luyện viết · in A4" />
+          <HomeTile href="/foundations?section=pair-workshop" title="100 cặp động từ" detail="Tự động từ · tha động từ" />
+        </div>
       </section>
 
-      <div className="grid grid-cols-2 gap-2"><Link href="/foundations?section=radicals" className="rounded-2xl border border-accent bg-accent-soft p-3"><span className="block font-jp text-lg">部首</span><strong>214 bộ thủ</strong><span className="block text-xs">Luyện viết · A4 →</span></Link><Link href="/foundations?section=pair-workshop" className="rounded-2xl border border-accent bg-accent-soft p-3"><span className="block font-jp text-lg">自動詞・他動詞</span><strong>100 cặp động từ</strong><span className="block text-xs">Đối chiếu · luyện tập →</span></Link></div>
-      <Link href="/foundations" className="rounded-2xl border border-accent bg-accent-soft p-4">
-        <p className="font-jp text-xs text-accent">日本語の基礎</p><p className="font-bold">Ôn lại nền tảng tiếng Nhật →</p><p className="mt-1 text-xs">Phát âm, biến âm, Kanji, ngữ pháp và giao tiếp · chọn chủ đề cần củng cố.</p>
-      </Link>
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold text-foreground">Ôn thi chứng chỉ</h2>
-        <Link
-          href="/exam"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-4 shadow-sm transition active:scale-[0.98]"
-        >
-          <div className="min-w-0">
-            <p className="font-jp truncate text-base font-bold">2級電気工事施工管理</p>
-            <p className="mt-0.5 text-xs text-muted">Sách + đề thi ôn chứng chỉ quản lý thi công điện</p>
-          </div>
-          <span className="shrink-0 text-accent">→</span>
-        </Link>
-        <Link href="/denken" className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-4 shadow-sm">
-          <div>
-            <p className="font-jp text-base font-bold">電験三種</p>
-            <p className="mt-0.5 text-xs text-muted">Mục lục học và công thức</p>
-          </div>
-          <span className="text-accent">→</span>
-        </Link>
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold text-foreground">Tài liệu theo cấp</h2>
+        <div className="grid grid-cols-3 gap-2">
+          <HomeTile href="/vocabulary?collection=tango-n3" title="Tango N3" detail={`${tangoN3Count} từ`} />
+          <HomeTile href="/vocabulary?level=N2" title="Từ vựng N2" detail={`${levelCounts.N2} từ`} />
+          <HomeTile href="/grammar/translation/n1" title="JLPT N1" detail="Sổ luyện dịch" />
+        </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 gap-2 self-end" aria-label="Tiến độ học tập">
         <StatCard label="Tiến độ lộ trình" value={`${planProgressPercent}%`} hint={plan ? `${completedDays.length}/${days.length} ngày` : undefined} />
         <StatCard label="Chuỗi ngày học" value={`🔥 ${streak}`} hint="ngày liên tục" />
       </section>
 
-      <section className="grid grid-cols-2 gap-3">
-        <Link href="/practice" className="flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">Luyện tập</Link>
-        <Link href="/flashcards" className="flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">Học bằng Flashcard</Link>
-        <Link href="/review" className="relative flex items-center justify-center rounded-2xl border border-accent px-4 py-3 text-center text-sm font-semibold text-accent transition active:scale-[0.98]">
-          Ôn tập
-          {dueCount > 0 && <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground">{dueCount}</span>}
-        </Link>
+      <section className="flex flex-col gap-3 @min-[42rem]:col-span-2">
+        <h2 className="text-sm font-semibold text-foreground">Ôn thi chứng chỉ</h2>
+        <div className="grid gap-2 @min-[34rem]:grid-cols-2">
+          <HomeTile href="/exam" title="2級電気工事施工管理" detail="Sách và đề thi quản lý thi công điện" japanese />
+          <HomeTile href="/denken" title="電験三種" detail="Mục lục học và công thức" japanese />
+        </div>
       </section>
     </div>
+  );
+}
+
+function HomeTile({ href, title, detail, japanese }: {
+  href: string;
+  title: string;
+  detail?: string;
+  japanese?: boolean;
+}) {
+  return (
+    <Link href={href} className="flex min-h-12 min-w-0 flex-col justify-center gap-0.5 rounded-xl border border-b-[3px] border-border bg-surface px-3 py-2 shadow-sm hover:border-accent/50 hover:bg-accent-soft active:translate-y-px">
+      <span lang={japanese ? "ja" : undefined} className={`break-words text-sm font-semibold ${japanese ? "font-jp" : ""}`}>{title}</span>
+      {detail && <span className="text-xs text-muted">{detail}</span>}
+    </Link>
   );
 }

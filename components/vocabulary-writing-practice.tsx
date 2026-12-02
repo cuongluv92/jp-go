@@ -80,7 +80,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  if(tab==="memory")return <MemoryWriting title={"Tự viết từ vựng "+level} square={false} items={vocabularyMemoryItems(words)} onBack={()=>setTab("quiz")}/>;
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
-  <div className="flex items-start justify-between gap-2">  <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1>{tab==="print" && <StudyToolPanel title="In phiếu từ vựng A4" icon="print" initiallyOpen={firstPrint.current}><div className="space-y-3">
+  <div className="flex items-start justify-between gap-2">  <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1>{tab==="print" ? <StudyToolPanel title="In phiếu từ vựng A4" icon="print" initiallyOpen={firstPrint.current}><div className="space-y-3">
     {lessonPicker}
     <label className="block text-sm">Số từ mỗi phần
       <select className={control+" mt-1 block w-full"} value={batchSize} onChange={event=>{
@@ -107,9 +107,9 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     <p className="text-xs text-muted">A4 {layout.orientation==="landscape"?"ngang":"dọc"} · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printed.words.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
 
     <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!printed.words.length||accentBatch.loading||(showAccent&&visible.reading&&accentBatch.errors.length>0)} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
-</div></StudyToolPanel>}</div><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
+</div></StudyToolPanel> : <StudyIconButton title="Mở phiếu in A4" icon="print" onClick={()=>{firstPrint.current=true;setTab("print");}}/>}</div><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
   {tab!=="print" && lessonPicker}
-  <div className="flex flex-wrap gap-2">{tab!=="print" && <StudyIconButton title="Mở phiếu in A4" icon="print" onClick={()=>{firstPrint.current=true;setTab("print");}}/>}<button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button><button type="button" className={control} onClick={()=>setTab("memory")} disabled={!words.length}>Tự viết bằng bút</button></div>
+  <div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button><button type="button" className={control} onClick={()=>setTab("memory")} disabled={!words.length}>Tự viết bằng bút</button></div>
   {tab==="print"?<section className="space-y-3 rounded-xl border border-border p-3">
     <style>{writingSheetCss(count,printed.words.length,orientation,density)}</style><div className="vw-preview"><VocabularyWritingSheet {...sheetProps}/></div>
     {typeof document!=="undefined"&&createPortal(<div id={printId}><VocabularyWritingSheet {...sheetProps}/></div>,document.body)}

@@ -140,11 +140,13 @@ function KanjiListContent() {
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
           {!query.trim() && !loading && lessonKanji.length > 0 && <>
-            <StudyIconButton title="In Kanji A4" icon="print" onClick={() => setWriting("print")} />
             <StudyIconButton title="Luyện viết Kanji" icon="write" onClick={() => setWriting("write")} />
           </>}
           <StudyIconButton title={exporting ? "Đang xuất Excel" : "Xuất Excel"} icon="download"
             onClick={handleExport} disabled={exporting} aria-busy={exporting} />
+          {!query.trim() && !loading && lessonKanji.length > 0 && (
+            <StudyIconButton title="In Kanji A4" icon="print" onClick={() => setWriting("print")} />
+          )}
         </div>
       </div>
 
@@ -229,7 +231,7 @@ function KanjiListContent() {
           Không tìm thấy Kanji phù hợp.
         </p>
       ) : (
-        <ul className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-2 @min-[21rem]:grid-cols-3 @min-[34rem]:grid-cols-4 @min-[52rem]:grid-cols-5 @min-[67rem]:grid-cols-6">
           {displayedKanji.map((k) => (
             <li key={k.id}>
               <CatalogCard href={catalogLessonHref(`/kanji/${encodeURIComponent(k.id)}`, query.trim() ? 1 : clampLesson(selectedLesson, kanjiList.length, LESSON_SIZES.kanji))}

@@ -140,9 +140,9 @@ function GrammarListContent() {
           </p>
         </div>
         <div className="flex gap-1.5">
-          <StudyIconLink title={`In sổ luyện dịch ${level}`} icon="print" href={workbookHref+"?mode=print"} />
           <StudyIconButton title={exporting ? "Đang xuất Excel" : "Xuất Excel"} icon="download"
             onClick={handleExport} disabled={exporting} aria-busy={exporting} />
+          <StudyIconLink title={`In sổ luyện dịch ${level}`} icon="print" href={workbookHref+"?mode=print"} />
         </div>
       </div>
 
@@ -218,7 +218,7 @@ function GrammarListContent() {
       ) : results.length === 0 ? (
         <p role="status" className="rounded-xl border border-dashed border-border p-4 text-sm text-muted">Không tìm thấy mẫu phù hợp trong {level}.</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid gap-2 @min-[25rem]:grid-cols-2 @min-[50rem]:grid-cols-3 @min-[70rem]:grid-cols-4">
           {results.map((g, index) => {
             const activeLesson = clampLesson(selectedLesson, grammarList.length, LESSON_SIZES.grammar);
             const absoluteIndex = (activeLesson - 1) * LESSON_SIZES.grammar + index + 1;

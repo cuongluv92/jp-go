@@ -165,36 +165,50 @@ function VocabularyPageContent() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-xl font-bold">{collection === "current" ? "Kho từ vựng" : currentCollection.label}</h1>
-          <StudyToolPanel title="Bộ lọc và hiển thị từ vựng" icon="settings"><div className="space-y-4">      <div className="flex flex-wrap gap-3">
-        {collection === "current" && (
-          <SelectChip
-            label="Cấp độ"
-            value={filter.level}
-            options={JLPT_LEVELS.map((level) => ({ value: level, label: level }))}
-            onChange={changeLevel}
-          />
-        )}
-        <SelectChip
-          label="Trạng thái"
-          value={filter.status}
-          options={Object.entries(LEARNING_STATUS_LABELS).map(([value, label]) => ({ value, label }))}
-          onChange={(value) => setFilter((current) => ({ ...current, status: (value as LearningStatus) || undefined }))}
-        />
-      </div>      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm Tokyo (tối đa 40 từ/trang)</label></div></StudyToolPanel>
-          {canWrite && <div className="flex gap-1.5">
-            <StudyIconButton title="In từ vựng A4" icon="print" onClick={() => {setWritingEntry("print");setWritingLesson("app-"+currentLesson);}} />
-            <StudyIconButton title="Luyện viết từ vựng" icon="write" onClick={() => {setWritingEntry("write");setWritingLesson(defaultWritingGroup(writingOptions,currentLesson));}} />
-          </div>}
-          {effectiveLevel && (
-            <span className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold ${JLPT_TONES[effectiveLevel].badge}`}>{effectiveLevel}</span>
-          )}
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl font-bold">{collection === "current" ? "Kho từ vựng" : currentCollection.label}</h1>
+              {effectiveLevel && (
+                <span className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold ${JLPT_TONES[effectiveLevel].badge}`}>{effectiveLevel}</span>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-muted">
+              {headerScope}
+              {viewMode === "lesson" && effectiveLevel ? ` · ${lessonCount} bài · ${LESSON_SIZES.vocabulary} từ/bài` : ""}
+            </p>
+          </div>
+          <div className="flex shrink-0 items-start gap-1.5">
+            <StudyToolPanel title="Bộ lọc và hiển thị từ vựng" icon="settings">
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-3">
+                  {collection === "current" && (
+                    <SelectChip
+                      label="Cấp độ"
+                      value={filter.level}
+                      options={JLPT_LEVELS.map((level) => ({ value: level, label: level }))}
+                      onChange={changeLevel}
+                    />
+                  )}
+                  <SelectChip
+                    label="Trạng thái"
+                    value={filter.status}
+                    options={Object.entries(LEARNING_STATUS_LABELS).map(([value, label]) => ({ value, label }))}
+                    onChange={(value) => setFilter((current) => ({ ...current, status: (value as LearningStatus) || undefined }))}
+                  />
+                </div>
+                <label className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" checked={showAccent} onChange={e => { setShowAccent(e.target.checked); setAccentPage(0); }} />
+                  Hiện biểu đồ trọng âm Tokyo (tối đa 40 từ/trang)
+                </label>
+              </div>
+            </StudyToolPanel>
+            {canWrite && <>
+              <StudyIconButton title="Luyện viết từ vựng" icon="write" onClick={() => {setWritingEntry("write");setWritingLesson(defaultWritingGroup(writingOptions,currentLesson));}} />
+              <StudyIconButton title="In từ vựng A4" icon="print" onClick={() => {setWritingEntry("print");setWritingLesson("app-"+currentLesson);}} />
+            </>}
+          </div>
         </div>
-        <p className="mt-1 text-sm text-muted">
-          {headerScope}
-          {viewMode === "lesson" && effectiveLevel ? ` · ${lessonCount} bài · ${LESSON_SIZES.vocabulary} từ/bài` : ""}
-        </p>
       </div>
 
       <nav aria-label="Bộ từ vựng" className="flex gap-2 overflow-x-auto pb-1">
@@ -308,7 +322,7 @@ function VocabularyPageContent() {
 
 
       <p className="text-xs text-muted">Mora: <span className="text-amber-700 dark:text-amber-300">っ âm ngắt</span> · <span className="text-emerald-700 dark:text-emerald-300">ん âm mũi</span> · <span className="text-violet-700 dark:text-violet-300">âm ghép</span> · <span className="text-sky-700 dark:text-sky-300">ー kéo dài / gạch chấm: có thể kéo dài</span>.</p>{showAccent&&<div className="space-y-1 text-xs text-muted"><p>{accentNotice} · {accents.loading?"Đang tải…":accents.errors.length?"Có phần tải thất bại.":"Chỉ hiển thị từ khớp chữ và cách đọc."} {accents.errors.length>0&&<button className="underline" onClick={accents.retry}>Thử lại</button>}</p><div className="flex items-center gap-3"><button disabled={safeAccentPage===0} onClick={()=>setAccentPage(safeAccentPage-1)}>← Trước</button><span>{safeAccentPage+1}/{accentPageCount}</span><button disabled={safeAccentPage>=accentPageCount-1} onClick={()=>setAccentPage(safeAccentPage+1)}>Sau →</button></div></div>}
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-2 @min-[25rem]:grid-cols-2 @min-[50rem]:grid-cols-3 @min-[70rem]:grid-cols-4">
         {visibleAccentWords.map((word) => {
           const tone = JLPT_TONES[word.jlpt];
           return (

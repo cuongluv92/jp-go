@@ -54,12 +54,15 @@ export default function PracticePage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-xl font-bold">Luyện tập</h1>
-        <p className="mt-1 text-sm text-muted">Luyện đề theo cấu trúc JLPT, hoặc làm đề bạn tự đưa vào.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold">Luyện tập</h1>
+          <p className="mt-1 text-sm text-muted">Đề JLPT, luyện theo kỹ năng và đề của bạn.</p>
+        </div>
+        <Link href="/study-tools" className="inline-flex min-h-11 items-center rounded-xl border border-accent bg-accent-soft px-3 text-sm font-semibold text-accent">
+          Học nâng cao →
+        </Link>
       </div>
-
-      <Link href="/study-tools" className="rounded-xl border border-accent bg-accent-soft p-3 text-sm font-semibold text-accent">Học nâng cao · Sổ từ, điểm yếu, Shadowing, đóng vai và đọc hiểu tính giờ →</Link>
       <SegmentedTabs
         value={tab}
         onChange={setTab}
@@ -383,7 +386,7 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">Chọn mục muốn luyện</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 @min-[25rem]:grid-cols-2 @min-[48rem]:grid-cols-3 @min-[66rem]:grid-cols-4">
           {ALL_SKILL_KINDS.map((kind) => {
             const active = selectedKinds.includes(kind);
             return (
