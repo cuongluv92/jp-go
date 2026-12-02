@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useQuizKeyboard } from "./use-quiz-keyboard";
 import { QuizReviewText } from "@/components/quiz-review-text";
 
 import type { GrammarQuestionRow } from "@/lib/data/grammar-service";
@@ -43,7 +44,9 @@ export function GrammarQuizRunner({
   const [correctCount, setCorrectCount] = useState(0);
   const [results, setResults] = useState<GrammarQuizResult[]>([]);
 
+  const { prompt, feedback, composing, inputEvents } = useQuizKeyboard(index, checked);
   const question = questions[index];
+  if (!question) return <p role="status" className="text-sm text-muted">Bài này chưa có câu hỏi.</p>;
   const choices = [question.choice_1, question.choice_2, question.choice_3, question.choice_4].filter(
     (c): c is string => !!c,
   );
@@ -56,6 +59,7 @@ export function GrammarQuizRunner({
 
   function submitTyped(e: React.FormEvent) {
     e.preventDefault();
+    if (composing.current || (!checked && !typedInput.trim())) return;
     if (checked) {
       next();
       return;
@@ -88,7 +92,7 @@ export function GrammarQuizRunner({
         Câu {index + 1}/{questions.length}
       </span>
 
-      <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
+      <div ref={prompt} tabIndex={-1} className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
         <QuizReviewText text={question.question_text} revealed={checked} className="font-jp text-base font-semibold leading-relaxed"/>
       </div>
 
@@ -99,12 +103,14 @@ export function GrammarQuizRunner({
             value={typedInput}
             onChange={(e) => setTypedInput(e.target.value)}
             disabled={checked}
-            autoFocus
+            lang="ja"
+            aria-label="Đáp án tiếng Nhật"
+            {...inputEvents}
             placeholder="Gõ đáp án..."
             className="rounded-xl border border-border bg-surface px-3 py-2.5 text-center font-jp text-lg outline-none focus:border-accent disabled:opacity-70"
           />
           {checked && (
-            <p
+            <p ref={feedback} tabIndex={-1}
               className={`text-center text-sm font-medium ${
                 normalizeJapaneseAnswer(typedInput) === normalizeJapaneseAnswer(question.correct_answer) ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600"
               }`}
@@ -118,6 +124,7 @@ export function GrammarQuizRunner({
           {checked&&<QuizReviewText text={question.correct_answer} revealed className="font-jp text-center text-sm"/>}
           <button
             type="submit"
+            disabled={!checked && !typedInput.trim()}
             className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition active:scale-[0.98]"
           >
             {checked ? (index + 1 >= questions.length ? "Xem kết quả" : "Câu tiếp theo →") : "Kiểm tra"}
@@ -139,13 +146,18 @@ export function GrammarQuizRunner({
                 key={choice}
                 type="button"
                 onClick={() => selectChoice(choice)}
-                className={`font-jp rounded-xl border px-4 py-3 text-left text-sm transition ${style}`}
+                className={`min-h-11 font-jp rounded-xl border px-4 py-3 text-left text-sm transition ${style}`}
               >
                 {choice}
               </button>
             );
           })}
           {checked && <QuizExplanation text={question.explanation_vi} />}
+          {checked && (
+            <p ref={feedback} tabIndex={-1} className="text-sm font-semibold">
+              {selected === question.correct_answer ? "Đúng" : `Chưa đúng · Đáp án: ${question.correct_answer}`}
+            </p>
+          )}
           {checked && (
             <button
               type="button"

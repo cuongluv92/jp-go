@@ -59,7 +59,7 @@ function FoundationScreen({reviewState,scope,record,initial}:{reviewState:Review
  if(active==="book")return <FoundationBook onBack={()=>setActive(null)}/>;
  if(active==="scenes")return <FoundationScenes onBack={()=>setActive(null)}/>;
  if(active==="review")return <FoundationReview state={reviewState} scope={scope} onOpen={setActive} onBack={()=>setActive(null)} onResult={record}/>;
- if(active==="listening")return <FoundationListening onBack={()=>setActive(null)}/>;
+ if(active==="listening")return <FoundationListening onBack={back}/>;
  if(active==="diagnostic")return <Diagnostic onBack={()=>setActive(null)} onOpen={id=>{setFromDiagnostic(true);setActive(id);}} answers={diagnosticAnswers} setAnswers={setDiagnosticAnswers} graded={diagnosticGraded} setGraded={setDiagnosticGraded} onResult={record}/>;
  if(lesson)return <LessonView key={lesson.id} lesson={lesson} onOpen={setActive} onResult={record} onBack={()=>{setActive(fromDiagnostic?"diagnostic":null);setFromDiagnostic(false);}}/>;
  const normalized=query.trim().toLocaleLowerCase("vi");

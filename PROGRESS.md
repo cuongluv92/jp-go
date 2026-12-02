@@ -651,3 +651,11 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Đồng bộ icon cho Xuất Excel, bộ lọc từ vựng/bộ thủ, tùy chọn buổi luyện và thống kê chi tiết. Giữ nhãn truy cập trên mọi nút icon. Giữ nút bắt đầu bài, nghe và chấm bài có nhãn trực tiếp.
 
 - Hậu kiểm Production ở `bec957684a40d0e7145a85d356d6b816c09df61e` đã mở được bảng in Từ vựng, Kanji và Sổ luyện dịch. Bổ sung icon máy in ngay ở đầu danh sách Ngữ pháp N5–N1, mở thẳng bảng in của sổ đúng cấp độ. Đường dẫn học Sổ luyện dịch vẫn mở ở chế độ học mặc định.
+
+## UX 3 · Đọc hiểu, luyện nghe, hội thoại và bài tập · 2026-12-02 JST
+
+- Đọc hiểu luyện tập và tính giờ có kết quả theo từng câu, điều hướng tới giải thích và mục Soi đáp án ở mọi cấp có trắc nghiệm và dẫn chứng. Chế độ tính giờ giữ phần hỗ trợ ẩn cho tới khi nộp hoặc hết giờ.
+- Học nâng cao có lối vào Luyện nghe phân biệt âm. Phiên nghe có thanh tiến độ và nút phát lại âm đúng sau khi đã trả lời.
+- Hội thoại và Shadowing hiển thị lỗi phát giọng mẫu. Khi bắt đầu thu, Shadowing dừng giọng mẫu trước khi xin quyền micro. Cơ chế thu âm vẫn cục bộ.
+- Ba trình bài tập dùng xử lý bàn phím chung. Gõ tiếng Nhật chỉ được chấm sau khi hoàn tất chuyển chữ. Sau khi chấm, bàn phím chuyển tới phản hồi. Chu kỳ ghi kết quả và lịch ôn tiếp tục dùng logic hiện hành.
+- Đã chạy 641 test, TypeScript và build cục bộ. Chromium kiểm kích thước 390, 820 và 1440 px với dữ liệu Supabase và phương tiện giả lập, gồm nộp bài một phần, nhảy tới dẫn chứng, phát lại âm đúng và lỗi micro. Giọng Nhật và micro vật lý cần tự kiểm trên thiết bị. Đợt này thay đổi giao diện và thao tác, không sửa nội dung bài học hay tính năng đề thi điện.

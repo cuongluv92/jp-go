@@ -6,11 +6,11 @@ import type { ConversationLesson } from "@/lib/data/grammar-conversation-types";
 import type { N5FuriganaMap } from "@/lib/data/n5-reading-text";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 
-const control="rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
+const control="min-h-11 rounded-lg border border-border bg-surface px-3 py-2 text-sm disabled:opacity-40";
 const MAX_SECONDS=60;
 const MAX_BYTES=2*1024*1024;
 
-function LocalRecording(){
+function LocalRecording({beforeRecord}:{beforeRecord:()=>void}){
   const [state,setState]=useState<"idle"|"requesting"|"recording"|"stopping">("idle");
   const [audio,setAudio]=useState("");
   const [error,setError]=useState("");
@@ -32,6 +32,7 @@ function LocalRecording(){
   async function start(){
     const x=resource.current;if(state!=="idle")return;
     if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){setError("Trình duyệt chưa hỗ trợ thu âm. Bạn vẫn có thể luyện nghe và nói.");return;}
+    beforeRecord();
     const generation=++x.generation;
     setState("requesting");setError("");setSeconds(0);
     try{
@@ -81,7 +82,7 @@ export function SpeakingWorkshop({conversation,tokens}:{conversation:Conversatio
   const own=mode==="role"&&index%2===role;
   function reset(nextMode:typeof mode,nextRole:0|1=role){stopRef.current?.();setMode(nextMode);setRole(nextRole);setIndex(0);setDone(false);setShow(false);setTranslation(false);setError("");}
   function move(delta:number){stopRef.current?.();setShow(false);setTranslation(false);setError("");if(index+delta>=conversation.turns.length){setDone(true);return;}setIndex(Math.max(0,index+delta));}
-  function play(){if(playing){stopRef.current?.();return;}if(!turn)return;if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined"){setError("Thiết bị không hỗ trợ giọng đọc tiếng Nhật.");return;}setPlaying(true);stopRef.current=speakJapanese(turn.jp,{rate,onEnd:()=>setPlaying(false)});}
+  function play(){if(playing){stopRef.current?.();return;}if(!turn)return;setError("");setPlaying(true);stopRef.current=speakJapanese(turn.jp,{rate,onError:()=>setError("Không phát được câu mẫu. Kiểm tra giọng Nhật rồi thử lại."),onEnd:()=>setPlaying(false)});}
   if(!turn)return null;
   return <section className="rounded-xl border border-border bg-surface p-3 space-y-3">
     <h4 className="font-semibold">Luyện nghe nói</h4>
@@ -98,7 +99,7 @@ export function SpeakingWorkshop({conversation,tokens}:{conversation:Conversatio
       </div>
       {translation&&!own&&<p className="text-sm text-muted">{turn.vi}</p>}
       {error&&<p role="alert" className="text-xs text-rose-600">{error}</p>}
-      {(own||mode==="shadow")&&<LocalRecording key={mode+":"+role+":"+index}/>}
+      {(own||mode==="shadow")&&<LocalRecording key={mode+":"+role+":"+index} beforeRecord={()=>stopRef.current?.()}/>}
       <div className="flex justify-between gap-2"><button type="button" className={control} disabled={index===0} onClick={()=>move(-1)}>← Lượt trước</button><button type="button" className={control} onClick={()=>move(1)}>{index+1===conversation.turns.length?"Hoàn thành":"Lượt tiếp →"}</button></div>
     </>}
   </section>;

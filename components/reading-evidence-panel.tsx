@@ -33,7 +33,7 @@ export function ReadingEvidencePanel({ passage, tokens, question, number, chosen
     <section ref={section} aria-labelledby={id} className="mt-3 min-w-0 space-y-3 rounded-2xl border border-border bg-surface-muted p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 id={id} className="text-sm font-bold">Soi đáp án · Câu {number}</h4>
-        <button type="button" className="rounded-lg border border-border bg-surface px-3 py-2 text-sm" onClick={onClose}>Đóng</button>
+        <button type="button" className="min-h-11 rounded-lg border border-border bg-surface px-3 py-2 text-sm" onClick={onClose}>Đóng</button>
       </div>
       <div className="grid gap-2 lg:grid-cols-2">
         {wrong && wrongIndex !== undefined && <div className="rounded-xl border border-amber-500/40 bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950/50 dark:text-amber-100">
@@ -49,7 +49,7 @@ export function ReadingEvidencePanel({ passage, tokens, question, number, chosen
         {range ? <>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold">Đối chiếu đoạn văn gốc</p>
-            <button type="button" className="rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent" onClick={jump}>Tới phần tô xanh ↓</button>
+            <button type="button" className="min-h-11 rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent" onClick={jump}>Tới phần tô xanh ↓</button>
           </div>
           <JapaneseSentence text={passage} furiganaTokens={tokens[passage]} workbookLookup compact evidenceRange={range} className="whitespace-pre-line" />
         </> : <>

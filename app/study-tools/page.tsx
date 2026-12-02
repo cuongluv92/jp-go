@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { foundationEntries } from "@/lib/foundation-entry";
 import { SentenceNotebook } from "@/components/sentence-notebook";
 import { useMemo,useRef,useState } from "react";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -56,6 +57,9 @@ export default function StudyToolsPage(){
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <Link href={workbook+"?mode=conversation"} className="rounded-xl border border-accent bg-accent-soft p-3 text-sm"><strong>Shadowing & đóng vai</strong><p className="mt-1">Vào bài hội thoại {level}.</p></Link>
       <Link href={workbook+"?mode=timed"} className="rounded-xl border border-border bg-surface p-3 text-sm"><strong>Đọc hiểu tính giờ</strong><p className="mt-1">Mở bài đọc tổng hợp {level}.</p></Link>
+      <Link href={foundationEntries.listening} className="rounded-xl border border-border bg-surface p-3 text-sm">
+        <strong>Luyện nghe phân biệt âm</strong><p className="mt-1">Nghe và phân biệt các cặp âm tiếng Nhật dễ nhầm.</p>
+      </Link>
     </div>
     </>}
     {session?<section className="space-y-2"><button type="button" className={control} onClick={()=>setSession(null)}>Thoát phiên ôn</button><ReviewFlashcardExercise words={session} onComplete={()=>setSession(null)}/></section>:otherSession?<section className="space-y-2"><button type="button" className={control} onClick={()=>{setOtherSession(null);setOther(null);}}>Thoát phiên ôn</button>{otherSession.type==="kanji"?<KanjiReviewSession userId={otherSession.userId} kanjiIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>:<GrammarReviewSession userId={otherSession.userId} grammarIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>}</section>:<>

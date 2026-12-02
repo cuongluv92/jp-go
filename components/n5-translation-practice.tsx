@@ -2,10 +2,11 @@
 import { StudyToolPanel } from "@/components/study-tool-panel";
 import {AnswerInk} from "./ink-pad";
 
+import { ReadingResults } from "@/components/reading-results";
 import { ReadingEvidencePanel } from "@/components/reading-evidence-panel";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { JapaneseSentence } from "@/components/japanese-sentence";
 import { SpeakingWorkshop } from "@/components/speaking-workshop";
 import { TimedReadingPractice } from "@/components/timed-reading-practice";
@@ -36,7 +37,7 @@ type TranslationMode = Exclude<Mode, "conversation">;
 type Scope = "one" | "group" | "all";
 type PrintKind = "questions" | "answers" | "both";
 type Review = ReadingReview;
-import { hasReadingChoices, isChoiceQuestion, readingScore, type ReadingReview, type ReadingFormat } from "@/lib/data/reading-review-types";
+import { hasReadingChoices, isChoiceQuestion, type ReadingReview, type ReadingFormat } from "@/lib/data/reading-review-types";
 const emptyTokens: N5FuriganaMap = {};
 const cachedTokens: Partial<Record<WorkbookLevel,N5FuriganaMap>> = {};
 const pendingTokens: Partial<Record<WorkbookLevel,Promise<N5FuriganaMap>>> = {};
@@ -73,7 +74,7 @@ const groupEnd = (n: number, level: WorkbookLevel) => Math.min(groupStart(n) + 4
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
-const control = "rounded-lg border border-border bg-surface px-3 py-2 text-sm";
+const control = "min-h-11 rounded-lg border border-border bg-surface px-3 py-2 text-sm";
 const printCss = `
 #n5-print-root { display: none; }
 @media print {
@@ -168,14 +169,15 @@ function ConversationPractice({ conversation, tokens, lesson, openWorkshop = fal
   const [showTranslation,setShowTranslation] = useState(false);
   const [rate,setRate] = useState<JapaneseSpeechRate>(1);
   const [playing,setPlaying] = useState(false);
+  const [audioError,setAudioError] = useState(false);
   const [workshop,setWorkshop] = useState(openWorkshop);
   const stop = useRef<(() => void) | null>(null);
   useEffect(()=>()=>{stop.current?.();},[]);
   function playAll() {
     if (playing) { stop.current?.(); setPlaying(false); return; }
-    if (typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+    setAudioError(false);
     setPlaying(true);
-    stop.current = speakJapanese(conversation.turns.map(t=>t.jp).join("\n"),{rate,onEnd:()=>setPlaying(false)});
+    stop.current = speakJapanese(conversation.turns.map(t=>t.jp).join("\n"),{rate,onError:()=>setAudioError(true),onEnd:()=>setPlaying(false)});
   }
   return <div className="space-y-3">
     <h4 className="font-semibold text-sm">会話 · Hội thoại thực tế</h4>
@@ -184,9 +186,10 @@ function ConversationPractice({ conversation, tokens, lesson, openWorkshop = fal
     <p className="text-xs text-muted">Cùng chủ đề và mẫu ngữ pháp của bài, nhưng là tình huống nói chuyện riêng. Nghe từng lượt, đọc theo và thử đóng vai A hoặc B.</p>
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" className={control+" font-semibold text-accent"} onClick={playAll}>{playing?"■ Dừng":"🔊 Nghe toàn bộ"}</button>
-      <select className={control} aria-label="Tốc độ nghe hội thoại" value={rate} onChange={e=>setRate(Number(e.target.value) as JapaneseSpeechRate)}><option value={0.7}>0.7×</option><option value={1}>1×</option><option value={1.2}>1.2×</option></select>
+      <select className={control} aria-label="Tốc độ nghe hội thoại" value={rate} onChange={e=>{stop.current?.();setRate(Number(e.target.value) as JapaneseSpeechRate);}}><option value={0.7}>0.7×</option><option value={1}>1×</option><option value={1.2}>1.2×</option></select>
       <button type="button" aria-pressed={showTranslation} className={control} onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?"Ẩn bản dịch":"Hiện bản dịch"}</button>
     </div>
+    {audioError && <p role="status" className="text-sm text-muted">Không phát được hội thoại. Kiểm tra giọng Nhật trên thiết bị rồi thử lại.</p>}
     {conversation.turns.map((turn,i)=><div key={i} className={"flex items-start gap-2 "+(i%2?"flex-row-reverse":"")}>
       <span className="shrink-0 rounded-full border border-border px-2 py-1 text-xs font-semibold">{i%2?"B":"A"}</span>
       <div className={"min-w-0 flex-1 rounded-xl border border-border p-3 "+(i%2?"bg-surface":"bg-accent-soft")}>
@@ -239,6 +242,7 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
   const [submitted,setSubmitted] = useState(false);
   const [explaining, setExplaining] = useState<number | null>(null);
   const [studyMode,setStudyMode] = useState(true);
+  const questionPrefix = useId()+"-reading-";
   const enriched=hasReadingChoices(review);
   const multipleChoice=enriched&&format==="choice";
   const revealed=multipleChoice?submitted:show;
@@ -260,7 +264,8 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
       <button type="button" className={control} aria-expanded={showTranslation} onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?"Ẩn bản dịch đoạn văn":"Hiện bản dịch đoạn văn"}</button>
       {showTranslation&&<p lang="vi" className="mt-2 whitespace-pre-line rounded-lg bg-accent-soft p-3 text-sm leading-relaxed">{review.translationVi}</p>}
     </div>}
-    {review.questions.map((q,i)=><div key={i} className="mt-4 border-t border-border pt-3">
+    {multipleChoice && submitted && <div className="mt-4"><ReadingResults review={review} selected={selected} questionPrefix={questionPrefix} /></div>}
+    {review.questions.map((q,i)=><div key={i} id={questionPrefix+i} tabIndex={-1} className="mt-4 scroll-mt-24 border-t border-border pt-3">
       <div className="text-xs font-semibold text-muted">Câu {i+1}</div>
       <ReadJapanese text={q.q} tokens={tokens} lookupEnabled={lookupEnabled} className="text-sm"/>
       {multipleChoice&&isChoiceQuestion(q)?<div role="group" aria-label={"Phương án câu "+(i+1)} className="mt-2 space-y-2">
@@ -268,14 +273,14 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
           const chosen=selected[i]===k, correct=k===q.correctIndex;
           return <div key={k} className={"rounded-lg border p-2 "+(submitted&&correct?"border-green-600":submitted&&chosen?"border-red-600":chosen?"border-accent bg-accent-soft":"border-border")}>
             <div className="flex items-start gap-2">
-              <label className="flex shrink-0 items-center gap-1 pt-1 font-semibold text-sm"><input type="radio" name={"reading-"+level+"-"+review.start+"-"+i} checked={chosen} disabled={submitted} onChange={()=>setSelected(prev=>({...prev,[i]:k}))} aria-label={choiceLetter(k)+". "+c.jp}/>{choiceLetter(k)}.</label>
+              <label className="flex shrink-0 min-h-11 min-w-11 items-center gap-1 font-semibold text-sm"><input type="radio" name={"reading-"+level+"-"+review.start+"-"+i} checked={chosen} disabled={submitted} onChange={()=>setSelected(prev=>({...prev,[i]:k}))} aria-label={choiceLetter(k)+". "+c.jp}/>{choiceLetter(k)}.</label>
               <div className="min-w-0 flex-1"><ReadJapanese text={c.jp} tokens={tokens} lookupEnabled={lookupEnabled} compact className="text-sm"/></div>
             </div>
             {submitted&&<div lang="vi" className="mt-2 text-sm"><p>{c.vi}</p><p className={correct?"font-medium text-green-700 dark:text-green-400":"text-muted"}>{correct?"Đúng":"Sai"}: {c.explanationVi}</p></div>}
           </div>;
         })}
         {submitted&&<div className="mt-2 rounded-lg bg-accent-soft p-2 text-sm"><p lang="vi">{q.questionVi}</p><p className="mt-1 font-semibold">Dẫn chứng trong bài</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></div>}
-        {(level === "N2" || level === "N1") && submitted && <>
+        {submitted && <>
           <button type="button" className={control + " mt-2 text-accent"} aria-expanded={explaining === i} onClick={() => setExplaining(explaining === i ? null : i)}>Soi đáp án</button>
           {explaining === i && <ReadingEvidencePanel passage={reviewText(review.passage)} tokens={tokens} question={q} number={i + 1} chosen={selected[i]} onClose={() => setExplaining(null)} />}
         </>}
@@ -284,7 +289,7 @@ function ReadingReviewStudy({review,tokens,level,format,onFormatChange}:ReadingR
         {show&&<div className="mt-1 rounded-lg bg-accent-soft p-2 text-sm"><ReadJapanese text={q.a} tokens={tokens} className="text-sm"/>{isChoiceQuestion(q)&&<><p lang="vi">{q.questionVi}</p><p lang="vi">{q.choices[q.correctIndex].vi} — {q.choices[q.correctIndex].explanationVi}</p><p className="mt-1 font-semibold">Dẫn chứng</p><ReadJapanese text={q.evidenceJp} tokens={tokens} compact/></>}</div>}
       </>}
     </div>)}
-    {multipleChoice?(submitted?<div className="mt-3 flex flex-wrap items-center gap-3"><p role="status" className="font-semibold">Kết quả: {readingScore(review,selected)}/{review.questions.length} câu đúng</p><button type="button" className={control} onClick={()=>{setSelected({});setSubmitted(false);setExplaining(null);setShowTranslation(false);}}>Làm lại</button></div>:<button type="button" disabled={!allSelected} className={control+" mt-3 font-semibold disabled:opacity-50"} onClick={()=>{if(allSelected)setSubmitted(true);}}>Kiểm tra đáp án</button>):<button type="button" className={control+" mt-3"} onClick={()=>setShow(v=>!v)}>{show?"Ẩn đáp án":"Hiện đáp án đọc hiểu"}</button>}
+    {multipleChoice?(submitted?<div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" className={control} onClick={()=>{setSelected({});setSubmitted(false);setExplaining(null);setShowTranslation(false);}}>Làm lại</button></div>:<button type="button" disabled={!allSelected} className={control+" mt-3 font-semibold disabled:opacity-50"} onClick={()=>{if(allSelected)setSubmitted(true);}}>Kiểm tra đáp án</button>):<button type="button" className={control+" mt-3"} onClick={()=>setShow(v=>!v)}>{show?"Ẩn đáp án":"Hiện đáp án đọc hiểu"}</button>}
   </section>;
 }
 

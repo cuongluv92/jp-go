@@ -158,3 +158,21 @@ describe("quiz lookup after grading only",()=>{
     }finally{vi.unstubAllGlobals();}
   });
 });
+
+it("waits until Japanese IME composition finishes before grading typed answers",async()=>{
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);
+  const onAnswer=vi.fn();
+  let view:ReturnType<typeof create>;
+  try {
+    await act(async()=>{view=create(createElement(QuizRunner,{items:[{prompt:"答え",answer:"学校"}],onAnswer,onFinish:vi.fn()}));});
+    const input=view.root.findByProps({"aria-label":"Đáp án tiếng Nhật"});
+    const form=view.root.findByType("form");
+    await act(async()=>{input.props.onCompositionStart();input.props.onChange({target:{value:"学校"}});});
+    await act(async()=>{form.props.onSubmit({preventDefault:vi.fn()});});
+    expect(onAnswer).not.toHaveBeenCalled();
+    await act(async()=>{input.props.onCompositionEnd();});
+    await act(async()=>{form.props.onSubmit({preventDefault:vi.fn()});});
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith({prompt:"答え",answer:"学校"},true);
+    await act(async()=>view.unmount());
+  } finally { vi.unstubAllGlobals(); }
+});
