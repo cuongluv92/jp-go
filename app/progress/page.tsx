@@ -142,7 +142,7 @@ export default function ProgressPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-bold">Tiến độ học tập</h1>
-        <StudyToolPanel title="Thống kê theo cấp độ và từ loại" icon="chart" label="Chi tiết thống kê"><div className="space-y-4">      <section>
+        <StudyToolPanel title="Thống kê theo cấp độ và từ loại" icon="chart"><div className="space-y-4">      <section>
         <h2 className="mb-2 text-sm font-semibold">Theo cấp độ JLPT</h2>
         <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
           {Object.entries(stats.byLevel).map(([level, count]) => (

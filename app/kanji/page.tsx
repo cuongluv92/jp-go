@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
+import { StudyIconButton } from "@/components/study-tool-panel";
 import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { KanjiWritingPractice } from "@/components/kanji-writing-practice";
@@ -48,7 +49,7 @@ function KanjiListContent() {
   const [exporting, setExporting] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedLesson, setSelectedLesson] = useState(() => readLessonNumber(searchParams.get("lesson")));
-  const [writing, setWriting] = useState(false);
+  const [writing, setWriting] = useState<"print" | "write" | null>(null);
 
   const filteredKanji = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("vi");
@@ -123,7 +124,7 @@ function KanjiListContent() {
   }
 
   const tone = JLPT_TONES[level];
-  if(writing&&lessonKanji.length)return <KanjiWritingPractice key={level+":"+selectedLesson} rows={lessonKanji} level={level} lesson={selectedLesson} onExit={()=>setWriting(false)}/>;
+  if(writing&&lessonKanji.length)return <KanjiWritingPractice key={level+":"+selectedLesson} rows={lessonKanji} level={level} lesson={clampLesson(selectedLesson, kanjiList.length, LESSON_SIZES.kanji)} entry={writing} onExit={()=>setWriting(null)}/>;
 
   return (
     <div className="flex flex-col gap-4">
@@ -137,14 +138,14 @@ function KanjiListContent() {
             {kanjiList.length} kanji · {lessonCount} bài · khoảng {LESSON_SIZES.kanji} chữ/bài
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleExport}
-          disabled={exporting}
-          className="shrink-0 rounded-xl border border-accent px-3 py-2 text-xs font-semibold text-accent transition hover:bg-accent-soft disabled:opacity-60"
-        >
-          {exporting ? "Đang xuất..." : "Xuất Excel"}
-        </button>
+        <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+          {!query.trim() && !loading && lessonKanji.length > 0 && <>
+            <StudyIconButton title="In Kanji A4" icon="print" onClick={() => setWriting("print")} />
+            <StudyIconButton title="Luyện viết Kanji" icon="write" onClick={() => setWriting("write")} />
+          </>}
+          <StudyIconButton title={exporting ? "Đang xuất Excel" : "Xuất Excel"} icon="download"
+            onClick={handleExport} disabled={exporting} aria-busy={exporting} />
+        </div>
       </div>
 
       <Link href="/foundations?section=radicals" className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">部首 · 214 bộ thủ — học, viết tay và in A4 →</Link>
@@ -201,7 +202,7 @@ function KanjiListContent() {
         />
       )}
 
-      {!query.trim()&&!loading&&lessonKanji.length>0&&<button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWriting(true)}>✎ Luyện viết & in Kanji A4<span className="block text-xs font-normal text-muted mt-1">Bài {selectedLesson} · {lessonKanji.length} chữ · ô tô mờ và ô tự viết</span></button>}
+
 
       {query.trim() && (
         <p className="rounded-xl border border-border bg-slate-50 dark:bg-surface-muted px-3 py-2 text-xs text-muted">

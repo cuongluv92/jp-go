@@ -300,6 +300,8 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
   const [scope, setScope] = useState<Scope>("one");
   const [printKind, setPrintKind] = useState<PrintKind>("questions");
   const [printFurigana, setPrintFurigana] = useState(true);
+  const [printReading, setPrintReading] = useState(true);
+  const [printLarge, setPrintLarge] = useState(false);
   const [readingFormat,setReadingFormat] = useState<ReadingFormat>("choice");
   const [timedReading,setTimedReading]=useState(startTimed);
   const [tokens, setTokens] = useState<N5FuriganaMap>(cachedTokens[level] ?? emptyTokens);
@@ -330,6 +332,8 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
       </div>
       {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
       <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={printFurigana} onChange={e=>setPrintFurigana(e.target.checked)} /> In kèm furigana tiếng Nhật</label>
+      {mode!=="conversation" && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={printReading} onChange={event=>setPrintReading(event.target.checked)} /> Kèm phần Đọc hiểu tổng hợp</label>}
+      <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={printLarge} onChange={event=>setPrintLarge(event.target.checked)} /> Chữ lớn</label>
       {printFurigana && !tokensReady && <p className="mt-1 text-xs text-muted">Để in ngay khi chưa tải xong, bỏ chọn furigana.</p>}
       <button type="button" disabled={!mounted || (printFurigana && !tokensReady)} onClick={() => window.print()} className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50">In A4 / Lưu PDF</button>
     </StudyToolPanel>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div>
@@ -360,13 +364,13 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
     {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={timedReading} onTimedChange={setTimedReading}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
-    {mounted && createPortal(<div id="n5-print-root"><style>{printCss}</style>{answerModes.flatMap(answers => printable.flatMap(l => {
+    {mounted && createPortal(<div id="n5-print-root"><style>{printCss+(printLarge?"@media print{#n5-print-root{font-size:13pt}}":"")}</style>{answerModes.flatMap(answers => printable.flatMap(l => {
       if (mode === "conversation") {
         const dialogue = conversations.find(c=>c.id===l.id);
         return dialogue ? [<PrintConversation key={String(answers)+l.id} lesson={l} conversation={dialogue} level={level} bilingual={answers} tokens={tokens} furigana={printFurigana}/>] : [];
       }
       const r = reviews.find(v => groupEnd(v.start,level) === l.number);
-      return [<PrintLesson key={String(answers)+l.id} lesson={l} level={level} mode={mode} answers={answers} vocab={vocab} grammar={grammar} tokens={tokens} furigana={printFurigana} />, ...(r ? [<PrintReview key={String(answers)+"review"+r.start} review={r} level={level} answers={answers} tokens={tokens} furigana={printFurigana} format={readingFormat}/>] : [])];
+      return [<PrintLesson key={String(answers)+l.id} lesson={l} level={level} mode={mode} answers={answers} vocab={vocab} grammar={grammar} tokens={tokens} furigana={printFurigana} />, ...(printReading && r ? [<PrintReview key={String(answers)+"review"+r.start} review={r} level={level} answers={answers} tokens={tokens} furigana={printFurigana} format={readingFormat}/>] : [])];
     }))}</div>, document.body)}
   </section>;
 }

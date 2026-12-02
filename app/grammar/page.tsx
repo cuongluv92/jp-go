@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
+import { StudyIconButton } from "@/components/study-tool-panel";
 import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { SkeletonRows } from "@/components/skeleton";
@@ -137,14 +138,8 @@ function GrammarListContent() {
             {grammarList.length} mẫu · {lessonCount} bài · khoảng {LESSON_SIZES.grammar} mẫu/bài
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleExport}
-          disabled={exporting}
-          className="shrink-0 rounded-xl border border-accent px-3 py-2 text-xs font-semibold text-accent transition hover:bg-accent-soft disabled:opacity-60"
-        >
-          {exporting ? "Đang xuất..." : "Xuất Excel"}
-        </button>
+        <StudyIconButton title={exporting ? "Đang xuất Excel" : "Xuất Excel"} icon="download"
+          onClick={handleExport} disabled={exporting} aria-busy={exporting} />
       </div>
 
       <Link href="/foundations?section=pair-workshop" className="rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">自動詞・他動詞 · Kho 100 cặp động từ →</Link>

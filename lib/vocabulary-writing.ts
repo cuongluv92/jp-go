@@ -46,8 +46,7 @@ export type WritingOrientation="auto"|"portrait"|"landscape";
 export type WritingDensity="auto"|"fill"|"compact"|"comfortable";
 export function resolveWritingDensity(rows:number,density:WritingDensity){return density==="auto"?(rows<=20?"fill":"compact"):density;}
 /** Subsets partition the entire selected lesson, never silently drop its tail. */
-export function writingPrintBatch<T>(words:readonly T[],batch:number|null){
-  const size=LESSON_SIZES.vocabulary;
+export function writingPrintBatch<T>(words:readonly T[],batch:number|null,size:10|15|20=LESSON_SIZES.vocabulary){
   const total=Math.max(1,Math.ceil(words.length/size));
   const part=batch===null?null:Math.max(0,Math.min(total-1,Math.trunc(batch)||0));
   const start=part===null?0:part*size;

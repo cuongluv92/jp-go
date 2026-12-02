@@ -1,5 +1,5 @@
 "use client";
-import { StudyToolPanel } from "@/components/study-tool-panel";
+import { StudyIconButton, StudyToolPanel } from "@/components/study-tool-panel";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -79,6 +79,7 @@ function VocabularyPageContent() {
   const [viewMode, setViewMode] = useState<VocabularyViewMode>("lesson");
   const [selectedLesson, setSelectedLesson] = useState(() => readLessonNumber(searchParams.get("lesson")));
   const [writingLesson,setWritingLesson]=useState<string|null>(null);
+  const [writingEntry,setWritingEntry]=useState<"print"|"write">("print");
   const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState<PartOfSpeechSelection>("all");
 
   const collectionFixedLevel = useMemo(() => {
@@ -145,21 +146,28 @@ function VocabularyPageContent() {
   const accents=useAccentBatch(showAccent&&!writingLesson?visibleAccentWords:[],showAccent&&!writingLesson);
   const writingOptions=useMemo(()=>collection==="current"&&isWritingLevel(effectiveLevel)?vocabularyWritingOptions(lessonOrderedWords):[],[collection,effectiveLevel,lessonOrderedWords]);
   const writingGroup=writingOptions.find(group=>group.id===writingLesson);
-  if(writingLesson&&writingGroup&&isWritingLevel(effectiveLevel))return <div className="space-y-3">
-    <label className="block rounded-xl border border-border p-3 text-sm font-semibold">Chọn bài để luyện viết và in toàn bộ
-      <select className="mt-2 block w-full rounded-lg border border-border bg-surface p-2" value={writingLesson} onChange={e=>setWritingLesson(e.target.value)}>
-        {writingOptions.map(group=><option key={group.id} value={group.id}>{group.label} · {group.words.length} từ</option>)}
-      </select>
-    </label>
-    <VocabularyWritingPractice key={effectiveLevel+":"+writingGroup.id} level={effectiveLevel} lesson={selectedLesson} lessonLabel={writingGroup.label} words={writingGroup.words} onExit={()=>setWritingLesson(null)}/>
-  </div>;
+  if (writingLesson && writingGroup && isWritingLevel(effectiveLevel)) {
+    return <VocabularyWritingPractice key={effectiveLevel+":"+writingGroup.id}
+      level={effectiveLevel} lesson={selectedLesson} lessonLabel={writingGroup.label}
+      words={writingGroup.words} entry={writingEntry} onExit={()=>setWritingLesson(null)}
+      lessonPicker={<label className="block text-sm font-semibold">Bài cần luyện hoặc in
+        <select className="mt-1 block min-h-11 w-full rounded-lg border border-border bg-surface p-2"
+          value={writingLesson} onChange={event=>setWritingLesson(event.target.value)}>
+          {writingOptions.map(group=><option key={group.id} value={group.id}>{group.label} · {group.words.length} từ</option>)}
+        </select>
+      </label>} />;
+  }
+
+  const canWrite = collection === "current" && isWritingLevel(effectiveLevel) &&
+    viewMode === "lesson" && !queryActive && lessonWords.length > 0;
+  const currentLesson = clampLesson(selectedLesson, lessonOrderedWords.length, LESSON_SIZES.vocabulary);
 
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl font-bold">{collection === "current" ? "Kho từ vựng" : currentCollection.label}</h1>
-          <StudyToolPanel title="Bộ lọc và hiển thị từ vựng" icon="settings" label={filter.status ? LEARNING_STATUS_LABELS[filter.status] : "Bộ lọc"}><div className="space-y-4">      <div className="flex flex-wrap gap-3">
+          <StudyToolPanel title="Bộ lọc và hiển thị từ vựng" icon="settings"><div className="space-y-4">      <div className="flex flex-wrap gap-3">
         {collection === "current" && (
           <SelectChip
             label="Cấp độ"
@@ -175,6 +183,10 @@ function VocabularyPageContent() {
           onChange={(value) => setFilter((current) => ({ ...current, status: (value as LearningStatus) || undefined }))}
         />
       </div>      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} onChange={e=>{setShowAccent(e.target.checked);setAccentPage(0);}}/> Hiện biểu đồ trọng âm Tokyo (tối đa 40 từ/trang)</label></div></StudyToolPanel>
+          {canWrite && <div className="flex gap-1.5">
+            <StudyIconButton title="In từ vựng A4" icon="print" onClick={() => {setWritingEntry("print");setWritingLesson("app-"+currentLesson);}} />
+            <StudyIconButton title="Luyện viết từ vựng" icon="write" onClick={() => {setWritingEntry("write");setWritingLesson(defaultWritingGroup(writingOptions,currentLesson));}} />
+          </div>}
           {effectiveLevel && (
             <span className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold ${JLPT_TONES[effectiveLevel].badge}`}>{effectiveLevel}</span>
           )}
@@ -247,10 +259,7 @@ function VocabularyPageContent() {
         />
       )}
 
-      {collection==="current"&&isWritingLevel(effectiveLevel)&&viewMode==="lesson"&&!queryActive&&lessonWords.length>0&&<div className="grid gap-2 sm:grid-cols-2">
-        <button type="button" className="rounded-xl border border-accent bg-accent-soft p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson("app-"+selectedLesson)}>✎ In {lessonWords.length} từ · A4 chữ lớn<span className="mt-1 block text-xs font-normal text-muted">Đúng bài đang học, tự giãn chữ và ô viết.</span></button>
-        <button type="button" className="rounded-xl border border-border bg-surface p-3 text-left text-sm font-semibold" onClick={()=>setWritingLesson(defaultWritingGroup(writingOptions,selectedLesson))}>Luyện viết & in cả bài gốc<span className="mt-1 block text-xs font-normal text-muted">Chọn bài gốc hoặc bài trong app; có thể chia mỗi lượt 20 từ.</span></button>
-      </div>}
+
 
       {viewMode === "lesson" && !queryActive && !effectiveLevel && (
         <p className="rounded-xl border border-dashed border-border bg-slate-50 dark:bg-surface-muted p-4 text-sm text-muted">

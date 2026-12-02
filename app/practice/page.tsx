@@ -365,7 +365,7 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
         </div>
       </div>
 
-      <StudyToolPanel title="Tùy chọn buổi luyện" icon="settings" label={questionCount+" câu · "+selectedKinds.length+" dạng"}><div className="space-y-4">      <div>
+      <StudyToolPanel title="Tùy chọn buổi luyện" icon="settings"><div className="space-y-4">      <div>
         <h2 className="mb-2 text-sm font-semibold">Số câu</h2>
         <div className="grid grid-cols-3 gap-2">
           {[10, 15, 20].map((count) => (

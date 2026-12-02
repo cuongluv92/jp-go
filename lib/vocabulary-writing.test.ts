@@ -30,6 +30,9 @@ describe("N5 vocabulary writing",()=>{
  it("prints only selected columns and the requested blank cells",()=>{
   const props={words:[word,{...word,id:"2",word:"学生"}],lesson:1,visible:{word:false,reading:false,meaningVi:true},count:5};
   const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,props));
+  const plain=renderToStaticMarkup(createElement(VocabularyWritingSheet,{...props,showHeader:false,showNumber:false}));
+  expect(plain).not.toContain("Họ tên");
+  expect(plain).not.toContain("STT");
   expect(html).toContain("giáo viên");expect(html).not.toContain("先生");expect(html).not.toContain("せんせい");
   expect(html.match(/class="vw-blank"/g)).toHaveLength(10);
   expect(html).toContain("Lần 5");expect(writingPageOrientation(5)).toBe("landscape");
@@ -150,6 +153,12 @@ describe("large-text 20-word A4 printing",()=>{
   expect(parts.map(p=>p.words.length)).toEqual([20,20,12]);
   expect(parts.flatMap(p=>p.words.map(w=>w.id))).toEqual(words.map(w=>w.id));
   expect(writingPrintBatch(words,null).words).toEqual(words);
+  for (const size of [10,15,20] as const) {
+    const total = writingPrintBatch(words,0,size).total;
+    const batches = Array.from({length: total}, (_, index) => writingPrintBatch(words,index,size));
+    expect(batches.flatMap(batch=>batch.words)).toEqual(words);
+    expect(batches[1].start).toBe(size);
+  }
   const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:parts[2].words,lesson:1,visible:{word:true,reading:true,meaningVi:true},count:3,startNumber:41}));
   expect(html).toContain("<td>41</td>");expect(html).toContain("<td>52</td>");
  });

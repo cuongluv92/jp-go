@@ -641,3 +641,11 @@ Trạng thái phát hành: kiểm thử cục bộ, chưa tạo Preview hay bả
 - Flashcard có lọc JLPT, nút lật dùng bàn phím, phần tra từ độc lập và chuyển đúng sang thẻ kế tiếp sau khi đánh dấu đã nhớ.
 
 Kiểm thử trên nhánh `work/japanese-learning-ux-2` với tự triển khai Vercel tắt. Dùng dữ liệu Supabase giả lập cho các luồng tương tác để tránh ghi vào tài khoản đang học. Triển khai Production và phát âm bằng giọng Nhật trên thiết bị thật chờ nghiệm thu. Nhánh chỉ chứa mục 2, không sửa dữ liệu nội dung hay hai module điện.
+
+## UX · Công cụ in và luyện viết · 2026-12-02 JST
+
+Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c7905236`. Đợt này theo yêu cầu ưu tiên công cụ in trong phần học tiếng Nhật.
+
+- Đặt icon máy in và bút cạnh tiêu đề kho Từ vựng/Kanji. Icon máy in mở ngay bảng tùy chọn, icon bút vào luyện trực tiếp. Bộ thủ có cả hai công cụ ở đầu trang. Đưa lối in giáo trình tổng hợp lên đầu Ôn nền tảng. Các điểm in còn lại gồm phiếu từng bài nền tảng và Sổ luyện dịch N5–N1.
+- Từ vựng chọn phần 10/15/20 từ hoặc cả bài, ẩn số thứ tự và họ tên/ngày. Kanji có mẫu đầy đủ, chữ lớn và tự nhớ cách đọc. Bộ thủ có mẫu mặc định, chữ lớn và đen trắng để ôn nhanh. Sổ luyện dịch có chữ lớn và tùy chọn kèm Đọc hiểu tổng hợp. Giáo trình có A4 dọc/ngang, chữ lớn, chọn chuyên đề và kèm đáp án.
+- Đồng bộ icon cho Xuất Excel, bộ lọc từ vựng/bộ thủ, tùy chọn buổi luyện và thống kê chi tiết. Giữ nhãn truy cập trên mọi nút icon. Giữ nút bắt đầu bài, nghe và chấm bài có nhãn trực tiếp.

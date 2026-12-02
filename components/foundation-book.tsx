@@ -2,6 +2,7 @@
 import {formGuide} from "@/lib/foundation-form-guide";
 import {formKeys,formLabels} from "@/lib/foundation-verbs";
 import {pairContrast} from "@/lib/foundation-pair-contrast";
+import { StudyToolPanel } from "./study-tool-panel";
 import {useState} from "react";
 import {createPortal} from "react-dom";
 import {foundationGroups,foundationLessons,type FoundationGroup} from "@/lib/foundations";
@@ -54,7 +55,51 @@ export function FoundationBookPrint({selected,answers=false}:{selected:BookSecti
 }
 const btn="rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold disabled:opacity-40";
 export function FoundationBook({onBack}:{onBack:()=>void}){
- const [selected,setSelected]=useState<BookSection[]>(["grammar"]);const [answers,setAnswers]=useState(false);const [showPreview,setShowPreview]=useState(false);
- const count=foundationLessons.filter(l=>selected.includes(l.group)).length;
- return <section className="space-y-3"><button className={btn} onClick={onBack}>← Mục lục</button><h1 className="text-xl font-bold">In giáo trình tổng hợp A4</h1><p className="text-sm">Chọn chuyên đề muốn in, không cần in từng bài. Chỉ tạo nội dung trên thiết bị, không tải PDF lên server. Tài liệu dài có thể nhiều trang.</p><div className="flex gap-2"><button className={btn} onClick={()=>{setSelected(bookSections.map(s=>s.id));setShowPreview(false);}}>Chọn tất cả</button><button className={btn} onClick={()=>{setSelected([]);setShowPreview(false);}}>Bỏ chọn</button></div>{bookSections.map(s=><label key={s.id} className="block rounded-lg border border-border p-2"><input type="checkbox" checked={selected.includes(s.id)} onChange={e=>{setSelected(a=>e.target.checked?[...a,s.id]:a.filter(x=>x!==s.id));setShowPreview(false);}}/> {s.label}</label>)}<label className="block text-sm"><input type="checkbox" checked={answers} onChange={e=>setAnswers(e.target.checked)}/> Kèm đáp án bài tập</label><p className="text-sm">{selected.length} chuyên đề · {count} bài lý thuyết được chọn.</p><button className={btn} disabled={!selected.length} onClick={()=>setShowPreview(true)}>Tạo bản in</button>{showPreview&&selected.length>0&&<><button className={btn} onClick={()=>window.print()}>In A4 / Lưu PDF</button><p className="text-xs text-muted">Bản in có mục lục và ngắt trang theo chuyên đề; dùng hộp thoại in để xem trước.</p><style>{foundationBookCss}</style>{typeof document!=="undefined"&&createPortal(<div id="foundation-book-print"><FoundationBookPrint selected={selected} answers={answers}/></div>,document.body)}</>}</section>;
+  const [selected,setSelected]=useState<BookSection[]>(["grammar"]);
+  const [answers,setAnswers]=useState(false);
+  const [largeText,setLargeText]=useState(false);
+  const [orientation,setOrientation]=useState<"portrait"|"landscape">("portrait");
+  const count=foundationLessons.filter(lesson=>selected.includes(lesson.group)).length;
+  const printCss = foundationBookCss.replace("size:A4 portrait", `size:A4 ${orientation}`)
+    + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
+
+  return <section className="space-y-3">
+    <button className={btn} onClick={onBack}>← Mục lục</button>
+    <header className="flex items-center justify-between gap-2">
+      <h1 className="text-xl font-bold">Giáo trình tổng hợp</h1>
+      <StudyToolPanel title="In giáo trình tổng hợp A4" icon="print" initiallyOpen>
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={btn} onClick={()=>setSelected(bookSections.map(section=>section.id))}>Chọn tất cả</button>
+            <button type="button" className={btn} onClick={()=>setSelected([])}>Bỏ chọn</button>
+          </div>
+          <fieldset className="grid gap-2 sm:grid-cols-2">
+            <legend className="mb-2 text-sm font-semibold">Chuyên đề</legend>
+            {bookSections.map(section=><label key={section.id} className="flex min-h-11 items-center gap-2 rounded-lg border border-border px-2 text-sm">
+              <input type="checkbox" checked={selected.includes(section.id)} onChange={event=>{
+                setSelected(previous=>event.target.checked?[...previous,section.id]:previous.filter(id=>id!==section.id));
+              }}/>
+              {section.label}
+            </label>)}
+          </fieldset>
+          <label className="block text-sm">Hướng giấy
+            <select className={btn+" mt-1 block w-full"} value={orientation} onChange={event=>setOrientation(event.target.value==="landscape"?"landscape":"portrait")}>
+              <option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option>
+            </select>
+          </label>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <label><input type="checkbox" checked={answers} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
+            <label><input type="checkbox" checked={largeText} onChange={event=>setLargeText(event.target.checked)}/> Chữ lớn</label>
+          </div>
+          <button type="button" className={btn+" w-full font-semibold text-accent"} disabled={!selected.length} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
+        </div>
+      </StudyToolPanel>
+    </header>
+    <p className="text-sm text-muted">{selected.length} chuyên đề · {count} bài lý thuyết được chọn.</p>
+    <ul className="flex flex-wrap gap-2">
+      {bookSections.filter(section=>selected.includes(section.id)).map(section=><li key={section.id} className="rounded-lg border border-border px-3 py-2 text-sm">{section.label}</li>)}
+    </ul>
+    <style>{printCss}</style>
+    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print"><FoundationBookPrint selected={selected} answers={answers}/></div>,document.body)}
+  </section>;
 }

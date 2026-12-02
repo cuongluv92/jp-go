@@ -23,9 +23,9 @@ describe("final foundation tools UI",()=>{
    expect(nose()).toContain("が:cao");await act(async()=>view!.root.findByType("input").props.onChange({target:{checked:false}}));expect(nose()).not.toContain("が:");await click(btn("Luyện nhận dạng"));expect(nose()).toContain("が:cao");expect(btn("Chấm nhận dạng").props.disabled).toBe(true);await click(btn("平板型"));await click(btn("Chấm nhận dạng"));const items=result.mock.calls[0][0];expect(items.filter((x:{answered:boolean})=>x.answered)).toHaveLength(1);expect(items[0]).toMatchObject({id:"pitch:nose:kind",correct:true,answered:true});
   }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
  });
- it("disables empty print selection and creates print command only after preparing a selection",async()=>{
+ it("prints directly from the options and blocks an empty selection",async()=>{
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT",true);let view:ReturnType<typeof create>|undefined;const print=vi.fn();vi.stubGlobal("window",{print});
-  try{await act(async()=>{view=create(createElement(FoundationBook,{onBack:vi.fn()}));});const btn=(s:string)=>view!.root.findAllByType("button").find((n:Node)=>label(n)===s)!;await click(btn("Bỏ chọn"));expect(btn("Tạo bản in").props.disabled).toBe(true);await click(btn("Chọn tất cả"));expect(btn("Tạo bản in").props.disabled).toBe(false);await click(btn("Tạo bản in"));await click(btn("In A4 / Lưu PDF"));expect(print).toHaveBeenCalledTimes(1);await click(btn("Bỏ chọn"));expect(btn("In A4 / Lưu PDF")).toBeUndefined();
+  try{await act(async()=>{view=create(createElement(FoundationBook,{onBack:vi.fn()}));});const btn=(s:string)=>view!.root.findAllByType("button").find((n:Node)=>label(n)===s)!;await click(btn("Bỏ chọn"));expect(btn("In A4 / Lưu PDF").props.disabled).toBe(true);await click(btn("Chọn tất cả"));expect(btn("In A4 / Lưu PDF").props.disabled).toBe(false);await click(btn("In A4 / Lưu PDF"));expect(print).toHaveBeenCalledTimes(1);
   }finally{if(view)await act(async()=>view!.unmount());vi.unstubAllGlobals();}
  });
 });
