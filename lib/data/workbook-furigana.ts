@@ -6,6 +6,7 @@ import { reviewedN5Gloss } from "./n5-context-gloss";
 import { reviewedN4Gloss } from "./n4-context-gloss";
 import { reviewedN3Gloss } from "./n3-context-gloss";
 import { reviewedN2Gloss } from "./n2-context-gloss";
+import { reviewedN1Readings, reviewedN1Meaning } from "./n1-reviewed-rules";
 
 const KANJI = /[\p{Script=Han}々〆]/u;
 const NUM = /[一二三四五六七八九十百千万億〇零0-9０-９]/u;
@@ -429,6 +430,7 @@ export function auditFuriganaCoverage(text: string, tokens: FuriganaToken[]) {
         (t.lessonMeaning !== undefined && (typeof t.lessonMeaning !== "string" || !t.lessonMeaning.trim() || t.lessonMeaning.length>400)) ||
         (t.contextMeaning !== undefined && t.lessonMeaning !== undefined) ||
         (t.lessonLevel !== undefined && ((!t.lessonMeaning) || !["N5","N4","N3","N2"].includes(t.lessonLevel))) ||
+        (t.workbookLevel !== undefined && t.workbookLevel !== "N1") ||
         (t.baseForm !== undefined && (typeof t.baseForm !== "string" || !t.lookupOnly || !/^[ぁ-ゖァ-ヶー]+$/u.test(t.baseForm))) ||
         text.slice(t.start, t.start + t.surface.length) !== t.surface) {
       invalid++;
@@ -473,6 +475,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
   const unresolvedGlosses = new Map<string,{count:number;example:string}>();
   const examples = new Set<string>();
   const renderExamples = new Set<string>();
+  let n1BoundarySkipped=0, n1Applied=0;
   let overlaps = 0, reviewedChecks = 0, reviewedMatch = 0, reviewedMismatch = 0, reviewedUnresolved = 0, overrideSkipped = 0;
   const readingExamples = new Set<string>();
   const durationExamples = new Set<string>();
@@ -524,6 +527,21 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       tokens.push(override);
       overrides++;
     }
+    // N1 only: never split a tokenizer token crossing a reviewed span.
+    // Count unresolved boundaries separately; do not label them verified.
+    if(level==="N1")for(const t of reviewedN1Readings(text)){
+      const start=t.start!,end=start+t.surface.length;
+      if([...tokens,...kanaTokens].some(k=>k.start!<end&&k.start!+k.surface.length>start&&(k.start!<start||k.start!+k.surface.length>end))){
+        n1BoundarySkipped++;
+        continue;
+      }
+      tokens=tokens.filter(k=>k.start!>=end||k.start!+k.surface.length<=start);
+      kanaTokens=kanaTokens.filter(k=>k.start!>=end||k.start!+k.surface.length<=start);
+      tokens.push(t);
+      const i=checks.findIndex(c=>c.start===t.start&&c.surface===t.surface);
+      if(i>=0)checks[i]=t;else checks.push(t);
+      n1Applied++;
+    }
     if(level==="N2")for(const group of reviewedN2BoundaryGroups(text)){
       const crosses=(t:FuriganaToken)=>t.start!<group.end&&t.start!+t.surface.length>group.start&&(t.start!<group.start||t.start!+t.surface.length>group.end);
       if([...tokens,...kanaTokens].some(crosses))throw new Error("N2 boundary crosses reviewed group: "+text.slice(group.start,group.end));
@@ -569,6 +587,10 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
         return t;
       });
     }
+    if(level==="N1")tokens=tokens.map(t=>{
+      const meaning=reviewedN1Meaning(text,t);
+      return {...t,workbookLevel:"N1" as const,...(meaning?{contextMeaning:meaning}:{})};
+    });
     result[text] = tokens;
     lookupPositions+=tokens.length;
     contextGlossPositions+=tokens.filter(t=>t.contextMeaning??workbookContextMeaning(text,t.surface,t.start!,t.reading)).length;
@@ -606,7 +628,7 @@ export function makeWorkbookFurigana(tokenizer: KuromojiTokenizer, texts: Iterab
       if (examples.size < 40) examples.add(m.context);
     }
   }
-  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossForms:unresolvedGlosses.size,n5GoChecks,n5GoWrongBefore,n5GoBoundaryBefore,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
+  console.info("[WORKBOOK_FURIGANA_AUDIT] "+JSON.stringify({level,n1Applied,n1BoundarySkipped,texts:Object.keys(result).length,kanji,kanaLookupTokens,lookupPositions,contextGlossPositions,lessonGlossPositions,lessonGlossForms:lessonGlossForms.size,unresolvedGlossForms:unresolvedGlosses.size,n5GoChecks,n5GoWrongBefore,n5GoBoundaryBefore,missingCount,incompleteTexts,invalid,overlaps,renderMismatch,renderExamples:[...renderExamples],overrides,overrideSkipped,reviewedChecks,reviewedMatch,reviewedMismatch,reviewedUnresolved,mismatchBySurface,unresolvedBySurface,readingExamples:[...readingExamples],durationExamples:[...durationExamples],examples:[...examples]}));
   if(level==="N5"||level==="N4"||level==="N3"||level==="N2"){
     const ranked=[...unresolvedGlosses].sort((a,b)=>b[1].count-a[1].count);
     for(let i=0;i<(level==="N2"?ranked.length:ranked.length);i+=10) console.info("["+level+"_GLOSS_UNRESOLVED] "+JSON.stringify(ranked.slice(i,i+10)));

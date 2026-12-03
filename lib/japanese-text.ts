@@ -26,6 +26,8 @@ export interface FuriganaToken {
   /** Kana-only lexical token, never displayed as ruby. */
   lookupOnly?: true;
   baseForm?: string;
+  /** Present only on N1 fixed-workbook tokens. */
+  workbookLevel?: "N1";
   /** Optional reviewed annotation generated only for the fixed workbook corpus. */
   contextMeaning?: string;
   lessonMeaning?: string;
@@ -435,13 +437,15 @@ export function segmentJapaneseText(
 /** Workbook-only: preserve tokenizer boundaries, never guess a ruby or a single dictionary sense. */
 type WorkbookLookupIndex = { candidates: Map<string,SegmentCandidate[]>; bases: Map<string,VocabWord[]> };
 const workbookIndexCache = new WeakMap<VocabWord[],WorkbookLookupIndex>();
+const n1WorkbookIndexCache = new WeakMap<VocabWord[],WorkbookLookupIndex>();
 const kanaReading = (s:string) => s.normalize("NFKC").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).trim();
-function workbookLookupIndex(words: VocabWord[]): WorkbookLookupIndex {
-  const cached=workbookIndexCache.get(words);
+function workbookLookupIndex(words: VocabWord[], includeN1=false): WorkbookLookupIndex {
+  const cache=includeN1?n1WorkbookIndexCache:workbookIndexCache;
+  const cached=cache.get(words);
   if(cached) return cached;
   const candidates=new Map<string,SegmentCandidate[]>(), bases=new Map<string,VocabWord[]>();
   for(const w of words) {
-    if(w.jlpt==="N1" || w.isHidden || w.needsReview || !w.meaningVi?.trim() || w.partOfSpeech==="particle") continue;
+    if((w.jlpt==="N1"&&!includeN1) || w.isHidden || w.needsReview || !w.meaningVi?.trim() || w.partOfSpeech==="particle") continue;
     for(const c of computeWordCandidates(w)) {
       const first=Array.from(c.surface)[0], list=candidates.get(first)??[];
       list.push(c);candidates.set(first,list);
@@ -449,10 +453,10 @@ function workbookLookupIndex(words: VocabWord[]): WorkbookLookupIndex {
     const base=normalizeDictionaryForm(w.dictionaryForm||w.word);
     if(base) {const list=bases.get(base)??[];list.push(w);bases.set(base,list);}
   }
-  const index={candidates,bases};workbookIndexCache.set(words,index);return index;
+  const index={candidates,bases};cache.set(words,index);return index;
 }
 export function segmentWorkbookJapaneseText(text:string,words:VocabWord[],tokens:FuriganaToken[]=[]):JapaneseTextSegment[] {
-  const index=workbookLookupIndex(words);
+  const index=workbookLookupIndex(words,tokens.length>0&&tokens.every(t=>t.workbookLevel==="N1"));
   const parts:JapaneseTextSegment[]=[];
   let cursor=0;
   for(const token of [...tokens].sort((a,b)=>(a.start??-1)-(b.start??-1))){

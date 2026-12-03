@@ -312,3 +312,16 @@ describe("unpositioned adjacent kanji boundary",()=>{
     expect(positioned[0]).toMatchObject({text:"一日",reading:"いちにち",lookupWords:[{id:"duration"}]});
   });
 });
+
+describe("N1 fixed workbook lookup isolation",()=>{
+  it("includes N1 entries only with N1 workbook tokens and separates cached indices",()=>{
+    const w={...readableWord("n1","利便性","りべんせい","noun"),jlpt:"N1" as const,meaningVi:"tính thuận tiện"};
+    const words=[w];
+    const plain=[{surface:"利便性",reading:"りべんせい",start:0}];
+    const marked=plain.map(t=>({...t,workbookLevel:"N1" as const}));
+    expect(segmentWorkbookJapaneseText("利便性",words,plain)[0].lookupWords).toEqual([]);
+    expect(segmentWorkbookJapaneseText("利便性",words,marked)[0].lookupWords?.map(x=>x.id)).toEqual(["n1"]);
+    expect(segmentWorkbookJapaneseText("利便性",words,plain)[0].lookupWords).toEqual([]);
+    expect(segmentStudyJapaneseText("利便性",words,plain)[0].lookupWords).toEqual([]);
+  });
+});

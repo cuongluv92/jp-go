@@ -699,3 +699,27 @@ describe("N1 corpus release regressions", () => {
     expect(reviewedPolysemyOverrides("何か聞いた。").map(x => x.surface)).toEqual(["何か"]);
   });
 });
+
+describe("N1 scoped review rules",()=>{
+  it("corrects an aligned reading and marks N1 tokens only",()=>{
+    const text="受付を行った。";
+    const tokenizer={tokenize:()=>[
+      {surface_form:"受付",reading:"ウケツケ",pos:"名詞"},
+      {surface_form:"を",reading:"ヲ",pos:"助詞"},
+      {surface_form:"行っ",reading:"イッ",pos:"動詞"},
+      {surface_form:"た",reading:"タ",pos:"助動詞"},
+      {surface_form:"。",reading:"*",pos:"記号"},
+    ]};
+    const t=makeWorkbookFurigana(tokenizer as never,[text],"N1")[text];
+    expect(t.find(x=>x.surface==="行っ")).toMatchObject({reading:"おこなっ",workbookLevel:"N1"});
+    expect(t.find(x=>x.surface==="受付")?.contextMeaning).toContain("tiếp nhận");
+    const old=makeWorkbookFurigana(tokenizer as never,[text],"N5")[text];
+    expect(old.every(x=>x.workbookLevel===undefined)).toBe(true);
+  });
+  it("keeps a crossing token intact rather than forcing an incomplete boundary",()=>{
+    const text="御礼。";
+    const tokenizer={tokenize:()=>[{surface_form:"御礼。",reading:"オレイ",pos:"名詞"}]};
+    const t=makeWorkbookFurigana(tokenizer as never,[text],"N1")[text];
+    expect(t).toMatchObject([{surface:"御礼。",reading:"おれい",start:0,workbookLevel:"N1"}]);
+  });
+});
