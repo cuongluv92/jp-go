@@ -22,6 +22,7 @@ export function JapaneseSentence({
   compact = false,
   evidenceRange,
   workbookLookup = false,
+  includeN1 = false,
 }: {
   text: string;
   className?: string;
@@ -32,6 +33,7 @@ export function JapaneseSentence({
   compact?: boolean;
   evidenceRange?: readonly [number, number];
   workbookLookup?: boolean;
+  includeN1?: boolean;
 }) {
   const { words, toggleFavorite } = useVocabulary();
   const [selectedOccurrence,setSelectedOccurrence]=useState<{text:string;start:number;surface:string;workbook:boolean}|null>(null);
@@ -42,7 +44,7 @@ export function JapaneseSentence({
   const stopRef = useRef<(() => void) | null>(null);
   const segments = useMemo(() => workbookLookup
     ? segmentWorkbookJapaneseText(text,words,furiganaTokens)
-    : segmentStudyJapaneseText(text,words,furiganaTokens), [text,words,furiganaTokens,workbookLookup]);
+    : segmentStudyJapaneseText(text,words,furiganaTokens,includeN1), [text,words,furiganaTokens,workbookLookup,includeN1]);
   const canLookup=(segment: (typeof segments)[number])=>Boolean(segment.lookupReading||segment.lookupWords?.length);
   const selected = lookupEnabled&&selectedOccurrence?.text===text&&selectedOccurrence.workbook===workbookLookup
     ? segments.find(s=>s.start===selectedOccurrence.start&&s.text===selectedOccurrence.surface&&canLookup(s))
@@ -52,7 +54,7 @@ export function JapaneseSentence({
     return priorityWordId?[...entries].sort((a,b)=>Number(b.id===priorityWordId)-Number(a.id===priorityWordId)):entries;
   },[selected,priorityWordId]);
   // A hidden panel must not return after switching sentences or locking lookup.
-  useEffect(()=>{setSelectedOccurrence(null);},[text,workbookLookup,lookupEnabled]);
+  useEffect(()=>{setSelectedOccurrence(null);},[text,workbookLookup,lookupEnabled,includeN1]);
 
   useEffect(() => () => stopRef.current?.(), [text]);
 

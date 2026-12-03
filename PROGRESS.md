@@ -681,3 +681,11 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Menu dạng điện thoại mở được ở khung tablet và có lối tìm Từ vựng, Kanji, Ngữ pháp ở đầu menu. Menu và tìm kiếm dùng dialog gốc, với Escape, đóng bằng nút, giữ phím Tab trong bảng, trả focus và cuộn riêng. Kết quả tìm đang chọn tự cuộn vào tầm nhìn, phản hồi cũ không ghi đè truy vấn mới và nếu một nguồn lỗi vẫn hiện kết quả của nguồn còn lại.
 - Nút tùy chọn buổi luyện nằm bên phải hàng tiêu đề, số câu và số mục đã chọn hiện ngay bên dưới. Sửa giao diện trên khung tiếng Nhật dùng chung, không chỉnh dữ liệu, bài học hoặc các tuyến của hai module điện.
 - TypeScript, build 34/34 và 641 Vitest đạt. Kiểm Chromium tại 320, 390, 820 (tối) và 1440 px, gồm thứ tự Tango, ô chờ N1, Escape/focus, bàn phím tìm kiếm, phản hồi chậm và lỗi một phần, cấu hình buổi luyện và kiểm tràn ngang ở các trang chính. Thiết bị thật và máy in vật lý chưa được kiểm trong đợt này.
+
+## JLPT N1 · Kiểm định V3
+
+- Production `jp-goo.vercel.app` READY tại `dpl_6kjNk5JtgT6LKQRmJVYPx7giSaKb`, khớp `main` ở `b4bfb38f5fd41753047b0c9998e5e55ec176372c`. JSON API thực tế khớp dữ liệu tái lập bằng Kuromoji từ commit này. Đã mở mục từ 把握 từ popup trong sổ luyện dịch trên Production.
+- Kiểm cấu trúc 1.901 nội dung workbook, 20.228 vị trí tra cứu, 28.097 ký tự Hán. Kiểm riêng 3.474 câu từ vựng và 21.952 token Supabase. Không phát hiện sai vị trí, chồng lấn hoặc chữ Hán thiếu furigana trong hai tập.
+- Đợt sửa N1 chỉnh 33 âm đọc, 14 ranh giới từ và 68 chú giải theo câu, tổng cộng 77 chuỗi workbook thay đổi. Kích hoạt tra mục từ N1 từ các trang chi tiết tham gia và dùng token có sẵn cho ruby trong ví dụ N1. Hậu kiểm Kuromoji toàn bộ, TypeScript và 653 Vitest đạt.
+- Đối chiếu 1.158 từ, 250 dòng chú thích chưa khớp kho và 94 chữ chưa có trong danh mục. KANJIDIC2 có đủ 94 chữ, chưa phân cấp bổ sung. Kiểm số nét của 438 Kanji N1 và 912 âm On/Kun, gồm hai âm bổ sung được Kanjipedia xác nhận. Tiếp tục nghĩa/ngữ cảnh, xử lý biến thể, các từ ghép và mục trọng âm chưa khớp.
+- Hồ sơ `JP-GO-N1-kiem-dinh-V3.md` ghi các nguồn, danh sách vị trí và bước kiểm tiếp theo. Người dùng đã duyệt phát hành đợt sửa này trực tiếp qua main. Đối chiếu SHA, alias Production và API sau phát hành. Các đợt kế tiếp vẫn cần yêu cầu phát hành riêng. Không nhập lại SQL cũ hoặc tạo Preview.

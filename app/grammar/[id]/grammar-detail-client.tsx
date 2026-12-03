@@ -38,7 +38,7 @@ function examplesForUsage(examples: GrammarExampleRow[], usageId: string | null)
   return examples.filter((e) => e.usage_id === usageId).sort((a, b) => a.example_no - b.example_no);
 }
 
-function ExampleList({ examples, showCoverageHint = true }: { examples: GrammarExampleRow[]; showCoverageHint?: boolean }) {
+function ExampleList({ examples, includeN1, showCoverageHint = true }: { examples: GrammarExampleRow[]; includeN1: boolean; showCoverageHint?: boolean }) {
   return (
     <div className="mt-2">
       {showCoverageHint && examples.length < 3 && (
@@ -61,6 +61,7 @@ function ExampleList({ examples, showCoverageHint = true }: { examples: GrammarE
               <JapaneseSentence
                 text={ex.example_jp}
                 furiganaTokens={furiganaTokens}
+                includeN1={includeN1}
                 priorityWordId={ex.linked_vocab_id ?? undefined}
                 className="mt-0.5 text-sm text-foreground"
               />
@@ -78,7 +79,7 @@ function ExampleList({ examples, showCoverageHint = true }: { examples: GrammarE
   );
 }
 
-function UsageBlock({ usage, examples }: { usage: GrammarUsageRow; examples: GrammarExampleRow[] }) {
+function UsageBlock({ usage, examples, includeN1 }: { usage: GrammarUsageRow; examples: GrammarExampleRow[]; includeN1: boolean }) {
   return (
     <div className="rounded-xl border border-border bg-surface p-3">
       <h2 className="text-sm font-semibold text-foreground">{usage.meaning}</h2>
@@ -93,7 +94,7 @@ function UsageBlock({ usage, examples }: { usage: GrammarUsageRow; examples: Gra
         </p>
       )}
       {usage.notes && <p className="mt-0.5 whitespace-pre-line text-xs text-muted">{usage.notes}</p>}
-      <ExampleList examples={examplesForUsage(examples, usage.id)} />
+      <ExampleList examples={examplesForUsage(examples, usage.id)} includeN1={includeN1} />
     </div>
   );
 }
@@ -212,14 +213,14 @@ export function GrammarDetailClient({ id }: { id: string }) {
               <span className="font-medium text-foreground">Cách dùng:</span> {detail.usage}
             </p>
           )}
-          <ExampleList examples={rootExamples} />
+          <ExampleList examples={rootExamples} includeN1={detail.level === "N1"} />
         </div>
       )}
 
       {hasMultipleUsages && (
         <div className="flex flex-col gap-2">
           {detail.usages.map((u) => (
-            <UsageBlock key={u.id} usage={u} examples={detail.examples} />
+            <UsageBlock key={u.id} usage={u} examples={detail.examples} includeN1={detail.level === "N1"} />
           ))}
         </div>
       )}
@@ -227,7 +228,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
       {hasMultipleUsages && rootExamples.some((ex) => ex.linked_vocab_id) && (
         <div className="rounded-xl border border-border bg-surface p-3">
           <h2 className="text-sm font-semibold text-foreground">Ví dụ liên kết từ vựng</h2>
-          <ExampleList examples={rootExamples.filter((ex) => ex.linked_vocab_id)} showCoverageHint={false} />
+          <ExampleList examples={rootExamples.filter((ex) => ex.linked_vocab_id)} includeN1={detail.level === "N1"} showCoverageHint={false} />
         </div>
       )}
 

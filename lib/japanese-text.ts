@@ -498,8 +498,8 @@ export function segmentWorkbookJapaneseText(text:string,words:VocabWord[],tokens
 
 /** General study lookup. Unlike workbook lookup, legacy content may omit offsets.
  * Never treat a dictionary match as an occurrence-specific semantic review. */
-export function segmentStudyJapaneseText(text:string,words:VocabWord[],tokens:FuriganaToken[]=[]):JapaneseTextSegment[] {
-  const index=workbookLookupIndex(words);
+export function segmentStudyJapaneseText(text:string,words:VocabWord[],tokens:FuriganaToken[]=[],includeN1=false):JapaneseTextSegment[] {
+  const index=workbookLookupIndex(words,includeN1);
   const proposed=new Map<string,FuriganaToken & {start:number}>();
   const uncertain:Array<{start:number;end:number}>=[];
   const overlaps=(a:number,b:number,c:number,d:number)=>a<d&&c<b;
@@ -582,7 +582,7 @@ export function segmentStudyJapaneseText(text:string,words:VocabWord[],tokens:Fu
       const alternatives=new Set(same.flatMap(declaredReadings));
       // A reading inferred from vocabulary is not proof of the occurrence.
       // Suppress it on conflicting legacy evidence or multiple readings.
-      const reading=hasKanji(surface)&&alternatives.size===1&&!intersectsUncertain(cursor,cursor+length)&&
+      const reading=!includeN1&&hasKanji(surface)&&alternatives.size===1&&!intersectsUncertain(cursor,cursor+length)&&
         same.every(c=>declaredReadings(c).length===1)?[...alternatives][0]:undefined;
       parts.push({text:surface,start:cursor,word:lookupWords.length===1?lookupWords[0]:null,
         lookupWords,reading});

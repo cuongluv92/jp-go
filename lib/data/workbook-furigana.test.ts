@@ -701,6 +701,41 @@ describe("N1 corpus release regressions", () => {
 });
 
 describe("N1 scoped review rules",()=>{
+  it("restores compound and counter readings without changing the N2 output", () => {
+    const text = "二日で温湿度計を確認した。";
+    const tokenizer = { tokenize: () => [
+      { surface_form: "二", reading: "ニ" },
+      { surface_form: "日", reading: "ニチ" },
+      { surface_form: "温", reading: "アツシ" },
+      { surface_form: "湿度", reading: "シツド" },
+      { surface_form: "計", reading: "ケイ" },
+      { surface_form: "確認", reading: "カクニン" },
+    ] };
+    const n1 = makeWorkbookFurigana(tokenizer, [text], "N1")[text];
+    expect(n1).toMatchObject([
+      { surface: "二日", reading: "ふつか", start: 0 },
+      { surface: "温湿度計", reading: "おんしつどけい", start: 3, contextMeaning: "Thiết bị đo nhiệt độ và độ ẩm." },
+      { surface: "確認", reading: "かくにん", start: 8 },
+    ]);
+    const n2 = makeWorkbookFurigana(tokenizer, [text], "N2")[text];
+    expect(n2.map(x => x.surface)).toEqual(tokenizer.tokenize().map(x => x.surface_form));
+  });
+  it("distinguishes the counter from the registration process", () => {
+    const phrases = ["受付を二か所設ける", "受付を止める", "受付"];
+    const tokenizer = { tokenize: () => [
+      { surface_form: "受付", reading: "ウケツケ" },
+      { surface_form: "二", reading: "ニ" },
+      { surface_form: "か所", reading: "カショ" },
+      { surface_form: "設ける", reading: "モウケル" },
+      { surface_form: "止める", reading: "トメル" },
+    ] };
+    const map = makeWorkbookFurigana(tokenizer, phrases, "N1");
+    expect(phrases.map(text => map[text][0].contextMeaning)).toEqual([
+      "Quầy tiếp nhận.",
+      "Việc tiếp nhận đơn hoặc đăng ký.",
+      undefined,
+    ]);
+  });
   it("corrects an aligned reading and marks N1 tokens only",()=>{
     const text="受付を行った。";
     const tokenizer={tokenize:()=>[

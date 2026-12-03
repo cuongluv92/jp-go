@@ -192,6 +192,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
                   className="text-base"
                   priorityWordId={word.id}
                   furiganaTokens={example.furiganaTokens}
+                  includeN1={word.jlpt === "N1"}
                 />
               </div>
             </div>

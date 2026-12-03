@@ -93,7 +93,7 @@ function RelatedWordRow({
       <div className="border-t border-border/60 py-1.5 first:border-t-0 first:pt-0 last:pb-0">
         <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-xs text-muted">
           <Link
-            href={`/vocabulary?query=${encodeURIComponent(word.word_jp)}`}
+            href={level === "N1" && linkedVocab ? `/vocabulary/${linkedVocab.id}` : `/vocabulary?query=${encodeURIComponent(word.word_jp)}`}
             className="font-jp text-sm font-medium text-accent underline decoration-dotted underline-offset-2"
           >
             {word.word_jp}
@@ -110,6 +110,7 @@ function RelatedWordRow({
               className="text-[13px] leading-6 text-foreground"
               priorityWordId={linkedVocab?.id}
               furiganaTokens={example.furigana_tokens ?? []}
+              includeN1={level === "N1" && linkedVocab?.level === "N1"}
             />
             <p className="mt-0.5 text-[11px] leading-5 text-foreground/65">→ {example.example_vi}</p>
           </div>

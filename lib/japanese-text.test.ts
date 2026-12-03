@@ -282,6 +282,21 @@ describe("general study lookup (not a workbook semantic audit)",()=>{
 });
 
 describe("study lookup release safeguards",()=>{
+  it("selects N1 dictionary entries in N1 examples and preserves verified ruby", () => {
+    const verified = {...readableWord("n1", "利便性", "りべんせい", "noun"), jlpt: "N1" as const, meaningVi: "tính thuận tiện"};
+    const incompatible = {...verified, id: "different-reading", reading: "りべんしょう"};
+    const words = [verified, incompatible];
+    const stored = [{ surface: "利便性", reading: "りべんせい", start: 0 }];
+    expect(segmentStudyJapaneseText("利便性", words, stored, true)[0]).toMatchObject({
+      reading: "りべんせい",
+      lookupWords: [{ id: "n1" }],
+    });
+    expect(segmentStudyJapaneseText("利便性", words, stored)[0].lookupWords).toEqual([]);
+    const pending = segmentStudyJapaneseText("利便性", [verified], [], true)[0];
+    expect(pending.lookupWords).toEqual([verified]);
+    expect(pending.reading).toBeUndefined();
+    expect(pending.contextMeaning).toBeUndefined();
+  });
   it("supports a complete kana answer without guessing kana substrings or adding ruby",()=>{
     const w={...readableWord("kana","する","する","verb"),meaningVi:"làm"};
     const p=segmentStudyJapaneseText("する",[w]);
