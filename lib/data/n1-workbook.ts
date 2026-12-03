@@ -92,7 +92,7 @@ export const n1TranslationLessons: N5TranslationLesson[] = [
       },
       {
         "jp": "仕組みを変える際に肝心なのは、便利になった手続きだけでなく、その前後にどんな支援が必要かも確かめることだ。",
-        "vi": "Khi thay đổi cách vận hành, điều quan trọng là xem cả những hỗ trợ cần trước và sau thủ tục đã trở nên thuận tiện hơn."
+        "vi": "Khi thay đổi cơ chế vận hành, điều quan trọng là xem xét không chỉ thủ tục đã trở nên thuận tiện mà còn cả những hỗ trợ cần thiết trước và sau thủ tục đó."
       }
     ]
   }
@@ -183,9 +183,9 @@ export const n1ReadingReviews: ReadingReview[] = [
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "新しい受取方法を利用する人の数を、実際より少なく見積もっていること。",
-            "vi": "Ước tính số người dùng cách nhận sách mới thấp hơn thực tế.",
-            "explanationVi": "Bài không nói cán bộ đếm sai số người dùng tủ. Vấn đề nằm ở điều mà chỉ số cho mượn không phản ánh."
+            "jp": "貸出冊数の減少を、ロッカーでの受取方法の変更だけで説明していること。",
+            "vi": "Giải thích việc giảm số sách cho mượn chỉ bằng thay đổi phương thức nhận sách qua tủ.",
+            "explanationVi": "Bài không xác định một nguyên nhân duy nhất cho sự sụt giảm; điểm chính là số liệu không phản ánh nhu cầu tra cứu và tư vấn."
           },
           {
             "jp": "貸出の数字には、館内で資料を調べたり相談したりする需要が十分に表れないこと。",
@@ -212,9 +212,9 @@ export const n1ReadingReviews: ReadingReview[] = [
         "correctIndex": 3,
         "choices": [
           {
-            "jp": "相談を受けた職員の人数と、ロッカーを増設すべき駅の数を決めるため。",
-            "vi": "Để quyết định số nhân viên đã tư vấn và số ga cần lắp thêm tủ.",
-            "explanationVi": "Hai dữ liệu bổ sung nói về nhu cầu tư vấn và khả năng đến thư viện. Chúng không xác định số ga cần thêm tủ."
+            "jp": "相談を希望する人が多い曜日を特定し、その曜日だけロッカーの利用時間を延ばすため。",
+            "vi": "Để xác định ngày nhiều người muốn được tư vấn và chỉ kéo dài giờ sử dụng tủ vào ngày đó.",
+            "explanationVi": "Thử nghiệm nhằm đánh giá cơ hội tư vấn và nhu cầu bị bỏ sót, không nhằm điều chỉnh giờ của tủ."
           },
           {
             "jp": "曜日にかかわらず、夜間の利用者を全員ロッカーへ誘導するため。",
@@ -256,9 +256,9 @@ export const n1ReadingReviews: ReadingReview[] = [
             "explanationVi": "Bài xem cả hai dịch vụ đều có giá trị riêng, không đề nghị dùng ngân sách để chọn bỏ một dịch vụ."
           },
           {
-            "jp": "貸出冊数は利用者数ほど正確な数字ではないため、今後は集計をやめるべきだ。",
-            "vi": "Số sách cho mượn kém chính xác hơn số người dùng nên từ nay cần ngừng thống kê.",
-            "explanationVi": "Bài đề xuất giữ số sách cho mượn rồi bổ sung thêm chỉ số. Nhược điểm ở phạm vi phản ánh, không phải độ chính xác của phép đếm."
+            "jp": "新しい受取方法を導入した施設では、従来の利用指標を新しい指標に置き換える必要がある。",
+            "vi": "Cơ sở áp dụng cách nhận mới cần thay chỉ số sử dụng cũ bằng chỉ số mới.",
+            "explanationVi": "Bài chủ trương bổ sung chỉ số phù hợp với từng dịch vụ, không bỏ chỉ số cho mượn."
           }
         ]
       }
@@ -384,7 +384,7 @@ n1TranslationLessons.push(...[
       },
       {
         "jp": "しかし、調査で明らかになった需要は観光情報にとどまらず、ごみの出し方や医療機関の利用方法にも及んだ。",
-        "vi": "Tuy nhiên, nhu cầu được khảo sát không chỉ giới hạn ở thông tin du lịch mà còn bao gồm cách đổ rác và cách sử dụng cơ sở y tế."
+        "vi": "Tuy nhiên, nhu cầu được làm rõ qua khảo sát không chỉ giới hạn ở thông tin du lịch mà còn bao gồm cách đổ rác và cách sử dụng các cơ sở y tế."
       },
       {
         "jp": "長期在住者であっても、制度の変更に気づかないまま手続きに行くことがあるという。",
@@ -1166,8 +1166,8 @@ n1TranslationLessons.push(...[
         "vi": "Người tham gia đã thuộc trình tự nhưng chưa hiểu đầy đủ vì sao phải theo thứ tự đó."
       },
       {
-        "jp": "担当者は説明の順序を変え、各手順の目的を実演してから練習させることにした。",
-        "vi": "Người phụ trách quyết định đổi thứ tự giải thích, làm mẫu mục đích của từng bước rồi mới cho luyện tập."
+        "jp": "担当者は説明の順序を変え、各手順の目的を説明してから作業を実演し、参加者に練習させることにした。",
+        "vi": "Người phụ trách quyết định đổi thứ tự giải thích: nêu mục đích của từng bước, làm mẫu thao tác rồi cho người tham gia luyện tập."
       }
     ]
   },
@@ -1393,7 +1393,7 @@ n1TranslationLessons.push(...[
     "number": 40,
     "pattern": "～手前",
     "meaning": "Vì đã nói hoặc làm điều gì đó trước người khác, cảm thấy khó thay đổi vì thể diện hay trách nhiệm.",
-    "title": "Lời hứa trước cuộc họp",
+    "title": "Vì đã trót hứa",
     "titleJp": "約束をした手前",
     "vocab": [
       "納入（のうにゅう）: giao hàng",
@@ -1867,7 +1867,7 @@ n1TranslationLessons.push(...[
       "不手際（ふてぎわ）: sơ suất",
       "手配（てはい）: sắp xếp",
       "不慣れ（ふなれ）: chưa quen",
-      "ご了承（りょうしょう）: xin thông cảm"
+      "ご了承（ごりょうしょう）: xin thông cảm, vui lòng chấp nhận"
     ],
     "pairs": [
       {
@@ -2135,8 +2135,8 @@ n1TranslationLessons.push(...[
         "vi": "Tuy chi phí thấp nhưng không thể hy sinh tính an toàn."
       },
       {
-        "jp": "アンケートの評判はよかった。とはいえ、回答しなかった人の意見は把握できていない。",
-        "vi": "Đánh giá trong khảo sát tốt. Tuy vậy chưa nắm ý kiến của những người không trả lời."
+        "jp": "アンケートでは好意的な回答が多かった。とはいえ、回答しなかった人の意見は把握できていない。",
+        "vi": "Trong khảo sát, có nhiều phản hồi tích cực. Tuy vậy, vẫn chưa nắm được ý kiến của những người không trả lời."
       },
       {
         "jp": "今年の方法が成功したとはいえ、来年も同じ条件がそろうとは限らない。",
@@ -2612,7 +2612,7 @@ n1TranslationLessons.push(...[
       },
       {
         "jp": "家にいながらにして、遠くの工芸品の制作過程を映像で見学できる。",
-        "vi": "Ngay khi ở nhà cũng có thể xem qua video quá trình chế tác đồ thủ công ở xa."
+        "vi": "Ngay tại nhà mà vẫn có thể xem qua video quá trình chế tác đồ thủ công ở xa."
       },
       {
         "jp": "職人は、涙ながらに長年使ってきた工房との別れを語った。",
@@ -2896,7 +2896,7 @@ n1TranslationLessons.push(...[
     "pairs": [
       {
         "jp": "十回目の試作にして、ようやく求めていた強度が得られた。",
-        "vi": "Đến lần làm thử thứ mười mới đạt được độ bền mong muốn."
+        "vi": "Đến lần làm thử thứ mười mới đạt được độ bền cơ học mong muốn."
       },
       {
         "jp": "祖父は七十歳にして、初めて海外旅行に出かけた。",
@@ -2961,8 +2961,8 @@ n1TranslationLessons.push(...[
         "vi": "Dù gió vẫn lạnh nhưng ánh nắng dần mang sắc xuân."
       },
       {
-        "jp": "友人は冗談めかして言ったが、その言葉には本音も混じっていた。",
-        "vi": "Bạn tôi nói với vẻ đùa vui, nhưng trong đó cũng có suy nghĩ thật."
+        "jp": "友人は冗談めいた口調で言ったが、その言葉には本音も混じっていた。",
+        "vi": "Bạn tôi nói bằng giọng có vẻ đùa cợt, nhưng trong lời nói ấy cũng có suy nghĩ thật."
       },
       {
         "jp": "古い日記に残された謎めいた記述が、調査のきっかけとなった。",
@@ -3365,7 +3365,7 @@ n1TranslationLessons.push(...[
       },
       {
         "jp": "毎日練習を重ねた彼は、勝つべくして勝ったのだ。",
-        "vi": "Chiến thắng của anh ấy, người luyện tập mỗi ngày, là kết quả xứng đáng với quá trình chuẩn bị."
+        "vi": "Anh ấy đã luyện tập mỗi ngày, nên chiến thắng ấy là kết quả tất yếu."
       },
       {
         "jp": "十分な調査もないまま計画を進めたのだから、失敗するべくして失敗したのだろう。",
@@ -4990,7 +4990,7 @@ n1Conversations.push(...[
       },
       {
         "jp": "相談者の名前まで外に出したんですか。",
-        "vi": "Có đưa cả tên người tư vấn ra ngoài không?"
+        "vi": "Có tiết lộ cả tên người gửi phản ánh ra bên ngoài không?"
       },
       {
         "jp": "いいえ。個人が特定されない形で手順を確認しました。",
@@ -6734,9 +6734,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "代替品の価格を決めるため。",
-            "vi": "Để quyết định giá linh kiện thay thế.",
-            "explanationVi": "Bài không nói kiểm tồn để định giá."
+            "jp": "代替部品を発注する時期を決めるため。",
+            "vi": "Để quyết định thời điểm đặt linh kiện thay thế.",
+            "explanationVi": "Thời điểm đặt hàng có thể là vấn đề liên quan, nhưng bài nêu trực tiếp mục đích kiểm kho là xác định sản phẩm ưu tiên."
           },
           {
             "jp": "生産を優先する製品を判断するため。",
@@ -6763,9 +6763,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "全製品に使用できること。",
-            "vi": "Dùng được cho mọi sản phẩm.",
-            "explanationVi": "Trái với kết quả thử nghiệm."
+            "jp": "高負荷の製品についても、寸法が合えば耐久性の不足を補えること。",
+            "vi": "Đối với sản phẩm tải cao, kích thước phù hợp có thể bù cho độ bền còn thiếu.",
+            "explanationVi": "Thử nghiệm xác định linh kiện không phù hợp với sản phẩm tải cao dù kích thước giống nhau."
           },
           {
             "jp": "寸法が従来の部品と異なること。",
@@ -6802,9 +6802,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Trái với việc hoãn những sản phẩm không phù hợp."
           },
           {
-            "jp": "今後は代替品を一切使わないこと。",
-            "vi": "Từ nay tuyệt đối không dùng linh kiện thay thế.",
-            "explanationVi": "Công ty dùng linh kiện phù hợp với một số sản phẩm."
+            "jp": "代替部品の採用を次回以降に見送り、従来の部品による生産を優先すること。",
+            "vi": "Hoãn áp dụng linh kiện thay thế đến lần sau và ưu tiên sản xuất bằng linh kiện cũ.",
+            "explanationVi": "Công ty đã quyết định xuất trước sản phẩm sử dụng được linh kiện thay thế."
           },
           {
             "jp": "安全性を保てる範囲で出荷し、難しい場合は延期すること。",
@@ -6840,9 +6840,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài không nói số khách giảm."
           },
           {
-            "jp": "長期在住者は制度の変更をすべて把握していること。",
-            "vi": "Người cư trú lâu năm nắm mọi thay đổi.",
-            "explanationVi": "Bài nói có người chưa biết thay đổi."
+            "jp": "長期在住者からの問い合わせが観光客からの問い合わせより多いこと。",
+            "vi": "Số lượt hỏi từ người cư trú lâu năm nhiều hơn từ khách du lịch.",
+            "explanationVi": "Bài xác nhận nhu cầu thông tin đời sống nhưng không so sánh số lượt hỏi giữa hai nhóm."
           },
           {
             "jp": "ウェブでは医療情報を提供できないこと。",
@@ -6864,9 +6864,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Trái với nguyên tắc giữ thông tin cần thiết."
           },
           {
-            "jp": "規則の原文を変更せずに載せること。",
-            "vi": "Đăng nguyên văn quy định không thay đổi.",
-            "explanationVi": "Bài đề xuất thay thứ tự giải thích cho dễ hiểu."
+            "jp": "規則に沿った表現を優先し、説明の順序は従来どおりにすること。",
+            "vi": "Ưu tiên diễn đạt theo quy định và giữ nguyên thứ tự giải thích cũ.",
+            "explanationVi": "Bài giữ chính xác các yêu cầu nhưng chủ động sắp xếp lại trình tự giải thích."
           },
           {
             "jp": "分かりやすさと情報の正確さを両立すること。",
@@ -6898,9 +6898,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đây chính là kế hoạch được nêu."
           },
           {
-            "jp": "ウェブの更新をやめ、冊子だけを配布する。",
-            "vi": "Ngừng cập nhật web, chỉ phát sách.",
-            "explanationVi": "Web vẫn được cập nhật."
+            "jp": "ウェブの情報が更新されるまで、旧版の冊子を引き続き配布する。",
+            "vi": "Tiếp tục phát bản hướng dẫn cũ đến khi thông tin trên web được cập nhật.",
+            "explanationVi": "Bài xác định ngừng bản cũ vào cuối tháng và phát bản mới từ tháng sau, không phụ thuộc thời điểm cập nhật web."
           },
           {
             "jp": "スマートフォン利用者だけが新版を受け取れる。",
@@ -6931,9 +6931,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài không nói dừng công bố trực tuyến."
           },
           {
-            "jp": "写真の所有者にすべての原本を返すため。",
-            "vi": "Để trả toàn bộ ảnh gốc cho chủ sở hữu.",
-            "explanationVi": "Không có kế hoạch trả ảnh nào được nêu."
+            "jp": "公開済みの写真をより多くの住民に見てもらうこと自体を主な目的とするため。",
+            "vi": "Vì mục đích chính là để nhiều cư dân xem những ảnh đã công bố.",
+            "explanationVi": "Việc nhiều người xem ảnh có ích, nhưng mục đích trực tiếp nêu trong bài là thu thập thông tin mới từ cư dân."
           },
           {
             "jp": "地域の住民から写真に関する新たな情報を得るため。",
@@ -6955,9 +6955,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "住民の証言はすべて正確な資料として扱うこと。",
-            "vi": "Xem mọi lời kể của người dân là tư liệu chính xác.",
-            "explanationVi": "Ký ức có thể sai nên cần đối chiếu."
+            "jp": "住民の証言が一致した場合は、他の資料との照合を省いてもよいこと。",
+            "vi": "Nếu lời kể của cư dân thống nhất thì có thể bỏ qua đối chiếu tài liệu khác.",
+            "explanationVi": "Sự thống nhất của lời kể chưa bảo đảm độ chính xác; bài yêu cầu đối chiếu với bản đồ và báo chí."
           },
           {
             "jp": "住民の話を尊重しながら、事実かどうかも確認すること。",
@@ -6998,9 +6998,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: thời điểm cập nhật giúp phân biệt thông tin."
           },
           {
-            "jp": "掲示板を利用した人数を記録するため。",
-            "vi": "Để ghi số người dùng bảng thông báo.",
-            "explanationVi": "Thời điểm không phải số người sử dụng."
+            "jp": "掲示した情報の利用頻度を時間帯別に把握するため。",
+            "vi": "Để nắm tần suất sử dụng thông tin niêm yết theo khung giờ.",
+            "explanationVi": "Thời điểm ghi trên bảng là lúc thông tin được cập nhật, không phải lúc người dân sử dụng."
           },
           {
             "jp": "スマートフォンを持つ人を優先するため。",
@@ -7032,9 +7032,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Trái với hành động chọn tuyến an toàn trong bài."
           },
           {
-            "jp": "情報発信の回数だけで支援の効果を評価できる。",
-            "vi": "Chỉ cần số lần phát thông tin là đánh giá được hiệu quả.",
-            "explanationVi": "Số lần phát chỉ là chỉ số quy mô."
+            "jp": "支援の規模を示す指標を増やせば、情報や物資の到達状況も把握できる。",
+            "vi": "Nếu tăng các chỉ số về quy mô hỗ trợ thì cũng nắm được tình hình thông tin và vật tư đến nơi.",
+            "explanationVi": "Chỉ số quy mô không đủ để biết hỗ trợ thực sự đến người cần; phải kiểm tra trực tiếp kết quả tiếp cận."
           },
           {
             "jp": "活動の量だけでなく、支援が必要な人に届いたかも確認すべきだ。",
@@ -7060,9 +7060,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "参加者全員を直ちに後継者にすること。",
-            "vi": "Lập tức biến tất cả người tham gia thành người kế nghiệp.",
-            "explanationVi": "Bài phủ định mục tiêu này ở đoạn đầu."
+            "jp": "木材ごとの加工方法を習得させ、製品を作れる人材を育成すること。",
+            "vi": "Đào tạo người có thể làm sản phẩm bằng cách học gia công từng loại gỗ.",
+            "explanationVi": "Mục tiêu ban đầu là giúp người tham gia thấy kỹ thuật gần gũi, không phải đào tạo nhân lực sản xuất ngay."
           },
           {
             "jp": "端材をすべて販売すること。",
@@ -7099,9 +7099,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: kinh nghiệm tự phán đoán là trọng tâm của truyền nghề."
           },
           {
-            "jp": "どの木材でも必ず同じ仕上がりにするため。",
-            "vi": "Để mọi loại gỗ đều có kết quả hoàn thiện giống nhau.",
-            "explanationVi": "Bài nêu đặc tính gỗ khác nhau, cần điều chỉnh cách làm."
+            "jp": "参加者が木材の性質に左右されずに作業できるよう、手順を統一するため。",
+            "vi": "Để thống nhất quy trình, giúp học viên làm việc không bị chi phối bởi đặc tính gỗ.",
+            "explanationVi": "Bài nhấn mạnh điều chỉnh thao tác theo đặc tính gỗ, không loại bỏ sự khác biệt bằng một quy trình cố định."
           },
           {
             "jp": "正しい手順を教える必要がないと考えているため。",
@@ -7132,9 +7132,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài không nhận định danh mục thiếu chính xác."
           },
           {
-            "jp": "山間部の利用者数が実際には多いから。",
-            "vi": "Vì số người dùng vùng núi thực tế rất đông.",
-            "explanationVi": "Bài không nói số liệu người dùng sai."
+            "jp": "利用者数が少ない地域では、公開する資料の種類も限られているから。",
+            "vi": "Vì ở vùng có ít người sử dụng, các loại tư liệu công khai cũng bị hạn chế.",
+            "explanationVi": "Bài lo ngại nguy cơ mất tư liệu do xuống cấp, không kết luận rằng số loại tư liệu công khai ít."
           },
           {
             "jp": "利用が少なくても早急な保存処置が必要な資料があるから。",
@@ -7166,9 +7166,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: cả hai mục tiêu được tiến hành theo từng giai đoạn phù hợp."
           },
           {
-            "jp": "年代が不明な資料は目録に載せない。",
-            "vi": "Không đăng danh mục tư liệu chưa rõ niên đại.",
-            "explanationVi": "Bài yêu cầu ghi rõ chưa xác định, không mặc định loại bỏ."
+            "jp": "目録を充実させて利用者の要望を集め、その多さに応じて保存処置の順番を決める。",
+            "vi": "Hoàn thiện danh mục, thu thập nhu cầu rồi quyết định thứ tự bảo quản theo số lượng yêu cầu.",
+            "explanationVi": "Thành phố quyết định ưu tiên bảo quản căn cứ mức độ xuống cấp chứ không dựa vào số yêu cầu."
           },
           {
             "jp": "遠方の利用者からの問い合わせは調査に使わない。",
@@ -7199,9 +7199,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Hiệp hội không phủ nhận sự cần thiết của cải tạo."
           },
           {
-            "jp": "設備が不要であることが既に確認されたため。",
-            "vi": "Vì đã xác nhận thiết bị không cần thiết.",
-            "explanationVi": "Tính cần thiết vẫn chưa được đánh giá."
+            "jp": "追加設備が計画外であることを示せば、費用の妥当性も判断できると考えたため。",
+            "vi": "Vì cho rằng chỉ cần chỉ ra thiết bị ngoài kế hoạch là có thể đánh giá chi phí hợp lý hay không.",
+            "explanationVi": "Hiệp hội chưa thể xác định tính cần thiết chỉ từ tài liệu; họ yêu cầu đánh giá chuyên môn và căn cứ chi phí."
           },
           {
             "jp": "費用をすべて住民が負担すると決まったため。",
@@ -7238,9 +7238,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đánh giá không thay thế chia sẻ thông tin với cư dân."
           },
           {
-            "jp": "計画にない設備は必要性にかかわらず導入してはならない。",
-            "vi": "Không được lắp thiết bị ngoài kế hoạch bất kể tính cần thiết.",
-            "explanationVi": "Bài cho phép xem xét lại trên cơ sở đánh giá và thảo luận."
+            "jp": "追加工事の必要性が専門家によって確認されれば、変更の説明は着工後でも構わない。",
+            "vi": "Nếu chuyên gia xác nhận cần thi công bổ sung thì có thể giải thích thay đổi sau khi khởi công.",
+            "explanationVi": "Bài nhấn mạnh thông tin phải được cung cấp đúng lúc để cư dân xem xét trước khi thực hiện."
           }
         ]
       }
@@ -7261,9 +7261,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "実績のある研究者ほど数値を意図的に改ざんするから。",
-            "vi": "Vì người có thành tích càng hay cố ý sửa sai số liệu.",
-            "explanationVi": "Bài không cáo buộc cố ý gian lận."
+            "jp": "経験豊富な研究者の報告書ほど、計算の誤りが発見されにくいから。",
+            "vi": "Vì báo cáo của nhà nghiên cứu nhiều kinh nghiệm càng khó phát hiện lỗi tính toán.",
+            "explanationVi": "Bài nêu nguy cơ lược bỏ tiền đề hiển nhiên đối với chuyên gia, không so sánh mức khó phát hiện lỗi tính toán theo kinh nghiệm."
           },
           {
             "jp": "専門家にも説明の前提を省く可能性があり、読者が根拠を確認できるようにする必要があるから。",
@@ -7295,9 +7295,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Viện đã hoãn công bố để kiểm tra."
           },
           {
-            "jp": "最新版だけを正しくしておくこと。",
-            "vi": "Chỉ giữ bản mới nhất chính xác.",
-            "explanationVi": "Bản cũ đã được phân phát cũng cần xử lý."
+            "jp": "公開前の確認を徹底し、誤りが見つかった場合は公開資料を最新版に統一すること。",
+            "vi": "Kiểm tra kỹ trước công bố và thống nhất tài liệu công khai về bản mới nhất khi phát hiện sai sót.",
+            "explanationVi": "Chỉ cập nhật tài liệu công khai chưa đủ; cần xác định phạm vi ảnh hưởng và báo đính chính cho nơi đã nhận."
           },
           {
             "jp": "経験豊富な研究者だけに判断を任せること。",
@@ -7343,9 +7343,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Mục tiêu là thu nhận nhu cầu, không giảm phản hồi."
           },
           {
-            "jp": "代替手段のある人の意見をすべて無視するため。",
-            "vi": "Để bỏ qua mọi ý kiến của người có phương tiện thay thế.",
-            "explanationVi": "Không có chủ trương loại bỏ như vậy."
+            "jp": "代替手段を持つ人と持たない人で、利用希望の件数を別々に集計するため。",
+            "vi": "Để thống kê riêng số nguyện vọng sử dụng giữa người có và không có phương tiện thay thế.",
+            "explanationVi": "Việc phân nhóm có thể hữu ích, nhưng mục đích được nêu là đánh giá tác động thực tế khi mất chuyến xe, không phải cách phân loại số phản hồi."
           }
         ]
       },
@@ -7357,9 +7357,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "車両の大きさを変えると必ず移動の機会が失われる。",
-            "vi": "Đổi kích thước xe thì chắc chắn mất cơ hội đi lại.",
-            "explanationVi": "Bài đề xuất thử nghiệm để kiểm tra điều đó."
+            "jp": "従来の運行方法を維持することが、通院に必要な移動の機会を守る上で欠かせない。",
+            "vi": "Giữ cách vận hành cũ là điều không thể thiếu để bảo đảm cơ hội đi khám.",
+            "explanationVi": "Bài phân biệt hình thức dịch vụ với chức năng và cho phép thay cách vận hành nếu chức năng được giữ."
           },
           {
             "jp": "費用が下がれば通院への影響を考える必要はない。",
@@ -7384,8 +7384,8 @@ n1ReadingReviews.push(...[
     "start": 31,
     "title": "Thuộc quy trình chưa chắc đã hiểu",
     "titleJp": "手順を覚えることと理解すること",
-    "passage": "ある会社の新人研修では、実技の前に手順書を配り、その内容を確認する試験を行っていた。試験の成績は良好だったため、担当者は実習も順調に進むと思っていた。ところが、休憩中に参加者の会話を聞くともなく聞いていたところ、手順は覚えたものの、途中で条件が変わったときにどう判断すればよいか分からないという声が聞こえた。\n\n担当者は匿名の質問用紙を配った。専門用語の意味を尋ねる質問が中心かと思いきや、なぜこの順番で作業するのか、どの条件なら作業を中止すべきなのか、といった質問が多かった。従来の試験は手順を再現できるかを測っていたが、判断の根拠を理解しているかまでは十分に測れていなかったのである。\n\nそこで担当者は、各手順の目的と注意点を実演し、参加者がそれを自分なりの方法で整理する時間を設けた。図を描く人も、先輩に説明して確認する人もいた。ただし、方法を自由にすることは、到達すべき基準を人によって変えることではない。最後の実技では、全員に同じ判断基準が適用された。学習過程の多様性を認めることと、仕事の質を保証する共通基準を維持することは両立し得る。担当者が改めたのは、基準そのものではなく、そこに至るまでの支援の仕方だった。",
-    "translationVi": "Trong chương trình đào tạo nhân viên mới của một công ty, trước khi thực hành, họ phát tài liệu quy trình và kiểm tra nội dung ấy. Vì điểm kiểm tra tốt, người phụ trách nghĩ thực hành cũng sẽ thuận lợi. Tuy nhiên, lúc nghỉ, khi tình cờ nghe loáng thoáng cuộc trò chuyện của người tham gia, anh nghe có ý kiến rằng tuy đã thuộc quy trình nhưng không biết phải phán đoán thế nào khi điều kiện thay đổi giữa chừng.\n\nNgười phụ trách phát phiếu câu hỏi ẩn danh. Cứ tưởng câu hỏi chủ yếu về nghĩa thuật ngữ chuyên môn, ai ngờ nhiều câu hỏi về lý do phải làm theo thứ tự này và điều kiện nào thì phải dừng công việc. Bài kiểm tra trước đây đo khả năng tái hiện quy trình, nhưng chưa đo đầy đủ việc người học có hiểu căn cứ phán đoán không.\n\nVì vậy người phụ trách làm mẫu mục đích và điểm cần chú ý ở từng bước, bố trí thời gian cho người tham gia tổng hợp theo cách riêng. Có người vẽ sơ đồ, có người giải thích cho đàn anh để xác nhận. Tuy nhiên, cho tự chọn phương pháp không có nghĩa thay đổi tiêu chuẩn cần đạt theo từng người. Trong phần thực hành cuối, mọi người được áp dụng cùng tiêu chí phán đoán. Chấp nhận sự đa dạng của quá trình học và duy trì tiêu chuẩn chung bảo đảm chất lượng công việc có thể cùng tồn tại. Điều người phụ trách thay đổi không phải bản thân tiêu chuẩn, mà là cách hỗ trợ để đạt tới đó.",
+    "passage": "ある会社の新人研修では、実技の前に手順書を配り、その内容を確認する試験を行っていた。試験の成績は良好だったため、担当者は実習も順調に進むと思っていた。ところが、休憩中に参加者の会話を聞くともなく聞いていたところ、手順は覚えたものの、途中で条件が変わったときにどう判断すればよいか分からないという声が聞こえた。\n\n担当者は匿名の質問用紙を配った。専門用語の意味を尋ねる質問が中心かと思いきや、なぜこの順番で作業するのか、どの条件なら作業を中止すべきなのか、といった質問が多かった。従来の試験は手順を再現できるかを測っていたが、判断の根拠を理解しているかまでは十分に測れていなかったのである。\n\nそこで担当者は、各手順の目的と注意点を説明し、作業を実演して、参加者がそれを自分なりの方法で整理する時間を設けた。図を描く人も、先輩に説明して確認する人もいた。ただし、方法を自由にすることは、到達すべき基準を人によって変えることではない。最後の実技では、全員に同じ判断基準が適用された。学習過程の多様性を認めることと、仕事の質を保証する共通基準を維持することは両立し得る。担当者が改めたのは、基準そのものではなく、そこに至るまでの支援の仕方だった。",
+    "translationVi": "Trong chương trình đào tạo nhân viên mới của một công ty, trước khi thực hành, họ phát tài liệu quy trình và kiểm tra nội dung ấy. Vì điểm kiểm tra tốt, người phụ trách nghĩ thực hành cũng sẽ thuận lợi. Tuy nhiên, lúc nghỉ, khi tình cờ nghe loáng thoáng cuộc trò chuyện của người tham gia, anh nghe có ý kiến rằng tuy đã thuộc quy trình nhưng không biết phải phán đoán thế nào khi điều kiện thay đổi giữa chừng.\n\nNgười phụ trách phát phiếu câu hỏi ẩn danh. Cứ tưởng câu hỏi chủ yếu về nghĩa thuật ngữ chuyên môn, ai ngờ nhiều câu hỏi về lý do phải làm theo thứ tự này và điều kiện nào thì phải dừng công việc. Bài kiểm tra trước đây đo khả năng tái hiện quy trình, nhưng chưa đo đầy đủ việc người học có hiểu căn cứ phán đoán không.\n\nVì vậy người phụ trách giải thích mục đích và điểm cần chú ý ở từng bước rồi làm mẫu thao tác, bố trí thời gian cho người tham gia tổng hợp theo cách riêng. Có người vẽ sơ đồ, có người giải thích cho đàn anh để xác nhận. Tuy nhiên, cho tự chọn phương pháp không có nghĩa thay đổi tiêu chuẩn cần đạt theo từng người. Trong phần thực hành cuối, mọi người được áp dụng cùng tiêu chí phán đoán. Chấp nhận sự đa dạng của quá trình học và duy trì tiêu chuẩn chung bảo đảm chất lượng công việc có thể cùng tồn tại. Điều người phụ trách thay đổi không phải bản thân tiêu chuẩn, mà là cách hỗ trợ để đạt tới đó.",
     "questions": [
       {
         "q": "従来の試験では十分に把握できなかったことは何か。",
@@ -7400,9 +7400,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài không đặt vấn đề phát tài liệu."
           },
           {
-            "jp": "参加者が手順を暗記できたかどうか。",
-            "vi": "Người tham gia có thuộc quy trình không.",
-            "explanationVi": "Đây là nội dung bài kiểm tra cũ đã đo."
+            "jp": "参加者が手順書の内容を正しい順番で再現できるかどうか。",
+            "vi": "Người tham gia có thể tái hiện nội dung quy trình đúng thứ tự hay không.",
+            "explanationVi": "Bài kiểm tra cũ đã đo khả năng tái hiện quy trình; điều chưa đo được là căn cứ phán đoán khi điều kiện thay đổi."
           },
           {
             "jp": "参加者が条件の変化に応じて判断する根拠を理解しているかどうか。",
@@ -7424,9 +7424,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "習熟度に応じて最終評価の基準を下げる。",
-            "vi": "Hạ tiêu chuẩn đánh giá cuối theo mức độ thành thạo.",
-            "explanationVi": "Bài giữ tiêu chí chung."
+            "jp": "学習方法は統一した上で、参加者の理解度に応じて実技の評価方法を変える。",
+            "vi": "Thống nhất cách học rồi đổi phương pháp đánh giá thực hành tùy mức độ hiểu của học viên.",
+            "explanationVi": "Bài làm ngược lại: đa dạng cách học, giữ tiêu chí đánh giá chung."
           },
           {
             "jp": "共通の到達基準を維持しながら、理解に至る学習方法を選べるようにする。",
@@ -7462,9 +7462,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "一致しない証言のほうが必ず正確だから。",
-            "vi": "Vì lời chứng không thống nhất luôn chính xác hơn.",
-            "explanationVi": "Bài không khẳng định điều đó."
+            "jp": "証言の一致する部分を先に確定し、年代が不明な資料を公開するため。",
+            "vi": "Để xác định trước phần lời kể thống nhất và công khai tư liệu chưa rõ niên đại.",
+            "explanationVi": "Lý do giữ lời kể khác nhau là giúp người nghiên cứu sau xem xét các khả năng khác, không phải thúc đẩy công khai."
           },
           {
             "jp": "写真の撮影者を必ず特定できるから。",
@@ -7501,9 +7501,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng, kết hợp khả năng kiểm chứng và tiếp cận."
           },
           {
-            "jp": "画像の枚数を増やすことだけを目指すこと。",
-            "vi": "Chỉ hướng tới tăng số lượng ảnh.",
-            "explanationVi": "Bài nhấn căn cứ và cập nhật, không chỉ số lượng."
+            "jp": "画像と年代を一元的に公開し、情報の修正は職員だけが確認できるようにすること。",
+            "vi": "Công bố tập trung ảnh và niên đại, nhưng chỉ để nhân viên xem các chỉnh sửa thông tin.",
+            "explanationVi": "Hệ thống mới cho người dùng kiểm tra cả căn cứ và lịch sử cập nhật; không giới hạn việc xem chỉnh sửa cho nhân viên."
           },
           {
             "jp": "不確かな年代をすべて確定情報に変えること。",
@@ -7544,9 +7544,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Họ mới chuyển sang phân tích."
           },
           {
-            "jp": "代替手段を調べる必要がないと判断したから。",
-            "vi": "Vì cho rằng không cần tìm phương án thay thế.",
-            "explanationVi": "Bài nói chuẩn bị phương án là tốt, nhưng không phải bằng mọi giá."
+            "jp": "代替手段を調べても、予定した時刻に到着できる見通しが立たなかったから。",
+            "vi": "Vì dù tìm phương án thay thế vẫn chưa có triển vọng đến đúng giờ dự kiến.",
+            "explanationVi": "Bài không lấy khả năng đến đúng giờ làm căn cứ hoãn; cảnh báo và đường bị cấm cho thấy điều kiện an toàn không bảo đảm."
           }
         ]
       },
@@ -7563,9 +7563,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Trái với việc giữ mục tiêu."
           },
           {
-            "jp": "計画は守れないことが多いので、立てる意味がない。",
-            "vi": "Kế hoạch thường không thực hiện được nên lập cũng vô ích.",
-            "explanationVi": "Bài không phủ nhận giá trị kế hoạch."
+            "jp": "予定を立てる際に代替手段を十分に用意し、計画の変更をできるだけ避けることが重要だ。",
+            "vi": "Khi lập kế hoạch cần chuẩn bị đủ phương án thay thế để hạn chế tối đa thay đổi kế hoạch.",
+            "explanationVi": "Bài coi thay đổi cách tiến hành là cần thiết khi hoàn cảnh đòi hỏi, không lấy giữ lịch làm đích."
           },
           {
             "jp": "調査の質よりも予定どおりの実施を優先するべきだ。",
@@ -7611,9 +7611,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Sai: họ vẫn dùng lịch cũ."
           },
           {
-            "jp": "上司から原因の確定まで報告するなと言われたから。",
-            "vi": "Vì cấp trên yêu cầu chưa rõ nguyên nhân thì không báo.",
-            "explanationVi": "Sai: cấp trên phê phán việc đợi quá lâu."
+            "jp": "追加検査の必要性を確認するまで、納入日を変更する根拠がないと考えたから。",
+            "vi": "Vì cho rằng chưa có căn cứ đổi ngày giao cho đến khi xác nhận cần kiểm tra bổ sung.",
+            "explanationVi": "Nhu cầu kiểm tra bổ sung đã được xác định; anh trì hoãn vì khó đổi lời hứa và kỳ vọng kiểm tra xong sớm."
           }
         ]
       },
@@ -7635,9 +7635,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Sai: báo cáo sơ bộ cần được cập nhật."
           },
           {
-            "jp": "原因を確定するまで顧客への説明を控えるべきだ。",
-            "vi": "Nên hoãn giải thích cho khách đến khi xác định nguyên nhân.",
-            "explanationVi": "Sai: trái với luận điểm chính."
+            "jp": "確定していない情報は関係部署だけに伝え、客先には確定後に知らせるべきだ。",
+            "vi": "Chỉ báo thông tin chưa xác định cho bộ phận liên quan và thông báo khách sau khi xác định.",
+            "explanationVi": "Bài nhấn mạnh khách cũng cần được biết kịp thời khả năng thay đổi để có thể quyết định."
           },
           {
             "jp": "未確認事項を明示しつつ、判断に必要な情報を適時伝えるべきだ。",
@@ -7668,9 +7668,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: bài nói công việc tập trung vào họ."
           },
           {
-            "jp": "箱に番号を付けても問い合わせに答えられなかった。",
-            "vi": "Đánh số thùng rồi vẫn không trả lời được thắc mắc.",
-            "explanationVi": "Sai: phản hồi đã nhanh hơn."
+            "jp": "箱の番号を台帳に記録する際、届け先の情報を確認するのに以前より時間がかかるようになった。",
+            "vi": "Khi ghi số thùng vào sổ, việc xác minh nơi nhận tốn thời gian hơn trước.",
+            "explanationVi": "Bài chỉ nêu công việc dồn vào người ghi sổ và khó nghỉ; không cho thấy việc xác minh nơi nhận chậm hơn."
           },
           {
             "jp": "物資が不足し、すべての搬出が中止された。",
@@ -7697,9 +7697,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Sai: khả năng truy vết rất quan trọng."
           },
           {
-            "jp": "記録項目はできるだけ増やすべきだ。",
-            "vi": "Nên tăng tối đa số mục ghi chép.",
-            "explanationVi": "Sai: quá phức tạp có thể cản trở công việc."
+            "jp": "追跡の精度を高めるため、記録係を固定し、作業の効率はその後に検討する。",
+            "vi": "Để nâng độ chính xác truy vết, cố định người ghi sổ rồi xem xét hiệu quả công việc sau.",
+            "explanationVi": "Bài giảm mục nhập và luân phiên nhân viên nhằm cân bằng truy vết với gánh nặng."
           },
           {
             "jp": "物資の行き先を追跡でき、現場の負担も抑えられる方法が望ましい。",
@@ -7740,9 +7740,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: đoạn hai nêu trực tiếp vấn đề này."
           },
           {
-            "jp": "窓口の担当者が通知を受け取らなかったこと。",
-            "vi": "Nhân viên quầy không nhận thông báo.",
-            "explanationVi": "Sai: bài nói về người dùng."
+            "jp": "空席の発生を知る時刻は同じでも、窓口で手続きする人には予約の機会が与えられないこと。",
+            "vi": "Dù biết ghế trống cùng lúc, người làm thủ tục tại quầy không được trao cơ hội đặt vé.",
+            "explanationVi": "Bài không xác định người dùng quầy bị loại hoàn toàn; vấn đề là sự chênh lệch do tốc độ nhận tin và thao tác."
           },
           {
             "jp": "予約開始時にすべての公演が取り消されたこと。",
@@ -7769,9 +7769,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Sai: vẫn chuẩn bị cách đăng ký tại quầy."
           },
           {
-            "jp": "通知を受けた全員に必ず座席を用意すること。",
-            "vi": "Bảo đảm mọi người nhận thông báo đều có ghế.",
-            "explanationVi": "Sai: chỉ cho cơ hội đặt theo thứ tự, không bảo đảm có ghế cho tất cả."
+            "jp": "空席待ちの登録者に同時に通知し、操作に必要な時間を長くすること。",
+            "vi": "Thông báo đồng thời cho người đăng ký chờ và kéo dài thời gian thao tác.",
+            "explanationVi": "Phương án mới cấp cơ hội đặt vé theo thứ tự đăng ký, không phải thông báo đồng thời rồi cạnh tranh."
           },
           {
             "jp": "通信速度への依存を減らし、登録順に予約機会を与えること。",
@@ -7812,9 +7812,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: câu dẫn nêu trực tiếp."
           },
           {
-            "jp": "最初の相談を取り消すよう相談者に求めた。",
-            "vi": "Yêu cầu người phản ánh rút phản ánh ban đầu.",
-            "explanationVi": "Sai: không có nội dung này."
+            "jp": "外部専門家による点検を先に行い、その結果から情報の共有経路を調べた。",
+            "vi": "Tiến hành kiểm tra bên ngoài trước, rồi dựa vào kết quả để điều tra đường chia sẻ thông tin.",
+            "explanationVi": "Bài nói tổ chức trước tiên kiểm tra đường chia sẻ; điểm kiểm tra chuyên gia được mô tả sau đó."
           }
         ]
       },
@@ -7841,9 +7841,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Sai: bài yêu cầu hạn chế chia sẻ thông tin định danh."
           },
           {
-            "jp": "相談者の言い分だけに基づいて直ちに処分すること。",
-            "vi": "Lập tức xử lý chỉ dựa vào lời người phản ánh.",
-            "explanationVi": "Sai: bài yêu cầu xác minh công bằng."
+            "jp": "相談者の保護を優先し、発言の内容に関する調査は情報漏えいの調査が終わるまで控えること。",
+            "vi": "Ưu tiên bảo vệ người phản ánh và hoãn điều tra nội dung phát ngôn đến khi điều tra rò rỉ xong.",
+            "explanationVi": "Bài chủ trương bảo vệ người phản ánh đồng thời xác minh công bằng, không quy định hoãn một việc đến khi xong việc kia."
           }
         ]
       }
@@ -7864,9 +7864,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "案内係を全員廃止するため。",
-            "vi": "Để bỏ toàn bộ nhân viên hướng dẫn.",
-            "explanationVi": "Bài không nói loại bỏ toàn bộ nhân viên."
+            "jp": "案内係による説明の内容を統一し、展示の見どころを効率よく伝えるため。",
+            "vi": "Để thống nhất nội dung nhân viên hướng dẫn và truyền đạt hiệu quả điểm đáng xem.",
+            "explanationVi": "Mục đích trực tiếp của biển chỉ dẫn là giúp khách tự tìm đường khi không có nhân viên."
           },
           {
             "jp": "職員の有無にかかわらず、来館者が自分で進めるようにするため。",
@@ -7898,9 +7898,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Trái yêu cầu phân biệt căn cứ và suy đoán."
           },
           {
-            "jp": "模型を実物と同じものだと認めさせる。",
-            "vi": "Để khách công nhận mô hình chính là vật thật.",
-            "explanationVi": "Không phải mục tiêu, mô hình chỉ tái hiện."
+            "jp": "模型の再現度を高めるために、根拠のない部分を写真に合わせて作り直す。",
+            "vi": "Làm lại các phần không có căn cứ theo ảnh để tăng mức độ tái hiện của mô hình.",
+            "explanationVi": "Biện pháp được nêu là phân biệt căn cứ và suy đoán trên phần hiển thị, không làm lại mô hình."
           },
           {
             "jp": "見た目の精巧さに頼らず、根拠を確認できるようにする。",
@@ -7936,9 +7936,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng, bài nêu rõ ưu tiên truyền đạt nhanh."
           },
           {
-            "jp": "丁寧な表現を使うことが禁止されているから。",
-            "vi": "Vì bị cấm dùng cách nói lịch sự.",
-            "explanationVi": "Bài không cấm lịch sự."
+            "jp": "訓練の案内に用いる表現を統一し、主催者の丁寧な姿勢を住民に伝えるため。",
+            "vi": "Để thống nhất cách diễn đạt trong hướng dẫn diễn tập và truyền đạt thái độ lịch sự của ban tổ chức.",
+            "explanationVi": "Bài ưu tiên khả năng hiểu nhanh trong tình huống khẩn cấp, không phải thể hiện sự lịch sự."
           },
           {
             "jp": "住民が訓練に参加しなくてもよいから。",
@@ -7965,9 +7965,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài đề nghị bổ sung giấy, không bỏ website."
           },
           {
-            "jp": "すべての住民に同じ経路を利用させること。",
-            "vi": "Bắt mọi cư dân đi cùng một lộ trình.",
-            "explanationVi": "Trái việc tìm đường thay thế."
+            "jp": "住民の理解を早めるため、避難経路を少数の分かりやすい経路に絞ること。",
+            "vi": "Để cư dân hiểu nhanh hơn, giới hạn đường sơ tán vào một số ít tuyến dễ hiểu.",
+            "explanationVi": "Bài yêu cầu kiểm tra tuyến thực sự dùng được và chuẩn bị phương án thay thế, không đề xuất giảm số lựa chọn."
           },
           {
             "jp": "危険性を強調して住民を不安にさせること。",
@@ -7998,9 +7998,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "申し込み人数を減らせた。",
-            "vi": "Giảm được số đăng ký.",
-            "explanationVi": "Không có thông tin giảm đăng ký."
+            "jp": "実行委員の負担が減ったことで、予定外の演奏も問題なく準備できた。",
+            "vi": "Nhờ giảm gánh nặng của ban tổ chức, tiết mục ngoài kế hoạch cũng được chuẩn bị không vấn đề.",
+            "explanationVi": "Kết quả trực tiếp là chuẩn bị hướng dẫn đúng lịch; tiết mục ngoài kế hoạch sau đó gây gánh nặng cho người phụ trách âm thanh."
           },
           {
             "jp": "卒業生の参加を取り消せた。",
@@ -8037,9 +8037,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng với bài, tránh đánh giá chỉ dựa vào kết quả tích cực."
           },
           {
-            "jp": "予定外の演奏を必ず成功させること。",
-            "vi": "Bảo đảm mọi tiết mục ngoài kế hoạch thành công.",
-            "explanationVi": "Không có bảo đảm như vậy."
+            "jp": "予定外の変更を受け付ける時間を短くして、当日の演奏の質を高めること。",
+            "vi": "Rút ngắn thời gian tiếp nhận thay đổi ngoài kế hoạch để nâng chất lượng tiết mục biểu diễn hôm đó.",
+            "explanationVi": "Hạn tiếp nhận nhằm kiểm soát tác động lên người chuẩn bị, không trực tiếp nâng chất lượng biểu diễn."
           },
           {
             "jp": "音響担当者だけに判断を任せること。",
@@ -8080,9 +8080,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Không có dữ liệu về nhóm đó."
           },
           {
-            "jp": "開催時間を変える必要がなくなった。",
-            "vi": "Không còn cần đổi giờ tổ chức.",
-            "explanationVi": "Bài nêu có người cao tuổi khó tham gia giờ chiều tối."
+            "jp": "回答者の満足度が高いため、参加できた人については開催時間に問題がなかったと判断できる。",
+            "vi": "Vì mức hài lòng của người trả lời cao, có thể kết luận giờ tổ chức không có vấn đề với những người đã tham dự.",
+            "explanationVi": "Hài lòng chung không chứng minh riêng khung giờ phù hợp với mọi người đã tham dự; còn thiếu ý kiến của người không trả lời."
           }
         ]
       },
@@ -8094,9 +8094,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 3,
         "choices": [
           {
-            "jp": "参加者数だけを増やす。",
-            "vi": "Chỉ tăng số người tham gia.",
-            "explanationVi": "Bài phân biệt số người với độ phủ cơ hội."
+            "jp": "満足度の高い企画を維持しながら、回答者を増やして調査の精度を上げる。",
+            "vi": "Giữ chương trình được đánh giá cao và tăng người trả lời để nâng độ chính xác khảo sát.",
+            "explanationVi": "Bài hướng tới giảm trở ngại tham gia, gồm cả người không đến được, chứ không chỉ tăng phản hồi."
           },
           {
             "jp": "回答者の満足度が百パーセントになるまで同じ方法を続ける。",
@@ -8132,9 +8132,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "紙への記入が難しく、申し込みを受け付けられなかったこと。",
-            "vi": "Việc ghi giấy khó nên không thể tiếp nhận.",
-            "explanationVi": "Bài nói đã tiếp nhận bằng giấy; vấn đề xuất hiện khi đối chiếu sau khôi phục."
+            "jp": "紙での受付内容をオンラインに移す際、予約の受付順が分からなくなったこと。",
+            "vi": "Khi chuyển nội dung tiếp nhận trên giấy sang trực tuyến, không còn biết thứ tự nhận đặt chỗ.",
+            "explanationVi": "Vấn đề được nêu là mất thời gian tìm những đơn trùng, không phải mất thứ tự tiếp nhận."
           },
           {
             "jp": "オンラインの記録との重複を確認する作業が増えたこと。",
@@ -8176,9 +8176,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: nêu cả hai góc nhìn và phù hợp với thông tin người dùng cần."
           },
           {
-            "jp": "利用者は復旧の時刻だけを求め、代替の申し込み方法には関心がなかった。",
-            "vi": "Người dùng chỉ cần giờ khôi phục, không quan tâm cách đăng ký thay thế.",
-            "explanationVi": "Trái chi tiết họ cần biết khi nào và bằng phương thức nào có thể đăng ký."
+            "jp": "運営側は復旧状況を知らせようとし、利用者は復旧の正確な時刻だけを求めていた。",
+            "vi": "Bên vận hành muốn báo tình hình khôi phục, còn người dùng chỉ muốn biết giờ khôi phục chính xác.",
+            "explanationVi": "Người dùng muốn biết cả khi nào và bằng phương thức nào có thể đăng ký, không chỉ giờ khôi phục."
           }
         ]
       },
@@ -8195,9 +8195,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Tác giả muốn duy trì tiện lợi của trực tuyến hóa, không phải hủy bỏ."
           },
           {
-            "jp": "障害時は復旧の見通しが立つまで一切申し込みを受けない。",
-            "vi": "Khi lỗi thì ngừng toàn bộ tiếp nhận đến khi có dự kiến khôi phục.",
-            "explanationVi": "Không phù hợp với việc thiết kế phương án thay thế."
+            "jp": "障害時の受付方法を増やし、復旧後のデータ管理はそれぞれの担当者に任せる。",
+            "vi": "Tăng phương thức tiếp nhận khi có sự cố và giao quản lý dữ liệu sau khôi phục cho từng người phụ trách.",
+            "explanationVi": "Bài yêu cầu liên kết hồ sơ thay thế với hệ thống chính, không để quản lý tách rời."
           },
           {
             "jp": "利用者が不安にならないよう、同じ通知をさらに頻繁に出す。",
@@ -8238,9 +8238,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài không nói em bỏ việc."
           },
           {
-            "jp": "新しい道具を買ったため、古い道具を捨てる必要があったから。",
-            "vi": "Vì mua dụng cụ mới nên cần vứt đồ cũ.",
-            "explanationVi": "Không có thông tin mua hay vứt dụng cụ."
+            "jp": "道具を棚に戻す手順を家族全員で統一すれば、途中で作業を変える必要がなくなると考えたから。",
+            "vi": "Vì cho rằng thống nhất cách cất dụng cụ cho cả nhà sẽ không cần đổi công việc giữa chừng.",
+            "explanationVi": "Họ cải thiện thông tin về chỗ cất để xử lý cả khi công việc thay đổi, không nhằm ngăn thay đổi công việc."
           },
           {
             "jp": "作業の途中で道具を片付けることを禁止したかったから。",
@@ -8262,9 +8262,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Chị đã số hóa hồ sơ, không quay lại giấy."
           },
           {
-            "jp": "顧客にも新しい注文方法を覚えてもらうこと。",
-            "vi": "Yêu cầu khách học cách đặt mới.",
-            "explanationVi": "Chị không ép khách đặt qua điện thoại phải chuyển sang online."
+            "jp": "電話注文を残しつつ、オンライン注文とは別の帳簿で管理すること。",
+            "vi": "Giữ đặt hàng qua điện thoại, đồng thời quản lý bằng sổ riêng với đặt hàng trực tuyến.",
+            "explanationVi": "Chị nhập cả nội dung điện thoại vào cùng sổ, mục tiêu là thống nhất ghi chép nội bộ."
           },
           {
             "jp": "顧客との関係を保ちながら、工房内の記録方法を統一すること。",
@@ -8296,9 +8296,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: tổng hợp ví dụ về dụng cụ và sổ sách với kết luận."
           },
           {
-            "jp": "新しい技術への置き換えを最優先する。",
-            "vi": "Ưu tiên thay bằng công nghệ mới.",
-            "explanationVi": "Tác giả phân biệt giữ kỹ thuật cốt lõi với cải thiện quản lý."
+            "jp": "従来の技術を記録した上で、新しい設備に置き換えることが継承の中心になる。",
+            "vi": "Ghi chép kỹ thuật cũ rồi thay bằng thiết bị mới là trọng tâm kế thừa.",
+            "explanationVi": "Bài nhấn mạnh giữ kỹ thuật cốt lõi, cải thiện cách quản lý để tiếp tục công việc."
           },
           {
             "jp": "先代の希望に応えるため、利益が出なくても仕事量を増やす。",
@@ -8324,9 +8324,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "回答数が少なすぎて、調査そのものが成立しなかったから。",
-            "vi": "Vì số câu trả lời quá ít, khảo sát không thành lập được.",
-            "explanationVi": "Bài nói khả năng trùng, không khẳng định thiếu số lượng."
+            "jp": "重複回答を除くと必要な回答数を下回ることが確認されたから。",
+            "vi": "Vì đã xác nhận nếu loại câu trả lời trùng thì số lượng còn lại dưới mức cần thiết.",
+            "explanationVi": "Chưa xác nhận trùng hay thiếu số lượng; chỉ có khả năng giá trị trung bình thay đổi."
           },
           {
             "jp": "責任者の発言を取り消してほしかったから。",
@@ -8368,9 +8368,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Là ý kiến chưa được chứng minh của một người chịu trách nhiệm."
           },
           {
-            "jp": "全件の再調査が終わるまで、確認済みの数字も一切整理しない。",
-            "vi": "Không tổng hợp cả số đã kiểm đến khi điều tra lại toàn bộ.",
-            "explanationVi": "Trái chi tiết tập hợp số đã xác nhận trước."
+            "jp": "重複の疑いがある回答を先に除外し、それ以外の数値だけを確定する。",
+            "vi": "Loại trước các câu trả lời nghi trùng và chỉ xác định những số liệu còn lại.",
+            "explanationVi": "Bài nói kiểm tra các bản ghi nghi trùng chứ không loại bỏ chúng khi chưa xác minh."
           }
         ]
       },
@@ -8392,9 +8392,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài nhấn mạnh cùng tiêu chuẩn bất kể đơn vị."
           },
           {
-            "jp": "公表予定日を必ず守ること。",
-            "vi": "Nhất định đúng lịch công bố.",
-            "explanationVi": "Lịch không được ưu tiên hơn tiêu chuẩn kiểm chứng."
+            "jp": "読者が確認の済んだ結果を利用できるよう、公表日までにすべての数値を確定すること。",
+            "vi": "Xác định tất cả số liệu trước ngày công bố để độc giả dùng kết quả đã kiểm tra.",
+            "explanationVi": "Bài cho phép phân biệt phần đã kiểm với chưa kiểm và áp dụng tiêu chuẩn bất kể ngày công bố."
           },
           {
             "jp": "結果の根拠と確認の限界が分かり、利用の可否を判断できること。",
@@ -8420,9 +8420,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "機械の操作方法をまだ知らなかったから。",
-            "vi": "Vì chưa biết cách thao tác máy.",
-            "explanationVi": "Không có chi tiết tổ trưởng không biết thao tác."
+            "jp": "班長が測定に専念すると、熟練者の指導を受ける時間が確保できなくなるから。",
+            "vi": "Vì nếu tổ trưởng chuyên đo thì không còn thời gian được thợ lành nghề hướng dẫn.",
+            "explanationVi": "Lý do trực tiếp là khi tổ trưởng vắng mặt, tổ không thể tự xử lý; bài không nêu thiếu thời gian học."
           },
           {
             "jp": "班全体で安定した品質を維持するという目的を達成できないから。",
@@ -8459,9 +8459,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Không có giới hạn như vậy."
           },
           {
-            "jp": "手順書に従っているかだけを評価し、内容は変更しなかった。",
-            "vi": "Chỉ đánh giá có tuân thủ hay không, không sửa nội dung.",
-            "explanationVi": "Trái chi tiết sửa chính tài liệu khi phát sinh thắc mắc."
+            "jp": "手順書の内容を変えずに、疑問が出た箇所だけ熟練者が個別に説明するようにした。",
+            "vi": "Giữ nguyên tài liệu và để thợ lành nghề giải thích riêng chỗ phát sinh thắc mắc.",
+            "explanationVi": "Bài nói sửa chính tài liệu khi có thắc mắc, không giữ nguyên nội dung."
           },
           {
             "jp": "実際の作業を確認し、手順書の分かりにくい点も改善した。",
@@ -8478,9 +8478,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "同じ価格帯の機械を必ず購入すること。",
-            "vi": "Nhất định mua máy cùng mức giá.",
-            "explanationVi": "Giá không quyết định một mình hiệu quả."
+            "jp": "同じ機械を購入し、熟練者が使っていた測定条件だけを再現すること。",
+            "vi": "Mua cùng máy và chỉ tái hiện các điều kiện đo mà người lành nghề đã dùng.",
+            "explanationVi": "Bài nhấn mạnh cả chuẩn hóa thao tác và giáo dục để cả tổ duy trì chất lượng, không chỉ điều kiện đo của một người."
           },
           {
             "jp": "熟練者だけがすべての測定を担当すること。",
@@ -8526,9 +8526,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài nêu nhận xét tích cực về ánh sáng."
           },
           {
-            "jp": "来場者が作品の購入方法について質問しなかったから。",
-            "vi": "Vì khách không hỏi cách mua tác phẩm.",
-            "explanationVi": "Bài nhắc ít hỏi cách làm, không phải cách mua."
+            "jp": "製作方法についての質問が少なかったため、来場者の関心が作品の外見に限られていると判断したから。",
+            "vi": "Vì ít câu hỏi về cách chế tác nên kết luận khách chỉ quan tâm hình thức tác phẩm.",
+            "explanationVi": "Bài không khẳng định mối quan tâm chỉ giới hạn ở hình thức; vấn đề là chưa đủ căn cứ đánh giá mức hiểu bối cảnh."
           },
           {
             "jp": "展示品が雨で破損し、感想が信用できなくなったから。",
@@ -8545,9 +8545,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "会場の雨による被害の程度を示すため。",
-            "vi": "Để cho thấy mức thiệt hại do mưa.",
-            "explanationVi": "Video tập trung quá trình chế tác."
+            "jp": "雨天時の展示場所の変更を知らせ、来場者が作品を見逃さないようにするため。",
+            "vi": "Để thông báo việc đổi chỗ trưng bày khi mưa, giúp khách không bỏ lỡ tác phẩm.",
+            "explanationVi": "Video nhằm giúp người không thể đến tìm hiểu quá trình chế tác, không chỉ chỉ dẫn chỗ trưng bày."
           },
           {
             "jp": "展示の照明や配色への評価を集め直すため。",
@@ -8574,9 +8574,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "昔の道具をできる限り数多く並べること。",
-            "vi": "Bày càng nhiều dụng cụ xưa càng tốt.",
-            "explanationVi": "Chỉ bày dụng cụ không nhất thiết giúp hiểu lý do chọn phương pháp."
+            "jp": "従来の製法と改良した道具を紹介し、来場者にどちらの方法が優れているか判断してもらうこと。",
+            "vi": "Giới thiệu cách chế tác cũ và dụng cụ cải tiến để khách đánh giá cách nào ưu việt hơn.",
+            "explanationVi": "Bài muốn giải thích lý do lựa chọn phương pháp và cải tiến, không yêu cầu xếp hạng ưu việt."
           },
           {
             "jp": "製法の背景や、守る部分と改良する部分の理由を伝えること。",
@@ -8612,9 +8612,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 3,
         "choices": [
           {
-            "jp": "協力企業から書面での報告を受け取っていなかったから。",
-            "vi": "Vì chưa nhận báo cáo bằng văn bản từ doanh nghiệp.",
-            "explanationVi": "Bài không quy định doanh nghiệp phải gửi báo cáo bằng văn bản; trọng tâm là phê duyệt nội bộ."
+            "jp": "協力企業の了承内容が、団体内で検討されている変更案と一致しないと判明したから。",
+            "vi": "Vì đã phát hiện nội dung doanh nghiệp đồng ý không khớp phương án đang được xem xét trong tổ chức.",
+            "explanationVi": "Bài chỉ nói hai nội dung không nhất thiết giống nhau, chưa xác định có bất đồng thực tế."
           },
           {
             "jp": "担当者が協力企業に丁寧な挨拶をしなかったから。",
@@ -8641,9 +8641,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "内部承認の代わりに、協力企業への訪問を増やすことになった。",
-            "vi": "Thay phê duyệt nội bộ bằng tăng lượt thăm doanh nghiệp.",
-            "explanationVi": "Trái việc vẫn yêu cầu phê duyệt nội bộ."
+            "jp": "協力企業との確認を先に済ませ、団体内の承認では変更点だけを確認することになった。",
+            "vi": "Hoàn tất xác nhận với doanh nghiệp trước, rồi chỉ kiểm tra phần thay đổi khi duyệt nội bộ.",
+            "explanationVi": "Quy trình mới tiến hành song song, không quy định ưu tiên xác nhận bên ngoài hoặc thu hẹp nội dung duyệt."
           },
           {
             "jp": "必要な確認を並行して進めつつ、公表前には双方の確認をそろえることになった。",
@@ -8685,9 +8685,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: giải pháp tổ chức quy trình song song minh họa sự cân bằng đó."
           },
           {
-            "jp": "迅速な公表を優先するため、確認項目を減らすべきだ。",
-            "vi": "Nên giảm mục xác nhận để ưu tiên công bố nhanh.",
-            "explanationVi": "Bài rút thời gian bằng tổ chức thứ tự, không nói giảm mục xác nhận."
+            "jp": "相手との信頼関係が十分に築けていない場合に限り、正式な確認手続きを徹底すべきだ。",
+            "vi": "Chỉ khi chưa xây dựng đủ lòng tin với đối tác mới cần thực hiện kỹ thủ tục xác nhận chính thức.",
+            "explanationVi": "Bài khẳng định sự lịch sự và lòng tin không thay thế thủ tục, không đặt điều kiện về mức độ tin cậy."
           }
         ]
       }
@@ -8698,11 +8698,11 @@ n1ReadingReviews.push(...[
     "title": "Khi lời phê bình không còn giúp cải thiện",
     "titleJp": "批判が改善につながらなくなるとき",
     "passage": "ある団体の活動報告会で、担当者の説明に不備があるという指摘が出た。資料の数値に矛盾があるという指摘自体は妥当だったが、発言は次第に担当者の人格を否定するものになり、聞くにたえない言葉も飛び交った。司会者は発言を止め、数値の矛盾については別途調査すると伝えた。発言を止めたことで、問題そのものを隠そうとしていると受け取った参加者もいた。\n\n後日、団体は確認の結果を報告した。数値の訂正が必要だったことを認め、誤りが生じた経緯を説明した。報告の冒頭では、問題の発見に協力した人々に対し、感謝にたえないという言葉で謝意を示した。同時に、問題の指摘と個人への侮辱を区別する方針も明らかにした。\n\n報告を担当した新人は、その後の活動で評価され、表彰を受けた際に「光栄の至りです」と述べた。しかし団体は、表彰をもって以前の不備がなかったことにはしなかった。個人の努力を認めることと、組織として誤りを検証し続けることは両立する。批判を受け入れる仕組みを守るためには、どの発言も無条件に許すのではなく、事実を検討する機会が失われないようにすることが重要である。",
-    "translationVi": "Tại buổi báo cáo hoạt động của một tổ chức, có ý kiến chỉ ra rằng lời giải thích của người phụ trách có thiếu sót. Bản thân việc chỉ ra mâu thuẫn số liệu là hợp lý, nhưng phát ngôn dần chuyển thành phủ nhận nhân cách người phụ trách, thậm chí có những lời khó nghe. Người điều hành ngừng phát ngôn và thông báo sẽ điều tra riêng mâu thuẫn số liệu. Một số người tham dự hiểu việc ngừng phát ngôn là muốn che giấu chính vấn đề.\n\nSau đó, tổ chức báo cáo kết quả xác nhận. Họ thừa nhận cần đính chính số liệu và giải thích quá trình phát sinh lỗi. Mở đầu báo cáo, họ bày tỏ lòng biết ơn sâu sắc với những người đã giúp phát hiện vấn đề. Đồng thời họ làm rõ phương châm phân biệt việc chỉ ra vấn đề với xúc phạm cá nhân.\n\nNgười mới phụ trách báo cáo được đánh giá cao trong các hoạt động sau đó và khi được tuyên dương đã nói rằng mình vô cùng vinh dự. Tuy nhiên tổ chức không lấy việc tuyên dương để coi như những thiếu sót trước đây chưa từng xảy ra. Việc công nhận nỗ lực cá nhân và tiếp tục kiểm chứng lỗi với tư cách tổ chức có thể cùng tồn tại. Để bảo vệ cơ chế tiếp nhận phê bình, điều quan trọng không phải cho phép vô điều kiện mọi phát ngôn mà là bảo đảm không mất cơ hội xem xét sự thật.",
+    "translationVi": "Tại buổi báo cáo hoạt động của một tổ chức, có ý kiến chỉ ra rằng lời giải thích của người phụ trách có thiếu sót. Bản thân việc chỉ ra mâu thuẫn số liệu là hợp lý, nhưng phát ngôn dần chuyển thành phủ nhận nhân cách người phụ trách, thậm chí có những lời khó nghe. Người điều hành ngắt lời người đang phát biểu và thông báo sẽ điều tra riêng mâu thuẫn số liệu. Một số người tham dự hiểu việc ngắt lời là muốn che giấu chính vấn đề.\n\nSau đó, tổ chức báo cáo kết quả xác nhận. Họ thừa nhận cần đính chính số liệu và giải thích quá trình phát sinh lỗi. Mở đầu báo cáo, họ bày tỏ lòng biết ơn sâu sắc với những người đã giúp phát hiện vấn đề. Đồng thời họ làm rõ phương châm phân biệt việc chỉ ra vấn đề với xúc phạm cá nhân.\n\nNgười mới phụ trách báo cáo được đánh giá cao trong các hoạt động sau đó và khi được tuyên dương đã nói rằng mình vô cùng vinh dự. Tuy nhiên tổ chức không lấy việc tuyên dương để coi như những thiếu sót trước đây chưa từng xảy ra. Việc công nhận nỗ lực cá nhân và tiếp tục kiểm chứng lỗi với tư cách tổ chức có thể cùng tồn tại. Để bảo vệ cơ chế tiếp nhận phê bình, điều quan trọng không phải cho phép vô điều kiện mọi phát ngôn mà là bảo đảm không mất cơ hội xem xét sự thật.",
     "questions": [
       {
         "q": "司会者が発言を止めた理由として最も適切なものはどれか。",
-        "questionVi": "Lý do thích hợp nhất giải thích việc người điều hành ngừng phát ngôn là gì?",
+        "questionVi": "Lý do thích hợp nhất khiến người điều hành ngắt lời người đang phát biểu là gì?",
         "evidenceJp": "発言は次第に担当者の人格を否定するものになり、聞くにたえない言葉も飛び交った。",
         "a": "問題点の検討が個人への攻撃に変わっていたため。",
         "correctIndex": 1,
@@ -8723,9 +8723,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Trái chi tiết thừa nhận cần đính chính sau điều tra."
           },
           {
-            "jp": "報告会では参加者の質問を受け付けない方針だったため。",
-            "vi": "Vì phương châm buổi báo cáo là không tiếp nhận câu hỏi.",
-            "explanationVi": "Không có phương châm này trong bài."
+            "jp": "担当者の人格に関する発言から離れ、数値の矛盾をその場で確定しようとしたため。",
+            "vi": "Vì muốn rời chủ đề nhân cách và xác định ngay mâu thuẫn số liệu tại buổi họp.",
+            "explanationVi": "Người điều hành dừng công kích và thông báo sẽ điều tra riêng, không xác định ngay tại chỗ."
           }
         ]
       },
@@ -8737,9 +8737,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "侮辱を受けた担当者に責任がないことだけを説明した。",
-            "vi": "Chỉ giải thích người bị xúc phạm không chịu trách nhiệm.",
-            "explanationVi": "Bài không phủ nhận lỗi số liệu, đã giải thích quá trình sai sót."
+            "jp": "数値の訂正を行ったため、発言の仕方については今後検討することにした。",
+            "vi": "Vì đã đính chính số liệu nên quyết định để sau mới xem xét cách phát ngôn.",
+            "explanationVi": "Báo cáo đồng thời thừa nhận lỗi và nêu rõ phương châm phân biệt chỉ ra vấn đề với xúc phạm."
           },
           {
             "jp": "批判の内容が正しければ、発言の仕方は問題にしないことにした。",
@@ -8771,9 +8771,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: công nhận nỗ lực sau đó không xóa bỏ lỗi trước kia."
           },
           {
-            "jp": "表彰を受ければ、過去の責任を問われることはない。",
-            "vi": "Nếu được tuyên dương thì không còn bị hỏi về trách nhiệm trước đây.",
-            "explanationVi": "Trái chi tiết không coi thiếu sót trước kia chưa từng tồn tại."
+            "jp": "表彰によって担当者の能力が認められれば、以前の不備の検証は終了できる。",
+            "vi": "Nếu năng lực được công nhận qua tuyên dương thì có thể kết thúc kiểm chứng thiếu sót trước đó.",
+            "explanationVi": "Bài nói rõ tuyên dương không xóa bỏ việc kiểm chứng lỗi cũ."
           },
           {
             "jp": "新人への批判を全面的に禁止する必要がある。",
@@ -8804,9 +8804,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "追加開催をすでに承諾しており、担当者の確保は不要である。",
-            "vi": "Đã đồng ý tổ chức thêm, không cần bố trí người hỗ trợ.",
-            "explanationVi": "Trái điều kiện và việc chưa cam kết."
+            "jp": "補助の担当者さえ確保すれば、追加開催は確定したと考えてよい。",
+            "vi": "Chỉ cần bố trí được người hỗ trợ là có thể coi việc tổ chức thêm đã được chốt.",
+            "explanationVi": "Giảng viên chỉ bày tỏ khả năng nhận có điều kiện và nói chưa thể cam kết ngay."
           },
           {
             "jp": "追加開催を完全に拒否している。",
@@ -8838,9 +8838,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: tài liệu dùng chung cho cả hai phương án."
           },
           {
-            "jp": "オンライン研修に変更することがすでに決まっていたから。",
-            "vi": "Vì đã quyết định chuyển sang đào tạo trực tuyến.",
-            "explanationVi": "Trái chi tiết vẫn đang chờ phản hồi hội trường."
+            "jp": "会場の返事が遅れたため、オンライン用の教材だけなら先に完成させられると考えたから。",
+            "vi": "Vì hội trường phản hồi chậm nên cho rằng có thể hoàn thành trước tài liệu riêng cho đào tạo trực tuyến.",
+            "explanationVi": "Tài liệu được làm trước vì dùng chung cho cả hai hình thức, không chỉ online."
           },
           {
             "jp": "教材作成にかかる費用がすべて無料だったから。",
@@ -8862,9 +8862,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 3,
         "choices": [
           {
-            "jp": "計画を変更しないため、最初にすべての費用を確定させるべきだ。",
-            "vi": "Để không đổi kế hoạch, cần xác định hết chi phí ngay từ đầu.",
-            "explanationVi": "Trái cách làm chưa xác định chi phí phụ thuộc lựa chọn."
+            "jp": "不確かな条件が残る場合は、費用を先に確定させて変更できる範囲を狭めるべきだ。",
+            "vi": "Khi còn điều kiện chưa chắc chắn, nên chốt chi phí trước để thu hẹp phạm vi thay đổi.",
+            "explanationVi": "Bài làm ngược lại: chưa chốt chi phí phụ thuộc lựa chọn và chừa khả năng điều chỉnh."
           },
           {
             "jp": "不確実な条件があるときは、すべての準備を止めるべきだ。",
@@ -8915,9 +8915,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài không nói ảnh bị bỏ."
           },
           {
-            "jp": "山田さんがすべての情報を家族から集めることになった。",
-            "vi": "Ông Yamada sẽ thu thập mọi thông tin từ gia đình.",
-            "explanationVi": "Ông chỉ đề nghị hỏi gia đình chủ cửa hàng về một điểm chưa rõ."
+            "jp": "参加者が山田さんの説明に頼らず、今後の調査をすべて自分たちだけで行うようになった。",
+            "vi": "Người tham gia không dựa vào ông Yamada nữa và tự tiến hành toàn bộ khảo sát sau này.",
+            "explanationVi": "Họ bắt đầu cùng thu thập thông tin, không có việc loại bỏ sự hướng dẫn hay tự làm toàn bộ."
           }
         ]
       },
@@ -8934,9 +8934,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Ông vốn không nhận thù lao; vấn đề là tính liên tục."
           },
           {
-            "jp": "山田さんが持つ知識をすべて正しいと証明するため。",
-            "vi": "Để chứng minh mọi kiến thức của ông đều đúng.",
-            "explanationVi": "Lưu cả điểm chưa rõ cho thấy không mặc định tất cả đúng."
+            "jp": "山田さんの知識を整理し、未確認の情報は調査が終わってから共有するため。",
+            "vi": "Để hệ thống kiến thức ông Yamada và chỉ chia sẻ thông tin chưa xác minh sau khi khảo sát xong.",
+            "explanationVi": "Bài chủ trương lưu cả nguồn và điểm chưa rõ để người sau tiếp tục, không trì hoãn chia sẻ đến khi mọi việc được giải quyết."
           },
           {
             "jp": "特定の人に依存せず、調査を継続できるようにするため。",
@@ -8958,9 +8958,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 3,
         "choices": [
           {
-            "jp": "不明な情報は記録から消しておくのがよい。",
-            "vi": "Nên xóa thông tin chưa rõ khỏi hồ sơ.",
-            "explanationVi": "Trái với việc lưu cả điểm chưa rõ."
+            "jp": "未確認の問いは専門家が解決した後で記録し、確かな知識を次の世代に伝えるべきだ。",
+            "vi": "Chỉ ghi câu hỏi chưa rõ sau khi chuyên gia giải quyết và truyền kiến thức chắc chắn cho thế hệ sau.",
+            "explanationVi": "Bài lưu cả điểm chưa rõ để người sau tiếp tục tìm hiểu, không đợi giải quyết xong."
           },
           {
             "jp": "専門家の説明があれば住民の参加は不要だ。",
@@ -9006,9 +9006,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Không có khảo sát sở thích khách."
           },
           {
-            "jp": "修復に使う色の種類が不足しているから。",
-            "vi": "Vì thiếu loại màu để phục chế.",
-            "explanationVi": "Không có thông tin thiếu vật liệu."
+            "jp": "残っている色を保つことで、当初の色を正確に再現できると考えたから。",
+            "vi": "Vì cho rằng giữ màu hiện còn sẽ giúp tái hiện chính xác màu ban đầu.",
+            "explanationVi": "Người phục chế nói không thể biết đầy đủ màu ban đầu; màu còn lại tự nó là một phần lịch sử."
           },
           {
             "jp": "寄贈者が一切の処置を禁じたから。",
@@ -9040,9 +9040,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: hai trường hợp khác nhau về mức ảnh hưởng đến hiểu tác phẩm."
           },
           {
-            "jp": "光の当たり方だけで修復の範囲を決めるということ。",
-            "vi": "Chỉ dựa vào ánh sáng để quyết định phạm vi phục chế.",
-            "explanationVi": "Ánh sáng là một phần kiểm tra, không phải tiêu chí duy nhất."
+            "jp": "修復によって色の差を解消することを基本とし、資料が少ない場合だけ処置を控えるということ。",
+            "vi": "Về cơ bản phục chế để xóa chênh lệch màu, chỉ hạn chế can thiệp khi ít tư liệu.",
+            "explanationVi": "Bài phân biệt dựa trên ảnh hưởng đến khả năng hiểu tác phẩm, không lấy xóa chênh lệch màu làm nguyên tắc."
           }
         ]
       },
@@ -9054,13 +9054,13 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "以前の処置を永久に変更しないようにすること。",
-            "vi": "Để không bao giờ thay đổi xử lý cũ.",
-            "explanationVi": "Bài muốn tạo khả năng xem xét lại."
+            "jp": "新たな資料が見つかっても、同じ処置を再現できるようにするため。",
+            "vi": "Để có thể tái hiện cùng cách xử lý ngay cả khi có tư liệu mới.",
+            "explanationVi": "Mục đích là cho phép xem xét lại phán đoán cũ khi có căn cứ mới, không nhất thiết lặp lại cách xử lý."
           },
           {
             "jp": "新しい根拠が得られたとき、以前の判断を再評価できるようにすること。",
-            "vi": "Để đánh giá lại quyết định trước khi có căn cứ mới.",
+            "vi": "Để có thể đánh giá lại quyết định trước đây khi có căn cứ mới.",
             "explanationVi": "Đúng: lý do lưu hồ sơ được nêu ở câu cuối."
           },
           {
@@ -9092,9 +9092,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "追加実験の期間が長すぎること。",
-            "vi": "Thời gian thí nghiệm bổ sung quá dài.",
-            "explanationVi": "Không phải lý do phản đối."
+            "jp": "測定方法に問題がある可能性を示すだけでは、追加実験の条件を決められないこと。",
+            "vi": "Chỉ nêu khả năng có vấn đề trong cách đo thì chưa thể quyết định điều kiện thí nghiệm bổ sung.",
+            "explanationVi": "Điểm phản đối trực tiếp là chưa xác nhận số đo sai mà đã muốn loại bỏ, không phải chọn điều kiện thí nghiệm bổ sung."
           },
           {
             "jp": "仮説と合う数値が一つもないこと。",
@@ -9126,9 +9126,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: chưa kết luận, có kế hoạch kiểm chứng."
           },
           {
-            "jp": "照明の位置が唯一の原因だと断定した。",
-            "vi": "Khẳng định vị trí chiếu sáng là nguyên nhân duy nhất.",
-            "explanationVi": "Trái với chưa thể kết luận."
+            "jp": "照明の位置が結果を左右したと説明し、その影響の大きさだけを今後調べることにした。",
+            "vi": "Giải thích vị trí chiếu sáng đã chi phối kết quả và chỉ còn khảo sát mức độ ảnh hưởng.",
+            "explanationVi": "Nhóm mới tìm thấy khả năng ảnh hưởng, chưa xác định quan hệ nhân quả."
           },
           {
             "jp": "照明の影響は完全に否定されたと説明した。",
@@ -9160,9 +9160,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Giáo viên khẳng định ngược lại."
           },
           {
-            "jp": "追加検証を計画しただけで原因が確定する。",
-            "vi": "Chỉ cần lên kế hoạch kiểm chứng thêm là xác định nguyên nhân.",
-            "explanationVi": "Kế hoạch không phải kết quả thực nghiệm."
+            "jp": "仮説に合わない結果を次の実験で説明できれば、今回の結果の再現性は問わなくてよい。",
+            "vi": "Nếu giải thích được kết quả trái giả thuyết ở thí nghiệm sau thì không cần xét tính tái lập lần này.",
+            "explanationVi": "Giáo viên khẳng định tính tái lập vẫn thiết yếu; bài coi trọng vấn đề chưa rõ có thể kiểm chứng."
           },
           {
             "jp": "不確かな点を示し、検証可能な次の課題につなげることに価値がある。",
@@ -9178,7 +9178,7 @@ n1ReadingReviews.push(...[
     "title": "Thành tích và cách đánh giá",
     "titleJp": "競争の成果をどう測るか",
     "passage": "地域の陸上クラブでは、二人の選手が大会で抜きつ抜かれつの接戦を繰り広げた。結果は一秒差だったが、監督は順位だけで二人の練習を評価しなかった。一人は序盤に速いペースで走り、終盤に失速した。もう一人は序盤を抑え、後半に追い上げた。記録の見ようによっては、負けた選手にも十分な成長が見られるという。\n\nそこで監督は、各区間のタイムに加えて、選手自身が考えていた目標や判断の理由も記録させた。最初は選手から「勝敗がはっきりしているのに、そこまで調べる必要があるのか」という声が出た。監督は、どれほど批判されようと、順位以外の情報も大切にすると答えた。ただし、順位を無意味だと言ったわけではない。\n\n半年後、ある選手は目標にしていた後半のペース維持ができるようになったが、順位は上がらなかった。参加者全体の水準が上がったためだ。監督は、この選手が成長していないと判断してしまえば、次に何を改善すべきかも見誤ると説明した。順位は競争の結果を表すが、成長の過程を明らかにするには別の視点が欠かせない。",
-    "translationVi": "Tại một câu lạc bộ điền kinh địa phương, hai vận động viên vượt qua vượt lại trong cuộc đua sít sao. Kết quả chỉ chênh một giây, nhưng huấn luyện viên không đánh giá việc tập luyện của hai người chỉ bằng thứ hạng. Một người chạy nhanh đầu chặng rồi giảm tốc cuối chặng. Người kia tiết chế đầu chặng và đuổi kịp nửa sau. Ông nói tùy cách nhìn thành tích, người thua cũng có sự tiến bộ đáng kể.\n\nVì vậy ngoài thời gian từng chặng, ông yêu cầu họ ghi cả mục tiêu tự đặt và lý do phán đoán. Ban đầu có vận động viên hỏi rằng khi thắng thua đã rõ, có cần điều tra tới mức ấy không. Huấn luyện viên đáp dù bị chỉ trích thế nào, ông vẫn coi trọng thông tin ngoài thứ hạng. Tuy nhiên ông không nói thứ hạng vô nghĩa.\n\nNửa năm sau, một vận động viên đã duy trì được tốc độ nửa sau như mục tiêu nhưng thứ hạng không tăng. Vì trình độ toàn bộ người tham gia đã tăng. Huấn luyện viên giải thích nếu đánh giá người này không tiến bộ thì cũng sẽ nhận định sai điều cần cải thiện tiếp theo. Thứ hạng phản ánh kết quả thi đấu, nhưng cần góc nhìn khác để làm rõ quá trình tiến bộ.",
+    "translationVi": "Tại một câu lạc bộ điền kinh địa phương, hai vận động viên vượt qua vượt lại trong cuộc đua sít sao. Kết quả chỉ chênh một giây, nhưng huấn luyện viên không đánh giá việc tập luyện của hai người chỉ bằng thứ hạng. Một người chạy nhanh đầu chặng rồi giảm tốc cuối chặng. Người kia tiết chế đầu chặng và tăng tốc thu hẹp khoảng cách ở nửa sau. Ông nói tùy cách nhìn thành tích, người thua cũng có sự tiến bộ đáng kể.\n\nVì vậy ngoài thời gian từng chặng, ông yêu cầu họ ghi cả mục tiêu tự đặt và lý do phán đoán. Ban đầu có vận động viên hỏi rằng khi thắng thua đã rõ, có cần điều tra tới mức ấy không. Huấn luyện viên đáp dù bị chỉ trích thế nào, ông vẫn coi trọng thông tin ngoài thứ hạng. Tuy nhiên ông không nói thứ hạng vô nghĩa.\n\nNửa năm sau, một vận động viên đã duy trì được tốc độ nửa sau như mục tiêu nhưng thứ hạng không tăng. Vì trình độ toàn bộ người tham gia đã tăng. Huấn luyện viên giải thích nếu đánh giá người này không tiến bộ thì cũng sẽ nhận định sai điều cần cải thiện tiếp theo. Thứ hạng phản ánh kết quả thi đấu, nhưng cần góc nhìn khác để làm rõ quá trình tiến bộ.",
     "questions": [
       {
         "q": "監督はなぜ順位以外の情報を集めたのか。",
@@ -9198,9 +9198,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: thời gian từng chặng và mục tiêu cá nhân phản ánh quá trình."
           },
           {
-            "jp": "負けた選手にも必ず賞を与えるため。",
-            "vi": "Để chắc chắn trao giải cả cho người thua.",
-            "explanationVi": "Không có đề xuất trao giải như vậy."
+            "jp": "選手の判断を記録することで、順位を決める際の評価基準を見直すため。",
+            "vi": "Để xem xét lại tiêu chuẩn xếp hạng bằng việc ghi nhận phán đoán của vận động viên.",
+            "explanationVi": "Huấn luyện viên muốn đánh giá quá trình tiến bộ, không thay tiêu chuẩn xếp hạng thi đấu."
           },
           {
             "jp": "順位を決めた審判の判断を覆すため。",
@@ -9217,9 +9217,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 3,
         "choices": [
           {
-            "jp": "ペースの維持に失敗したことが順位低下の原因だ。",
-            "vi": "Không duy trì được tốc độ là nguyên nhân tụt hạng.",
-            "explanationVi": "Người ấy đã đạt mục tiêu duy trì tốc độ."
+            "jp": "後半のペースを維持できたため、他の選手との差が必ず縮まったということ。",
+            "vi": "Vì đã duy trì được tốc độ nửa sau nên khoảng cách với các vận động viên khác chắc chắn đã thu hẹp.",
+            "explanationVi": "Bài chỉ xác nhận đạt mục tiêu cá nhân, không cho biết chênh lệch thời gian với người khác có giảm hay không."
           },
           {
             "jp": "他の選手が成長しなかったため、順位が変わらなかった。",
@@ -9256,9 +9256,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài sử dụng cả số liệu từng chặng."
           },
           {
-            "jp": "過去の記録を用いず、現在の順位だけで判断する方法。",
-            "vi": "Không dùng hồ sơ cũ, chỉ xét thứ hạng hiện tại.",
-            "explanationVi": "Trái kết luận bài."
+            "jp": "順位の変化を中心に評価し、個人の目標は順位が上がらなかった場合にだけ確認する方法。",
+            "vi": "Đánh giá chủ yếu theo thay đổi thứ hạng và chỉ kiểm tra mục tiêu cá nhân khi thứ hạng không tăng.",
+            "explanationVi": "Bài chủ trương xem cả quá trình và thứ hạng ngay từ đầu, không giới hạn theo kết quả."
           },
           {
             "jp": "すべての選手の練習内容を同じにする方法。",
@@ -9289,9 +9289,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Biển được viết bằng tiếng Nhật văn cổ."
           },
           {
-            "jp": "業者が毎回違う入口を使っていたから。",
-            "vi": "Vì nhà thầu mỗi lần dùng lối vào khác nhau.",
-            "explanationVi": "Không có chi tiết này."
+            "jp": "業者への口頭説明が職員ごとに異なり、許可の基準が変更されていたから。",
+            "vi": "Vì giải thích miệng khác nhau giữa nhân viên và tiêu chí cấp phép đã thay đổi.",
+            "explanationVi": "Bài chỉ nói phạm vi được vào không rõ, không xác nhận giải thích khác nhau hay thay đổi tiêu chí."
           },
           {
             "jp": "許可を受けた人の立入範囲が具体的に示されていなかったから。",
@@ -9313,9 +9313,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "点検表には一度も異常が記録されなかったこと。",
-            "vi": "Bảng kiểm chưa từng ghi bất thường.",
-            "explanationVi": "Vết ố đã được ghi từ trước."
+            "jp": "点検表に異常の記録はあったが、異常の程度を数値で示す項目が不足していたこと。",
+            "vi": "Bảng kiểm đã ghi bất thường nhưng thiếu mục thể hiện mức độ bất thường bằng số liệu.",
+            "explanationVi": "Bài xác định vấn đề là chưa chỉ định người đọc và xử lý ghi chép, không nêu thiếu chỉ số định lượng."
           },
           {
             "jp": "異常を記録しても対応につなげる仕組みがなかったこと。",
@@ -9352,9 +9352,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Ngược mục đích phòng ngừa."
           },
           {
-            "jp": "すべての職員に同じ作業を任せる。",
-            "vi": "Giao cùng công việc cho mọi nhân viên.",
-            "explanationVi": "Không làm rõ trách nhiệm."
+            "jp": "点検の担当者を増やし、異常の内容を記録した時点で対応が完了したとみなす。",
+            "vi": "Tăng số người kiểm tra và coi xử lý hoàn tất ngay khi ghi nhận bất thường.",
+            "explanationVi": "Bài yêu cầu chỉ định người xử lý, thời hạn và xác nhận thực tế đã hoàn tất."
           },
           {
             "jp": "対応担当者と期限を決め、実施結果も確認する。",
@@ -9385,9 +9385,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: vắng mặt có thể do điều kiện chứ không phải không quan tâm."
           },
           {
-            "jp": "説明会の参加者全員が短縮案に反対したから。",
-            "vi": "Vì tất cả người dự đều phản đối.",
-            "explanationVi": "Trái bài: hầu như không có phản đối."
+            "jp": "説明会の参加者から、短縮案への反対以外の意見が多く寄せられたから。",
+            "vi": "Vì người tham dự buổi giải thích gửi nhiều ý kiến khác ngoài phản đối phương án rút ngắn.",
+            "explanationVi": "Bài không cho biết nhiều ý kiến khác; lý do là có người không thể tham dự nên phản ứng tại hội trường chưa đủ."
           },
           {
             "jp": "担当者が対面で説明することを禁止されたから。",
@@ -9409,9 +9409,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 2,
         "choices": [
           {
-            "jp": "反対意見の件数を実際より少なく見せること。",
-            "vi": "Làm số ý kiến phản đối trông ít hơn thực tế.",
-            "explanationVi": "Bài nêu giữ ý chính, không bóp méo số liệu."
+            "jp": "質問の要約を統一することで、個別の事情を検討する必要を減らすこと。",
+            "vi": "Thống nhất cách tóm tắt câu hỏi để giảm nhu cầu xem xét hoàn cảnh riêng.",
+            "explanationVi": "Mục đích là bảo vệ danh tính mà vẫn giữ ý kiến, không nhằm giảm việc xem xét hoàn cảnh."
           },
           {
             "jp": "介護に関する質問だけを公開すること。",
@@ -9438,9 +9438,9 @@ n1ReadingReviews.push(...[
         "correctIndex": 1,
         "choices": [
           {
-            "jp": "回答者の多い方法だけを残す。",
-            "vi": "Chỉ giữ phương thức có nhiều người trả lời.",
-            "explanationVi": "Có thể bỏ sót người khó dùng phương thức đó."
+            "jp": "参加方法を増やした上で、集まった意見の数に応じて個人情報の公開範囲を決める。",
+            "vi": "Tăng cách tham gia rồi quyết định phạm vi công bố thông tin cá nhân theo số lượng ý kiến.",
+            "explanationVi": "Bài yêu cầu môi trường an toàn và loại thông tin nhận diện khi công bố, không phụ thuộc số ý kiến."
           },
           {
             "jp": "多様な参加手段と安心して発言できる条件を両方整える。",
@@ -9486,9 +9486,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Không có đề xuất này."
           },
           {
-            "jp": "社員の判断の記録を残さないこと。",
-            "vi": "Không lưu hồ sơ phán đoán nhân viên.",
-            "explanationVi": "Việc mất hồ sơ là vấn đề phát sinh."
+            "jp": "少額取引の承認基準を変更して、担当者自身が金額の妥当性を判断できるようにすること。",
+            "vi": "Thay tiêu chí duyệt giao dịch nhỏ để người phụ trách tự quyết tính hợp lý của số tiền.",
+            "explanationVi": "Bài chỉ giảm số cấp trên kiểm tra từ hai còn một, không giao quyền quyết định mới cho nhân viên."
           },
           {
             "jp": "少額の取引で重複する確認を減らして処理を速めること。",
@@ -9515,9 +9515,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Đúng: hai nguyên nhân cần biện pháp khác nhau."
           },
           {
-            "jp": "処理の速さだけを評価すること。",
-            "vi": "Chỉ đánh giá tốc độ xử lý.",
-            "explanationVi": "Bỏ qua sai số tiền và trách nhiệm."
+            "jp": "確認を省いた社員と旧手順を使った社員で、承認記録の欠落件数を比較すること。",
+            "vi": "So sánh số hồ sơ phê duyệt bị thiếu giữa nhân viên bỏ kiểm tra và nhân viên dùng quy trình cũ.",
+            "explanationVi": "Bài nhấn mạnh phân biệt nguyên nhân và chọn biện pháp phù hợp; không xác định rằng so sánh số hồ sơ thiếu là tiêu chí chính."
           },
           {
             "jp": "旧手順を使った社員を調査から外すこと。",
@@ -9549,9 +9549,9 @@ n1ReadingReviews.push(...[
             "explanationVi": "Bài đề xuất sửa quy trình, không mặc định quay lại."
           },
           {
-            "jp": "承認回数を減らせば責任も減ると考えること。",
-            "vi": "Coi giảm số lần phê duyệt là giảm trách nhiệm.",
-            "explanationVi": "Trái với kết luận."
+            "jp": "重複する承認手順を減らし、必要な判断についても処理時間を基準に省略の可否を決めること。",
+            "vi": "Giảm thủ tục duyệt trùng lặp và dùng thời gian xử lý để quyết định có bỏ phán đoán cần thiết không.",
+            "explanationVi": "Bài phân biệt thao tác trùng lặp có thể bỏ với phán đoán cần giữ, không lấy tốc độ làm căn cứ bỏ phán đoán."
           }
         ]
       }
