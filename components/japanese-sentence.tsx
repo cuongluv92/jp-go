@@ -50,7 +50,8 @@ export function JapaneseSentence({
     ? segments.find(s=>s.start===selectedOccurrence.start&&s.text===selectedOccurrence.surface&&canLookup(s))
     : undefined;
   const dictionaryEntries=useMemo(()=>{
-    const entries=selected?.lookupWords??[];
+    const exact=selected?.lookupWords??[];
+    const entries=exact.length?exact:selected?.relatedLookupWords??[];
     return priorityWordId?[...entries].sort((a,b)=>Number(b.id===priorityWordId)-Number(a.id===priorityWordId)):entries;
   },[selected,priorityWordId]);
   // A hidden panel must not return after switching sentences or locking lookup.
@@ -227,7 +228,7 @@ export function JapaneseSentence({
           <button type="button" className="mt-2 rounded-lg bg-surface px-3 py-1 text-sm font-semibold text-accent" onClick={() => void saveSelected()}>Lưu cả câu</button>
           <span role="status" className="ml-2 text-xs">{saveStatus}</span>
           {dictionaryEntries.length>0 && <div className="mt-2 space-y-2">
-            <p className="text-xs text-muted">Nghĩa từ điển tham khảo — có thể khác nghĩa trong câu{dictionaryEntries.length>1?" (nhiều mục từ cùng khớp)":""}.</p>
+            <p className="text-xs text-muted">{selected.relatedLookupWords?.length?"Mục từ thành phần / từ gốc liên quan — không phải nghĩa của toàn bộ cụm.":`Nghĩa từ điển tham khảo — có thể khác nghĩa trong câu${dictionaryEntries.length>1?" (nhiều mục từ cùng khớp)":""}.`}</p>
             {dictionaryEntries.map(w=>{
               const conjugation=workbookLookup?null:getConjugation(w);
               const base=normalizeDictionaryForm(w.dictionaryForm||w.word);

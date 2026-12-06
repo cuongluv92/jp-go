@@ -1,6 +1,7 @@
 import { getConjugation, normalizeDictionaryForm } from "@/lib/conjugation";
 import type { VocabWord } from "@/lib/types";
 import { workbookContextMeaning } from "@/lib/data/workbook-context";
+import { reviewedN1RelatedWords } from "@/lib/data/n1-related-lookup";
 
 export interface JapaneseTextSegment {
   text: string;
@@ -10,6 +11,8 @@ export interface JapaneseTextSegment {
   reading?: string;
   lookupReading?: string;
   lookupWords?: VocabWord[];
+  /** Related component words, never exact dictionary matches for the compound. */
+  relatedLookupWords?: VocabWord[];
   contextMeaning?: string;
   lessonMeaning?: string;
   lessonLevel?: "N5" | "N4" | "N3" | "N2";
@@ -486,8 +489,11 @@ export function segmentWorkbookJapaneseText(text:string,words:VocabWord[],tokens
       }
     }
     const lookupWords=[...found.values()].sort((a,b)=>a.id.localeCompare(b.id));
+    const relatedLookupWords=lookupWords.length===0&&tokens.every(t=>t.workbookLevel==="N1")
+      ? reviewedN1RelatedWords(text,surface,start,reading,token.workbookLevel,index.bases) : [];
     parts.push({text:surface,start,word:lookupWords.length===1?lookupWords[0]:null,
       reading:token.lookupOnly?undefined:reading,lookupReading:reading,lookupWords,
+      ...(relatedLookupWords.length?{relatedLookupWords}:{}),
       contextMeaning:token.contextMeaning??workbookContextMeaning(text,surface,start,reading),lessonMeaning:token.lessonMeaning,lessonLevel:token.lessonLevel});
     cursor=start+surface.length;
   }

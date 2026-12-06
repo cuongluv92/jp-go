@@ -10,9 +10,9 @@ import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
 import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
-import { AccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
+import { ScopedAccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
 import { VocabularyMora } from "@/components/vocabulary-mora";
-import { accentKey,accentNotice,accentLoadFailed } from "@/lib/vocabulary-accent";
+import { accentNotice } from "@/lib/vocabulary-accent";
 import { vocabularyWritingOptions,defaultWritingGroup,isWritingLevel } from "@/lib/vocabulary-writing";
 import { catalogLessonHref, clampLesson, readLessonNumber, LESSON_SIZES, getLessonCount, sliceLesson } from "@/lib/data/lesson-structure";
 import { filterWords, type VocabularyFilter } from "@/lib/data/selectors";
@@ -335,7 +335,7 @@ function VocabularyPageContent() {
                   <StatusBadge status={word.progress.status} />
                 </div>}>
                 <VocabularyMora reading={word.reading} compact/>
-                {showAccent && !accents.loading && <AccentDisplay compact match={accents.map[accentKey(word)]} failed={accentLoadFailed(word,accents.errors)} reading={word.reading}/>}
+                {showAccent && !accents.loading && <ScopedAccentDisplay compact word={word} map={accents.map} errors={accents.errors}/>}
               </CatalogCard>
             </li>
           );

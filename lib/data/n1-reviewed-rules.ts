@@ -1,5 +1,6 @@
 // N1 fixed workbook only. Not universal rules for arbitrary Japanese text.
 import type { FuriganaToken } from "@/lib/japanese-text";
+import { reviewedN1CompoundTokens, reviewedN1CompoundMeaning } from "./n1-related-lookup";
 
 const workbookCompoundReadings: Readonly<Record<string, string>> = {
   二日: "ふつか",
@@ -46,7 +47,7 @@ export function reviewedN1Readings(text: string): FuriganaToken[] {
     else if(surface.startsWith("得") && (/(?:協力|情報|印象|同意|了承|賞)を$/.test(before)||/見て$/.test(before))) reading="え"+surface[1];
     if(reading)out.push({surface,reading,start});
   }
-  return out;
+  return [...out,...reviewedN1CompoundTokens(text)];
 }
 
 const N1_GLOSS: Record<string,readonly [string,string]> = {
@@ -68,6 +69,8 @@ const N1_GLOSS: Record<string,readonly [string,string]> = {
 };
 export function reviewedN1Meaning(text:string,t:FuriganaToken): string | undefined {
   if(t.start===undefined||text.slice(t.start,t.start+t.surface.length)!==t.surface)return undefined;
+  const compound=reviewedN1CompoundMeaning(text,t.surface,t.start,t.reading);
+  if(compound)return compound;
   if (t.surface === "把握" && t.reading === "はあく" && text.slice(0, t.start).endsWith("利用実態を")) {
     return "Nắm được tình hình sử dụng thư viện trên thực tế.";
   }
