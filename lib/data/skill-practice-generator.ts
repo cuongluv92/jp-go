@@ -1,3 +1,4 @@
+import { isN1ClozeAlternative } from "@/lib/data/n1-cloze-alternatives";
 import { getConjugation, normalizeDictionaryForm } from "@/lib/conjugation";
 import type { JlptLevel, VocabExample, VocabWord } from "@/lib/types";
 
@@ -166,7 +167,7 @@ function buildContextPool(
         "context",
         example.clozeJp,
         example.answer,
-        uniqueValues([...otherAnswers, ...fallbackAnswers]).filter((answer) => answer !== example.answer),
+        uniqueValues([...otherAnswers, ...fallbackAnswers]).filter((answer) => answer !== example.answer && !isN1ClozeAlternative(word, example, answer)),
         random,
         `${example.exampleJp} — ${example.exampleVi}\n${explanation(word)}`,
       );

@@ -1,3 +1,4 @@
+import { isN1ClozeAlternative } from "@/lib/data/n1-cloze-alternatives";
 import { normalizeDictionaryForm } from "@/lib/conjugation";
 import { GENERATABLE_KINDS, type BlueprintSection, type JlptBlueprint } from "@/lib/jlpt-blueprint";
 import type { GrammarQuestionRow } from "@/lib/data/grammar-service";
@@ -171,7 +172,7 @@ function generateContextVocabQuestions(count: number, examples: VocabExample[], 
       return candidate.answer !== example.answer && candidateWord?.partOfSpeech === word.partOfSpeech;
     });
     const distractors = uniqueBy([...shuffle(sameType), ...shuffle(usableExamples)], (candidate) => candidate.answer)
-      .filter((candidate) => candidate.answer !== example.answer)
+      .filter((candidate) => candidate.answer !== example.answer && !isN1ClozeAlternative(word, example, candidate.answer))
       .map((candidate) => candidate.answer)
       .slice(0, 3);
     if (distractors.length < 3) return null;
