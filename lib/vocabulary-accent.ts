@@ -4,7 +4,7 @@ import {accentAliases} from "./vocabulary-accent-aliases";
 export const accentNotice="Kanjium · Uros O. · CC BY-SA 4.0";
 export const accentLicense="/pitch-accent/v1/LICENSE.txt";
 export const accentSource="/pitch-accent/v1/NOTICE.txt";
-export type AccentInput={word:string;reading:string;dictionaryForm?:string;meaningVi?:string};
+export type AccentInput={word:string;reading:string;dictionaryForm?:string;meaningVi?:string;jlpt?:string};
 export type AccentPattern={drop:number;tags:string[]};
 export type AccentMatch={reading:string;mora:string[];patterns:AccentPattern[];sourceWord?:string};
 export type AccentLookup=AccentMatch|null;
@@ -17,7 +17,9 @@ export function accentMora(reading:string):string[]|null{
  return out.length?out:null;
 }
 const aliasMap=new Map(accentAliases.map(([word,reading,meaning,target])=>[word+"\t"+reading+"\t"+meaning,target]));
-export function resolvedAccentWord(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);return aliasMap.get(word+"\t"+reading+"\t"+(w.meaningVi??""))??word;}
+export function resolvedAccentWord(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);// N1-only V32: exact reviewed DB gloss; never generalize kana aliases.
+ if(w.jlpt==="N1"&&word==="いじる"&&reading==="いじる"&&w.meaningVi==="nghịch, táy máy, chỉnh sửa hoặc động vào đồ vật; trêu chọc người khác")return "弄る";
+ return aliasMap.get(word+"\t"+reading+"\t"+(w.meaningVi??""))??word;}
 export function accentKey(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);return word+"\t"+reading+"\t"+resolvedAccentWord(w);}
 export function accentShard(word:string,sourceLiteral=false){let n=2166136261;for(const c of sourceLiteral?word.normalize("NFC").trim():normalizeAccentWord(word))n=Math.imul(n^c.codePointAt(0)!,16777619);return (n>>>0)%64;}
 export function accentLoadFailed(w:AccentInput,errors:readonly number[]){return !!accentMora(w.reading)&&errors.includes(accentShard(resolvedAccentWord(w)));}

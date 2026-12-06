@@ -225,4 +225,10 @@ export const accentAliases:readonly (readonly [string,string,string,string])[]=[
 ["ごく","ごく","rất, hết sức (thường nhấn mạnh mức nhỏ hoặc bình thường)","極"],
 ["つまむ","つまむ","Kẹp, gắp/ Lấy và ăn, ăn nhẹ","摘まむ"],
 ["ゆがむ","ゆがむ","bị cong méo; bị sai lệch, lệch lạc","歪む"],
+["かなう","かなう","(ước mơ, nguyện vọng) trở thành hiện thực","叶う"],
+["かなえる","かなえる","Biến ~ thành hiện thực","叶える"],
+["うかがう","うかがう","quan sát, dò xét; chờ cơ hội; nhận thấy dấu hiệu (窺う); khác 伺う","窺う"],
+["なめる","なめる","liếm, ngậm (kẹo); coi thường, xem thường","舐める"],
+["やかましい","やかましい","ồn ào, khó chịu; khắt khe, câu nệ","喧しい"],
+["とげ","とげ","Gai, (từ có) gai","棘"],
 ];
