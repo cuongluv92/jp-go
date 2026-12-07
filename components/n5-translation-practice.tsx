@@ -69,8 +69,9 @@ function ReadJapanese({ text, tokens, className = "", compact = false, lookupEna
   return <JapaneseSentence text={text} furiganaTokens={tokens[text]} workbookLookup compact={compact} lookupEnabled={lookupEnabled} className={"whitespace-pre-line " + className} />;
 }
 
-const groupStart = (n: number) => Math.floor((n - 1) / 5) * 5 + 1;
-const groupEnd = (n: number, level: WorkbookLevel) => Math.min(groupStart(n) + 4, curriculum[level].lessons.length);
+const groupSize = (level: WorkbookLevel) => level === "N1" ? 3 : 5;
+const groupStart = (n: number, level: WorkbookLevel) => Math.floor((n - 1) / groupSize(level)) * groupSize(level) + 1;
+const groupEnd = (n: number, level: WorkbookLevel) => Math.min(groupStart(n, level) + groupSize(level) - 1, curriculum[level].lessons.length);
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
@@ -321,7 +322,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
   const mounted = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const [drafts, setDrafts] = useState<Record<TranslationMode, string[]>>(() => ({ write: lesson.pairs.map(()=>""), read: lesson.pairs.map(()=>"") }));
   const read = mode === "read";
-  const printable = scope === "all" ? lessons : scope === "group" ? lessons.slice(groupStart(lesson.number) - 1, groupEnd(lesson.number,level)) : [lesson];
+  const printable = scope === "all" ? lessons : scope === "group" ? lessons.slice(groupStart(lesson.number,level) - 1, groupEnd(lesson.number,level)) : [lesson];
   const review = reviews.find(r => groupEnd(r.start,level) === lesson.number);
   const answerModes = printKind === "both" ? [false, true] : [printKind === "answers"];
   // Isolate the timed exercise from the workbook hints and the A4 answer portal.
@@ -332,7 +333,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
     <div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="font-semibold">Bài {lesson.number}: {lesson.title}</h3>{!workbook && <Link href={level==="N5"?"/grammar/translation":`/grammar/translation/${level.toLowerCase()}`} className="text-xs font-semibold text-accent">Sổ luyện dịch {level} →</Link>}</div><StudyToolPanel title="In A4 / Lưu PDF" icon="print" initiallyOpen={openPrint}>
       <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
+        <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number,level)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
         <label className="text-xs">Nội dung<select aria-label="Nội dung" className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
       </div>
       {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
