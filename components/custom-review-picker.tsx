@@ -46,6 +46,8 @@ export function CustomReviewPicker({
   const [grammarIds, setGrammarIds] = useState<string[]>([]);
   const [grammarLoaded, setGrammarLoaded] = useState<{level: JlptLevel; filter: Filter} | null>(null);
   const [grammarLoading, setGrammarLoading] = useState(false);
+  const [n1LoadError, setN1LoadError] = useState<string | null>(null);
+  const [n1LoadAttempt, setN1LoadAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -97,15 +99,22 @@ export function CustomReviewPicker({
     let cancelled = false;
     async function load() {
       setKanjiLoading(true);
+      if (level === "N1") {
+        setN1LoadError(null);
+        setKanjiIds([]);
+        setKanjiLoaded(null);
+      }
       const supabase = createClient();
       const {
-        data: { user },
+        data: { user }, error: authError,
       } = await supabase.auth.getUser();
+      if (level === "N1" && authError && authError.name !== "AuthSessionMissingError") throw authError;
       if (!user || cancelled) {
         if (!cancelled) {
           setKanjiIds([]);
           setKanjiLoaded(null);
           setKanjiLoading(false);
+          if (level === "N1") setN1LoadError("Cần đăng nhập để tải danh sách N1.");
         }
         return;
       }
@@ -115,11 +124,19 @@ export function CustomReviewPicker({
       setKanjiLoaded({level, filter});
       setKanjiLoading(false);
     }
-    void load();
+    if (level === "N1") {
+      void load().catch(() => {
+        if (cancelled) return;
+        setKanjiIds([]);
+        setKanjiLoaded(null);
+        setKanjiLoading(false);
+        setN1LoadError("Không tải được danh sách N1. Hãy thử lại.");
+      });
+    } else void load();
     return () => {
       cancelled = true;
     };
-  }, [contentType, level, filter]);
+  }, [contentType, level, filter, n1LoadAttempt]);
 
   // Ngữ pháp cần fetch async theo level + filter đang chọn — cùng cơ chế Kanji.
   useEffect(() => {
@@ -127,15 +144,22 @@ export function CustomReviewPicker({
     let cancelled = false;
     async function load() {
       setGrammarLoading(true);
+      if (level === "N1") {
+        setN1LoadError(null);
+        setGrammarIds([]);
+        setGrammarLoaded(null);
+      }
       const supabase = createClient();
       const {
-        data: { user },
+        data: { user }, error: authError,
       } = await supabase.auth.getUser();
+      if (level === "N1" && authError && authError.name !== "AuthSessionMissingError") throw authError;
       if (!user || cancelled) {
         if (!cancelled) {
           setGrammarIds([]);
           setGrammarLoaded(null);
           setGrammarLoading(false);
+          if (level === "N1") setN1LoadError("Cần đăng nhập để tải danh sách N1.");
         }
         return;
       }
@@ -145,11 +169,19 @@ export function CustomReviewPicker({
       setGrammarLoaded({level, filter});
       setGrammarLoading(false);
     }
-    void load();
+    if (level === "N1") {
+      void load().catch(() => {
+        if (cancelled) return;
+        setGrammarIds([]);
+        setGrammarLoaded(null);
+        setGrammarLoading(false);
+        setN1LoadError("Không tải được danh sách N1. Hãy thử lại.");
+      });
+    } else void load();
     return () => {
       cancelled = true;
     };
-  }, [contentType, level, filter]);
+  }, [contentType, level, filter, n1LoadAttempt]);
 
   const itemCount = contentType === "vocab" ? filteredVocabWords.length : contentType === "kanji" ? kanjiIds.length : grammarIds.length;
   const filterChoices: Filter[] = contentType === "vocab" ? ["all", "favorite", "wrong"] : ["all", "wrong"];
@@ -235,7 +267,9 @@ export function CustomReviewPicker({
       </section>
 
       <section className="rounded-xl border border-dashed border-border p-3 text-xs text-muted">
-        {(contentType === "kanji" && kanjiLoading) || (contentType === "grammar" && grammarLoading) ? (
+        {level === "N1" && contentType !== "vocab" && n1LoadError ? (
+          <p role="alert">{n1LoadError} <button type="button" className="min-h-11 font-semibold text-accent underline" onClick={() => setN1LoadAttempt(n => n + 1)}>Thử lại</button></p>
+        ) : (contentType === "kanji" && kanjiLoading) || (contentType === "grammar" && grammarLoading) ? (
           <Skeleton className="h-4 w-32" />
         ) : itemCount === 0 ? (
           <p>Không có mục nào phù hợp lựa chọn hiện tại.</p>
@@ -279,7 +313,7 @@ export function CustomReviewPicker({
       ) : contentType === "kanji" ? (
         <button
           type="button"
-          disabled={itemCount === 0 || kanjiLoading || (level === "N1" && (kanjiLoaded?.level !== level || kanjiLoaded?.filter !== filter))}
+          disabled={itemCount === 0 || kanjiLoading || (level === "N1" && (!!n1LoadError || kanjiLoaded?.level !== level || kanjiLoaded?.filter !== filter))}
           onClick={() => onStartKanji(kanjiIds, kanjiLoaded?.level ?? level)}
           className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
         >
@@ -288,7 +322,7 @@ export function CustomReviewPicker({
       ) : (
         <button
           type="button"
-          disabled={itemCount === 0 || grammarLoading || (level === "N1" && (grammarLoaded?.level !== level || grammarLoaded?.filter !== filter))}
+          disabled={itemCount === 0 || grammarLoading || (level === "N1" && (!!n1LoadError || grammarLoaded?.level !== level || grammarLoaded?.filter !== filter))}
           onClick={() => onStartGrammar(grammarIds, grammarLoaded?.level ?? level)}
           className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
         >
