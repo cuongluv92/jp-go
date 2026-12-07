@@ -1,16 +1,17 @@
 "use client";
 import { StudyToolPanel } from "@/components/study-tool-panel";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
+import { PracticeSaveNotice, usePracticeAttempt } from "./practice-attempt-status";
 import { QuizRunner } from "@/components/quiz-runner";
 import { SegmentedTabs } from "@/components/segmented-tabs";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { createCustomTest, deleteCustomTest, listCustomTests, type CustomTestQuestion, type CustomTestRow } from "@/lib/data/custom-test-service";
 import { generatePracticeTest, type GeneratedSection, type GeneratedTest } from "@/lib/data/jlpt-practice-generator";
 import { listReviewedGrammarQuestionsByLevel } from "@/lib/data/grammar-service";
-import { savePracticeAttempt, type SectionResult } from "@/lib/data/practice-attempt-service";
+import type { SectionResult } from "@/lib/data/practice-attempt-service";
 import {
   ALL_SKILL_KINDS,
   generateSkillPractice,
@@ -26,32 +27,6 @@ import { JLPT_BLUEPRINTS } from "@/lib/jlpt-blueprint";
 import { JLPT_LEVELS, type JlptLevel } from "@/lib/types";
 
 type Tab = "auto" | "skills" | "custom";
-
-type N1SaveStatus = "idle" | "saving" | "saved" | "unconfirmed" | "signed_out";
-
-async function persistN1Attempt(
-  userId: string | null,
-  testType: "auto_jlpt" | "skill_mix" | "custom",
-  sections: SectionResult[],
-  setStatus: (status: N1SaveStatus) => void,
-) {
-  if (!userId) { setStatus("signed_out"); return; }
-  setStatus("saving");
-  try {
-    await savePracticeAttempt(createClient(), userId, testType, "N1", sections);
-    setStatus("saved");
-  } catch {
-    setStatus("unconfirmed");
-  }
-}
-
-function N1SaveNotice({ status }: { status: N1SaveStatus }) {
-  if (status === "idle") return null;
-  if (status === "saving") return <p role="status" className="text-sm text-muted">Đang lưu kết quả N1…</p>;
-  if (status === "saved") return <p role="status" className="text-sm text-muted">Đã lưu kết quả N1.</p>;
-  if (status === "signed_out") return <p role="status" className="text-sm text-muted">Chưa đăng nhập; kết quả N1 chưa được lưu.</p>;
-  return <p role="alert" className="text-sm text-rose-600">Chưa xác nhận đã lưu kết quả N1. Kiểm tra trang Tiến độ trước khi làm lại; không tự động gửi lại để tránh ghi trùng.</p>;
-}
 
 const PRACTICE_USER_CACHE_KEY = "practice-user-id";
 const CUSTOM_TESTS_CACHE_PREFIX = "practice-custom-tests-";
@@ -112,11 +87,12 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
   const { words, examples, gradeFlashcard } = useVocabulary();
   const [level, setLevel] = useState<JlptLevel>("N3");
   const [levelAutoPicked, setLevelAutoPicked] = useState(false);
+  const levelLocked = useRef(false);
   const [test, setTest] = useState<GeneratedTest | null>(null);
   const [runIndex, setRunIndex] = useState(0);
   const [results, setResults] = useState<SectionResult[]>([]);
   const [summary, setSummary] = useState<SectionResult[] | null>(null);
-  const [saveStatus, setSaveStatus] = useState<N1SaveStatus>("idle");
+  const attempt = usePracticeAttempt(userId);
   const [generating, setGenerating] = useState(false);
   const [generateError, setGenerateError] = useState("");
 
@@ -129,7 +105,7 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
     async function loadDefaultLevel() {
       const supabase = createClient();
       const plans = await listActiveStudyPlans(supabase, userId!);
-      if (!cancelled && plans.length > 0) {
+      if (!cancelled && !levelLocked.current && plans.length > 0) {
         setLevel(plans[0].jlpt_level);
         setLevelAutoPicked(true);
       }
@@ -145,6 +121,7 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
   const currentSection: GeneratedSection | undefined = availableSections[runIndex];
 
   async function handleGenerate() {
+    levelLocked.current = true;
     setGenerating(true);
     setGenerateError("");
     try {
@@ -161,7 +138,7 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
     }
   }
 
-  async function handleSectionFinish(correctCount: number) {
+  function handleSectionFinish(correctCount: number) {
     const section = currentSection!;
     const nextResults = [
       ...results,
@@ -175,12 +152,7 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
     if (runIndex + 1 >= availableSections.length) {
       setResults(nextResults);
       setSummary(nextResults);
-      if (level === "N1") {
-        await persistN1Attempt(userId, "auto_jlpt", nextResults, setSaveStatus);
-      } else if (userId) {
-        const supabase = createClient();
-        await savePracticeAttempt(supabase, userId, "auto_jlpt", level, nextResults);
-      }
+      attempt.finish("auto_jlpt", level, nextResults);
       return;
     }
     setResults(nextResults);
@@ -203,14 +175,19 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
             </p>
           ))}
         </div>
-        {level === "N1" && <N1SaveNotice status={saveStatus} />}
+        {test?.sections.some((section) => !section.available) && (
+          <p className="text-xs text-muted">
+            Chưa đủ câu hỏi cho: {test.sections.filter((section) => !section.available).map((section) => section.title).join(", ")}.
+          </p>
+        )}
+        <PracticeSaveNotice status={attempt.status} onRetry={attempt.retry} />
         <button
           type="button"
-          disabled={level === "N1" && saveStatus === "saving"}
+          disabled={attempt.status === "saving"}
           onClick={() => {
             setTest(null);
             setSummary(null);
-            setSaveStatus("idle");
+            attempt.reset();
           }}
           className="text-sm font-medium text-accent"
         >
@@ -223,7 +200,9 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
   if (currentSection) {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-xs font-semibold text-foreground">{currentSection.title}</p>
+        <p className="text-xs font-semibold text-foreground">
+          Phần {runIndex + 1}/{availableSections.length} · {currentSection.title} · {currentSection.questions.length} câu
+        </p>
         <QuizRunner
           key={`${currentSection.kind}-${runIndex}`}
           items={currentSection.questions}
@@ -245,7 +224,12 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
             <button
               key={lv}
               type="button"
+              disabled={generating}
+              aria-pressed={level === lv}
               onClick={() => {
+                levelLocked.current = true;
+                setTest(null);
+                setGenerateError("");
                 setLevel(lv);
                 setLevelAutoPicked(false);
               }}
@@ -286,17 +270,11 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
         {generating ? "Đang ghép đề..." : "Tạo đề luyện tập"}
       </button>
 
-      {generateError && <p className="rounded-xl border border-rose-200 dark:border-rose-500/25 bg-rose-50 dark:bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-400">{generateError}</p>}
+      {generateError && <p role="alert" className="rounded-xl border border-rose-200 dark:border-rose-500/25 bg-rose-50 dark:bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-400">{generateError}</p>}
 
       {test && availableSections.length === 0 && (
         <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted">
           Chưa đủ nội dung đã kiểm tra ở cấp {level} để tự sinh câu hỏi có căn cứ.
-        </p>
-      )}
-      {test && availableSections.length > 0 && (
-        <p className="rounded-xl border border-dashed border-border p-3 text-xs text-muted">
-          {availableSections.length}/{test.sections.length} phần có đủ nội dung để làm ngay ({availableSections.reduce((sum, s) => sum + s.questions.length, 0)}{" "}
-          câu). Từ vựng, cách đọc, ngữ cảnh và ngữ pháp đủ chuẩn được trộn theo từng mục; phần đọc hiểu thiếu dữ liệu được ghi rõ, không tự bịa.
         </p>
       )}
     </div>
@@ -313,7 +291,7 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
   const [questionCount, setQuestionCount] = useState(15);
   const [practice, setPractice] = useState<SkillPracticeSet | null>(null);
   const [result, setResult] = useState<{ correct: number; total: number } | null>(null);
-  const [saveStatus, setSaveStatus] = useState<N1SaveStatus>("idle");
+  const attempt = usePracticeAttempt(userId);
   const [selectedKinds, setSelectedKinds] = useState<SkillPracticeKind[]>(ALL_SKILL_KINDS);
 
   function generate() {
@@ -329,15 +307,11 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
     setPractice(null);
   }
 
-  async function finish(correct: number) {
+  function finish(correct: number) {
     const total = practice?.questions.length ?? 0;
     setResult({ correct, total });
-    if (level === "N1" && total > 0) {
-      await persistN1Attempt(userId, "skill_mix", [{ kind: "skill_mix", title: "Luyện nhiều kỹ năng", correct, total }], setSaveStatus);
-    } else if (userId && total > 0) {
-      await savePracticeAttempt(createClient(), userId, "skill_mix", level, [
-        { kind: "skill_mix", title: "Luyện nhiều kỹ năng", correct, total },
-      ]);
+    if (total > 0) {
+      attempt.finish("skill_mix", level, [{ kind: "skill_mix", title: "Luyện nhiều kỹ năng", correct, total }]);
     }
   }
 
@@ -368,14 +342,14 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
         <p className="text-4xl">✅</p>
         <p className="text-sm">Hoàn thành {result.total} câu · đúng {result.correct}/{result.total}.</p>
         <p className="text-xs text-muted">Câu sai đã quay lại cuối buổi và được đưa vào lịch ôn sớm.</p>
-        {level === "N1" && <N1SaveNotice status={saveStatus} />}
+        <PracticeSaveNotice status={attempt.status} onRetry={attempt.retry} />
         <button
           type="button"
-          disabled={level === "N1" && saveStatus === "saving"}
+          disabled={attempt.status === "saving"}
           onClick={() => {
             setPractice(null);
             setResult(null);
-            setSaveStatus("idle");
+            attempt.reset();
           }}
           className="text-sm font-medium text-accent"
         >
@@ -477,6 +451,8 @@ function emptyQuestion(): CustomTestQuestion {
 function CustomTestsTab({ userId }: { userId: string | null }) {
   const [tests, setTests] = useState<CustomTestRow[]>(userId ? (getCached<CustomTestRow[]>(CUSTOM_TESTS_CACHE_PREFIX + userId) ?? []) : []);
   const [creating, setCreating] = useState(false);
+  const [savingDraft, setSavingDraft] = useState(false);
+  const [draftError, setDraftError] = useState("");
   const [title, setTitle] = useState("");
   const [level, setLevel] = useState<JlptLevel | "">("");
   const [questions, setQuestions] = useState<CustomTestQuestion[]>([emptyQuestion()]);
@@ -485,7 +461,7 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
     correct: number;
     total: number;
   } | null>(null);
-  const [saveStatus, setSaveStatus] = useState<N1SaveStatus>("idle");
+  const attempt = usePracticeAttempt(userId);
 
   useEffect(() => {
     if (!userId) return;
@@ -514,20 +490,39 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
   }
 
   async function handleSave() {
-    if (!userId || !title.trim()) return;
-    const validQuestions = questions.filter((q) => q.prompt.trim() && q.options.every((o) => o.trim()));
-    if (validQuestions.length === 0) return;
-    const supabase = createClient();
-    const created = await createCustomTest(supabase, userId, title.trim(), level || null, validQuestions);
-    setTests((prev) => {
-      const next = [created, ...prev];
-      setCached<CustomTestRow[]>(CUSTOM_TESTS_CACHE_PREFIX + userId, next);
-      return next;
-    });
-    setCreating(false);
-    setTitle("");
-    setLevel("");
-    setQuestions([emptyQuestion()]);
+    if (savingDraft) return;
+    setDraftError("");
+    if (!userId) {
+      setDraftError("Đăng nhập để lưu đề của bạn.");
+      return;
+    }
+    if (!title.trim()) {
+      setDraftError("Nhập tên đề trước khi lưu.");
+      return;
+    }
+    const incomplete = questions.findIndex((q) => !q.prompt.trim() || q.options.some((option) => !option.trim()));
+    if (incomplete !== -1) {
+      setDraftError(`Điền nội dung và đủ đáp án ở câu ${incomplete + 1} trước khi lưu.`);
+      return;
+    }
+
+    setSavingDraft(true);
+    try {
+      const created = await createCustomTest(createClient(), userId, title.trim(), level || null, questions);
+      setTests((prev) => {
+        const next = [created, ...prev];
+        setCached<CustomTestRow[]>(CUSTOM_TESTS_CACHE_PREFIX + userId, next);
+        return next;
+      });
+      setCreating(false);
+      setTitle("");
+      setLevel("");
+      setQuestions([emptyQuestion()]);
+    } catch {
+      setDraftError("Chưa lưu được đề. Nội dung vẫn ở đây để bạn thử lại.");
+    } finally {
+      setSavingDraft(false);
+    }
   }
 
   async function handleDelete(id: string) {
@@ -540,22 +535,11 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
     });
   }
 
-  async function handleFinishRun(correctCount: number) {
-    const total = running!.content.length;
+  function handleFinishRun(correctCount: number) {
+    if (!running) return;
+    const total = running.content.length;
     setSummary({ correct: correctCount, total });
-    if (running!.jlpt_level === "N1") {
-      await persistN1Attempt(userId, "custom", [{ kind: "custom", title: running!.title, correct: correctCount, total }], setSaveStatus);
-    } else if (userId) {
-      const supabase = createClient();
-      await savePracticeAttempt(supabase, userId, "custom", running!.jlpt_level, [
-        {
-          kind: "custom",
-          title: running!.title,
-          correct: correctCount,
-          total,
-        },
-      ]);
-    }
+    attempt.finish("custom", running.jlpt_level, [{ kind: "custom", title: running.title, correct: correctCount, total }]);
   }
 
   if (running) {
@@ -566,14 +550,14 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
           <p className="text-sm">
             Hoàn thành &quot;{running.title}&quot;! Đúng {summary.correct}/{summary.total} câu.
           </p>
-          {running.jlpt_level === "N1" && <N1SaveNotice status={saveStatus} />}
+          <PracticeSaveNotice status={attempt.status} onRetry={attempt.retry} />
           <button
             type="button"
-            disabled={running.jlpt_level === "N1" && saveStatus === "saving"}
+            disabled={attempt.status === "saving"}
             onClick={() => {
               setRunning(null);
               setSummary(null);
-              setSaveStatus("idle");
+              attempt.reset();
             }}
             className="text-sm font-medium text-accent"
           >
@@ -588,11 +572,11 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
   return (
     <div className="flex flex-col gap-4">
       {!creating ? (
-        <button type="button" onClick={() => setCreating(true)} className="rounded-xl border border-accent px-4 py-3 text-sm font-semibold text-accent">
+        <button type="button" onClick={() => { setDraftError(""); setCreating(true); }} className="rounded-xl border border-accent px-4 py-3 text-sm font-semibold text-accent">
           + Tạo đề mới
         </button>
       ) : (
-        <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
+        <fieldset aria-label="Soạn đề mới" disabled={savingDraft} className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface p-4">
           <input
             type="text"
             placeholder="Tên đề"
@@ -660,15 +644,16 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
             + Thêm câu hỏi
           </button>
 
+          {draftError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-400">{draftError}</p>}
           <div className="flex gap-2">
             <button type="button" onClick={() => setCreating(false)} className="flex-1 rounded-lg border border-border py-2 text-sm text-muted">
               Huỷ
             </button>
             <button type="button" onClick={() => void handleSave()} className="flex-1 rounded-lg bg-accent py-2 text-sm font-semibold text-accent-foreground">
-              Lưu đề
+              {savingDraft ? "Đang lưu đề…" : "Lưu đề"}
             </button>
           </div>
-        </div>
+        </fieldset>
       )}
 
       <div className="flex flex-col gap-2">

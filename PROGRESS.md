@@ -689,3 +689,12 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Đợt sửa N1 chỉnh 33 âm đọc, 14 ranh giới từ và 68 chú giải theo câu, tổng cộng 77 chuỗi workbook thay đổi. Kích hoạt tra mục từ N1 từ các trang chi tiết tham gia và dùng token có sẵn cho ruby trong ví dụ N1. Hậu kiểm Kuromoji toàn bộ, TypeScript và 653 Vitest đạt.
 - Đối chiếu 1.158 từ, 250 dòng chú thích chưa khớp kho và 94 chữ chưa có trong danh mục. KANJIDIC2 có đủ 94 chữ, chưa phân cấp bổ sung. Kiểm số nét của 438 Kanji N1 và 912 âm On/Kun, gồm hai âm bổ sung được Kanjipedia xác nhận. Tiếp tục nghĩa/ngữ cảnh, xử lý biến thể, các từ ghép và mục trọng âm chưa khớp.
 - Hồ sơ `JP-GO-N1-kiem-dinh-V3.md` ghi các nguồn, danh sách vị trí và bước kiểm tiếp theo. Người dùng đã duyệt phát hành đợt sửa này trực tiếp qua main. Đối chiếu SHA, alias Production và API sau phát hành. Các đợt kế tiếp vẫn cần yêu cầu phát hành riêng. Không nhập lại SQL cũ hoặc tạo Preview.
+
+## UX · Luyện tập và lưu kết quả · 2026-12-08 JST
+
+- Khôi phục đợt sửa Luyện tập trên `main` V50 (`78f507e9da8e4aba28c246a501e69f1ce87de93a`, Production READY). Nhánh làm việc `work/practice-recovery-v50`.
+- Đề JLPT giữ cấp đã chọn kể cả khi lộ trình tải chậm. Màn làm đề hiện vị trí từng phần, màn kết quả chỉ rõ các phần còn thiếu bộ câu hỏi.
+- Ba chế độ luyện dùng chung trạng thái lưu cho mọi cấp và đề không phân cấp. Thử lại dùng cùng UUID và thời điểm hoàn thành. Supabase bỏ qua xung đột khóa chính để lượt luyện đã ghi chỉ được tính một lần.
+- Đề của tôi báo cụ thể câu chưa đủ nội dung, giữ nội dung khi yêu cầu lưu thất bại. Không cần migration hoặc thay đổi học liệu.
+- TypeScript, ESLint phần sửa, 654 Vitest, 284 bài kiểm workbook và build Next.js 34/34 đạt. Chạy riêng bước chuẩn bị nét bằng Node với loader tsx do CLI tsx không mở được IPC trong môi trường chấm, đủ 1.258 chữ.
+- Chromium cục bộ ở 390 và 1366 px với Supabase giả lập xác nhận lộ trình đến muộn không đổi cấp đã chọn, kiểm tra nội dung đề tự soạn, chấm đề N5, báo lỗi lưu rồi thử lại với cùng UUID và hiển thị lưu thành công. Chưa chạy ghi điểm bằng tài khoản thật trên Production. Chưa push hoặc tạo deployment.

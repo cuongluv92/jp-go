@@ -63,22 +63,30 @@ function toLocalDate(date: Date) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
+export interface PracticeAttempt {
+  id: string;
+  takenAt: string;
+  userId: string;
+  testType: "auto_jlpt" | "skill_mix" | "custom";
+  level: JlptLevel | null;
+  sections: SectionResult[];
+}
+
 export async function savePracticeAttempt(
   supabase: SupabaseClient,
-  userId: string,
-  testType: "auto_jlpt" | "skill_mix" | "custom",
-  jlptLevel: JlptLevel | null,
-  sections: SectionResult[],
+  { id, takenAt, userId, testType, level, sections }: PracticeAttempt,
 ): Promise<void> {
   const scoreTotal = sections.reduce((sum, s) => sum + s.correct, 0);
   const totalQuestions = sections.reduce((sum, s) => sum + s.total, 0);
-  const { error } = await supabase.from("jp_practice_attempts").insert({
+  const { error } = await supabase.from("jp_practice_attempts").upsert({
+    id,
+    taken_at: takenAt,
     user_id: userId,
     test_type: testType,
-    jlpt_level: jlptLevel,
+    jlpt_level: level,
     sections,
     score_total: scoreTotal,
     total_questions: totalQuestions,
-  });
-  if (jlptLevel === "N1" && error) throw error;
+  }, { onConflict: "id", ignoreDuplicates: true });
+  if (error) throw error;
 }
