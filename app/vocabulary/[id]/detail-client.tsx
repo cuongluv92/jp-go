@@ -143,7 +143,7 @@ export function VocabularyDetailClient({ id }: { id: string }) {
           <UsageListRow label="Trợ từ / mẫu thường đi kèm" items={word.particlePatterns} />
           <UsageListRow label="Cụm thường gặp" items={word.collocations} />
           {conjugation && (
-            <ConjugationTable conjugation={conjugation} meaningVi={word.meaningVi} transitivity={word.transitivity} />
+            <ConjugationTable conjugation={conjugation} meaningVi={word.meaningVi} transitivity={word.transitivity} senseSpecificTransitivity={word.jlpt === "N1" && word.transitivity === null && (word.id === "671658fe-b207-5333-8b31-07e7ca6db6b8" || word.id === "e131998b-fb70-5ed6-9569-29ccf375646d")} />
           )}
           <UsageRow label="Cách dùng thực tế" value={word.usageNote} />
           {notes.length > 0 && (
@@ -311,6 +311,7 @@ function getConjugationGloss(
   value: string,
   meaningVi: string,
   transitivity: Transitivity,
+  senseSpecificTransitivity = false,
 ): string {
   if (value === "—" || value.split("／").every((part) => part === "—")) {
     return "thường không dùng trong cách dùng này";
@@ -342,6 +343,7 @@ function getConjugationGloss(
       case "volitionalForm":
         return `hãy/cùng ${base}`;
       case "passiveForm":
+        if (senseSpecificTransitivity) return "Bị động: tùy nghĩa/cấu trúc tự–tha; xem cách dùng.";
         return transitivity === "transitive" ? `được/bị ${base}` : "bị động gián tiếp; tùy ngữ cảnh";
       case "causativeForm":
         return `bắt/cho ai ${base}`;
@@ -378,10 +380,12 @@ function ConjugationTable({
   conjugation,
   meaningVi,
   transitivity,
+  senseSpecificTransitivity = false,
 }: {
   conjugation: Conjugation;
   meaningVi: string;
   transitivity: Transitivity;
+  senseSpecificTransitivity?: boolean;
 }) {
   const rows =
     conjugation.kind === "verb"
@@ -389,7 +393,7 @@ function ConjugationTable({
           key: r.key,
           label: r.label,
           value: conjugation[r.key],
-          gloss: getConjugationGloss(conjugation, r.key, conjugation[r.key], meaningVi, transitivity),
+          gloss: getConjugationGloss(conjugation, r.key, conjugation[r.key], meaningVi, transitivity, senseSpecificTransitivity),
         }))
       : ADJECTIVE_ROWS.map((r) => ({
           key: r.key,
