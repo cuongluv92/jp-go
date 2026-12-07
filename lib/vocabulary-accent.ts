@@ -30,9 +30,16 @@ const n1V37Aliases=new Map<string,string>([
   ["もろに\tもろに\tTrực tiếp, hoàn toàn","諸に"],
   ["やたら\tやたら\tQuá mức/ Bừa bãi","矢鱈"],
 ]);
+// V38 review: N1 only; preserve source variants without assigning them to individual senses.
+const n1V38Aliases=new Map<string,string>([
+  ["もたれる\tもたれる\ttựa vào; khó tiêu, nặng bụng (胃がもたれる)","凭れる"],
+  ["とろける\tとろける\ttan mềm, tan chảy (thức ăn); mê đắm, tan chảy vì cảm xúc","蕩ける"],
+  ["なお\tなお\tHơn nữa, ngoài ra/ Vẫn","尚"],
+]);
 export function resolvedAccentWord(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);// N1-only V32: exact reviewed DB gloss; never generalize kana aliases.
  if(w.jlpt==="N1"&&word==="いじる"&&reading==="いじる"&&w.meaningVi==="nghịch, táy máy, chỉnh sửa hoặc động vào đồ vật; trêu chọc người khác")return "弄る";
  if(w.jlpt==="N1"){const reviewed=n1V37Aliases.get(word+"\t"+reading+"\t"+(w.meaningVi??""));if(reviewed)return reviewed;}
+ if(w.jlpt==="N1"){const reviewed=n1V38Aliases.get(word+"\t"+reading+"\t"+(w.meaningVi??""));if(reviewed)return reviewed;}
  return aliasMap.get(word+"\t"+reading+"\t"+(w.meaningVi??""))??word;}
 export function accentKey(w:AccentInput){const word=normalizeAccentWord(w.word),reading=normalizeAccentReading(w.reading);return word+"\t"+reading+"\t"+resolvedAccentWord(w);}
 export function accentShard(word:string,sourceLiteral=false){let n=2166136261;for(const c of sourceLiteral?word.normalize("NFC").trim():normalizeAccentWord(word))n=Math.imul(n^c.codePointAt(0)!,16777619);return (n>>>0)%64;}
