@@ -54,6 +54,7 @@ export default function ReviewPage() {
   const [notice, setNotice] = useState("");
   const [kanjiSessionIds, setKanjiSessionIds] = useState<string[] | null>(null);
   const [grammarSessionIds, setGrammarSessionIds] = useState<string[] | null>(null);
+  const [n1SessionIds, setN1SessionIds] = useState<string[]>([]);
   const [tab, setTab] = useState<Tab>("due");
   const [customWords, setCustomWords] = useState<VocabWord[] | null>(null);
   const [customMode, setCustomMode] = useState<ExerciseMode | null>(null);
@@ -210,11 +211,11 @@ export default function ReviewPage() {
   // ---- Phiên đang chạy (ưu tiên hiển thị trước mọi thứ khác) ----
 
   if (kanjiSessionIds && userId) {
-    return <KanjiReviewSession userId={userId} kanjiIds={kanjiSessionIds} onComplete={() => void handleKanjiSessionComplete()} />;
+    return <KanjiReviewSession userId={userId} kanjiIds={kanjiSessionIds} n1Ids={n1SessionIds} onComplete={() => void handleKanjiSessionComplete()} />;
   }
 
   if (grammarSessionIds && userId) {
-    return <GrammarReviewSession userId={userId} grammarIds={grammarSessionIds} onComplete={() => void handleGrammarSessionComplete()} />;
+    return <GrammarReviewSession userId={userId} grammarIds={grammarSessionIds} n1Ids={n1SessionIds} onComplete={() => void handleGrammarSessionComplete()} />;
   }
 
   if (saveState !== "idle") return (
@@ -259,11 +260,11 @@ export default function ReviewPage() {
   }
 
   if (customKanjiIds && userId) {
-    return <KanjiReviewSession userId={userId} kanjiIds={customKanjiIds} onComplete={() => setCustomKanjiIds(null)} />;
+    return <KanjiReviewSession userId={userId} kanjiIds={customKanjiIds} n1Ids={n1SessionIds} onComplete={() => { setCustomKanjiIds(null); if (n1SessionIds.length > 0) refreshDue(); }} />;
   }
 
   if (customGrammarIds && userId) {
-    return <GrammarReviewSession userId={userId} grammarIds={customGrammarIds} onComplete={() => setCustomGrammarIds(null)} />;
+    return <GrammarReviewSession userId={userId} grammarIds={customGrammarIds} n1Ids={n1SessionIds} onComplete={() => { setCustomGrammarIds(null); if (n1SessionIds.length > 0) refreshDue(); }} />;
   }
 
   return (
@@ -393,7 +394,7 @@ export default function ReviewPage() {
                 <button
                   type="button"
                   disabled={selectedKanji.size === 0}
-                  onClick={() => setKanjiSessionIds(Array.from(selectedKanji))}
+                  onClick={() => { setN1SessionIds(dueKanji.filter(k => k.level === "N1" && selectedKanji.has(k.kanji_id)).map(k => k.kanji_id)); setKanjiSessionIds(Array.from(selectedKanji)); }}
                   className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
                 >
                   Ôn {selectedKanji.size} kanji đã chọn
@@ -429,7 +430,7 @@ export default function ReviewPage() {
                 <button
                   type="button"
                   disabled={selectedGrammar.size === 0}
-                  onClick={() => setGrammarSessionIds(Array.from(selectedGrammar))}
+                  onClick={() => { setN1SessionIds(dueGrammar.filter(g => g.level === "N1" && selectedGrammar.has(g.grammar_id)).map(g => g.grammar_id)); setGrammarSessionIds(Array.from(selectedGrammar)); }}
                   className="mt-3 w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
                 >
                   Ôn {selectedGrammar.size} mẫu ngữ pháp đã chọn
@@ -446,8 +447,8 @@ export default function ReviewPage() {
             setCustomWords(selectedWords);
             setCustomMode(exerciseMode);
           }}
-          onStartKanji={setCustomKanjiIds}
-          onStartGrammar={setCustomGrammarIds}
+          onStartKanji={(ids, level) => { setN1SessionIds(level === "N1" ? ids : []); setCustomKanjiIds(ids); }}
+          onStartGrammar={(ids, level) => { setN1SessionIds(level === "N1" ? ids : []); setCustomGrammarIds(ids); }}
         />
       )}
     </div>

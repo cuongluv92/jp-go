@@ -32,7 +32,7 @@ function StudyToolsContent({startWithMistakes}:{startWithMistakes:boolean}){
   const [query,setQuery]=useState("");
   const [page,setPage]=useState(0);
   const [session,setSession]=useState<VocabWord[]|null>(null);
-  const [otherSession,setOtherSession]=useState<{type:"kanji"|"grammar";ids:string[];userId:string}|null>(null);
+  const [otherSession,setOtherSession]=useState<{type:"kanji"|"grammar";ids:string[];userId:string;level:VocabWord["jlpt"]}|null>(null);
   const [other,setOther]=useState<{level:StudyLevel;userId:string;kanji:KanjiRow[];grammar:GrammarRow[]}|null>(null);
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState("");
@@ -70,7 +70,7 @@ function StudyToolsContent({startWithMistakes}:{startWithMistakes:boolean}){
     </div>
     <SentenceNotebook /></>}
     </>}
-    {session?<section className="space-y-2"><button type="button" className={control} onClick={()=>setSession(null)}>Thoát phiên ôn</button><ReviewFlashcardExercise words={session} onComplete={()=>setSession(null)}/></section>:otherSession?<section className="space-y-2"><button type="button" className={control} onClick={()=>{setOtherSession(null);setOther(null);}}>Thoát phiên ôn</button>{otherSession.type==="kanji"?<KanjiReviewSession userId={otherSession.userId} kanjiIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>:<GrammarReviewSession userId={otherSession.userId} grammarIds={otherSession.ids} onComplete={()=>{setOtherSession(null);setOther(null);}}/>}</section>:<>
+    {session?<section className="space-y-2"><button type="button" className={control} onClick={()=>setSession(null)}>Thoát phiên ôn</button><ReviewFlashcardExercise words={session} onComplete={()=>setSession(null)}/></section>:otherSession?<section className="space-y-2"><button type="button" className={control} onClick={()=>{setOtherSession(null);setOther(null);}}>Thoát phiên ôn</button>{otherSession.type==="kanji"?<KanjiReviewSession userId={otherSession.userId} kanjiIds={otherSession.ids} n1Ids={otherSession.level==="N1"?otherSession.ids:[]} onComplete={()=>{setOtherSession(null);setOther(null);}}/>:<GrammarReviewSession userId={otherSession.userId} grammarIds={otherSession.ids} n1Ids={otherSession.level==="N1"?otherSession.ids:[]} onComplete={()=>{setOtherSession(null);setOther(null);}}/>}</section>:<>
       <div className="flex gap-2 flex-wrap"><button type="button" className={control} aria-pressed={tab==="favorite"} onClick={()=>{setTab("favorite");setPage(0);}}>Sổ từ ({favoriteCount})</button><button type="button" className={control} aria-pressed={tab==="weak"} onClick={()=>{setTab("weak");setPage(0);}}>Điểm yếu ({weakCount})</button></div>
       <section className="space-y-3 rounded-xl border border-border p-3">
         <h2 className="font-semibold">{tab==="favorite"?"Từ đã lưu":"Từ từng trả lời sai"}</h2>
@@ -85,8 +85,8 @@ function StudyToolsContent({startWithMistakes}:{startWithMistakes:boolean}){
       </section>
       {tab==="weak"&&<section className="space-y-3 rounded-xl border border-border p-3"><h2 className="font-semibold">Kanji & ngữ pháp hay sai</h2><p className="text-xs text-muted">Dùng trạng thái hay sai đã lưu trong lịch ôn. Chỉ tải theo cấp độ khi bạn yêu cầu, không truy vấn định kỳ.</p><button type="button" className={control} disabled={loading} onClick={()=>void loadOther()}>{loading?"Đang tải…":shown?"Cập nhật từ lịch ôn":"Xem điểm yếu "+level}</button>{error&&<p role="alert" className="text-sm text-rose-600">{error}</p>}
         {shown&&<><p className="text-sm">Kanji: {shown.kanji.length} · Ngữ pháp: {shown.grammar.length}</p>
-          {shown.kanji.length>0&&<><button type="button" className={control} onClick={()=>setOtherSession({type:"kanji",userId:shown.userId,ids:shown.kanji.slice(0,batchSize).map(x=>x.id)})}>Ôn tối đa 20 Kanji</button>{shown.kanji.slice(0,batchSize).map(x=><Link key={x.id} className="block text-sm border-t border-border pt-2" href={"/kanji/"+encodeURIComponent(x.id)}><span lang="ja" className="font-jp font-semibold">{x.kanji_character}</span> · {x.han_viet}</Link>)}</>}
-          {shown.grammar.length>0&&<><button type="button" className={control} onClick={()=>setOtherSession({type:"grammar",userId:shown.userId,ids:shown.grammar.slice(0,batchSize).map(x=>x.id)})}>Ôn tối đa 20 mẫu ngữ pháp</button>{shown.grammar.slice(0,batchSize).map(x=><Link key={x.id} className="block text-sm border-t border-border pt-2" href={"/grammar/"+encodeURIComponent(x.id)}><span lang="ja" className="font-jp font-semibold">{x.grammar_pattern}</span> · {x.meaning_vi}</Link>)}</>}
+          {shown.kanji.length>0&&<><button type="button" className={control} onClick={()=>setOtherSession({type:"kanji",userId:shown.userId,level:shown.level,ids:shown.kanji.slice(0,batchSize).map(x=>x.id)})}>Ôn tối đa 20 Kanji</button>{shown.kanji.slice(0,batchSize).map(x=><Link key={x.id} className="block text-sm border-t border-border pt-2" href={"/kanji/"+encodeURIComponent(x.id)}><span lang="ja" className="font-jp font-semibold">{x.kanji_character}</span> · {x.han_viet}</Link>)}</>}
+          {shown.grammar.length>0&&<><button type="button" className={control} onClick={()=>setOtherSession({type:"grammar",userId:shown.userId,level:shown.level,ids:shown.grammar.slice(0,batchSize).map(x=>x.id)})}>Ôn tối đa 20 mẫu ngữ pháp</button>{shown.grammar.slice(0,batchSize).map(x=><Link key={x.id} className="block text-sm border-t border-border pt-2" href={"/grammar/"+encodeURIComponent(x.id)}><span lang="ja" className="font-jp font-semibold">{x.grammar_pattern}</span> · {x.meaning_vi}</Link>)}</>}
         </>}
       </section>}
     </>}

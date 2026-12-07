@@ -31,8 +31,8 @@ export function CustomReviewPicker({
   onStartGrammar,
 }: {
   onStartVocab: (words: VocabWord[], mode: ExerciseMode) => void;
-  onStartKanji: (kanjiIds: string[]) => void;
-  onStartGrammar: (grammarIds: string[]) => void;
+  onStartKanji: (kanjiIds: string[], level: JlptLevel) => void;
+  onStartGrammar: (grammarIds: string[], level: JlptLevel) => void;
 }) {
   const { words } = useVocabulary();
   const [contentType, setContentType] = useState<ContentType>("vocab");
@@ -40,9 +40,11 @@ export function CustomReviewPicker({
   const [filter, setFilter] = useState<Filter>("all");
   const [kanjiCountsByLevel, setKanjiCountsByLevel] = useState<Record<JlptLevel, number> | null>(null);
   const [kanjiIds, setKanjiIds] = useState<string[]>([]);
+  const [kanjiLoaded, setKanjiLoaded] = useState<{level: JlptLevel; filter: Filter} | null>(null);
   const [kanjiLoading, setKanjiLoading] = useState(false);
   const [grammarCountsByLevel, setGrammarCountsByLevel] = useState<Record<JlptLevel, number> | null>(null);
   const [grammarIds, setGrammarIds] = useState<string[]>([]);
+  const [grammarLoaded, setGrammarLoaded] = useState<{level: JlptLevel; filter: Filter} | null>(null);
   const [grammarLoading, setGrammarLoading] = useState(false);
 
   useEffect(() => {
@@ -102,6 +104,7 @@ export function CustomReviewPicker({
       if (!user || cancelled) {
         if (!cancelled) {
           setKanjiIds([]);
+          setKanjiLoaded(null);
           setKanjiLoading(false);
         }
         return;
@@ -109,6 +112,7 @@ export function CustomReviewPicker({
       const rows = filter === "wrong" ? await listWrongKanjiForUser(supabase, user.id, level) : await listKanjiByLevel(supabase, level);
       if (cancelled) return;
       setKanjiIds(rows.map((r) => r.id));
+      setKanjiLoaded({level, filter});
       setKanjiLoading(false);
     }
     void load();
@@ -130,6 +134,7 @@ export function CustomReviewPicker({
       if (!user || cancelled) {
         if (!cancelled) {
           setGrammarIds([]);
+          setGrammarLoaded(null);
           setGrammarLoading(false);
         }
         return;
@@ -137,6 +142,7 @@ export function CustomReviewPicker({
       const rows = filter === "wrong" ? await listWrongGrammarForUser(supabase, user.id, level) : await listGrammarByLevel(supabase, level);
       if (cancelled) return;
       setGrammarIds(rows.map((r) => r.id));
+      setGrammarLoaded({level, filter});
       setGrammarLoading(false);
     }
     void load();
@@ -273,8 +279,8 @@ export function CustomReviewPicker({
       ) : contentType === "kanji" ? (
         <button
           type="button"
-          disabled={itemCount === 0 || kanjiLoading}
-          onClick={() => onStartKanji(kanjiIds)}
+          disabled={itemCount === 0 || kanjiLoading || (level === "N1" && (kanjiLoaded?.level !== level || kanjiLoaded?.filter !== filter))}
+          onClick={() => onStartKanji(kanjiIds, kanjiLoaded?.level ?? level)}
           className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
         >
           Bắt đầu ôn {itemCount} kanji
@@ -282,8 +288,8 @@ export function CustomReviewPicker({
       ) : (
         <button
           type="button"
-          disabled={itemCount === 0 || grammarLoading}
-          onClick={() => onStartGrammar(grammarIds)}
+          disabled={itemCount === 0 || grammarLoading || (level === "N1" && (grammarLoaded?.level !== level || grammarLoaded?.filter !== filter))}
+          onClick={() => onStartGrammar(grammarIds, grammarLoaded?.level ?? level)}
           className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground disabled:opacity-50"
         >
           Bắt đầu ôn {itemCount} mẫu ngữ pháp

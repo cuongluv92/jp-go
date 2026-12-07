@@ -10,10 +10,11 @@ type Answer = { id: string; correct: boolean };
 type Grade = { id: string; passed: boolean };
 
 export function CatalogReviewSession<Question>({
-  userId, ids, label, loadQuestions, grade, renderQuiz, onComplete,
+  userId, ids, label, loadQuestions, grade, renderQuiz, onComplete, n1Ids = [],
 }: {
   userId: string;
   ids: string[];
+  n1Ids?: readonly string[];
   label: string;
   loadQuestions: (client: Client, ids: string[]) => Promise<Question[]>;
   grade: (client: Client, userId: string, id: string, correct: boolean) => Promise<void>;
@@ -26,6 +27,7 @@ export function CatalogReviewSession<Question>({
   const [summary, setSummary] = useState<{ correct: number; total: number } | null>(null);
   const [saving, setSaving] = useState(false);
   const [pending, setPending] = useState<Grade[]>([]);
+  const [n1Unconfirmed, setN1Unconfirmed] = useState<string[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -38,6 +40,21 @@ export function CatalogReviewSession<Question>({
 
   async function save(grades: Grade[]) {
     setSaving(true);
+    if (n1Ids.length > 0) {
+      let failed: Grade[];
+      try {
+        const client = createClient();
+        const results = await Promise.allSettled(grades.map(async ({ id, passed }) => grade(client, userId, id, passed)));
+        failed = grades.filter((_, index) => results[index].status === "rejected");
+      } catch {
+        failed = grades;
+      }
+      const unconfirmed = failed.filter(({ id }) => n1Ids.includes(id));
+      setN1Unconfirmed(prev => Array.from(new Set([...prev, ...unconfirmed.map(({ id }) => id)])));
+      setPending(failed.filter(({ id }) => !n1Ids.includes(id)));
+      setSaving(false);
+      return;
+    }
     const client = createClient();
     const results = await Promise.allSettled(grades.map(async ({ id, passed }) => grade(client, userId, id, passed)));
     setPending(grades.filter((_, index) => results[index].status === "rejected"));
@@ -69,7 +86,8 @@ export function CatalogReviewSession<Question>({
             <button type="button" onClick={() => void save(pending)} className="min-h-11 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground">Thử lưu lịch ôn lại</button>
           </div>
         )}
-        {pending.length === 0 && <p role="status" className="text-sm text-muted">Đã cập nhật lịch ôn.</p>}
+        {n1Unconfirmed.length > 0 && <p role="alert" className="text-sm text-rose-600">Chưa xác nhận cập nhật lịch ôn của {n1Unconfirmed.length} mục N1. Kiểm tra lịch ôn trước khi làm lại; không gửi lại để tránh ghi trùng.</p>}
+        {pending.length === 0 && n1Unconfirmed.length === 0 && <p role="status" className="text-sm text-muted">Đã cập nhật lịch ôn.</p>}
         {back}
       </>}
     </div>
