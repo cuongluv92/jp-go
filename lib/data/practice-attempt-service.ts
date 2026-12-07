@@ -72,7 +72,7 @@ export async function savePracticeAttempt(
 ): Promise<void> {
   const scoreTotal = sections.reduce((sum, s) => sum + s.correct, 0);
   const totalQuestions = sections.reduce((sum, s) => sum + s.total, 0);
-  await supabase.from("jp_practice_attempts").insert({
+  const { error } = await supabase.from("jp_practice_attempts").insert({
     user_id: userId,
     test_type: testType,
     jlpt_level: jlptLevel,
@@ -80,4 +80,5 @@ export async function savePracticeAttempt(
     score_total: scoreTotal,
     total_questions: totalQuestions,
   });
+  if (jlptLevel === "N1" && error) throw error;
 }

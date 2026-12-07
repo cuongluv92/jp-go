@@ -27,6 +27,32 @@ import { JLPT_LEVELS, type JlptLevel } from "@/lib/types";
 
 type Tab = "auto" | "skills" | "custom";
 
+type N1SaveStatus = "idle" | "saving" | "saved" | "unconfirmed" | "signed_out";
+
+async function persistN1Attempt(
+  userId: string | null,
+  testType: "auto_jlpt" | "skill_mix" | "custom",
+  sections: SectionResult[],
+  setStatus: (status: N1SaveStatus) => void,
+) {
+  if (!userId) { setStatus("signed_out"); return; }
+  setStatus("saving");
+  try {
+    await savePracticeAttempt(createClient(), userId, testType, "N1", sections);
+    setStatus("saved");
+  } catch {
+    setStatus("unconfirmed");
+  }
+}
+
+function N1SaveNotice({ status }: { status: N1SaveStatus }) {
+  if (status === "idle") return null;
+  if (status === "saving") return <p role="status" className="text-sm text-muted">Đang lưu kết quả N1…</p>;
+  if (status === "saved") return <p role="status" className="text-sm text-muted">Đã lưu kết quả N1.</p>;
+  if (status === "signed_out") return <p role="status" className="text-sm text-muted">Chưa đăng nhập; kết quả N1 chưa được lưu.</p>;
+  return <p role="alert" className="text-sm text-rose-600">Chưa xác nhận đã lưu kết quả N1. Kiểm tra trang Tiến độ trước khi làm lại; không tự động gửi lại để tránh ghi trùng.</p>;
+}
+
 const PRACTICE_USER_CACHE_KEY = "practice-user-id";
 const CUSTOM_TESTS_CACHE_PREFIX = "practice-custom-tests-";
 
@@ -90,6 +116,7 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
   const [runIndex, setRunIndex] = useState(0);
   const [results, setResults] = useState<SectionResult[]>([]);
   const [summary, setSummary] = useState<SectionResult[] | null>(null);
+  const [saveStatus, setSaveStatus] = useState<N1SaveStatus>("idle");
   const [generating, setGenerating] = useState(false);
   const [generateError, setGenerateError] = useState("");
 
@@ -148,7 +175,9 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
     if (runIndex + 1 >= availableSections.length) {
       setResults(nextResults);
       setSummary(nextResults);
-      if (userId) {
+      if (level === "N1") {
+        await persistN1Attempt(userId, "auto_jlpt", nextResults, setSaveStatus);
+      } else if (userId) {
         const supabase = createClient();
         await savePracticeAttempt(supabase, userId, "auto_jlpt", level, nextResults);
       }
@@ -174,11 +203,14 @@ function AutoPracticeTab({ userId }: { userId: string | null }) {
             </p>
           ))}
         </div>
+        {level === "N1" && <N1SaveNotice status={saveStatus} />}
         <button
           type="button"
+          disabled={level === "N1" && saveStatus === "saving"}
           onClick={() => {
             setTest(null);
             setSummary(null);
+            setSaveStatus("idle");
           }}
           className="text-sm font-medium text-accent"
         >
@@ -281,6 +313,7 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
   const [questionCount, setQuestionCount] = useState(15);
   const [practice, setPractice] = useState<SkillPracticeSet | null>(null);
   const [result, setResult] = useState<{ correct: number; total: number } | null>(null);
+  const [saveStatus, setSaveStatus] = useState<N1SaveStatus>("idle");
   const [selectedKinds, setSelectedKinds] = useState<SkillPracticeKind[]>(ALL_SKILL_KINDS);
 
   function generate() {
@@ -299,7 +332,9 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
   async function finish(correct: number) {
     const total = practice?.questions.length ?? 0;
     setResult({ correct, total });
-    if (userId && total > 0) {
+    if (level === "N1" && total > 0) {
+      await persistN1Attempt(userId, "skill_mix", [{ kind: "skill_mix", title: "Luyện nhiều kỹ năng", correct, total }], setSaveStatus);
+    } else if (userId && total > 0) {
       await savePracticeAttempt(createClient(), userId, "skill_mix", level, [
         { kind: "skill_mix", title: "Luyện nhiều kỹ năng", correct, total },
       ]);
@@ -333,11 +368,14 @@ function SkillPracticeTab({ userId }: { userId: string | null }) {
         <p className="text-4xl">✅</p>
         <p className="text-sm">Hoàn thành {result.total} câu · đúng {result.correct}/{result.total}.</p>
         <p className="text-xs text-muted">Câu sai đã quay lại cuối buổi và được đưa vào lịch ôn sớm.</p>
+        {level === "N1" && <N1SaveNotice status={saveStatus} />}
         <button
           type="button"
+          disabled={level === "N1" && saveStatus === "saving"}
           onClick={() => {
             setPractice(null);
             setResult(null);
+            setSaveStatus("idle");
           }}
           className="text-sm font-medium text-accent"
         >
@@ -447,6 +485,7 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
     correct: number;
     total: number;
   } | null>(null);
+  const [saveStatus, setSaveStatus] = useState<N1SaveStatus>("idle");
 
   useEffect(() => {
     if (!userId) return;
@@ -504,7 +543,9 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
   async function handleFinishRun(correctCount: number) {
     const total = running!.content.length;
     setSummary({ correct: correctCount, total });
-    if (userId) {
+    if (running!.jlpt_level === "N1") {
+      await persistN1Attempt(userId, "custom", [{ kind: "custom", title: running!.title, correct: correctCount, total }], setSaveStatus);
+    } else if (userId) {
       const supabase = createClient();
       await savePracticeAttempt(supabase, userId, "custom", running!.jlpt_level, [
         {
@@ -525,11 +566,14 @@ function CustomTestsTab({ userId }: { userId: string | null }) {
           <p className="text-sm">
             Hoàn thành &quot;{running.title}&quot;! Đúng {summary.correct}/{summary.total} câu.
           </p>
+          {running.jlpt_level === "N1" && <N1SaveNotice status={saveStatus} />}
           <button
             type="button"
+            disabled={running.jlpt_level === "N1" && saveStatus === "saving"}
             onClick={() => {
               setRunning(null);
               setSummary(null);
+              setSaveStatus("idle");
             }}
             className="text-sm font-medium text-accent"
           >
