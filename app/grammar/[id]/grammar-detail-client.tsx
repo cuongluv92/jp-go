@@ -108,6 +108,7 @@ export function GrammarDetailClient({ id }: { id: string }) {
   const [reloadKey, setReloadKey] = useState(0);
   const [quizStarted, setQuizStarted] = useState(false);
   const [quizSaveError, setQuizSaveError] = useState(false);
+  const [n1ReviewSaveStatus, setN1ReviewSaveStatus] = useState<"idle" | "saving" | "saved" | "unconfirmed" | "signed_out">("idle");
   const [quizResult, setQuizResult] = useState<{ correct: number; total: number } | null>(null);
 
   useEffect(() => {
@@ -146,6 +147,17 @@ export function GrammarDetailClient({ id }: { id: string }) {
   async function handleQuizFinish(correct: number, total: number) {
     setQuizResult({ correct, total });
     setQuizSaveError(false);
+    if (detail?.level === "N1") {
+      if (!userId) { setN1ReviewSaveStatus("signed_out"); return; }
+      setN1ReviewSaveStatus("saving");
+      try {
+        await gradeGrammarReview(createClient(), userId, id, correct > total / 2);
+        setN1ReviewSaveStatus("saved");
+      } catch {
+        setN1ReviewSaveStatus("unconfirmed");
+      }
+      return;
+    }
     if (userId) {
       const supabase = createClient();
       try {
@@ -272,15 +284,22 @@ export function GrammarDetailClient({ id }: { id: string }) {
             <p className="text-sm font-semibold">
               Đúng {quizResult.correct}/{quizResult.total}
             </p>
-            {quizSaveError && <p role="alert" className="text-sm text-rose-600">
+            {detail.level === "N1" && n1ReviewSaveStatus !== "idle" && (
+              <p role={n1ReviewSaveStatus === "unconfirmed" ? "alert" : "status"} className={n1ReviewSaveStatus === "unconfirmed" ? "text-sm text-rose-600" : "text-sm text-muted"}>
+                {n1ReviewSaveStatus === "saving" ? "Đang cập nhật lịch ôn N1…" : n1ReviewSaveStatus === "saved" ? "Đã cập nhật lịch ôn N1." : n1ReviewSaveStatus === "signed_out" ? "Chưa đăng nhập; lịch ôn chưa được lưu." : "Chưa xác nhận cập nhật lịch ôn N1. Kiểm tra lịch ôn trước khi làm lại; không gửi lại để tránh ghi trùng."}
+              </p>
+            )}
+            {detail.level !== "N1" && quizSaveError && <p role="alert" className="text-sm text-rose-600">
               Chưa lưu được lịch ôn. <button type="button" className="min-h-11 font-semibold text-accent underline"
                 onClick={() => void handleQuizFinish(quizResult.correct, quizResult.total)}>Thử lại</button>
             </p>}
             <button
               type="button"
+              disabled={detail.level === "N1" && n1ReviewSaveStatus === "saving"}
               onClick={() => {
                 setQuizStarted(false);
                 setQuizResult(null);
+                setN1ReviewSaveStatus("idle");
               }}
               className="rounded-xl border border-accent px-4 py-2 text-sm font-semibold text-accent"
             >
