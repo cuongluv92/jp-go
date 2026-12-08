@@ -272,7 +272,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   }
   const green="border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300";
   const red="border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300";
-  const amber="border-amber-400 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300";
+  const unanswered="border-border bg-surface text-muted";
   return <main className="mx-auto w-full max-w-3xl space-y-3 pb-6">
     <Link href="/practice" className="text-sm font-semibold text-accent">← Đề JLPT</Link>
     <h1 className="text-lg font-bold">{paper.title}</h1>
@@ -290,7 +290,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       <div className="flex flex-wrap items-center justify-between gap-1"><b>Đã nộp · {score}/{entries.length} đúng</b><button type="button" className="min-h-9 rounded-lg bg-accent px-2 text-xs font-semibold text-accent-foreground disabled:opacity-50" disabled={busy} onClick={()=>void save("restart")}>{openRun?"Tiếp tục bài đang làm":"Làm lại"}</button></div>
       <p className="text-xs text-muted">Đang xem kết quả. Chọn Làm lại để trả lời mới.</p>
       <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={wrongOnly} onChange={e=>setWrongOnly(e.target.checked)}/> Chỉ xem câu sai hoặc bỏ trống</label>
-      <div className="flex flex-wrap gap-2 text-[11px] font-medium"><span className="text-emerald-700 dark:text-emerald-300">✓ Đúng {score}</span><span className="text-rose-700 dark:text-rose-300">✕ Sai {answered-score}</span><span className="text-amber-700 dark:text-amber-300">– Bỏ trống {entries.length-answered}</span></div>
+      <div className="flex flex-wrap gap-2 text-[11px] font-medium"><span className="text-emerald-700 dark:text-emerald-300">✓ Đúng {score}</span><span className="text-rose-700 dark:text-rose-300">✕ Sai {answered-score}</span><span className="text-muted">– Bỏ trống {entries.length-answered}</span></div>
     </div>}
     <details className="rounded-xl border border-border bg-surface p-3" open>
       <summary className="cursor-pointer text-sm font-semibold">Chọn câu <span className="ml-2 text-xs text-muted">Đã trả lời {answered}/{entries.length}</span></summary>
@@ -299,7 +299,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
         const item=entries[i];
         const done=responses.has(item.index);
         const correct=done && responses.get(item.index)===item.question.answer;
-        const tone=submitted?(correct?green:done?red:amber):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
+        const tone=submitted?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
         const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
         return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} className={`min-h-9 rounded-lg border text-xs font-semibold ${tone} ${submitted&&i===current?"ring-2 ring-accent ring-offset-1":""}`}>{i+1}{submitted?(correct?" ✓":done?" ✕":" –"):done?" ✓":""}</button>;
       })}</div></div>)}
@@ -322,7 +322,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
         </label>;
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
-      {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">– Bạn chưa trả lời câu này.</p>}
+      {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
