@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string };
@@ -134,22 +133,19 @@ function PaperAudio({ audioId }: { audioId: string }) {
 export function PrivateRunner({paper,runs,slug,part,audioId}:{
   paper:Paper; runs:Run[]; slug:string; part:Part; audioId?:string;
 }) {
-  const router=useRouter();
   const [history,setHistory]=useState(runs);
-  useEffect(()=>setHistory(runs),[runs]);
-  useEffect(()=>{
-    const refresh=()=>router.refresh();
-    window.addEventListener("focus",refresh);
-    return ()=>window.removeEventListener("focus",refresh);
-  },[router]);
   const [selected,setSelected]=useState("");
-  const run=history.find(r=>r.id===selected) ?? history[0];
+  const openRun=history.find(r=>!r.completed_at);
+  const run=history.find(r=>r.id===selected) ?? openRun ?? history[0];
   const entries=paper.questions.map((question,index)=>({question,index})).filter(({question})=>(question.section==="聴解")===(part==="listening"));
   const responses=new Map(run?.jp_private_paper_responses.map(r=>[r.question_index,r.choice]));
   const [position,setPosition]=useState(0);
   const [wrongOnly,setWrongOnly]=useState(false);
   const [busy,setBusy]=useState(false);
+  const saving=useRef(false);
+  const [pending,setPending]=useState<{index:number;choice:number}|null>(null);
   const [error,setError]=useState("");
+  const submitted=!!run?.completed_at;
   const score=entries.filter(e=>responses.get(e.index)===e.question.answer).length;
   const answered=entries.filter(e=>responses.has(e.index)).length;
   const visible=entries.map((_,i)=>i).filter(i=>!run?.completed_at || !wrongOnly || responses.get(entries[i].index)!==entries[i].question.answer);
@@ -167,26 +163,39 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
     if(error) throw error;
     return {...data,jp_private_paper_responses:[]} as Run;
   }
+  function keepRun(next: Run) {
+    setHistory(old=>[next,...old.filter(r=>r.id!==next.id)].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
+    setSelected(next.id);
+  }
   async function save(action:"answer"|"finish"|"restart",choice=0) {
-    if(busy) return;
+    if(saving.current || (action!=="restart" && submitted) || (action==="answer" && !entry)) return;
+    saving.current=true;
     setBusy(true);setError("");
+    if(action==="answer") setPending({index:entry.index,choice});
     try {
       const db=createClient();
-      let next=action==="restart" || !run ? await start() : run;
+      let next=action==="restart" ? (openRun ?? await start()) : (run ?? await start());
+      if(next.completed_at) throw new Error("Bài đã nộp");
+      if(!history.some(r=>r.id===next.id)) keepRun(next);
       if(action==="answer"){
-        const result=await db.from("jp_private_paper_responses").upsert({run_id:next.id,question_index:entry.index,choice});
+        const result=await db.from("jp_private_paper_responses")
+          .upsert({run_id:next.id,question_index:entry.index,choice},{onConflict:"run_id,question_index"})
+          .select("question_index,choice").single();
         if(result.error) throw result.error;
-        next={...next,jp_private_paper_responses:[...next.jp_private_paper_responses.filter(r=>r.question_index!==entry.index),{question_index:entry.index,choice}]};
+        next={...next,jp_private_paper_responses:[...next.jp_private_paper_responses.filter(r=>r.question_index!==entry.index),result.data]};
       } else if(action==="finish"){
         const result=await db.from("jp_private_paper_runs").update({completed_at:new Date().toISOString()}).eq("id",next.id).select("completed_at").single();
         if(result.error) throw result.error;
         next={...next,completed_at:result.data.completed_at};
       } else {setWrongOnly(false);setPosition(0);}
-      setHistory(old=>[next,...old.filter(r=>r.id!==next.id)].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
-      setSelected(next.id);
-    } catch {setError("Chưa lưu được thay đổi. Hãy thử lại.");router.refresh();}
-    finally {setBusy(false);}
+      keepRun(next);
+    } catch {
+      setError(action==="answer"?"Chưa lưu được đáp án. Hãy chọn lại.":action==="finish"?"Chưa nộp được bài. Hãy thử lại.":"Chưa mở được lượt làm bài. Hãy thử lại.");
+    } finally {setPending(null);saving.current=false;setBusy(false);}
   }
+  const green="border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300";
+  const red="border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300";
+  const amber="border-amber-400 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300";
   return <main className="mx-auto w-full max-w-3xl space-y-3 pb-6">
     <Link href="/practice" className="text-sm font-semibold text-accent">← Đề JLPT</Link>
     <h1 className="text-lg font-bold">{paper.title}</h1>
@@ -195,14 +204,23 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
     {part==="listening" && audioId && <section className="sticky top-[calc(var(--app-header-h)+env(safe-area-inset-top))] z-10 rounded-xl border border-border bg-surface px-2 py-1 shadow-sm">
       <h2 className="text-[11px] font-semibold text-muted">Bản nghe gốc toàn đề</h2><PaperAudio key={audioId} audioId={audioId}/>
     </section>}
-    {history.length>1 && <select aria-label="Lịch sử phần thi" className="max-w-full rounded-lg border border-border bg-surface p-2 text-sm" value={run.id} onChange={e=>{setSelected(e.target.value);setWrongOnly(false);setPosition(0);}}>{history.map(r=><option key={r.id} value={r.id}>{r.completed_at?"Đã nộp":"Đang làm"} · {new Date(r.created_at).toLocaleString("vi-VN")}</option>)}</select>}
-    {run?.completed_at && <div className="flex flex-wrap items-center gap-3 text-sm"><b>Điểm luyện tập {score}/{entries.length}</b><label><input type="checkbox" checked={wrongOnly} onChange={e=>setWrongOnly(e.target.checked)}/> Chỉ xem câu sai hoặc bỏ trống</label>{!history.some(r=>!r.completed_at) && <button className={button} disabled={busy} onClick={()=>void save("restart")}>Làm lại phần này</button>}</div>}
+    {history.length>1 && <select aria-label="Lịch sử phần thi" className="max-w-full rounded-lg border border-border bg-surface p-2 text-sm" value={run.id} disabled={busy} onChange={e=>{setSelected(e.target.value);setWrongOnly(false);setPosition(0);setError("");}}>{history.map(r=><option key={r.id} value={r.id}>{r.completed_at?"Đã nộp":"Đang làm"} · {new Date(r.created_at).toLocaleString("vi-VN")}</option>)}</select>}
+    {submitted && <div className="space-y-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-1"><b>Đã nộp · {score}/{entries.length} đúng</b><button type="button" className="min-h-9 rounded-lg bg-accent px-2 text-xs font-semibold text-accent-foreground disabled:opacity-50" disabled={busy} onClick={()=>void save("restart")}>{openRun?"Tiếp tục bài đang làm":"Làm lại"}</button></div>
+      <p className="text-xs text-muted">Đang xem kết quả. Chọn Làm lại để trả lời mới.</p>
+      <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={wrongOnly} onChange={e=>setWrongOnly(e.target.checked)}/> Chỉ xem câu sai hoặc bỏ trống</label>
+      <div className="flex flex-wrap gap-2 text-[11px] font-medium"><span className="text-emerald-700 dark:text-emerald-300">✓ Đúng {score}</span><span className="text-rose-700 dark:text-rose-300">✕ Sai {answered-score}</span><span className="text-amber-700 dark:text-amber-300">– Bỏ trống {entries.length-answered}</span></div>
+    </div>}
     <details className="rounded-xl border border-border bg-surface p-3" open>
       <summary className="cursor-pointer text-sm font-semibold">Chọn câu <span className="ml-2 text-xs text-muted">Đã trả lời {answered}/{entries.length}</span></summary>
       {Array.from(new Set(visible.map(i=>sectionLabel(entries[i].question)))).map(group=><div key={group}>
       <p lang="ja" className="mt-2 text-xs font-semibold text-muted">{group}</p><div className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-1">{visible.filter(i=>sectionLabel(entries[i].question)===group).map(i=>{
-        const done=responses.has(entries[i].index);
-        return <button key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${done?"đã trả lời":"chưa trả lời"}`} onClick={()=>setPosition(i)} className={`min-h-9 rounded-lg border text-xs font-semibold ${i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted"}`}>{i+1}{done?" ✓":""}</button>;
+        const item=entries[i];
+        const done=responses.has(item.index);
+        const correct=done && responses.get(item.index)===item.question.answer;
+        const tone=submitted?(correct?green:done?red:amber):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
+        const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
+        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} className={`min-h-9 rounded-lg border text-xs font-semibold ${tone} ${submitted&&i===current?"ring-2 ring-accent ring-offset-1":""}`}>{i+1}{submitted?(correct?" ✓":done?" ✕":" –"):done?" ✓":""}</button>;
       })}</div></div>)}
     </details>
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -211,14 +229,24 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
       {q.passage && <p lang="ja" className="whitespace-pre-line text-sm leading-relaxed">{q.passage}</p>}
       <h2 lang="ja" className="whitespace-pre-line font-semibold"><Prompt question={q}/></h2>
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
-      <fieldset disabled={busy || !!run?.completed_at} className="grid gap-1.5">{q.options.map((option,i)=><label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${responses.get(entry.index)===i?"border-accent bg-accent-soft":"border-border"}`}>
-        <input type="radio" name="answer" checked={responses.get(entry.index)===i} onChange={()=>void save("answer",i)}/><span lang="ja">{i+1}{option===String(i+1)?"":". "+option}</span></label>)}</fieldset>
-      {run?.completed_at && <p className="text-sm font-semibold text-accent">Đáp án đúng · {q.answer+1}. {q.options[q.answer]}</p>}
+      <fieldset disabled={busy || submitted} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
+        const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
+        const correct=submitted && i===q.answer;
+        const wrong=submitted && chosen && !correct;
+        const tone=correct?green:wrong?red:chosen?"border-accent bg-accent-soft text-accent":"border-border";
+        return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""}`}>
+          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className="shrink-0 accent-[var(--accent)]"/>
+          <span lang="ja" className="min-w-0 flex-1">{i+1}{option===String(i+1)?"":". "+option}</span>
+          {correct?<span className="shrink-0 text-[11px] font-semibold">{chosen?"✓ Bạn chọn · Đúng":"✓ Đáp án đúng"}</span>:wrong?<span className="shrink-0 text-[11px] font-semibold">✕ Bạn chọn · Sai</span>:chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
+        </label>;
+      })}</fieldset>
+      {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
+      {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">– Bạn chưa trả lời câu này.</p>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
       const target=visible[visible.indexOf(current)+step];
       return <button key={step} className={button} disabled={target===undefined || busy} onClick={()=>setPosition(target)}>{step<0?"← Câu trước":"Câu tiếp →"}</button>;
-    })}{!run?.completed_at && <button disabled={busy || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground" onClick={()=>{if(window.confirm("Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
+    })}{submitted?<button type="button" disabled={busy} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>void save("restart")}>{openRun?"Tiếp tục":"Làm lại"}</button>:<button type="button" disabled={busy || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>{if(window.confirm( answered<entries.length?`Còn ${entries.length-answered} câu chưa trả lời. Bạn muốn nộp bài?`:"Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
   </main>;
 }
