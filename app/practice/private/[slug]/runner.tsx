@@ -25,12 +25,21 @@ function audioClock(seconds: number) {
   return String(Math.floor(whole / 60)).padStart(2, "0") + ":" + String(whole % 60).padStart(2, "0");
 }
 
+type AirPlayAudio = HTMLAudioElement & { webkitShowPlaybackTargetPicker?: () => void };
+
 function PaperAudio({ audioId }: { audioId: string }) {
-  const audio = useRef<HTMLAudioElement>(null);
+  const audio = useRef<AirPlayAudio>(null);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [rate, setRate] = useState(1);
+  const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(1);
+  const [airPlay, setAirPlay] = useState(false);
   const [error, setError] = useState("");
+  useEffect(() => {
+    setAirPlay(typeof audio.current?.webkitShowPlaybackTargetPicker === "function");
+  }, []);
   function sync(a: HTMLAudioElement) {
     setTime(a.currentTime);
     setDuration(Number.isFinite(a.duration) ? a.duration : 0);
@@ -41,6 +50,29 @@ function PaperAudio({ audioId }: { audioId: string }) {
     a.currentTime = Math.max(0, Math.min(a.duration, value));
     setTime(a.currentTime);
   }
+  function skip(delta: number) {
+    if (audio.current) seek(audio.current.currentTime + delta);
+  }
+  function changeRate(value: number) {
+    const a = audio.current;
+    if (!a) return;
+    a.playbackRate = value;
+    setRate(a.playbackRate);
+  }
+  function toggleMute() {
+    const a = audio.current;
+    if (!a) return;
+    a.muted = !a.muted;
+    setMuted(a.muted);
+  }
+  function changeVolume(value: number) {
+    const a = audio.current;
+    if (!a) return;
+    a.volume = value;
+    if (value > 0) a.muted = false;
+    setVolume(a.volume);
+    setMuted(a.muted);
+  }
   async function toggle() {
     const a = audio.current;
     if (!a) return;
@@ -49,28 +81,50 @@ function PaperAudio({ audioId }: { audioId: string }) {
     try { await a.play(); }
     catch { setError("Chưa phát được audio. Hãy thử lại."); }
   }
+  const control = "flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-xl border border-border bg-surface px-2 text-xs font-semibold disabled:opacity-40";
   return <>
     <audio ref={audio} preload="metadata" src={`/api/private-paper-media/${audioId}`}
       onLoadedMetadata={e=>sync(e.currentTarget)} onDurationChange={e=>sync(e.currentTarget)}
       onTimeUpdate={e=>sync(e.currentTarget)} onSeeked={e=>sync(e.currentTarget)}
+      onRateChange={e=>setRate(e.currentTarget.playbackRate)}
+      onVolumeChange={e=>{setMuted(e.currentTarget.muted);setVolume(e.currentTarget.volume);}}
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}
       onError={()=>{setPlaying(false);setError("Chưa tải được audio. Hãy thử lại.");}} />
     <div className="flex items-center gap-2">
-      <button type="button" aria-label="Tua lùi 5 giây" title="Tua lùi 5 giây" disabled={duration<=0 || time<=0}
-        onClick={()=>{if(audio.current) seek(audio.current.currentTime-5);}}
-        className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-border bg-surface px-2 text-xs font-semibold disabled:opacity-40">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>5s
-      </button>
-      <button type="button" aria-label={playing?"Tạm dừng":"Phát"} onClick={()=>void toggle()}
-        className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
-        {playing?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>:<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4l13 8-13 8z"/></svg>}
-      </button>
       <div className="min-w-0 flex-1">
         <input type="range" aria-label="Vị trí audio" aria-valuetext={audioClock(time)} min={0} max={duration||1} step={0.1}
           value={Math.min(time,duration)} disabled={duration<=0} onChange={e=>seek(Number(e.target.value))}
           className="block h-6 w-full accent-[var(--accent)]" />
         <div className="flex justify-between text-[11px] tabular-nums text-muted"><span>{audioClock(time)}</span><span>{audioClock(duration)}</span></div>
       </div>
+    </div>
+    <div className="flex flex-wrap items-center gap-1.5">
+      <button type="button" aria-label="Tua lùi 5 giây" title="Tua lùi 5 giây" disabled={duration<=0 || time<=0} onClick={()=>skip(-5)} className={control}>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>5s
+      </button>
+      <button type="button" aria-label={playing?"Tạm dừng":"Phát"} onClick={()=>void toggle()}
+        className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+        {playing?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>:<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4l13 8-13 8z"/></svg>}
+      </button>
+      <button type="button" aria-label="Tua tiến 5 giây" title="Tua tiến 5 giây" disabled={duration<=0 || time>=duration} onClick={()=>skip(5)} className={control}>
+        5s<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+      <select aria-label="Tốc độ phát" title="Tốc độ phát" value={rate} onChange={e=>changeRate(Number(e.target.value))} className="min-h-11 rounded-xl border border-border bg-surface px-1.5 text-xs font-semibold">
+        {[0.5,0.75,1,1.25,1.5,1.75,2].map(value=><option key={value} value={value}>{value}×</option>)}
+      </select>
+      <button type="button" aria-label={muted?"Bật âm thanh":"Tắt âm thanh"} aria-pressed={muted} title={muted?"Bật âm thanh":"Tắt âm thanh"} onClick={toggleMute} className={control}>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>{muted?<><path d="m16 9 5 6m0-6-5 6"/></>:<><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></>}</svg>
+      </button>
+      {airPlay && <button type="button" aria-label="AirPlay" title="AirPlay" onClick={()=>audio.current?.webkitShowPlaybackTargetPicker?.()} className={control}>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 17H3V4h18v13h-2"/><path d="m12 15 6 7H6z"/></svg>
+      </button>}
+      <details className="relative">
+        <summary aria-label="Âm lượng" title="Âm lượng" className={control+" cursor-pointer list-none"}>···</summary>
+        <div className="absolute right-0 top-full z-20 mt-1 w-48 rounded-xl border border-border bg-surface p-3 shadow-lg">
+          <label className="block text-xs font-semibold">Âm lượng {Math.round(volume*100)}%<input type="range" aria-label="Âm lượng" min={0} max={1} step={0.05} value={volume} onChange={e=>changeVolume(Number(e.target.value))} className="mt-2 block w-full accent-[var(--accent)]"/></label>
+          <p className="mt-1 text-[11px] text-muted">Trên iPhone, dùng nút âm lượng thiết bị nếu thanh này không điều chỉnh được.</p>
+        </div>
+      </details>
     </div>
     {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
   </>;
