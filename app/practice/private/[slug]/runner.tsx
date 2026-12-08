@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -13,63 +14,100 @@ function Prompt({ question }: { question: Question }) {
 
 type Paper = { id: string; title: string; questions: Question[] };
 type Run = { id: string; created_at: string; completed_at: string | null; jp_private_paper_responses: {question_index:number; choice:number}[] };
-const button = "min-h-11 rounded-lg border px-3 py-2 disabled:opacity-50";
-
-export function PrivateRunner({ paper, runs }: { paper: Paper; runs: Run[] }) {
-  const router = useRouter();
-  const [selected, setSelected] = useState("");
-  const run = runs.find(r => r.id === selected) ?? runs[0];
-  const [index, setIndex] = useState(0);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [wrongOnly, setWrongOnly] = useState(false);
-  useEffect(() => {
-    const refresh = () => router.refresh();
-    window.addEventListener("focus", refresh);
-    return () => window.removeEventListener("focus", refresh);
-  }, [router]);
-  const responses = new Map(run?.jp_private_paper_responses.map(r => [r.question_index, r.choice]));
-  const indices = paper.questions.map((_, i) => i).filter(i => !run?.completed_at || !wrongOnly || responses.get(i) !== paper.questions[i].answer);
-  const current = indices.includes(index) ? index : indices[0];
-  const question = paper.questions[current];
-  const score = paper.questions.filter((q, i) => responses.get(i) === q.answer).length;
-  async function save(action: "start" | "answer" | "finish", choice?: number) {
-    setError(""); setBusy(true);
-    const db = createClient();
-    try {
-      if (action === "start") {
-        const { data, error } = await db.from("jp_private_paper_runs").insert({ paper_id: paper.id }).select("id").single();
-        if (error && error.code !== "23505") throw error;
-        setSelected(data?.id ?? ""); setIndex(0); setWrongOnly(false);
-      } else if (action === "finish") {
-        const { error } = await db.from("jp_private_paper_runs").update({ completed_at:new Date().toISOString() }).eq("id",run.id).select("id").single();
-        if (error) throw error;
-      } else {
-        const { error } = await db.from("jp_private_paper_responses").upsert({ run_id: run.id, question_index: current, choice });
-        if (error) throw error;
-      }
-      router.refresh();
-    } catch { setError("Chưa lưu được thay đổi. Hãy thử lại."); router.refresh(); }
-    finally { setBusy(false); }
+function sectionLabel(q: Question) {
+  if (q.section !== "文法・読解") return q.section;
+  return /^問題[456] ·/.test(q.label) ? "読解" : "文法";
+}
+type Part = "theory" | "listening";
+const button = "min-h-10 rounded-xl border border-border bg-surface px-3 text-sm font-semibold disabled:opacity-40";
+export function PrivateRunner({paper,runs,slug,part,audioId}:{
+  paper:Paper; runs:Run[]; slug:string; part:Part; audioId?:string;
+}) {
+  const router=useRouter();
+  const [history,setHistory]=useState(runs);
+  useEffect(()=>setHistory(runs),[runs]);
+  useEffect(()=>{
+    const refresh=()=>router.refresh();
+    window.addEventListener("focus",refresh);
+    return ()=>window.removeEventListener("focus",refresh);
+  },[router]);
+  const [selected,setSelected]=useState("");
+  const run=history.find(r=>r.id===selected) ?? history[0];
+  const entries=paper.questions.map((question,index)=>({question,index})).filter(({question})=>(question.section==="聴解")===(part==="listening"));
+  const responses=new Map(run?.jp_private_paper_responses.map(r=>[r.question_index,r.choice]));
+  const [position,setPosition]=useState(0);
+  const [wrongOnly,setWrongOnly]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState("");
+  const score=entries.filter(e=>responses.get(e.index)===e.question.answer).length;
+  const answered=entries.filter(e=>responses.has(e.index)).length;
+  const visible=entries.map((_,i)=>i).filter(i=>!run?.completed_at || !wrongOnly || responses.get(entries[i].index)!==entries[i].question.answer);
+  const current=visible.includes(position)?position:visible[0];
+  const entry=entries[current];
+  const q=entry?.question;
+  async function start() {
+    const db=createClient();
+    const {data,error}=await db.from("jp_private_paper_runs").insert({paper_id:paper.id,part}).select("id,created_at,completed_at").single();
+    if(error?.code==="23505"){
+      const existing=await db.from("jp_private_paper_runs").select("id,created_at,completed_at,jp_private_paper_responses(question_index,choice)").eq("paper_id",paper.id).eq("part",part).is("completed_at",null).single();
+      if(existing.error) throw existing.error;
+      return existing.data as Run;
+    }
+    if(error) throw error;
+    return {...data,jp_private_paper_responses:[]} as Run;
   }
-  return <main className="mx-auto max-w-3xl space-y-4"><h1 className="text-xl font-bold">{paper.title}</h1>
-    {error && <p role="alert">{error}</p>}
-    {runs.length > 0 && <select aria-label="Lịch sử làm đề" value={run.id} onChange={e=>{setSelected(e.target.value);setIndex(0);setWrongOnly(false);}}>
-      {runs.map(r=><option key={r.id} value={r.id}>{r.completed_at ? "Đã nộp" : "Đang làm"} · {new Date(r.created_at).toLocaleString("vi-VN")}</option>)}</select>}
-    {(!run || (run.completed_at && !runs.some(r=>!r.completed_at))) && <button className={button} disabled={busy} onClick={()=>save("start")}>{run ? "Làm lại đề" : "Bắt đầu làm đề"}</button>}
-    {run && <>
-      {run.completed_at ? <div><b>Điểm luyện tập {score}/{paper.questions.length}</b> <label><input type="checkbox" checked={wrongOnly} onChange={e=>setWrongOnly(e.target.checked)} /> Chỉ xem câu sai hoặc bỏ trống</label></div> : <p>Đã lưu {responses.size}/{paper.questions.length} câu</p>}
-      {question && <section className="space-y-3"><select aria-label="Chọn câu" value={current} onChange={e=>setIndex(Number(e.target.value))}>{indices.map(i=><option key={i} value={i}>{paper.questions[i].section} · {paper.questions[i].label}</option>)}</select>
-        {question.passage && <p lang="ja" className="whitespace-pre-line">{question.passage}</p>}
-        <h2 lang="ja" className="whitespace-pre-line font-bold"><Prompt question={question} /></h2>
-        {question.image && <img className="max-w-full" src={`/api/private-paper-media/${question.image}`} alt="Hình trong đề" />}
-        {question.audio && <audio controls preload="none" src={`/api/private-paper-media/${question.audio}`} />}
-        {question.options.map((option,i)=><label key={i} className="block rounded-lg border p-3"><input type="radio" name="answer" checked={responses.get(current)===i} disabled={busy || !!run.completed_at} onChange={()=>save("answer",i)} /> <span lang="ja">{i + 1}. {option}</span></label>)}
-        {run.completed_at && <p>Đáp án đúng · {question.options[question.answer]}</p>}
-        <div className="flex gap-2">{[-1,1].map(step=><button key={step} className={button} disabled={indices[indices.indexOf(current)+step]===undefined} onClick={()=>setIndex(indices[indices.indexOf(current)+step])}>{step<0?"Câu trước":"Câu tiếp"}</button>)}</div>
-      </section>}
-      {!question && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
-      {!run.completed_at && <button className={button} disabled={busy} onClick={()=>{if (window.confirm("Nộp bài và xem kết quả?")) void save("finish");}}>Nộp bài</button>}
-    </>}
+  async function save(action:"answer"|"finish"|"restart",choice=0) {
+    if(busy) return;
+    setBusy(true);setError("");
+    try {
+      const db=createClient();
+      let next=action==="restart" || !run ? await start() : run;
+      if(action==="answer"){
+        const result=await db.from("jp_private_paper_responses").upsert({run_id:next.id,question_index:entry.index,choice});
+        if(result.error) throw result.error;
+        next={...next,jp_private_paper_responses:[...next.jp_private_paper_responses.filter(r=>r.question_index!==entry.index),{question_index:entry.index,choice}]};
+      } else if(action==="finish"){
+        const result=await db.from("jp_private_paper_runs").update({completed_at:new Date().toISOString()}).eq("id",next.id).select("completed_at").single();
+        if(result.error) throw result.error;
+        next={...next,completed_at:result.data.completed_at};
+      } else {setWrongOnly(false);setPosition(0);}
+      setHistory(old=>[next,...old.filter(r=>r.id!==next.id)].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
+      setSelected(next.id);
+    } catch {setError("Chưa lưu được thay đổi. Hãy thử lại.");router.refresh();}
+    finally {setBusy(false);}
+  }
+  return <main className="mx-auto w-full max-w-3xl space-y-3 pb-6">
+    <Link href="/practice" className="text-sm font-semibold text-accent">← Đề JLPT</Link>
+    <h1 className="text-lg font-bold">{paper.title}</h1>
+    <nav aria-label="Phần thi" className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-surface p-1">{(["theory","listening"] as const).map(p=>
+      <Link key={p} aria-current={p===part?"page":undefined} href={`/practice/private/${slug}?part=${p}`} className={`rounded-xl py-2 text-center text-sm font-semibold ${p===part?"bg-accent text-accent-foreground":"text-muted"}`}>{p==="theory"?"Lý thuyết":"Nghe hiểu"}</Link>)}</nav>
+    {part==="listening" && audioId && <section className="sticky top-[calc(var(--app-header-h)+env(safe-area-inset-top))] z-10 rounded-xl border border-border bg-surface px-3 py-2 shadow-sm">
+      <h2 className="mb-1 text-xs font-semibold text-muted">Bản nghe gốc toàn đề</h2><audio aria-label="Bản nghe gốc toàn đề" className="h-9 w-full" controls preload="none" src={`/api/private-paper-media/${audioId}`}/>
+    </section>}
+    {history.length>1 && <select aria-label="Lịch sử phần thi" className="max-w-full rounded-lg border border-border bg-surface p-2 text-sm" value={run.id} onChange={e=>{setSelected(e.target.value);setWrongOnly(false);setPosition(0);}}>{history.map(r=><option key={r.id} value={r.id}>{r.completed_at?"Đã nộp":"Đang làm"} · {new Date(r.created_at).toLocaleString("vi-VN")}</option>)}</select>}
+    {run?.completed_at && <div className="flex flex-wrap items-center gap-3 text-sm"><b>Điểm luyện tập {score}/{entries.length}</b><label><input type="checkbox" checked={wrongOnly} onChange={e=>setWrongOnly(e.target.checked)}/> Chỉ xem câu sai hoặc bỏ trống</label>{!history.some(r=>!r.completed_at) && <button className={button} disabled={busy} onClick={()=>void save("restart")}>Làm lại phần này</button>}</div>}
+    <details className="rounded-xl border border-border bg-surface p-3" open>
+      <summary className="cursor-pointer text-sm font-semibold">Chọn câu <span className="ml-2 text-xs text-muted">Đã trả lời {answered}/{entries.length}</span></summary>
+      {Array.from(new Set(visible.map(i=>sectionLabel(entries[i].question)))).map(group=><div key={group}>
+      <p lang="ja" className="mt-2 text-xs font-semibold text-muted">{group}</p><div className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-1">{visible.filter(i=>sectionLabel(entries[i].question)===group).map(i=>{
+        const done=responses.has(entries[i].index);
+        return <button key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${done?"đã trả lời":"chưa trả lời"}`} onClick={()=>setPosition(i)} className={`min-h-9 rounded-lg border text-xs font-semibold ${i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted"}`}>{i+1}{done?" ✓":""}</button>;
+      })}</div></div>)}
+    </details>
+    {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+    {q && <section className="space-y-2 rounded-2xl border border-border bg-surface p-3 sm:p-4">
+      <p className="text-xs font-semibold text-muted">{sectionLabel(q)} · {q.label} · {current+1}/{entries.length}</p>
+      {q.passage && <p lang="ja" className="whitespace-pre-line text-sm leading-relaxed">{q.passage}</p>}
+      <h2 lang="ja" className="whitespace-pre-line font-semibold"><Prompt question={q}/></h2>
+      {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
+      <fieldset disabled={busy || !!run?.completed_at} className="grid gap-1.5">{q.options.map((option,i)=><label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${responses.get(entry.index)===i?"border-accent bg-accent-soft":"border-border"}`}>
+        <input type="radio" name="answer" checked={responses.get(entry.index)===i} onChange={()=>void save("answer",i)}/><span lang="ja">{i+1}{option===String(i+1)?"":". "+option}</span></label>)}</fieldset>
+      {run?.completed_at && <p className="text-sm font-semibold text-accent">Đáp án đúng · {q.answer+1}. {q.options[q.answer]}</p>}
+    </section>}
+    {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
+    <div className="flex items-center gap-2">{[-1,1].map(step=>{
+      const target=visible[visible.indexOf(current)+step];
+      return <button key={step} className={button} disabled={target===undefined || busy} onClick={()=>setPosition(target)}>{step<0?"← Câu trước":"Câu tiếp →"}</button>;
+    })}{!run?.completed_at && <button disabled={busy || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground" onClick={()=>{if(window.confirm("Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
   </main>;
 }

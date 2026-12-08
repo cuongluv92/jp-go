@@ -1,7 +1,7 @@
 "use client";
 import { StudyToolPanel } from "@/components/study-tool-panel";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { PracticeSaveNotice, usePracticeAttempt } from "./practice-attempt-status";
@@ -9,9 +9,6 @@ import { QuizRunner } from "@/components/quiz-runner";
 import { SegmentedTabs } from "@/components/segmented-tabs";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { createCustomTest, deleteCustomTest, listCustomTests, type CustomTestQuestion, type CustomTestRow } from "@/lib/data/custom-test-service";
-import { generatePracticeTest, type GeneratedSection, type GeneratedTest } from "@/lib/data/jlpt-practice-generator";
-import { listReviewedGrammarQuestionsByLevel } from "@/lib/data/grammar-service";
-import type { SectionResult } from "@/lib/data/practice-attempt-service";
 import {
   ALL_SKILL_KINDS,
   generateSkillPractice,
@@ -20,10 +17,8 @@ import {
   type SkillPracticeKind,
   type SkillPracticeSet,
 } from "@/lib/data/skill-practice-generator";
-import { listActiveStudyPlans } from "@/lib/data/study-plan-service";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
 import { createClient } from "@/lib/supabase/client";
-import { JLPT_BLUEPRINTS } from "@/lib/jlpt-blueprint";
 import { JLPT_LEVELS, type JlptLevel } from "@/lib/types";
 
 type Tab = "auto" | "skills" | "custom";
@@ -74,217 +69,39 @@ export default function PracticePage() {
         ]}
       />
 
-      {tab === "auto" && <Link href="/practice/private" className="font-semibold text-accent">Đề thi JLPT của tôi →</Link>}
-      {tab === "auto" ? <AutoPracticeTab userId={userId} /> : tab === "skills" ? <SkillPracticeTab userId={userId} /> : <CustomTestsTab userId={userId} />}
+      {tab === "auto" ? <PaperShelf key={userId} userId={userId} /> : tab === "skills" ? <SkillPracticeTab userId={userId} /> : <CustomTestsTab userId={userId} />}
     </div>
   );
 }
 
-// ---------------------------------------------------------------------------
-// 4.1 Luyện đề tự động theo cấu trúc JLPT
-// ---------------------------------------------------------------------------
-
-function AutoPracticeTab({ userId }: { userId: string | null }) {
-  const { words, examples, gradeFlashcard } = useVocabulary();
-  const [level, setLevel] = useState<JlptLevel>("N3");
-  const [levelAutoPicked, setLevelAutoPicked] = useState(false);
-  const levelLocked = useRef(false);
-  const [test, setTest] = useState<GeneratedTest | null>(null);
-  const [runIndex, setRunIndex] = useState(0);
-  const [results, setResults] = useState<SectionResult[]>([]);
-  const [summary, setSummary] = useState<SectionResult[] | null>(null);
-  const attempt = usePracticeAttempt(userId);
-  const [generating, setGenerating] = useState(false);
-  const [generateError, setGenerateError] = useState("");
-
-  // Mặc định chọn sẵn cấp độ của lộ trình đang học (nếu có) để luyện tập
-  // "khớp" với lộ trình thay vì luôn phải tự chọn lại N3 — vẫn cho đổi cấp
-  // độ tự do vì "Luyện đề tự động" độc lập với lộ trình, không bị khoá cứng.
+function PaperShelf({ userId }: { userId: string | null }) {
+  const [level, setLevel] = useState<JlptLevel>("N5");
+  const [papers, setPapers] = useState<{ slug:string; title:string; level:string }[]>([]);
+  const [status, setStatus] = useState("Đang tải kho đề…");
   useEffect(() => {
     if (!userId) return;
-    let cancelled = false;
-    async function loadDefaultLevel() {
-      const supabase = createClient();
-      const plans = await listActiveStudyPlans(supabase, userId!);
-      if (!cancelled && !levelLocked.current && plans.length > 0) {
-        setLevel(plans[0].jlpt_level);
-        setLevelAutoPicked(true);
-      }
-    }
-    void loadDefaultLevel();
-    return () => {
-      cancelled = true;
-    };
-  }, [userId]);
-
-  const blueprint = JLPT_BLUEPRINTS[level];
-  const availableSections = test?.sections.filter((s) => s.available) ?? [];
-  const currentSection: GeneratedSection | undefined = availableSections[runIndex];
-
-  async function handleGenerate() {
-    levelLocked.current = true;
-    setGenerating(true);
-    setGenerateError("");
-    try {
-      const grammarQuestions = await listReviewedGrammarQuestionsByLevel(createClient(), level);
-      const generated = generatePracticeTest(blueprint, words, examples, grammarQuestions);
-      setTest(generated);
-      setRunIndex(0);
-      setResults([]);
-      setSummary(null);
-    } catch {
-      setGenerateError("Chưa tải được kho câu hỏi ngữ pháp. Hãy thử lại sau.");
-    } finally {
-      setGenerating(false);
-    }
-  }
-
-  function handleSectionFinish(correctCount: number) {
-    const section = currentSection!;
-    const nextResults = [
-      ...results,
-      {
-        kind: section.kind,
-        title: section.title,
-        correct: correctCount,
-        total: section.questions.length,
-      },
-    ];
-    if (runIndex + 1 >= availableSections.length) {
-      setResults(nextResults);
-      setSummary(nextResults);
-      attempt.finish("auto_jlpt", level, nextResults);
-      return;
-    }
-    setResults(nextResults);
-    setRunIndex((i) => i + 1);
-  }
-
-  if (summary) {
-    const correct = summary.reduce((sum, s) => sum + s.correct, 0);
-    const total = summary.reduce((sum, s) => sum + s.total, 0);
-    return (
-      <div className="flex flex-col items-center gap-4 py-10 text-center">
-        <p className="text-4xl">✅</p>
-        <p className="text-sm">
-          Hoàn thành đề {level}! Đúng {correct}/{total} câu.
-        </p>
-        <div className="flex w-full flex-col gap-1 text-left text-xs text-muted">
-          {summary.map((s) => (
-            <p key={s.kind}>
-              {s.title}: {s.correct}/{s.total}
-            </p>
-          ))}
-        </div>
-        {test?.sections.some((section) => !section.available) && (
-          <p className="text-xs text-muted">
-            Chưa đủ câu hỏi cho: {test.sections.filter((section) => !section.available).map((section) => section.title).join(", ")}.
-          </p>
-        )}
-        <PracticeSaveNotice status={attempt.status} onRetry={attempt.retry} />
-        <button
-          type="button"
-          disabled={attempt.status === "saving"}
-          onClick={() => {
-            setTest(null);
-            setSummary(null);
-            attempt.reset();
-          }}
-          className="text-sm font-medium text-accent"
-        >
-          ← Làm đề khác
-        </button>
-      </div>
-    );
-  }
-
-  if (currentSection) {
-    return (
-      <div className="flex flex-col gap-3">
-        <p className="text-xs font-semibold text-foreground">
-          Phần {runIndex + 1}/{availableSections.length} · {currentSection.title} · {currentSection.questions.length} câu
-        </p>
-        <QuizRunner
-          key={`${currentSection.kind}-${runIndex}`}
-          items={currentSection.questions}
-          onAnswer={(item, correct) => {
-            if (item.vocabId) gradeFlashcard(item.vocabId, correct ? "da_nho" : "chua_nho");
-          }}
-          onFinish={(correct) => void handleSectionFinish(correct)}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h2 className="mb-2 text-sm font-semibold text-foreground">Chọn cấp độ</h2>
-        <div className="grid grid-cols-5 gap-2">
-          {JLPT_LEVELS.map((lv) => (
-            <button
-              key={lv}
-              type="button"
-              disabled={generating}
-              aria-pressed={level === lv}
-              onClick={() => {
-                levelLocked.current = true;
-                setTest(null);
-                setGenerateError("");
-                setLevel(lv);
-                setLevelAutoPicked(false);
-              }}
-              className={`rounded-xl border px-2 py-2 text-sm font-semibold transition ${
-                level === lv ? "border-accent bg-accent text-accent-foreground" : "border-border bg-surface text-foreground"
-              }`}
-            >
-              {lv}
-            </button>
-          ))}
-        </div>
-        {levelAutoPicked && <p className="mt-2 text-xs text-accent">Đã chọn sẵn theo cấp độ lộ trình bạn đang học.</p>}
-        <p className="mt-2 text-xs leading-relaxed text-muted">
-          Loại mục và thời lượng bám cấu trúc JLPT công khai; số câu là mục tiêu mô phỏng và có thể khác kỳ thi thật.{" "}
-          <a href="https://www.jlpt.jp/e/guideline/testsections.html" target="_blank" rel="noreferrer" className="font-medium text-accent underline">
-            Xem nguồn chính thức ↗
-          </a>
-        </p>
-      </div>
-
-      <div className="rounded-xl border border-dashed border-border p-3 text-xs text-muted">
-        <p className="mb-1 font-semibold text-foreground">
-          Phần không nghe {level} ({blueprint.minutes} phút):
-        </p>
-        {blueprint.sections.map((s) => (
-          <p key={s.title}>
-            {s.title}: {s.questionCount} câu
-          </p>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        onClick={() => void handleGenerate()}
-        disabled={generating}
-        className="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition active:scale-[0.98]"
-      >
-        {generating ? "Đang ghép đề..." : "Tạo đề luyện tập"}
-      </button>
-
-      {generateError && <p role="alert" className="rounded-xl border border-rose-200 dark:border-rose-500/25 bg-rose-50 dark:bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-400">{generateError}</p>}
-
-      {test && availableSections.length === 0 && (
-        <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted">
-          Chưa đủ nội dung đã kiểm tra ở cấp {level} để tự sinh câu hỏi có căn cứ.
-        </p>
-      )}
-    </div>
-  );
+    let active = true;
+    void createClient().from("jp_private_papers").select("slug,title,level").eq("ready",true).order("slug")
+      .then(({data,error}) => {
+        if (!active) return;
+        setPapers(data ?? []);
+        setStatus(error ? "Chưa tải được kho đề." : "");
+      });
+    return () => { active=false; };
+  },[userId]);
+  const available = papers.filter(p => p.level===level);
+  return <section className="space-y-3">
+    <SegmentedTabs value={level} onChange={setLevel} options={JLPT_LEVELS.map(value=>({value,label:value}))} />
+    {available.map(p => <article key={p.slug} className="rounded-2xl border border-border bg-surface p-3 shadow-sm">
+      <h2 className="mb-2 font-semibold">{p.title}</h2>
+      <div className="grid grid-cols-2 gap-2">{(["theory","listening"] as const).map(part=>
+        <Link key={part} href={`/practice/private/${p.slug}?part=${part}`} className="rounded-xl border border-border bg-accent-soft px-2 py-2 text-center text-sm font-semibold text-accent">
+          {part==="theory" ? "Lý thuyết" : "Nghe hiểu"}
+        </Link>)}</div>
+    </article>)}
+    {available.length===0 && <p className="text-sm text-muted">{status || `Chưa có đề thật ${level}.`}</p>}
+  </section>;
 }
-
-// ---------------------------------------------------------------------------
-// Luyện nhiều kỹ năng — không giả làm cấu trúc đề JLPT
-// ---------------------------------------------------------------------------
 
 function SkillPracticeTab({ userId }: { userId: string | null }) {
   const { words, examples, gradeFlashcard } = useVocabulary();
