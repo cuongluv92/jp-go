@@ -48,3 +48,10 @@ export async function verifyMediaStorage() {
     abortSignal: AbortSignal.timeout(5_000),
   });
 }
+
+export async function readPrivatePaperAsset(key: string, range: string | null, signal: AbortSignal) {
+  const { bucket, client } = mediaStorage();
+  return client.send(new GetObjectCommand({
+    Bucket: bucket, Key: objectKey.parse(key), Range: range ?? undefined,
+  }), { abortSignal: signal });
+}

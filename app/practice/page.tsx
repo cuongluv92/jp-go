@@ -74,6 +74,7 @@ export default function PracticePage() {
         ]}
       />
 
+      {tab === "auto" && <Link href="/practice/private" className="font-semibold text-accent">Đề thi JLPT của tôi →</Link>}
       {tab === "auto" ? <AutoPracticeTab userId={userId} /> : tab === "skills" ? <SkillPracticeTab userId={userId} /> : <CustomTestsTab userId={userId} />}
     </div>
   );

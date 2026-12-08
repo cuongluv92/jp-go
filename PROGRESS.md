@@ -698,3 +698,7 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 - Đề của tôi báo cụ thể câu chưa đủ nội dung, giữ nội dung khi yêu cầu lưu thất bại. Không cần migration hoặc thay đổi học liệu.
 - TypeScript, ESLint phần sửa, 654 Vitest, 284 bài kiểm workbook và build Next.js 34/34 đạt. Chạy riêng bước chuẩn bị nét bằng Node với loader tsx do CLI tsx không mở được IPC trong môi trường chấm, đủ 1.258 chữ.
 - Chromium cục bộ ở 390 và 1366 px với Supabase giả lập xác nhận lộ trình đến muộn không đổi cấp đã chọn, kiểm tra nội dung đề tự soạn, chấm đề N5, báo lỗi lưu rồi thử lại với cùng UUID và hiển thị lưu thành công. Chưa chạy ghi điểm bằng tài khoản thật trên Production. Chưa push hoặc tạo deployment.
+
+## Kho đề JLPT cá nhân
+- Đề và lượt làm dùng chính sách theo chủ tài khoản trên Supabase. Endpoint media kiểm tra quyền cho cả yêu cầu Range trước khi đọc từ R2.
+- Phát hành riêng từng phần có nội dung đã đối chiếu, ghi phạm vi trong tên. Giữ nguyên các đề hiện có.
