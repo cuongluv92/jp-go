@@ -301,7 +301,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
         const correct=done && responses.get(item.index)===item.question.answer;
         const tone=submitted?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
         const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
-        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} className={`min-h-9 rounded-lg border text-xs font-semibold ${tone} ${submitted&&i===current?"ring-2 ring-accent ring-offset-1":""}`}>{i+1}{submitted?(correct?" ✓":done?" ✕":" –"):done?" ✓":""}</button>;
+        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} className={`min-h-9 rounded-lg border text-xs font-semibold ${tone} ${submitted&&i===current?"ring-2 ring-accent ring-offset-1":""}`}>{i+1}</button>;
       })}</div></div>)}
     </details>
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
