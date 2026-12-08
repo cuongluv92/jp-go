@@ -295,13 +295,13 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
     <details className="rounded-xl border border-border bg-surface p-3" open>
       <summary className="cursor-pointer text-sm font-semibold">Chọn câu <span className="ml-2 text-xs text-muted">Đã trả lời {answered}/{entries.length}</span></summary>
       {Array.from(new Set(visible.map(i=>sectionLabel(entries[i].question)))).map(group=><div key={group}>
-      <p lang="ja" className="mt-2 text-xs font-semibold text-muted">{group}</p><div className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-1">{visible.filter(i=>sectionLabel(entries[i].question)===group).map(i=>{
+      <p lang="ja" className="mt-2 text-xs font-semibold text-muted">{group}</p><div className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(2rem,1fr))] gap-1.5">{visible.filter(i=>sectionLabel(entries[i].question)===group).map(i=>{
         const item=entries[i];
         const done=responses.has(item.index);
         const correct=done && responses.get(item.index)===item.question.answer;
         const tone=submitted?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
         const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
-        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} className={`min-h-9 rounded-lg border text-xs font-semibold ${tone} ${submitted&&i===current?"ring-2 ring-accent ring-offset-1":""}`}>{i+1}</button>;
+        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} style={{minWidth:0,minHeight:34,width:"100%",boxSizing:"border-box",padding:0}} className={`h-[34px] max-w-full rounded-md border text-xs tabular-nums font-semibold ${tone} ${submitted&&i===current?"ring-1 ring-inset ring-accent":""}`}>{i+1}</button>;
       })}</div></div>)}
     </details>
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
