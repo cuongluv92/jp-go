@@ -167,6 +167,12 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const remaining=deadline?Math.max(0,Math.ceil((deadline-now)/1000)):duration*60;
   const expired=mock&&!!deadline&&now>0&&remaining===0;
   const submitted=!!run?.completed_at;
+  const startedAt=run?.created_at?Date.parse(run.created_at):NaN;
+  const finishedAt=run?.completed_at?Date.parse(run.completed_at):NaN;
+  const validTiming=mock&&submitted&&Number.isFinite(startedAt)&&Number.isFinite(finishedAt)&&Number.isFinite(deadline)&&deadline>startedAt&&finishedAt>=startedAt;
+  const totalSeconds=validTiming?Math.round((deadline-startedAt)/1000):0;
+  const usedSeconds=validTiming?Math.min(totalSeconds,Math.max(0,Math.ceil((Math.min(finishedAt,deadline)-startedAt)/1000))):0;
+  const unusedSeconds=totalSeconds-usedSeconds;
   const notStarted=mock&&!run;
   const locked=busy||submitted||expired||notStarted;
   const canSync=mock&&timingAvailable;
@@ -290,7 +296,10 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       <div className="flex flex-wrap items-center justify-between gap-1"><b>Đã nộp · {score}/{entries.length} đúng</b><button type="button" className="min-h-9 rounded-lg bg-accent px-2 text-xs font-semibold text-accent-foreground disabled:opacity-50" disabled={busy} onClick={()=>void save("restart")}>{openRun?"Tiếp tục bài đang làm":"Làm lại"}</button></div>
       <p className="text-xs text-muted">Đang xem kết quả. Chọn Làm lại để trả lời mới.</p>
       <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={wrongOnly} onChange={e=>setWrongOnly(e.target.checked)}/> Chỉ xem câu sai hoặc bỏ trống</label>
-      <div className="flex flex-wrap gap-2 text-[11px] font-medium"><span className="text-emerald-700 dark:text-emerald-300">✓ Đúng {score}</span><span className="text-rose-700 dark:text-rose-300">✕ Sai {answered-score}</span><span className="text-muted">– Bỏ trống {entries.length-answered}</span></div>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-medium">
+        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"><span className="text-emerald-700 dark:text-emerald-300">Đúng {score}</span><span className="text-rose-700 dark:text-rose-300">Sai {answered-score}</span><span className="text-muted">Trống {entries.length-answered}</span></div>
+        {validTiming&&<div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap tabular-nums text-muted"><span title="Thời gian đã làm" aria-label={`Thời gian đã làm ${audioClock(usedSeconds)}`}>Làm <b className="text-foreground">{audioClock(usedSeconds)}</b></span><span title="Thời gian còn dư" aria-label={`Thời gian còn dư ${audioClock(unusedSeconds)}`}>Dư <b className="text-foreground">{audioClock(unusedSeconds)}</b></span></div>}
+      </div>
     </div>}
     <details className="rounded-xl border border-border bg-surface p-3" open>
       <summary className="cursor-pointer text-sm font-semibold">Chọn câu <span className="ml-2 text-xs text-muted">Đã trả lời {answered}/{entries.length}</span></summary>
