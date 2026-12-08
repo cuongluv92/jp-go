@@ -1,18 +1,33 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { PrivateRunner } from "./runner";
+import { PrivateRunner, type Part } from "./runner";
 
 export default async function PaperPage({ params, searchParams }: PageProps<"/practice/private/[slug]">) {
   const db = await createClient();
   const { slug } = await params;
-  const part = (await searchParams).part === "listening" ? "listening" : "theory";
-  const paper = await db.from("jp_private_papers").select("id,title,questions").eq("slug", slug).maybeSingle();
+  const query = await searchParams;
+  const mainPart = query.part === "listening" ? "listening" : "theory";
+  const mock = query.mode === "mock";
+  const paper = await db.from("jp_private_papers").select("id,title,level,questions,exam_period,exam_minutes").eq("slug", slug).maybeSingle();
   if (paper.error) throw new Error("Chưa tải được đề.");
   if (!paper.data) notFound();
-  const runs = await db.from("jp_private_paper_runs").select("id,created_at,completed_at,jp_private_paper_responses(question_index,choice)")
-    .eq("paper_id", paper.data.id).eq("part",part).order("created_at", { ascending: false });
-  if (runs.error) throw new Error("Chưa tải được tiến độ.");
-  const audio = await db.from("jp_private_paper_assets").select("id").eq("paper_id",paper.data.id).like("object_key","%.m4a").maybeSingle();
-  if (audio.error) throw new Error("Chưa tải được thông tin bài nghe.");
-  return <PrivateRunner key={slug + part} paper={paper.data} runs={runs.data} slug={slug} part={part} audioId={audio.data?.id} />;
+  const split = ["N3","N4","N5"].includes(paper.data.level);
+  const part: Part = !mock ? mainPart : mainPart==="listening"?"mock_listening":split?(query.stage==="grammar_reading"?"mock_grammar_reading":"mock_vocab"):"mock_theory";
+  const minutes = Number(paper.data.exam_minutes?.[part] ?? 0);
+  let history;
+  let serverNow: string | undefined;
+  if (mock && minutes > 0) {
+    const result = await db.rpc("jp_private_paper_sync",{p_paper:paper.data.id,p_part:part});
+    if (result.error) throw new Error("Chưa đồng bộ được thời gian thi.");
+    history = result.data.runs;
+    serverNow = result.data.server_now;
+  } else {
+    const runs = await db.from("jp_private_paper_runs").select("id,created_at,completed_at,deadline_at,jp_private_paper_responses(question_index,choice)")
+      .eq("paper_id", paper.data.id).eq("part",part).order("created_at", { ascending: false });
+    if (runs.error) throw new Error("Chưa tải được tiến độ.");
+    history = runs.data;
+  }
+  const audio = mainPart==="listening" ? await db.from("jp_private_paper_assets").select("id").eq("paper_id",paper.data.id).or("object_key.like.%.m4a,object_key.like.%.mp3,object_key.like.%.ogg").maybeSingle() : null;
+  if (audio?.error) throw new Error("Chưa tải được thông tin bài nghe.");
+  return <PrivateRunner key={slug + part} paper={paper.data} runs={history} slug={slug} part={part} audioId={audio?.data?.id} serverNow={serverNow} />;
 }

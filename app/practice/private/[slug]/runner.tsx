@@ -11,13 +11,18 @@ function Prompt({ question }: { question: Question }) {
   return <>{prompt.slice(0, at)}<u>{underline}</u>{prompt.slice(at + underline.length)}</>;
 }
 
-type Paper = { id: string; title: string; questions: Question[] };
-type Run = { id: string; created_at: string; completed_at: string | null; jp_private_paper_responses: {question_index:number; choice:number}[] };
+type Paper = { id: string; title: string; level: string; questions: Question[]; exam_period?: string | null; exam_minutes?: Record<string,number> | null };
+type Run = { id: string; created_at: string; completed_at: string | null; deadline_at?: string | null; jp_private_paper_responses: {question_index:number; choice:number}[] };
 function sectionLabel(q: Question) {
   if (q.section !== "文法・読解") return q.section;
   return /^問題[456] ·/.test(q.label) ? "読解" : "文法";
 }
-type Part = "theory" | "listening";
+export type Part = "theory" | "listening" | "mock_vocab" | "mock_grammar_reading" | "mock_theory" | "mock_listening";
+function belongsToPart(section:string,part:Part) {
+  if(part==="mock_vocab") return section==="文字・語彙";
+  if(part==="mock_grammar_reading") return section!=="文字・語彙" && section!=="聴解";
+  return (section==="聴解")===(part==="listening" || part==="mock_listening");
+}
 const button = "min-h-10 rounded-xl border border-border bg-surface px-3 text-sm font-semibold disabled:opacity-40";
 function audioClock(seconds: number) {
   const whole = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
@@ -26,7 +31,7 @@ function audioClock(seconds: number) {
 
 type AirPlayAudio = HTMLAudioElement & { webkitShowPlaybackTargetPicker?: () => void };
 
-function PaperAudio({ audioId }: { audioId: string }) {
+function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean }) {
   const audio = useRef<AirPlayAudio>(null);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -39,6 +44,7 @@ function PaperAudio({ audioId }: { audioId: string }) {
   useEffect(() => {
     setAirPlay(typeof audio.current?.webkitShowPlaybackTargetPicker === "function");
   }, []);
+  useEffect(()=>{if(stop) audio.current?.pause();},[stop]);
   function sync(a: HTMLAudioElement) {
     setTime(a.currentTime);
     setDuration(Number.isFinite(a.duration) ? a.duration : 0);
@@ -130,14 +136,26 @@ function PaperAudio({ audioId }: { audioId: string }) {
   </>;
 }
 
-export function PrivateRunner({paper,runs,slug,part,audioId}:{
-  paper:Paper; runs:Run[]; slug:string; part:Part; audioId?:string;
+export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
+  paper:Paper; runs:Run[]; slug:string; part:Part; audioId?:string; serverNow?:string;
 }) {
+  const mock=part.startsWith("mock_");
+  const listening=part==="listening"||part==="mock_listening";
+  const split=["N3","N4","N5"].includes(paper.level);
+  const duration=paper.exam_minutes?.[part]??0;
+  const timingAvailable=Number.isInteger(duration)&&duration>0;
   const [history,setHistory]=useState(runs);
+  const [now,setNow]=useState(serverNow?Date.parse(serverNow):0);
+  const clock=useRef<{server:number;mono:number}|null>(null);
+  const syncInFlight=useRef(false);
+  const revision=useRef(0);
+  function paperUrl(section:"theory"|"listening",timed=mock,stage?:"vocab"|"grammar_reading") {
+    return `/practice/private/${slug}?part=${section}${timed?"&mode=mock":""}${stage?`&stage=${stage}`:""}`;
+  }
   const [selected,setSelected]=useState("");
   const openRun=history.find(r=>!r.completed_at);
   const run=history.find(r=>r.id===selected) ?? openRun ?? history[0];
-  const entries=paper.questions.map((question,index)=>({question,index})).filter(({question})=>(question.section==="聴解")===(part==="listening"));
+  const entries=paper.questions.map((question,index)=>({question,index})).filter(({question})=>belongsToPart(question.section,part));
   const responses=new Map(run?.jp_private_paper_responses.map(r=>[r.question_index,r.choice]));
   const [position,setPosition]=useState(0);
   const [wrongOnly,setWrongOnly]=useState(false);
@@ -145,7 +163,56 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
   const saving=useRef(false);
   const [pending,setPending]=useState<{index:number;choice:number}|null>(null);
   const [error,setError]=useState("");
+  const deadline=run?.deadline_at?Date.parse(run.deadline_at):0;
+  const remaining=deadline?Math.max(0,Math.ceil((deadline-now)/1000)):duration*60;
+  const expired=mock&&!!deadline&&now>0&&remaining===0;
   const submitted=!!run?.completed_at;
+  const notStarted=mock&&!run;
+  const locked=busy||submitted||expired||notStarted;
+  const canSync=mock&&timingAvailable;
+  useEffect(()=>{
+    if(!canSync||!serverNow) return;
+    clock.current={server:Date.parse(serverNow),mono:performance.now()};
+    const tick=()=>{const c=clock.current;if(c) setNow(c.server+performance.now()-c.mono);};
+    tick();
+    const interval=window.setInterval(tick,250);
+    return ()=>window.clearInterval(interval);
+  },[canSync,serverNow]);
+  const refreshTimed=async()=>{
+    if(!canSync||saving.current||syncInFlight.current) return;
+    const rev=revision.current;
+    syncInFlight.current=true;
+    try {
+      const db=createClient();
+      const result=await db.rpc("jp_private_paper_sync",{p_paper:paper.id,p_part:part});
+      if(result.error) throw result.error;
+      if(rev!==revision.current||saving.current) return;
+      const stamp=Date.parse(result.data.server_now);
+      if(!Number.isFinite(stamp)||!Array.isArray(result.data.runs)) throw new Error("Invalid sync response");
+      clock.current={server:stamp,mono:performance.now()};
+      setNow(stamp);
+      setHistory(result.data.runs as Run[]);
+    } catch {
+      // The stored deadline still locks the interface while disconnected; retry on the next sync.
+    } finally {syncInFlight.current=false;}
+  };
+  const refreshRef=useRef(refreshTimed);
+  useEffect(()=>{refreshRef.current=refreshTimed;});
+  useEffect(()=>{
+    if(!canSync) return;
+    const refresh=()=>{void refreshRef.current();};
+    const timer=window.setInterval(refresh,10000);
+    window.addEventListener("focus",refresh);
+    window.addEventListener("online",refresh);
+    document.addEventListener("visibilitychange",refresh);
+    return ()=>{window.clearInterval(timer);window.removeEventListener("focus",refresh);window.removeEventListener("online",refresh);document.removeEventListener("visibilitychange",refresh);};
+  },[canSync]);
+  useEffect(()=>{
+    if(!expired||submitted||busy) return;
+    void refreshRef.current();
+    const retry=window.setInterval(()=>void refreshRef.current(),2000);
+    return ()=>window.clearInterval(retry);
+  },[expired,submitted,busy]);
   const score=entries.filter(e=>responses.get(e.index)===e.question.answer).length;
   const answered=entries.filter(e=>responses.has(e.index)).length;
   const visible=entries.map((_,i)=>i).filter(i=>!run?.completed_at || !wrongOnly || responses.get(entries[i].index)!==entries[i].question.answer);
@@ -154,9 +221,17 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
   const q=entry?.question;
   async function start() {
     const db=createClient();
-    const {data,error}=await db.from("jp_private_paper_runs").insert({paper_id:paper.id,part}).select("id,created_at,completed_at").single();
+    if(mock&&!timingAvailable) throw new Error("Chưa xác minh thời gian thi");
+    if(mock){
+      const reconciled=await db.rpc("jp_private_paper_sync",{p_paper:paper.id,p_part:part});
+      if(reconciled.error) throw reconciled.error;
+      setHistory(reconciled.data.runs as Run[]);
+      const active=(reconciled.data.runs as Run[]).find(r=>!r.completed_at);
+      if(active) return active;
+    }
+    const {data,error}=await db.from("jp_private_paper_runs").insert({paper_id:paper.id,part}).select("id,created_at,completed_at,deadline_at").single();
     if(error?.code==="23505"){
-      const existing=await db.from("jp_private_paper_runs").select("id,created_at,completed_at,jp_private_paper_responses(question_index,choice)").eq("paper_id",paper.id).eq("part",part).is("completed_at",null).single();
+      const existing=await db.from("jp_private_paper_runs").select("id,created_at,completed_at,deadline_at,jp_private_paper_responses(question_index,choice)").eq("paper_id",paper.id).eq("part",part).is("completed_at",null).single();
       if(existing.error) throw existing.error;
       return existing.data as Run;
     }
@@ -168,13 +243,14 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
     setSelected(next.id);
   }
   async function save(action:"answer"|"finish"|"restart",choice=0) {
-    if(saving.current || (action!=="restart" && submitted) || (action==="answer" && !entry)) return;
+    if(saving.current || (action!=="restart" && (submitted||expired)) || (action==="answer" && !entry) || (mock&&!timingAvailable) || (mock&&notStarted&&action!=="restart")) return;
+    revision.current++;
     saving.current=true;
     setBusy(true);setError("");
     if(action==="answer") setPending({index:entry.index,choice});
     try {
       const db=createClient();
-      let next=action==="restart" ? (openRun ?? await start()) : (run ?? await start());
+      let next=action==="restart" ? (mock?await start():(openRun ?? await start())) : (run ?? await start());
       if(next.completed_at) throw new Error("Bài đã nộp");
       if(!history.some(r=>r.id===next.id)) keepRun(next);
       if(action==="answer"){
@@ -189,9 +265,10 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
         next={...next,completed_at:result.data.completed_at};
       } else {setWrongOnly(false);setPosition(0);}
       keepRun(next);
+      if(mock&&next.deadline_at&&action==="restart") {const stamp=Date.parse(next.created_at);if(!clock.current||now<stamp){clock.current={server:stamp,mono:performance.now()};setNow(stamp);}}
     } catch {
       setError(action==="answer"?"Chưa lưu được đáp án. Hãy chọn lại.":action==="finish"?"Chưa nộp được bài. Hãy thử lại.":"Chưa mở được lượt làm bài. Hãy thử lại.");
-    } finally {setPending(null);saving.current=false;setBusy(false);}
+    } finally {setPending(null);saving.current=false;setBusy(false);if(mock) void refreshRef.current();}
   }
   const green="border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300";
   const red="border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300";
@@ -200,9 +277,13 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
     <Link href="/practice" className="text-sm font-semibold text-accent">← Đề JLPT</Link>
     <h1 className="text-lg font-bold">{paper.title}</h1>
     <nav aria-label="Phần thi" className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-surface p-1">{(["theory","listening"] as const).map(p=>
-      <Link key={p} aria-current={p===part?"page":undefined} href={`/practice/private/${slug}?part=${p}`} className={`rounded-xl py-2 text-center text-sm font-semibold ${p===part?"bg-accent text-accent-foreground":"text-muted"}`}>{p==="theory"?"Lý thuyết":"Nghe hiểu"}</Link>)}</nav>
-    {part==="listening" && audioId && <section className="sticky top-[calc(var(--app-header-h)+env(safe-area-inset-top))] z-10 rounded-xl border border-border bg-surface px-2 py-1 shadow-sm">
-      <h2 className="text-[11px] font-semibold text-muted">Bản nghe gốc toàn đề</h2><PaperAudio key={audioId} audioId={audioId}/>
+      <Link key={p} aria-current={(p==="listening")===listening?"page":undefined} href={paperUrl(p)} className={`rounded-xl py-2 text-center text-sm font-semibold ${(p==="listening")===listening?"bg-accent text-accent-foreground":"text-muted"}`}>{p==="theory"?"Lý thuyết":"Nghe hiểu"}</Link>)}</nav>
+    <nav aria-label="Chế độ làm bài" className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-surface p-1">{[false,true].map(timed=><Link key={String(timed)} aria-current={mock===timed?"page":undefined} href={paperUrl(listening?"listening":"theory",timed)} className={`rounded-lg py-1.5 text-center text-xs font-semibold ${mock===timed?"bg-accent-soft text-accent":"text-muted"}`}>{timed?"Thi thử":"Luyện tập"}</Link>)}</nav>
+    {mock&&!listening&&split&&<nav aria-label="Môn thi lý thuyết" className="grid grid-cols-2 gap-1 text-center text-xs">{(["vocab","grammar_reading"] as const).map(stage=><Link key={stage} aria-current={part===`mock_${stage}`?"page":undefined} className={`rounded-lg border px-1 py-2 ${part===`mock_${stage}`?"border-accent bg-accent-soft text-accent":"border-border"}`} href={paperUrl("theory",true,stage)}>{stage==="vocab"?"Từ vựng":"Ngữ pháp + Đọc hiểu"} · {paper.exam_minutes?.[`mock_${stage}`]??"?"}p</Link>)}</nav>}
+    {mock&&!timingAvailable?<p className="rounded-xl border border-border bg-surface p-3 text-sm">Chưa xác minh được thời lượng thi của bộ đề này. Bạn vẫn có thể chọn Luyện tập.</p>:mock&&notStarted?<section className="space-y-2 rounded-xl border border-border bg-surface p-3"><p className="text-sm">Thời gian: <b>{duration} phút</b>{paper.exam_period?` · ${paper.exam_period}`:""}</p><p className="text-xs text-muted">Đồng hồ bắt đầu khi bấm Làm bài và tiếp tục chạy khi rời trang.</p><button type="button" disabled={busy||!entries.length||(listening&&!audioId)} onClick={()=>void save("restart")} className="w-full rounded-xl bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Làm bài</button>{error&&<p role="alert" className="text-xs text-red-600">{error}</p>}</section>:<>
+    {(mock||listening&&audioId) && <section className="sticky top-[calc(var(--app-header-h)+env(safe-area-inset-top))] z-10 rounded-xl border border-border bg-surface px-2 py-1 shadow-sm">
+      {mock&&<div className={`flex items-center justify-between gap-2 px-1 py-1 text-xs font-semibold ${!submitted&&remaining<=60?"text-rose-700 dark:text-rose-300":!submitted&&remaining<=300?"text-amber-700 dark:text-amber-300":"text-foreground"}`}><span>{submitted?"Đã kết thúc":expired?"Hết giờ · Đang đồng bộ":remaining<=60?"Còn dưới 1 phút":remaining<=300?"Còn dưới 5 phút":"Thời gian còn lại"}</span><span role="timer" className="font-mono text-base tabular-nums">{submitted?"—":audioClock(remaining)}</span></div>}
+      {listening&&audioId&&<><h2 className="text-[11px] font-semibold text-muted">Bản nghe gốc toàn đề</h2><PaperAudio key={audioId} audioId={audioId} stop={mock&&(expired||submitted)}/></>}
     </section>}
     {history.length>1 && <select aria-label="Lịch sử phần thi" className="max-w-full rounded-lg border border-border bg-surface p-2 text-sm" value={run.id} disabled={busy} onChange={e=>{setSelected(e.target.value);setWrongOnly(false);setPosition(0);setError("");}}>{history.map(r=><option key={r.id} value={r.id}>{r.completed_at?"Đã nộp":"Đang làm"} · {new Date(r.created_at).toLocaleString("vi-VN")}</option>)}</select>}
     {submitted && <div className="space-y-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm">
@@ -229,7 +310,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
       {q.passage && <p lang="ja" className="whitespace-pre-line text-sm leading-relaxed">{q.passage}</p>}
       <h2 lang="ja" className="whitespace-pre-line font-semibold"><Prompt question={q}/></h2>
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
-      <fieldset disabled={busy || submitted} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
+      <fieldset disabled={locked} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
         const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
         const correct=submitted && i===q.answer;
         const wrong=submitted && chosen && !correct;
@@ -247,6 +328,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId}:{
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
       const target=visible[visible.indexOf(current)+step];
       return <button key={step} className={button} disabled={target===undefined || busy} onClick={()=>setPosition(target)}>{step<0?"← Câu trước":"Câu tiếp →"}</button>;
-    })}{submitted?<button type="button" disabled={busy} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>void save("restart")}>{openRun?"Tiếp tục":"Làm lại"}</button>:<button type="button" disabled={busy || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>{if(window.confirm( answered<entries.length?`Còn ${entries.length-answered} câu chưa trả lời. Bạn muốn nộp bài?`:"Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
+    })}{submitted?<button type="button" disabled={busy} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>void save("restart")}>{openRun?"Tiếp tục":"Làm lại"}</button>:<button type="button" disabled={locked || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>{if(window.confirm( answered<entries.length?`Còn ${entries.length-answered} câu chưa trả lời. Bạn muốn nộp bài?`:"Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
+    </>}
   </main>;
 }
