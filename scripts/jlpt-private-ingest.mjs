@@ -13,7 +13,7 @@ export function validateRequest(r) {
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
-  if(r.mode==="extract" && !["n5-2012-12","n4-2012-12"].includes(r.slug)) throw Error("EXTRACT_NOT_CONFIGURED");
+  if(r.mode==="extract" && !/^n[1-5]-20\d{2}(?:-(?:07|12))?$/.test(r.slug)) throw Error("EXTRACT_PERIOD_INVALID");
   if(r.mode==="review_media" && !["n4-2012","n5-2012-12"].includes(r.slug)) throw Error("REVIEW_NOT_CONFIGURED");
   return r;
 }
@@ -34,6 +34,12 @@ export function sourcePaths(raw) {
   const root=raw.replace(/\/$/,"");
   const base=root||"/JLPT";
   return {pilot:base==="/n5-n4"?base:base+"/n5-n4",reviewed:base+"/reviewed"};
+}
+// Resolve exactly one source PDF in the requested period; reject ambiguous or answer-only files.
+export function selectExtractPdf(entries,level){
+  const candidates=entries.filter(e=>e[".tag"]==="file" && typeof e.name==="string" && new RegExp("(?:^|[^A-Za-z0-9])"+level+"(?![0-9])","i").test(e.name) && /\.pdf$/i.test(e.name) && !/đáp án|dap an|script|answer|解答|答案|听力原文|聴解原文/i.test(e.name));
+  if(candidates.length!==1) throw Error("SOURCE_PDF_AMBIGUOUS_OR_MISSING");
+  return safeRelative(candidates[0].name);
 }
 const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
 const assert=(v,code)=>{if(!v) throw Error(code);};
@@ -195,14 +201,26 @@ async function main(){
   }
   if(r.mode==="extract"){
     stage="EXTRACT_SOURCE";
-    const level=r.slug.startsWith("n4-")?"N4":"N5";
-    const pdf=await download(paths.pilot+"/2012年12月/"+level+"-2012年12月.pdf");
+    const [levelCode,year,month]=r.slug.split("-");
+    const level=levelCode.toUpperCase();
+    const base=Number(levelCode[1])>=4?paths.pilot:paths.reviewed.replace(/\/reviewed$/,"")+"/"+level;
+    const folder=base+"/"+year+"年"+(month?Number(month)+"月":"");
+    let res=await fetch("https://api.dropboxapi.com/2/files/list_folder",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:folder,recursive:false,limit:100}),signal:AbortSignal.timeout(20000),redirect:"error"});
+    assert(res.ok,"SOURCE_LIST_FAILED");
+    let listing=await res.json(), entries=listing.entries;
+    assert(Array.isArray(entries),"SOURCE_LIST_INVALID");
+    for(let page=0;listing.has_more;page++){
+      assert(page<5 && typeof listing.cursor==="string","SOURCE_LIST_LIMIT");
+      res=await fetch("https://api.dropboxapi.com/2/files/list_folder/continue",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({cursor:listing.cursor}),signal:AbortSignal.timeout(20000),redirect:"error"});
+      assert(res.ok,"SOURCE_LIST_FAILED");listing=await res.json();assert(Array.isArray(listing.entries),"SOURCE_LIST_INVALID");entries.push(...listing.entries);
+    }
+    const pdf=await download(folder+"/"+selectExtractPdf(entries,level));
     assert(pdf.subarray(0,5).toString()==="%PDF-","SOURCE_FORMAT");
     const hash=sha(pdf);
     const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-review-"));
     try{
       const source=resolve(work,"source.pdf");writeFileSync(source,pdf,{mode:0o600});
-      const info=execFileSync("pdfinfo",[source],{encoding:"utf8",timeout:20000});
+      const info=execFileSync("pdfinfo",[source],{encoding:"utf8",timeout:20000,stdio:["ignore","pipe","pipe"]});
       const count=Number(info.match(/^Pages:\s+(\d+)\s*$/m)?.[1]);
       assert(Number.isInteger(count)&&count>=1&&count<=120,"PAGE_LIMIT");
       const old=await db.from("jp_jlpt_import_review_pages").select("page_no,page_count").eq("slug",r.slug).eq("source_sha256",hash);
@@ -213,7 +231,7 @@ async function main(){
         if(seen.has(page))continue;
         stage="EXTRACT_PAGE";
         const args=["-f",String(page),"-l",String(page)];
-        const txt=execFileSync("pdftotext",[...args,"-layout",source,"-"],{encoding:"utf8",timeout:20000,maxBuffer:100000});
+        const txt=execFileSync("pdftotext",[...args,"-layout",source,"-"],{encoding:"utf8",timeout:20000,maxBuffer:100000,stdio:["ignore","pipe","pipe"]});
         const dest=resolve(work,"preview");
         execFileSync("pdftoppm",[...args,"-singlefile","-scale-to","1600","-jpeg","-jpegopt","quality=75",source,dest],{stdio:"ignore",timeout:20000});
         const img=readFileSync(dest+".jpg");
