@@ -10,6 +10,7 @@ import { prepare } from "./jlpt-private-import-preflight.mjs";
 export function validateRequest(r) {
   if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media"].includes(r.mode)) throw Error("INVALID_MODE");
   if(r.referenceAuditSha!==undefined&&(r.mode!=="review_media"||!["n4-2018","n5-2018"].includes(r.slug)||typeof r.referenceAuditSha!=="string"||!/^[0-9a-f]{64}$/.test(r.referenceAuditSha))) throw Error("REFERENCE_SCOPE");
+  if(r.localQaSha!==undefined&&(r.mode!=="review_media"||!["n4-2021-07","n4-2021-12","n5-2021-12"].includes(r.slug)||r.referenceAuditSha!==undefined||typeof r.localQaSha!=="string"||!/^[0-9a-f]{64}$/.test(r.localQaSha))) throw Error("LOCAL_QA_SCOPE");
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -225,6 +226,7 @@ async function main(){
   assert(!existing.error,"DB_READ_FAILED");
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
   if(r.mode==="review_media"){
+    if(r.localQaSha){await localPeriodMediaQa({db,download,sourceSet:await periodSources(),slug:r.slug,sourceHash:r.localQaSha});return;}
     if(r.referenceAuditSha){
       const {verifyOfficialAudio}=await import("./jlpt-audio-reference.mjs");
       await verifyOfficialAudio({db,s3,bucket,GetObjectCommand,slug:r.slug,reviewHash:r.referenceAuditSha,setStage:value=>{stage=value;}});return;
@@ -408,6 +410,59 @@ async function reviewPrivatePeriod({db,download,sourceSet,s3,bucket,GetObjectCom
     const audit={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:hash,reviewArtifactSha256:mediaHash,audioSha256:sha(ab),durationSeconds:duration,audioComparison:{decodeVerified:true,verified:false,reason:"NO_AUTHENTICATED_REFERENCE"},imagesReviewed:false,rightsBasis:draft.rightsBasis,publish:false};
     const save=await db.from("jp_jlpt_import_review_audits").insert({slug:mediaSlug,source_sha256:mediaHash,audit});assert(!save.error,"MEDIA_AUDIT_WRITE");
     console.log(JSON.stringify({status:"PRIVATE_MEDIA_REVIEW_READY",questions:prepared.paper.questions.length,mediaObjects:assets.length,mediaBytes:prepared.audit.mediaBytes,durationSeconds:Math.round(duration),audioMatched:false}));
+  }finally{rmSync(work,{recursive:true,force:true});}
+}
+
+
+/** Technical local QA only. No staging, R2 writes, preview persistence or release flags. */
+async function localPeriodMediaQa({db,download,sourceSet,slug,sourceHash}){
+  stage="LOCAL_QA_DRAFT";
+  const a=await db.from("jp_jlpt_import_review_audits").select("audit").eq("slug",slug).eq("source_sha256",sourceHash).single();
+  const draft=a.data?.audit;
+  assert(!a.error&&draft?.status==="source_answer_key_partial_review"&&draft.publish===false,"LOCAL_QA_DRAFT");
+  const crops=draft.cropsPartial,qs=draft.questionsPartial;
+  assert(Array.isArray(crops)&&crops.length>0&&crops.length<MAX_OBJECTS&&Array.isArray(qs)&&qs.length===draft.expectedCount&&qs.length<=MAX_QUESTIONS,"LOCAL_QA_INPUT");
+  const draftHash=sha(Buffer.from(JSON.stringify({crops,questions:qs})));
+  const work=mkdtempSync(resolve(tmpdir(),"jlpt-local-qa-"));
+  try{
+    stage="LOCAL_QA_PDF";
+    const pdf=await download(sourceSet.pdf);
+    assert(pdf.subarray(0,5).toString()==="%PDF-"&&sha(pdf)===sourceHash,"LOCAL_QA_SOURCE_CHANGED");
+    const source=resolve(work,"source.pdf");writeFileSync(source,pdf,{mode:0o600});
+    const info=execFileSync("pdfinfo",[source],{encoding:"utf8",timeout:20000,stdio:["ignore","pipe","pipe"]});
+    const pages=Number(info.match(/^Pages:\s+(\d+)\s*$/m)?.[1]);
+    assert(pages===draft.sourcePageCount&&pages>=1&&pages<=120,"LOCAL_QA_PAGE_COUNT");
+    stage="LOCAL_QA_AUDIO";
+    const ap=sourceSet.audio(),ext=ap.split(".").at(-1).toLowerCase();
+    assert(["mp3","m4a","ogg"].includes(ext),"LOCAL_QA_AUDIO_EXTENSION");
+    const audio=await download(ap),audioPath=resolve(work,"audio."+ext);
+    writeFileSync(audioPath,audio,{mode:0o600});
+    const duration=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",audioPath],{encoding:"utf8",timeout:30000,stdio:["ignore","pipe","pipe"]}));
+    assert(Number.isFinite(duration)&&duration>=600&&duration<=5400,"LOCAL_QA_AUDIO_DURATION");
+    execFileSync("ffmpeg",["-nostdin","-v","error","-xerror","-i",audioPath,"-map","0:a:0","-f","null","-"],{timeout:120000,stdio:"pipe"});
+    stage="LOCAL_QA_CROPS";
+    const seen=new Set(),rendered=[];
+    for(const c of crops){
+      assert(/^[a-z][a-z0-9]{1,30}$/.test(c.id)&&!seen.has(c.id)&&c.source==="scan"&&Number.isInteger(c.page)&&c.page>=1&&c.page<=pages,"LOCAL_QA_CROP_ID");
+      seen.add(c.id);
+      assert([c.x,c.y,c.w,c.h,c.baseW,c.baseH].every(Number.isInteger)&&c.baseW>=300&&c.baseH>=300&&c.baseW<=3000&&c.baseH<=3000&&c.x>=0&&c.y>=0&&c.w>60&&c.h>30&&c.x+c.w<=c.baseW&&c.y+c.h<=c.baseH,"LOCAL_QA_CROP_BOUNDS");
+      const out=resolve(work,c.id);
+      execFileSync("pdftoppm",["-f",String(c.page),"-l",String(c.page),"-singlefile","-scale-to-x",String(c.baseW*2),"-scale-to-y",String(c.baseH*2),"-x",String(c.x*2),"-y",String(c.y*2),"-W",String(c.w*2),"-H",String(c.h*2),"-jpeg","-jpegopt","quality=94",source,out],{timeout:30000,stdio:"pipe"});
+      const file=out+".jpg",b=readFileSync(file);
+      assert(b.length>1000&&b.length<2*1024*1024,"LOCAL_QA_CROP_SIZE");
+      const dimensions=JSON.parse(execFileSync("ffprobe",["-v","error","-select_streams","v:0","-show_entries","stream=width,height","-of","json",file],{encoding:"utf8",timeout:10000,stdio:["ignore","pipe","pipe"]})).streams?.[0];
+      assert(dimensions?.width===c.w*2&&dimensions?.height===c.h*2,"LOCAL_QA_CROP_DIMENSIONS");
+      rendered.push({id:c.id,width:dimensions.width,height:dimensions.height,bytes:b.length,sha256:sha(b)});
+      rmSync(file);
+    }
+    assert(qs.every(q=>!q.image||seen.has(q.image)),"LOCAL_QA_LINK");
+    const evidence={status:"local_media_technical_qa",publish:false,sourceSha256:sourceHash,draftHash,audioSha256:sha(audio),audioBytes:audio.length,durationSeconds:Math.round(duration),decodeVerified:true,audioContentVerified:false,imagesVisuallyVerified:false,usageRightsVerified:false,questions:qs.length,cropsRendered:rendered.length,crops:rendered};
+    const key=sha(Buffer.from(JSON.stringify(evidence)));
+    stage="LOCAL_QA_SAVE_METADATA";
+    const old=await db.from("jp_jlpt_import_review_audits").select("source_sha256").eq("slug",slug).eq("source_sha256",key).maybeSingle();
+    assert(!old.error,"LOCAL_QA_METADATA_READ");
+    if(!old.data){const w=await db.from("jp_jlpt_import_review_audits").insert({slug,source_sha256:key,audit:evidence});assert(!w.error,"LOCAL_QA_METADATA_WRITE");}
+    console.log(JSON.stringify({status:"LOCAL_MEDIA_TECHNICAL_QA_OK",questions:qs.length,cropsRendered:rendered.length,durationSeconds:evidence.durationSeconds,decodeVerified:true,audioContentVerified:false,imagesVisuallyVerified:false,publish:false}));
   }finally{rmSync(work,{recursive:true,force:true});}
 }
 
