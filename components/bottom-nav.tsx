@@ -33,7 +33,7 @@ function DesktopNavGroup({
         const isActive = isNavItemActive(pathname, item.href);
         return (
           <li key={item.href}>
-            <Link
+            <Link prefetch={false}
               href={item.href}
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
@@ -103,7 +103,7 @@ export function BottomNav({ desktopMode, onNavigate }: BottomNavProps) {
           const isActive = isNavItemActive(pathname, item.href);
           return (
             <li key={item.href}>
-              <Link
+              <Link prefetch={false}
                 href={item.href}
                 aria-label={item.label}
                 aria-current={isActive ? "page" : undefined}

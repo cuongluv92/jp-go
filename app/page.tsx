@@ -111,11 +111,11 @@ export default function HomePage() {
       <section className="rounded-2xl border border-border bg-gradient-to-br from-accent-soft to-surface p-4 @min-[42rem]:p-5">
         <h1 className="text-xl font-bold tracking-tight text-foreground">Buổi học hôm nay</h1>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={plan ? `/plan?plan=${encodeURIComponent(plan.id)}` : "/plan"} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-b-[3px] border-black/20 bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-sm active:translate-y-px">
+          <Link prefetch={false} href={plan ? `/plan?plan=${encodeURIComponent(plan.id)}` : "/plan"} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-b-[3px] border-black/20 bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-sm active:translate-y-px">
             {nextDay ? `Học tiếp ${plan?.jlpt_level} · Ngày ${nextDay.day_number}` : "Mở lộ trình học"} <span aria-hidden>→</span>
           </Link>
           {hasDue && (
-            <Link href="/review" className="inline-flex min-h-11 items-center rounded-xl border border-accent/30 bg-surface px-3 text-sm font-semibold text-accent">
+            <Link prefetch={false} href="/review" className="inline-flex min-h-11 items-center rounded-xl border border-accent/30 bg-surface px-3 text-sm font-semibold text-accent">
               Ôn đến hạn →
             </Link>
           )}
@@ -187,7 +187,7 @@ function HomeTile({ href, title, detail, japanese }: {
   japanese?: boolean;
 }) {
   return (
-    <Link href={href} className="flex min-h-12 min-w-0 flex-col justify-center gap-0.5 rounded-xl border border-b-[3px] border-border bg-surface px-3 py-2 shadow-sm hover:border-accent/50 hover:bg-accent-soft active:translate-y-px">
+    <Link prefetch={false} href={href} className="flex min-h-12 min-w-0 flex-col justify-center gap-0.5 rounded-xl border border-b-[3px] border-border bg-surface px-3 py-2 shadow-sm hover:border-accent/50 hover:bg-accent-soft active:translate-y-px">
       <span lang={japanese ? "ja" : undefined} className={`break-words text-sm font-semibold ${japanese ? "font-jp" : ""}`}>{title}</span>
       {detail && <span className="text-xs text-muted">{detail}</span>}
     </Link>

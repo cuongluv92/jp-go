@@ -19,7 +19,7 @@ function MobileNavGroup({ items, pathname, onNavigate }: { items: NavItem[]; pat
         const isActive = isNavItemActive(pathname, item.href);
         return (
           <li key={item.href}>
-            <Link
+            <Link prefetch={false}
               href={item.href}
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
