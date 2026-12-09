@@ -29,7 +29,8 @@ export function safeRelative(name) {
 export function sourcePaths(raw) {
   if(typeof raw!=="string"||!raw.startsWith("/")||raw.includes("..")||raw.includes("//")||raw.includes("\\")) throw Error("INVALID_ROOT");
   const root=raw.replace(/\/$/,"");
-  return {pilot:root==="/n5-n4"?root:root+"/n5-n4",reviewed:root==="/n5-n4"?root+"/reviewed":root+"/JLPT/reviewed"};
+  const base=root||"/JLPT";
+  return {pilot:base==="/n5-n4"?base:base+"/n5-n4",reviewed:base+"/reviewed"};
 }
 const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
 const assert=(v,code)=>{if(!v) throw Error(code);};
