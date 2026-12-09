@@ -185,7 +185,7 @@ export function TopHeader({ desktopMode, onToggleDesktop, onOpenSearch, sidebarC
             <HamburgerIcon />
           </button>
         )}
-        <Link href="/" className="flex shrink-0 items-center gap-3">
+        <Link prefetch={false} href="/" className="flex shrink-0 items-center gap-3">
           <span className={`flex items-center justify-center bg-gradient-accent font-bold text-accent-foreground ${desktopMode ? "h-10 w-10 rounded-2xl text-base" : "h-8 w-8 rounded-xl text-sm"}`}>
             日
           </span>
@@ -239,7 +239,7 @@ export function TopHeader({ desktopMode, onToggleDesktop, onOpenSearch, sidebarC
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
-          <Link
+          <Link prefetch={false}
             href="/admin"
             aria-label="Quản lý dữ liệu"
             title="Cài đặt / quản lý dữ liệu"

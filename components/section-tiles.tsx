@@ -63,7 +63,7 @@ export function SectionTiles({
   return (
     <div className="grid grid-cols-3 gap-3">
       {tiles.map((tile) => (
-        <Link
+        <Link prefetch={false}
           key={tile.label}
           href={tile.href}
           className="flex flex-col items-center gap-2 rounded-2xl border border-b-[3px] border-border bg-surface px-2 py-4 text-center shadow-sm transition-transform active:translate-y-px motion-reduce:transition-none"
