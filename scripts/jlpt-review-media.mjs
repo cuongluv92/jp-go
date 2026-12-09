@@ -55,29 +55,32 @@ async function compareAudio(path,work){
     return {verified:results.every(x=>x.match),groups:results};
   }catch{return {verified:false,reason:"REFERENCE_COMPARISON_UNAVAILABLE"};}
 }
-export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage,owner}){
-  const slug="n4-2012",sourceSlug="n4-2012-12";
+export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage,owner,requestedSlug="n4-2012"}){
+  const isN5=requestedSlug==="n5-2012-12";
+  assert(isN5||requestedSlug==="n4-2012","REVIEW_SLUG");
+  const slug=requestedSlug,sourceSlug=isN5?slug:"n4-2012-12",reviewSlug=isN5?"n5-2012":slug;
+  const level=isN5?"N5":"N4",questionCount=isN5?91:97,cropCount=isN5?14:15;
   setStage("REVIEW_AUDIT");
   const a=await db.from("jp_jlpt_import_review_audits").select("source_sha256,audit").eq("slug",sourceSlug).single();
-  assert(!a.error&&a.data?.audit?.status==="reviewed_content_pending_audio_media_qa","REVIEW_MISSING");
-  const review=a.data.audit;
-  assert(review.questions.length===97&&review.crops.length===15&&review.review?.content&&review.review?.answers&&review.review?.usageRights,"REVIEW_INVALID");
+  const review=isN5?a.data?.audit?.reviewedDraft:a.data?.audit;
+  assert(!a.error&&review?.status==="reviewed_content_pending_audio_media_qa","REVIEW_MISSING");
+  assert(review.questions.length===questionCount&&review.crops.length===cropCount&&review.review?.content&&review.review?.answers&&review.review?.usageRights,"REVIEW_INVALID");
   const work=mkdtempSync(resolve(tmpdir(),"jlpt-review-media-"));
   try{
     setStage("REVIEW_DOWNLOAD");
-    const source=await download(paths.pilot+"/2012年12月/N4-2012年12月.pdf");
+    const source=await download(paths.pilot+"/2012年12月/"+level+"-2012年12月.pdf");
     assert(sha(source)===a.data.source_sha256&&source.subarray(0,5).toString()==="%PDF-","SOURCE_CHANGED");
     setStage("REVIEW_AUDIO_DOWNLOAD");
-    const originalAudio=await download(paths.pilot+"/2012年12月/Nghe N4-2012年12月.m4a");
+    const originalAudio=await download(paths.pilot+"/2012年12月/Nghe "+level+"-2012年12月.m4a");
     assert(originalAudio.subarray(4,8).toString()==="ftyp","AUDIO_FORMAT");
     const original=resolve(work,"source.pdf"),audio=resolve(work,"audio.m4a");
     writeFileSync(original,source,{mode:0o600});writeFileSync(audio,originalAudio,{mode:0o600});
     setStage("OFFICIAL_REFERENCE");
     let officialPdf=null;
     const officialFile=resolve(work,"official.pdf");
-    try{const b=await official("samples/sample2012/pdf/N4V.pdf",8*1024*1024);if(b.subarray(0,5).toString()==="%PDF-"){officialPdf=b;writeFileSync(officialFile,b,{mode:0o600});}}catch{}
+    if(!isN5)try{const b=await official("samples/sample2012/pdf/N4V.pdf",8*1024*1024);if(b.subarray(0,5).toString()==="%PDF-"){officialPdf=b;writeFileSync(officialFile,b,{mode:0o600});}}catch{}
     const usedOfficial=Boolean(officialPdf);
-    if(!usedOfficial){
+    if(!isN5&&!usedOfficial){
       const bounds=[[75,1090,860,65],[75,1160,860,66],[75,1227,860,70],[75,1297,860,80]];
       review.crops=review.crops.map(c=>{
         const i=["v11","v12","v13","v14"].indexOf(c.id);
@@ -91,7 +94,8 @@ export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,
     setStage("AUDIO_DECODE");
     const duration=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",audio],{encoding:"utf8",timeout:30000}));
     assert(Number.isFinite(duration)&&duration>=900&&duration<=3600,"AUDIO_DURATION");
-    const audioComparison=await compareAudio(audio,work);
+    execFileSync("ffmpeg",["-v","error","-xerror","-i",audio,"-map","0:a:0","-f","null","-"],{timeout:90000,stdio:"pipe"});
+    const audioComparison=isN5?{verified:false,reason:"NO_AUTHENTICATED_REFERENCE",decodeVerified:true}:await compareAudio(audio,work);
     setStage("RENDER_REVIEW_CROPS");
     const assets=[];
     function asset(id,file,type,ext){
@@ -113,9 +117,9 @@ export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,
       execFileSync("pdftoppm",["-f",String(c.page),"-l",String(c.page),"-singlefile","-scale-to-x",String(c.baseW),"-scale-to-y",String(c.baseH),"-x",String(c.x),"-y",String(c.y),"-W",String(c.w),"-H",String(c.h),"-jpeg","-jpegopt","quality=83",src,preview],{timeout:30000,stdio:"pipe"});
       const pb=readFileSync(preview+".jpg");assert(pb.length<600000,"PREVIEW_LIMIT");
       const index=review.crops.indexOf(c)+1;
-      const old=await db.from("jp_jlpt_import_review_pages").select("page_no").eq("slug",slug).eq("source_sha256",sha(source)).eq("page_no",index).maybeSingle();
+      const old=await db.from("jp_jlpt_import_review_pages").select("page_no").eq("slug",reviewSlug).eq("source_sha256",sha(source)).eq("page_no",index).maybeSingle();
       assert(!old.error,"PREVIEW_READ");
-      if(!old.data){const r=await db.from("jp_jlpt_import_review_pages").insert({slug,source_sha256:sha(source),page_no:index,page_count:review.crops.length,extracted_text:c.id,preview_base64:pb.toString("base64")});assert(!r.error,"PREVIEW_INSERT");}
+      if(!old.data){const r=await db.from("jp_jlpt_import_review_pages").insert({slug:reviewSlug,source_sha256:sha(source),page_no:index,page_count:review.crops.length,extracted_text:c.id,preview_base64:pb.toString("base64")});assert(!r.error,"PREVIEW_INSERT");}
     }
     setStage("R2_PRIVATE_MEDIA");
     let mediaBytes=0;
@@ -126,14 +130,14 @@ export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,
       const g=await s3.send(new GetObjectCommand({Bucket:bucket,Key}));
       const b=Buffer.from(await g.Body.transformToByteArray());assert(sha(b)===item.sha256&&b.length===Body.length,"R2_HASH");mediaBytes+=b.length;
     }
-    const manifest={slug,title:"N4 · Bộ đề chính thức 2012 · 97 câu",periodLabel:"2012 (bộ đề chính thức)",year:2012,level:"N4",expectedCount:97,review:{...review.review,reviewer:"ChatGPT review; crop QA and audio alignment separate",rightsBasis:review.rightsBasis,images:true,audio:true},sources:[{role:"questions",file:"source.pdf",sha256:sha(source)},{role:"answers",file:"source.pdf",sha256:sha(source)},...(officialPdf?[{role:"supplement",file:"official.pdf",sha256:sha(officialPdf)}]:[])],questions:review.questions,assets};
+    const manifest={slug,title:isN5?"N5 12/2012 · 91 câu · 6 câu bổ sung":"N4 · Bộ đề chính thức 2012 · 97 câu",periodLabel:isN5?"2012-12 (6 câu bổ sung)":"2012 (bộ đề chính thức)",year:2012,...(isN5?{month:12}:{}),level,expectedCount:questionCount,review:{...review.review,reviewer:"ChatGPT review; crop QA and audio alignment separate",rightsBasis:review.rightsBasis,images:true,audio:true},sources:[{role:"questions",file:"source.pdf",sha256:sha(source)},{role:"answers",file:"source.pdf",sha256:sha(source)},...(officialPdf?[{role:"supplement",file:"official.pdf",sha256:sha(officialPdf)}]:[])],questions:review.questions,assets};
     // A structural preflight is not visual/audio approval: don't stage into app tables here.
     const m=resolve(work,"manifest.json");writeFileSync(m,JSON.stringify(manifest),{mode:0o600});
     const prepared=prepare(m);
-    assert(prepared.paper.questions.length===97&&prepared.assets.length===16,"PREFLIGHT_COUNT");
+    assert(prepared.paper.questions.length===questionCount&&prepared.assets.length===cropCount+1,"PREFLIGHT_COUNT");
     const status={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:sha(source),officialPdfSha256:officialPdf?sha(officialPdf):null,usedOfficial,audioSha256:sha(originalAudio),durationSeconds:duration,audioComparison,imagesReviewed:false,rightsBasis:review.rightsBasis,publish:false};
-    const old=await db.from("jp_jlpt_import_review_audits").select("slug").eq("slug",slug).eq("source_sha256",sha(source)).maybeSingle();assert(!old.error,"AUDIT_CHECK");
-    if(!old.data){const save=await db.from("jp_jlpt_import_review_audits").insert({slug,source_sha256:sha(source),audit:status});assert(!save.error,"AUDIT_WRITE");}
+    const old=await db.from("jp_jlpt_import_review_audits").select("slug").eq("slug",reviewSlug).eq("source_sha256",sha(source)).maybeSingle();assert(!old.error,"AUDIT_CHECK");
+    if(!old.data){const save=await db.from("jp_jlpt_import_review_audits").insert({slug:reviewSlug,source_sha256:sha(source),audit:status});assert(!save.error,"AUDIT_WRITE");}
     console.log(JSON.stringify({status:"PRIVATE_MEDIA_REVIEW_READY",questions:prepared.paper.questions.length,mediaObjects:assets.length,mediaBytes,durationSeconds:Math.round(duration),audioMatched:audioComparison.verified}));
   }finally{rmSync(work,{recursive:true,force:true});}
 }
