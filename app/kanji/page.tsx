@@ -7,7 +7,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { StudyIconButton } from "@/components/study-tool-panel";
 import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
-import { KanjiWritingPractice } from "@/components/kanji-writing-practice";
+import dynamic from "next/dynamic";
 import { SkeletonGrid } from "@/components/skeleton";
 import { getCached, setCached } from "@/lib/data/client-cache";
 import { getKanjiLevelCounts, listKanjiByLevel, type KanjiRow } from "@/lib/data/kanji-service";
@@ -15,6 +15,10 @@ import { catalogLessonHref, clampLesson, readLessonNumber, getLessonCount, LESSO
 import { createClient } from "@/lib/supabase/client";
 import { JLPT_LEVELS, type JlptLevel } from "@/lib/types";
 import { JLPT_TONES } from "@/lib/ui/jlpt-styles";
+
+const KanjiWritingPractice = dynamic(() => import("@/components/kanji-writing-practice").then(module => module.KanjiWritingPractice), {
+  loading: () => <p role="status" className="text-sm text-muted">Đang mở…</p>,
+});
 
 interface KanjiListCachedData {
   kanjiList: KanjiRow[];

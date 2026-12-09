@@ -9,7 +9,7 @@ import { sortWordsForLessons } from "@/lib/data/vocabulary-lesson-order";
 import { CatalogCard } from "@/components/catalog-card";
 import { LessonNavigator } from "@/components/lesson-navigator";
 import { StatusBadge } from "@/components/status-badge";
-import { VocabularyWritingPractice } from "@/components/vocabulary-writing-practice";
+import dynamic from "next/dynamic";
 import { ScopedAccentDisplay,useAccentBatch } from "@/components/vocabulary-pitch";
 import { VocabularyMora } from "@/components/vocabulary-mora";
 import { accentNotice } from "@/lib/vocabulary-accent";
@@ -28,6 +28,10 @@ import {
   type VocabWord,
 } from "@/lib/types";
 import { JLPT_TONES } from "@/lib/ui/jlpt-styles";
+
+const VocabularyWritingPractice = dynamic(() => import("@/components/vocabulary-writing-practice").then(module => module.VocabularyWritingPractice), {
+  loading: () => <p role="status" className="text-sm text-muted">Đang mở…</p>,
+});
 
 type VocabularyViewMode = "lesson" | "partOfSpeech";
 type PartOfSpeechSelection = PartOfSpeech | "all";

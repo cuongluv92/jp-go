@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { getVocabularyCollection } from "@/lib/data/vocabulary-collections";
@@ -110,12 +109,9 @@ function progressToRow(userId: string, wordId: string, progress: LearningProgres
 const RequestVocabularyContext = createContext<() => void>(() => {});
 
 export function VocabularyProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const isReaderRoute = /^\/(?:exam|denken|login|practice)(?:\/|$)/.test(pathname);
-  const [hasRequestedVocabulary, setHasRequestedVocabulary] = useState(!isReaderRoute);
+  const [hasRequestedVocabulary, setHasRequestedVocabulary] = useState(false);
   const requestVocabulary = useCallback(() => setHasRequestedVocabulary(true), []);
-  // Keep loaded vocabulary and unsaved edits when returning from a reader.
-  if (!isReaderRoute && !hasRequestedVocabulary) setHasRequestedVocabulary(true);
+
 
   const [staticState, setStaticState] = useState<LoadState>("loading");
   const [dbState, setDbState] = useState<LoadState>("loading");
@@ -123,7 +119,9 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
   const [dbAttempt, retryDb] = useState(0);
   const catalogState = staticState === "loading" || dbState === "loading" ? "loading"
     : staticState === "error" || dbState === "error" ? "error" : "ready";
+  const progressRequest = useRef<Promise<{userId: string | null; rows: WordProgressRow[]}> | null>(null);
   const retryCatalog = useCallback(() => {
+    progressRequest.current = null;
     if (staticState === "error") { setStaticState("loading"); retryStatic(n => n + 1); }
     if (dbState === "error") { setDbState("loading"); retryDb(n => n + 1); }
   }, [staticState, dbState]);
@@ -131,9 +129,19 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
   const [words, setWords] = useState<VocabWord[]>([]);
   const [examples, setExamples] = useState<VocabExample[]>([]);
   const userIdRef = useRef<string | null>(null);
+  const loadProgress = useCallback((supabase: ReturnType<typeof createClient>) => {
+    if (!progressRequest.current) {
+      progressRequest.current = (async () => {
+        const { data: { user }, error } = await supabase.auth.getUser();
+        if (error && error.name !== "AuthSessionMissingError") throw error;
+        return { userId: user?.id ?? null, rows: user ? await listAllWordProgress(supabase, user.id) : [] };
+      })();
+    }
+    return progressRequest.current;
+  }, []);
 
   // Nạp N3 tĩnh (JSON ~3MB) bằng import() động, tách khỏi bundle chính —
-  // tự fetch/gộp tiến độ cho đúng các từ N3 vừa nạp (giống loadDbVocab bên
+  // gộp tiến độ dùng chung cho các từ N3 vừa nạp (giống loadDbVocab bên
   // dưới) vì 2 effect chạy song song, không đảm bảo thứ tự.
   useEffect(() => {
     if (!hasRequestedVocabulary) return;
@@ -148,12 +156,9 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
       if (cancelled) return;
 
       let mergedWords = sampleWords;
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (user && !cancelled) {
-        userIdRef.current = user.id;
-        const rows = await listAllWordProgress(supabase, user.id);
+      const { userId, rows } = await loadProgress(supabase);
+      if (userId && !cancelled) {
+        userIdRef.current = userId;
         if (rows.length > 0) {
           const byWordId = new Map<string, WordProgressRow>(rows.map((r: WordProgressRow) => [r.word_id, r]));
           mergedWords = sampleWords.map((w) => {
@@ -174,11 +179,11 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [hasRequestedVocabulary, staticAttempt]);
+  }, [hasRequestedVocabulary, staticAttempt, loadProgress]);
 
   // Nạp từ vựng nội dung DB (N5 trở đi, xem vocab-content-service.ts) và gộp
   // vào cùng danh sách với N3 JSON tĩnh, để mọi UI/luyện tập/ôn tập hiện có
-  // hoạt động chung trên 1 danh sách duy nhất. Tự fetch tiến độ riêng cho
+  // hoạt động chung trên 1 danh sách duy nhất. Dùng chung lần tải tiến độ cho
   // đúng các từ vừa nạp (thay vì dựa vào effect loadStaticN3 phía trên) vì
   // 2 effect chạy song song, không đảm bảo thứ tự — nếu chỉ dựa effect kia,
   // tiến độ của từ N5 có thể bị bỏ sót khi effect kia chạy xong trước lúc
@@ -195,13 +200,10 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         if (!dbWords.length) { setDbState("ready"); return; }
 
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
+        const { userId, rows } = await loadProgress(supabase);
         let mergedWords = dbWords;
-        if (user && !cancelled) {
-          userIdRef.current = user.id;
-          const rows = await listAllWordProgress(supabase, user.id);
+        if (userId && !cancelled) {
+          userIdRef.current = userId;
           if (rows.length > 0) {
             const byWordId = new Map<string, WordProgressRow>(rows.map((r: WordProgressRow) => [r.word_id, r]));
             mergedWords = dbWords.map((w) => {
@@ -230,7 +232,7 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [hasRequestedVocabulary, dbAttempt]);
+  }, [hasRequestedVocabulary, dbAttempt, loadProgress]);
 
   const syncProgress = useCallback((wordId: string, progress: LearningProgress, isHidden: boolean) => {
     const userId = userIdRef.current;
