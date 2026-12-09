@@ -40,12 +40,12 @@ async function diagnose(){
   await check("r2",["R2_ENDPOINT","R2_BUCKET","R2_ACCESS_KEY_ID","R2_SECRET_ACCESS_KEY"],async()=>{
     const {S3Client,ListObjectsV2Command}=await import("@aws-sdk/client-s3");
     const url=new URL(requireEnv("R2_ENDPOINT"));
-    assert(url.protocol==="https:"&&/^[a-f0-9]{32}\\.r2\\.cloudflarestorage\\.com$/.test(url.hostname)&&url.pathname==="/"&&!url.username&&!url.password&&!url.search&&!url.hash,"INVALID_ENDPOINT");
+  assert(url.protocol==="https:"&&/^[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(url.hostname)&&url.pathname==="/"&&!url.username&&!url.password&&!url.search&&!url.hash,"INVALID_ENDPOINT");
     const client=new S3Client({endpoint:url.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
     try{await client.send(new ListObjectsV2Command({Bucket:requireEnv("R2_BUCKET"),MaxKeys:1,Prefix:"private-jlpt/"}),{abortSignal:AbortSignal.timeout(20000)});return {status:"read_ok",writeTested:false};}finally{client.destroy();}
   });
   await check("dropbox",["DROPBOX_APP_KEY","DROPBOX_APP_SECRET","DROPBOX_REFRESH_TOKEN","DROPBOX_SOURCE_ROOT"],async()=>{
-    const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\\/$/,"");
+  const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\/$/,"");
     assert(root.startsWith("/")&&!root.includes(".."),"INVALID_ROOT");
     const resp=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:requireEnv("DROPBOX_REFRESH_TOKEN"),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
     assert(resp.ok,"AUTH_FAILED");
