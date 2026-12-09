@@ -76,30 +76,32 @@ export default function PracticePage() {
 
 function PaperShelf({ userId }: { userId: string | null }) {
   const [level, setLevel] = useState<JlptLevel>("N5");
-  const [papers, setPapers] = useState<{ slug:string; title:string; level:string }[]>([]);
+  const [papers, setPapers] = useState<Partial<Record<JlptLevel, { slug:string; title:string }[]>>>({});
+  const loadingLevel = papers[level] === undefined;
   const [status, setStatus] = useState("Đang tải kho đề…");
   useEffect(() => {
-    if (!userId) return;
+    if (!userId || !loadingLevel) return;
     let active = true;
-    void createClient().from("jp_private_papers").select("slug,title,level").eq("ready",true).order("slug")
+    setStatus("Đang tải kho đề…");
+    void createClient().from("jp_private_papers").select("slug,title").eq("ready",true).eq("level",level).order("slug")
       .then(({data,error}) => {
         if (!active) return;
-        setPapers(data ?? []);
+        if (!error) setPapers(previous => ({...previous, [level]: data ?? []}));
         setStatus(error ? "Chưa tải được kho đề." : "");
       });
     return () => { active=false; };
-  },[userId]);
-  const available = papers.filter(p => p.level===level);
+  },[userId,level,loadingLevel]);
+  const available = papers[level] ?? [];
   return <section className="space-y-3">
     <SegmentedTabs value={level} onChange={setLevel} options={JLPT_LEVELS.map(value=>({value,label:value}))} />
     {available.map(p => <article key={p.slug} className="rounded-2xl border border-border bg-surface p-3 shadow-sm">
       <h2 className="mb-2 font-semibold">{p.title}</h2>
       <div className="grid grid-cols-2 gap-2">{(["theory","listening"] as const).map(part=>
-        <Link key={part} href={`/practice/private/${p.slug}?part=${part}`} className="rounded-xl border border-border bg-accent-soft px-2 py-2 text-center text-sm font-semibold text-accent">
+        <Link key={part} prefetch={false} href={`/practice/private/${p.slug}?part=${part}`} className="rounded-xl border border-border bg-accent-soft px-2 py-2 text-center text-sm font-semibold text-accent">
           {part==="theory" ? "Lý thuyết" : "Nghe hiểu"}
         </Link>)}</div>
     </article>)}
-    {available.length===0 && <p className="text-sm text-muted">{status || `Chưa có đề thật ${level}.`}</p>}
+    {available.length===0 && <p className="text-sm text-muted">{loadingLevel ? status || "Đang tải kho đề…" : `Chưa có đề thật ${level}.`}</p>}
   </section>;
 }
 

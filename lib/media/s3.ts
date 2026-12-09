@@ -12,7 +12,10 @@ export function readMediaCatalog(raw: string | undefined) {
   return catalogSchema.parse(raw ? JSON.parse(raw) : {});
 }
 
+let storage: { bucket: string; client: S3Client } | undefined;
+
 function mediaStorage() {
+  if (storage) return storage;
   const endpoint = process.env.MEDIA_S3_ENDPOINT;
   const bucket = process.env.MEDIA_BUCKET;
   const accessKeyId = process.env.MEDIA_READ_ACCESS_KEY_ID;
@@ -34,7 +37,8 @@ function mediaStorage() {
     responseChecksumValidation: "WHEN_REQUIRED",
     credentials: { accessKeyId, secretAccessKey },
   });
-  return { bucket, client };
+  storage = { bucket, client };
+  return storage;
 }
 
 export async function signMediaObject(key: string, expiresIn: number) {

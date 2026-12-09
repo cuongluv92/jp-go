@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -155,7 +155,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const [selected,setSelected]=useState("");
   const openRun=history.find(r=>!r.completed_at);
   const run=history.find(r=>r.id===selected) ?? openRun ?? history[0];
-  const entries=paper.questions.map((question,index)=>({question,index})).filter(({question})=>belongsToPart(question.section,part));
+  const entries=useMemo(() => paper.questions.map((question,index)=>({question,index})).filter(({question})=>belongsToPart(question.section,part)), [paper.questions,part]);
   const responses=new Map(run?.jp_private_paper_responses.map(r=>[r.question_index,r.choice]));
   const [position,setPosition]=useState(0);
   const [wrongOnly,setWrongOnly]=useState(false);
@@ -181,9 +181,15 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
     clock.current={server:Date.parse(serverNow),mono:performance.now()};
     const tick=()=>{const c=clock.current;if(c) setNow(c.server+performance.now()-c.mono);};
     tick();
-    const interval=window.setInterval(tick,250);
-    return ()=>window.clearInterval(interval);
+
   },[canSync,serverNow]);
+  useEffect(()=>{
+    if(!canSync || !deadline || submitted || expired) return;
+    const tick=()=>{const c=clock.current;if(c) setNow(c.server+performance.now()-c.mono);};
+    tick();
+    const interval=window.setInterval(tick, 500);
+    return ()=>window.clearInterval(interval);
+  },[canSync,deadline,submitted,expired]);
   const refreshTimed=async()=>{
     if(!canSync||saving.current||syncInFlight.current) return;
     const rev=revision.current;
@@ -310,7 +316,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
         const correct=done && responses.get(item.index)===item.question.answer;
         const tone=submitted?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
         const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
-        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} disabled={busy} style={{minWidth:0,minHeight:34,width:"100%",boxSizing:"border-box",padding:0}} className={`h-[34px] max-w-full rounded-md border text-xs tabular-nums font-semibold ${tone} ${submitted&&i===current?"ring-1 ring-inset ring-accent":""}`}>{i+1}</button>;
+        return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} style={{minWidth:0,minHeight:34,width:"100%",boxSizing:"border-box",padding:0}} className={`h-[34px] max-w-full rounded-md border text-xs tabular-nums font-semibold ${tone} ${submitted&&i===current?"ring-1 ring-inset ring-accent":""}`}>{i+1}</button>;
       })}</div></div>)}
     </details>
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -336,7 +342,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
       const target=visible[visible.indexOf(current)+step];
-      return <button key={step} className={button} disabled={target===undefined || busy} onClick={()=>setPosition(target)}>{step<0?"← Câu trước":"Câu tiếp →"}</button>;
+      return <button key={step} className={button} disabled={target===undefined} onClick={()=>setPosition(target)}>{step<0?"← Câu trước":"Câu tiếp →"}</button>;
     })}{submitted?<button type="button" disabled={busy} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>void save("restart")}>{openRun?"Tiếp tục":"Làm lại"}</button>:<button type="button" disabled={locked || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>{if(window.confirm( answered<entries.length?`Còn ${entries.length-answered} câu chưa trả lời. Bạn muốn nộp bài?`:"Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
     </>}
   </main>;
