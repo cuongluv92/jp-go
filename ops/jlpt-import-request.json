@@ -1,5 +1,4 @@
 {
-  "mode": "probe",
-  "slug": "n5-2012-12",
-  "requestId": "full-read-probe-20261209"
+  "mode": "diagnose",
+  "requestId": "post-folder-move-20261209"
 }
