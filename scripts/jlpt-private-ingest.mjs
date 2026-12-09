@@ -1,5 +1,5 @@
 // Only sanitized status codes and aggregate counts may reach public Actions logs.
-import { createHash } from "node:crypto";
+import { createHash, createCipheriv, createDecipheriv, randomBytes, hkdfSync } from "node:crypto";
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync, appendFileSync } from "node:fs";
 import { resolve, dirname, relative, isAbsolute } from "node:path";
 import { tmpdir } from "node:os";
@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
-  if(!r || !["disabled","probe","import","diagnose"].includes(r.mode)) throw Error("INVALID_MODE");
-  if(r.mode==="disabled"||r.mode==="diagnose") return r;
+  if(!r || !["disabled","probe","import","diagnose","bootstrap"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
@@ -35,6 +35,64 @@ export function sourcePaths(raw) {
 const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
 const assert=(v,code)=>{if(!v) throw Error(code);};
 let stage="REQUEST";
+// Offline OAuth credential is stored only as authenticated ciphertext in the private bucket.
+// Both independent environment secrets are needed to decrypt it. No token is printed.
+const TOKEN_KEY="internal/jlpt-import/dropbox-refresh-v1.enc";
+function tokenKey(){
+  return Buffer.from(hkdfSync("sha256",Buffer.from(requireEnv("DROPBOX_APP_SECRET")+"\0"+requireEnv("R2_SECRET_ACCESS_KEY")),Buffer.from("jp-go-jlpt-oauth-v1"),Buffer.from(requireEnv("DROPBOX_APP_KEY")),32));
+}
+export function encryptRefresh(token,key){
+  assert(typeof token==="string"&&token.length>0&&token.length<8192,"INVALID_REFRESH");
+  const iv=randomBytes(12),cipher=createCipheriv("aes-256-gcm",key,iv);
+  cipher.setAAD(Buffer.from(TOKEN_KEY));
+  return Buffer.concat([iv,cipher.update(token,"utf8"),cipher.final(),cipher.getAuthTag()]);
+}
+export function decryptRefresh(data,key){
+  assert(data.length>28&&data.length<8220,"INVALID_CIPHERTEXT");
+  const dec=createDecipheriv("aes-256-gcm",key,data.subarray(0,12));
+  dec.setAAD(Buffer.from(TOKEN_KEY));dec.setAuthTag(data.subarray(-16));
+  return Buffer.concat([dec.update(data.subarray(12,-16)),dec.final()]).toString("utf8");
+}
+async function oauthStorage(){
+  const {S3Client,GetObjectCommand,PutObjectCommand}=await import("@aws-sdk/client-s3");
+  const url=new URL(requireEnv("R2_ENDPOINT"));
+  assert(url.protocol==="https:"&&/^[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(url.hostname)&&url.pathname==="/"&&!url.username&&!url.password&&!url.search&&!url.hash,"INVALID_R2_ENDPOINT");
+  const Bucket=requireEnv("R2_BUCKET");
+  const client=new S3Client({endpoint:url.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
+  return {client,async read(){
+    let g;try{g=await client.send(new GetObjectCommand({Bucket,Key:TOKEN_KEY}),{abortSignal:AbortSignal.timeout(20000)});}catch(e){if(e?.$metadata?.httpStatusCode===404)return null;throw e;}
+    assert(g.ContentLength>28&&g.ContentLength<8220,"INVALID_CIPHERTEXT");
+    return decryptRefresh(Buffer.from(await g.Body.transformToByteArray()),tokenKey());
+  },async save(token){
+    const Body=encryptRefresh(token,tokenKey());
+    await client.send(new PutObjectCommand({Bucket,Key:TOKEN_KEY,Body,ContentType:"application/octet-stream",IfNoneMatch:"*"}),{abortSignal:AbortSignal.timeout(20000)});
+  }};
+}
+async function getRefresh(){
+  if(process.env.DROPBOX_REFRESH_TOKEN)return process.env.DROPBOX_REFRESH_TOKEN;
+  const store=await oauthStorage();
+  try{const token=await store.read();assert(token,"OFFLINE_TOKEN_MISSING");return token;}finally{store.client.destroy();}
+}
+async function exchange(grant){
+  const res=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({...grant,client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
+  assert(res.ok,"DROPBOX_OAUTH_REJECTED");return await res.json();
+}
+async function bootstrap(){
+  stage="OAUTH_STORAGE";
+  const store=await oauthStorage();
+  try{
+    const existing=await store.read();
+    if(existing){stage="OAUTH_VERIFY";const out=await exchange({grant_type:"refresh_token",refresh_token:existing});assert(out.access_token,"NO_ACCESS_TOKEN");console.log("DROPBOX_OFFLINE_TOKEN_ALREADY_VERIFIED");return;}
+    stage="OAUTH_EXCHANGE";
+    const out=await exchange({grant_type:"authorization_code",code:requireEnv("DROPBOX_AUTH_CODE")});
+    assert(out.refresh_token,"NO_REFRESH_TOKEN");
+    stage="OAUTH_SAVE";await store.save(out.refresh_token);
+    const saved=await store.read();assert(saved===out.refresh_token,"TOKEN_READBACK_FAILED");
+    stage="OAUTH_VERIFY";const test=await exchange({grant_type:"refresh_token",refresh_token:saved});assert(test.access_token,"NO_ACCESS_TOKEN");
+    console.log("DROPBOX_OFFLINE_TOKEN_SAVED_AND_VERIFIED");
+  }finally{store.client.destroy();}
+}
+
 // Read-only independent checks: never print credentials, object names, document contents or API errors.
 async function diagnose(){
   const result={mode:"diagnose",importEnabled:process.env.JLPT_IMPORT_ENABLED==="yes"};
@@ -51,10 +109,10 @@ async function diagnose(){
     const client=new S3Client({endpoint:url.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
     try{await client.send(new ListObjectsV2Command({Bucket:requireEnv("R2_BUCKET"),MaxKeys:1,Prefix:"private-jlpt/"}),{abortSignal:AbortSignal.timeout(20000)});return {status:"read_ok",writeTested:false};}finally{client.destroy();}
   });
-  await check("dropbox",["DROPBOX_APP_KEY","DROPBOX_APP_SECRET","DROPBOX_REFRESH_TOKEN","DROPBOX_SOURCE_ROOT"],async()=>{
+  await check("dropbox",["DROPBOX_APP_KEY","DROPBOX_APP_SECRET","DROPBOX_SOURCE_ROOT"],async()=>{
   const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
     
-    const resp=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:requireEnv("DROPBOX_REFRESH_TOKEN"),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
+    const resp=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:await getRefresh(),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
     assert(resp.ok,"AUTH_FAILED");
     const {access_token:token}=await resp.json();assert(token,"NO_TOKEN");
     const meta=await fetch("https://api.dropboxapi.com/2/files/get_metadata",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:paths.pilot+"/2012年12月/N5-2012年12月.pdf"}),signal:AbortSignal.timeout(20000),redirect:"error"});
@@ -81,6 +139,7 @@ async function main(){
   if(r.mode==="disabled") return;
   assert(process.env.GITHUB_REF==="refs/heads/main","WRONG_BRANCH");
   if(r.mode==="diagnose"){await diagnose();return;}
+  if(r.mode==="bootstrap"){await bootstrap();return;}
   assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
   stage="CONFIG";
   const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
@@ -98,7 +157,7 @@ async function main(){
   const db=createClient(supabaseUrl.origin,requireEnv("SUPABASE_IMPORT_KEY"),{auth:{persistSession:false,autoRefreshToken:false}});
   const s3=new S3Client({endpoint:endpoint.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
   stage="DROPBOX_AUTH";
-  const tokenResponse=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:requireEnv("DROPBOX_REFRESH_TOKEN"),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
+  const tokenResponse=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:await getRefresh(),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
   assert(tokenResponse.ok,"DROPBOX_AUTH_FAILED");
   const {access_token:token}=await tokenResponse.json();assert(token,"DROPBOX_NO_TOKEN");
   let total=0,files=0;
