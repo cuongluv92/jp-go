@@ -55,3 +55,14 @@ test("select one private PDF without confusing levels or answers",()=>{
   for(const slug of ["n5-2013-07","n4-2013-12","n3-2018","n2-2022-07","n1-2023-12"])assert.equal(validateRequest({mode:"extract",slug,requestId:"test"}).slug,slug);
   assert.throws(()=>validateRequest({mode:"extract",slug:"n5-2010-2011",requestId:"test"}));
 });
+
+import { selectSourceAudio } from "./jlpt-private-ingest.mjs";
+test("generic private audio selection rejects multiple versions or missing levels",()=>{
+  const file=name=>({".tag":"file",name});
+  const docs=[file("Nghe N5-2013年7月.mp3"),file("Nghe N4-2013年7月.m4a"),file("N5.pdf")];
+  assert.equal(selectSourceAudio(docs,"N5"),"Nghe N5-2013年7月.mp3");
+  assert.equal(selectSourceAudio(docs,"N4"),"Nghe N4-2013年7月.m4a");
+  assert.throws(()=>selectSourceAudio(docs,"N1"));
+  assert.throws(()=>selectSourceAudio([...docs,file("N5-alt.ogg")],"N5"));
+  assert.equal(validateRequest({mode:"review_media",slug:"n5-2013-07",requestId:"test"}).mode,"review_media");
+});
