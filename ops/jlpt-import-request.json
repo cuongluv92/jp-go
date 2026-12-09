@@ -1,4 +1,5 @@
 {
-  "mode": "disabled",
-  "requestId": "n4-2012-source-review-complete"
+  "mode": "review_media",
+  "slug": "n4-2012",
+  "requestId": "n4-2012-media-review-1"
 }
