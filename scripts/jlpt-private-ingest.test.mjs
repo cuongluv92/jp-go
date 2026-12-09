@@ -87,3 +87,13 @@ test("local technical QA is restricted to 2021 draft sources and cannot publish"
  assert.deepEqual(validateRequest(good),good);
  for(const bad of [{...good,slug:"n4-2018"},{...good,mode:"import"},{...good,mode:"disabled"},{...good,localQaSha:"bad"},{...good,referenceAuditSha:"a".repeat(64)}])assert.throws(()=>validateRequest(bad));
 });
+
+import { periodFolder } from "./jlpt-private-ingest.mjs";
+test("N3 folder aliases are fixed and leave other levels unchanged",()=>{
+ assert.equal(periodFolder("/JLPT/N3","n3-2018-07"),"/JLPT/N3/N3 7-2018");
+ assert.equal(periodFolder("/JLPT/N3","n3-2023-12"),"/JLPT/N3/N3_12-2023");
+ assert.equal(periodFolder("/JLPT/N3","n3-2024-07"),"/JLPT/N3/N3 T7-2024");
+ assert.equal(periodFolder("/JLPT/n5-n4","n4-2023-07"),"/JLPT/n5-n4/2023年7月");
+ assert.equal(periodFolder("/JLPT/N2","n2-2022-12"),"/JLPT/N2/2022年12月");
+ assert.throws(()=>periodFolder("/JLPT/N3","../private"));
+});
