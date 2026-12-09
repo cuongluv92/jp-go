@@ -12,7 +12,8 @@ export function validateRequest(r) {
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
-  if(["probe","extract"].includes(r.mode) && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
+  if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
+  if(r.mode==="extract" && !["n5-2012-12","n4-2012-12"].includes(r.slug)) throw Error("EXTRACT_NOT_CONFIGURED");
   return r;
 }
 const MAX_BYTES=150*1024*1024, MAX_OBJECTS=100, MAX_QUESTIONS=200;
@@ -189,7 +190,8 @@ async function main(){
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
   if(r.mode==="extract"){
     stage="EXTRACT_SOURCE";
-    const pdf=await download(paths.pilot+"/2012年12月/N5-2012年12月.pdf");
+    const level=r.slug.startsWith("n4-")?"N4":"N5";
+    const pdf=await download(paths.pilot+"/2012年12月/"+level+"-2012年12月.pdf");
     assert(pdf.subarray(0,5).toString()==="%PDF-","SOURCE_FORMAT");
     const hash=sha(pdf);
     const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-review-"));
