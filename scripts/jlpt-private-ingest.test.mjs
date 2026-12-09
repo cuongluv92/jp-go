@@ -42,3 +42,16 @@ test("encrypted OAuth token round trip and tampering rejection",()=>{
   assert.equal(validateRequest({mode:"bootstrap"}).mode,"bootstrap");
   assert.deepEqual(sourcePaths("/JLPT"),{pilot:"/JLPT/n5-n4",reviewed:"/JLPT/reviewed"});
 });
+
+import { selectExtractPdf } from "./jlpt-private-ingest.mjs";
+test("select one private PDF without confusing levels or answers",()=>{
+  const file=name=>({".tag":"file",name});
+  const docs=[file("2013年7月N5真题 [Edited].pdf"),file("N4-2013年7月.pdf"),file("Đáp án N5.pdf"),file("Nghe N5.mp3")];
+  assert.equal(selectExtractPdf(docs,"N5"),"2013年7月N5真题 [Edited].pdf");
+  assert.equal(selectExtractPdf(docs,"N4"),"N4-2013年7月.pdf");
+  assert.throws(()=>selectExtractPdf(docs,"N1"));
+  assert.throws(()=>selectExtractPdf([...docs,file("N5-other.pdf")],"N5"));
+  assert.throws(()=>selectExtractPdf([file("../N5.pdf")],"N5"));
+  for(const slug of ["n5-2013-07","n4-2013-12","n3-2018","n2-2022-07","n1-2023-12"])assert.equal(validateRequest({mode:"extract",slug,requestId:"test"}).slug,slug);
+  assert.throws(()=>validateRequest({mode:"extract",slug:"n5-2010-2011",requestId:"test"}));
+});
