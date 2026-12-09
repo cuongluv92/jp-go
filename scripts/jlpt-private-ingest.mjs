@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
-  if(!r || !["disabled","probe","import"].includes(r.mode)) throw Error("INVALID_MODE");
-  if(r.mode==="disabled") return r;
+  if(!r || !["disabled","probe","import","diagnose"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(r.mode==="disabled"||r.mode==="diagnose") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
@@ -28,6 +28,43 @@ export function safeRelative(name) {
 const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
 const assert=(v,code)=>{if(!v) throw Error(code);};
 let stage="REQUEST";
+// Read-only independent checks: never print credentials, object names, document contents or API errors.
+async function diagnose(){
+  const result={mode:"diagnose",importEnabled:process.env.JLPT_IMPORT_ENABLED==="yes"};
+  const has=k=>Boolean(process.env[k]);
+  async function check(name,keys,fn){
+    const missing=keys.filter(k=>!has(k));
+    if(missing.length){result[name]={status:"missing",missing};return;}
+    try{result[name]=await fn();}catch{result[name]={status:"failed"};}
+  }
+  await check("r2",["R2_ENDPOINT","R2_BUCKET","R2_ACCESS_KEY_ID","R2_SECRET_ACCESS_KEY"],async()=>{
+    const {S3Client,ListObjectsV2Command}=await import("@aws-sdk/client-s3");
+    const url=new URL(requireEnv("R2_ENDPOINT"));
+    assert(url.protocol==="https:"&&/^[a-f0-9]{32}\\.r2\\.cloudflarestorage\\.com$/.test(url.hostname)&&url.pathname==="/"&&!url.username&&!url.password&&!url.search&&!url.hash,"INVALID_ENDPOINT");
+    const client=new S3Client({endpoint:url.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
+    try{await client.send(new ListObjectsV2Command({Bucket:requireEnv("R2_BUCKET"),MaxKeys:1,Prefix:"private-jlpt/"}),{abortSignal:AbortSignal.timeout(20000)});return {status:"read_ok",writeTested:false};}finally{client.destroy();}
+  });
+  await check("dropbox",["DROPBOX_APP_KEY","DROPBOX_APP_SECRET","DROPBOX_REFRESH_TOKEN","DROPBOX_SOURCE_ROOT"],async()=>{
+    const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\\/$/,"");
+    assert(root.startsWith("/")&&!root.includes(".."),"INVALID_ROOT");
+    const resp=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:requireEnv("DROPBOX_REFRESH_TOKEN"),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
+    assert(resp.ok,"AUTH_FAILED");
+    const {access_token:token}=await resp.json();assert(token,"NO_TOKEN");
+    const meta=await fetch("https://api.dropboxapi.com/2/files/get_metadata",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:root+"/2012年12月/N5-2012年12月.pdf"}),signal:AbortSignal.timeout(20000),redirect:"error"});
+    assert(meta.ok,"METADATA_FAILED");
+    const m=await meta.json();assert(m.size>0,"EMPTY_SOURCE");return {status:"metadata_ok",bytes:m.size,downloadTested:false};
+  });
+  await check("supabase",["SUPABASE_URL","SUPABASE_IMPORT_KEY","JLPT_IMPORT_OWNER"],async()=>{
+    const url=new URL(requireEnv("SUPABASE_URL"));
+    assert(url.protocol==="https:"&&url.hostname==="frqujwlswqmtsxnqnwwc.supabase.co"&&url.pathname==="/"&&!url.username&&!url.password&&!url.search&&!url.hash,"INVALID_TARGET");
+    const {createClient}=await import("@supabase/supabase-js");
+    const db=createClient(url.origin,requireEnv("SUPABASE_IMPORT_KEY"),{auth:{persistSession:false,autoRefreshToken:false}});
+    const {data,error}=await db.from("jp_private_papers").select("id").eq("owner_id",requireEnv("JLPT_IMPORT_OWNER")).eq("slug","n5-2010-2011").eq("ready",true).maybeSingle();
+    assert(!error&&data,"PAPER_NOT_FOUND");return {status:"read_ok",writeTested:false};
+  });
+  console.log("JLPT_DIAGNOSTICS "+JSON.stringify(result));
+  if(!result.importEnabled||result.r2.status!=="read_ok"||result.dropbox.status!=="metadata_ok"||result.supabase.status!=="read_ok")process.exitCode=1;
+}
 async function main(){
   const r=validateRequest(JSON.parse(readFileSync("ops/jlpt-import-request.json","utf8")));
   if(process.argv.includes("--request")){
@@ -36,6 +73,7 @@ async function main(){
   }
   if(r.mode==="disabled") return;
   assert(process.env.GITHUB_REF==="refs/heads/main","WRONG_BRANCH");
+  if(r.mode==="diagnose"){await diagnose();return;}
   assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
   stage="CONFIG";
   const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\/$/,"");
