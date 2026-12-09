@@ -35,12 +35,23 @@ function fingerprint(path){
  const a=new Uint32Array(b.length/4);for(let i=0;i<a.length;i++)a[i]=b.readUInt32LE(i*4);return a;
 }
 async function boundedDownload(url){
- const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(60000),headers:{Accept:"audio/mpeg,application/octet-stream"}});
+ const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(25000),headers:{Accept:"audio/mpeg,application/octet-stream"}});
  check(r.ok&&r.body,"REFERENCE_HTTP_FAILED");
  const len=Number(r.headers.get("content-length")??0);check(len<=MAX,"REFERENCE_SIZE");
  const chunks=[];let size=0;const reader=r.body.getReader();
  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;check(size<=MAX,"REFERENCE_SIZE");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
  check(size>=100000,"REFERENCE_EMPTY");return Buffer.concat(chunks);
+}
+// Retry only independently known official JLPT hosts. No arbitrary redirects or credentials.
+async function downloadOfficialSection(level, part){
+ const hosts=["www.jlpt.jp","ns2.jlpt.jp","ftp.jlpt.jp","pop.jlpt.jp"];
+ check(["N4","N5"].includes(level)&&Number.isInteger(part)&&part>=1&&part<=4,"REFERENCE_SCOPE");
+ for(const host of hosts){
+  const url="https://"+host+"/samples/sample2018/mp3/"+level+"Q"+part+".mp3";
+  try{return {url,data:await boundedDownload(url)};}
+  catch(e){console.log(JSON.stringify({status:"REFERENCE_FETCH_UNAVAILABLE",host,level,part,reason:e?.name==="TimeoutError"?"TIMEOUT":e?.message==="REFERENCE_HTTP_FAILED"?"HTTP_ERROR":e?.message==="REFERENCE_EMPTY"?"EMPTY":e?.message==="REFERENCE_SIZE"?"SIZE_LIMIT":"NETWORK_OR_REDIRECT"}));}
+ }
+ throw Error("ALL_OFFICIAL_HOSTS_UNAVAILABLE");
 }
 export async function verifyOfficialAudio({db,s3,bucket,GetObjectCommand,slug,reviewHash,setStage}){
  check(["n4-2018","n5-2018"].includes(slug)&&/^[0-9a-f]{64}$/.test(reviewHash),"REFERENCE_SCOPE");
@@ -57,8 +68,7 @@ export async function verifyOfficialAudio({db,s3,bucket,GetObjectCommand,slug,re
   setStage("REFERENCE_OWNER_FINGERPRINT");const owner=fingerprint(local);
   const refs=[],sources=[];const level=slug.slice(0,2).toUpperCase();
   for(let i=1;i<=4;i++){
-   setStage("REFERENCE_OFFICIAL_DOWNLOAD");const url="https://www.jlpt.jp/samples/sample2018/mp3/"+level+"Q"+i+".mp3";
-   const data=await boundedDownload(url);const path=resolve(work,"ref"+i+".mp3");writeFileSync(path,data,{mode:0o600});
+   setStage("REFERENCE_OFFICIAL_DOWNLOAD");const {url,data}=await downloadOfficialSection(level,i);const path=resolve(work,"ref"+i+".mp3");writeFileSync(path,data,{mode:0o600});
    setStage("REFERENCE_OFFICIAL_FINGERPRINT");refs.push(fingerprint(path));sources.push({url,sha256:sha(data),bytes:data.length});rmSync(path);
   }
   setStage("REFERENCE_ALIGNMENT");const comparison=compareFour(owner,refs);
