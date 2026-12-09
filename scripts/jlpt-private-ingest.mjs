@@ -14,7 +14,7 @@ export function validateRequest(r) {
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
   if(r.mode==="extract" && !/^n[1-5]-20\d{2}(?:-(?:07|12))?$/.test(r.slug)) throw Error("EXTRACT_PERIOD_INVALID");
-  if(r.mode==="review_media" && !["n4-2012","n5-2012-12"].includes(r.slug)) throw Error("REVIEW_NOT_CONFIGURED");
+  if(r.mode==="review_media" && !/^n[1-5]-20\d{2}(?:-(?:07|12))?$/.test(r.slug)) throw Error("REVIEW_PERIOD_INVALID");
   return r;
 }
 const MAX_BYTES=150*1024*1024, MAX_OBJECTS=100, MAX_QUESTIONS=200;
@@ -39,6 +39,11 @@ export function sourcePaths(raw) {
 export function selectExtractPdf(entries,level){
   const candidates=entries.filter(e=>e[".tag"]==="file" && typeof e.name==="string" && new RegExp("(?:^|[^A-Za-z0-9])"+level+"(?![0-9])","i").test(e.name) && /\.pdf$/i.test(e.name) && !/đáp án|dap an|script|answer|解答|答案|听力原文|聴解原文/i.test(e.name));
   if(candidates.length!==1) throw Error("SOURCE_PDF_AMBIGUOUS_OR_MISSING");
+  return safeRelative(candidates[0].name);
+}
+export function selectSourceAudio(entries,level){
+  const candidates=entries.filter(e=>e[".tag"]==="file" && typeof e.name==="string" && new RegExp("(?:^|[^A-Za-z0-9])"+level+"(?![0-9])","i").test(e.name) && /\.(mp3|m4a|ogg)$/i.test(e.name));
+  if(candidates.length!==1) throw Error("SOURCE_AUDIO_AMBIGUOUS_OR_MISSING");
   return safeRelative(candidates[0].name);
 }
 const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
@@ -191,21 +196,12 @@ async function main(){
     try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=meta.size&&total+n<=MAX_BYTES,"SOURCE_SIZE_LIMIT");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
     const b=Buffer.concat(chunks);assert(b.length===meta.size&&dropboxHash(b)===meta.content_hash,"DROPBOX_HASH_MISMATCH");total+=b.length;return b;
   }
-  stage="DB_CHECK";
-  const existing=await db.from("jp_private_papers").select("id,ready,level,questions").eq("owner_id",owner).eq("slug",r.slug).maybeSingle();
-  assert(!existing.error,"DB_READ_FAILED");
-  if(existing.data?.ready){console.log("ALREADY_READY");return;}
-  if(r.mode==="review_media"){
-    const {reviewMedia}=await import("./jlpt-review-media.mjs");
-    await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner,requestedSlug:r.slug});return;
-  }
-  if(r.mode==="extract"){
-    stage="EXTRACT_SOURCE";
+  async function periodSources(){
     const [levelCode,year,month]=r.slug.split("-");
     const level=levelCode.toUpperCase();
     const base=Number(levelCode[1])>=4?paths.pilot:paths.reviewed.replace(/\/reviewed$/,"")+"/"+level;
     const folder=base+"/"+year+"年"+(month?Number(month)+"月":"");
-    let res=await fetch("https://api.dropboxapi.com/2/files/list_folder",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:folder,recursive:false,limit:100}),signal:AbortSignal.timeout(20000),redirect:"error"});
+    let res=await fetch("https://api.dropboxapi.com/2/files/list_folder",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:folder,recursive:true,limit:100}),signal:AbortSignal.timeout(20000),redirect:"error"});
     assert(res.ok,"SOURCE_LIST_FAILED");
     let listing=await res.json(), entries=listing.entries;
     assert(Array.isArray(entries),"SOURCE_LIST_INVALID");
@@ -214,7 +210,32 @@ async function main(){
       res=await fetch("https://api.dropboxapi.com/2/files/list_folder/continue",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({cursor:listing.cursor}),signal:AbortSignal.timeout(20000),redirect:"error"});
       assert(res.ok,"SOURCE_LIST_FAILED");listing=await res.json();assert(Array.isArray(listing.entries),"SOURCE_LIST_INVALID");entries.push(...listing.entries);
     }
-    const pdf=await download(folder+"/"+selectExtractPdf(entries,level));
+    function checkedPath(name){
+      const matched=entries.filter(e=>e[".tag"]==="file"&&e.name===name);
+      assert(matched.length===1,"SOURCE_FILE_AMBIGUOUS");
+      const p=matched[0].path_display??(folder+"/"+name);
+      assert(typeof p==="string"&&p.toLowerCase().startsWith(folder.toLowerCase()+"/"),"SOURCE_PATH_OUTSIDE_PERIOD");
+      safeRelative(p.slice(folder.length+1));return p;
+    }
+    return {level,year:Number(year),month:month?Number(month):null,pdf:checkedPath(selectExtractPdf(entries,level)),audio:()=>checkedPath(selectSourceAudio(entries,level)),answerFile:name=>checkedPath(safeRelative(name))};
+  }
+  stage="DB_CHECK";
+  const existing=await db.from("jp_private_papers").select("id,ready,level,questions").eq("owner_id",owner).eq("slug",r.slug).maybeSingle();
+  assert(!existing.error,"DB_READ_FAILED");
+  if(existing.data?.ready){console.log("ALREADY_READY");return;}
+  if(r.mode==="review_media"){
+    if(["n4-2012","n5-2012-12"].includes(r.slug)){
+      const {reviewMedia}=await import("./jlpt-review-media.mjs");
+      await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner,requestedSlug:r.slug});return;
+    }
+    assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
+    stage="REVIEW_SOURCE_LIST";
+    await reviewPrivatePeriod({db,download,sourceSet:await periodSources(),s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,slug:r.slug});return;
+  }
+  if(r.mode==="extract"){
+    stage="EXTRACT_SOURCE";
+    const sourceSet=await periodSources();
+    const pdf=await download(sourceSet.pdf);
     assert(pdf.subarray(0,5).toString()==="%PDF-","SOURCE_FORMAT");
     const hash=sha(pdf);
     const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-review-"));
@@ -304,6 +325,81 @@ async function main(){
     console.log(JSON.stringify({status:"STAGED_NOT_PUBLISHED",questions:staged.audit.questionCount,mediaObjects:staged.assets.length,mediaBytes:staged.audit.mediaBytes,sourceBytes:total}));
   }finally{rmSync(work,{recursive:true,force:true});}
 }
+
+/** Generic owner-only media preparation. No publication or public source output. */
+async function reviewPrivatePeriod({db,download,sourceSet,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,slug}){
+  const mediaSlug=slug+"-media";
+  stage="REVIEW_DRAFT";
+  const a=await db.from("jp_jlpt_import_review_audits").select("source_sha256,audit").eq("slug",slug).single();
+  const draft=a.data?.audit,rv=draft?.review;
+  assert(!a.error&&draft?.status==="reviewed_content_pending_audio_media_qa"&&rv?.content===true&&rv?.answers===true&&rv?.usageRights===true&&typeof draft.rightsBasis==="string"&&draft.rightsBasis.length>0,"REVIEW_REQUIRED");
+  assert(Array.isArray(draft.questions)&&draft.questions.length>0&&draft.questions.length<=MAX_QUESTIONS&&Array.isArray(draft.crops)&&draft.crops.length<MAX_OBJECTS&&typeof draft.answerSource==="string"&&draft.answerSource.length>0,"REVIEW_INVALID");
+  assert(Number.isInteger(draft.sourcePageCount)&&draft.sourcePageCount>=1&&draft.sourcePageCount<=120,"PAGE_LIMIT");
+  const prior=await db.from("jp_jlpt_import_review_audits").select("slug").eq("slug",mediaSlug).eq("source_sha256",a.data.source_sha256).maybeSingle();
+  assert(!prior.error,"MEDIA_AUDIT_READ");if(prior.data){console.log("PRIVATE_MEDIA_REVIEW_ALREADY_READY");return;}
+  const work=mkdtempSync(resolve(tmpdir(),"jlpt-review-period-"));
+  try{
+    stage="REVIEW_DOWNLOAD";
+    const pdf=await download(sourceSet.pdf),hash=sha(pdf);
+    assert(pdf.subarray(0,5).toString()==="%PDF-"&&hash===a.data.source_sha256,"SOURCE_CHANGED");
+    writeFileSync(resolve(work,"source.pdf"),pdf,{mode:0o600});
+    const sources=[{role:"questions",file:"source.pdf",sha256:hash}];
+    if(draft.answerFile){
+      assert(typeof draft.answerFile.name==="string"&&/^[a-f0-9]{64}$/.test(draft.answerFile.sha256),"ANSWER_SOURCE_INVALID");
+      const ab=await download(sourceSet.answerFile(draft.answerFile.name));assert(ab.subarray(0,5).toString()==="%PDF-"&&sha(ab)===draft.answerFile.sha256,"ANSWER_SOURCE_CHANGED");
+      writeFileSync(resolve(work,"answers.pdf"),ab,{mode:0o600});sources.push({role:"answers",file:"answers.pdf",sha256:sha(ab)});
+    }else sources.push({role:"answers",file:"source.pdf",sha256:hash});
+    stage="REVIEW_AUDIO_DOWNLOAD";
+    const audioPath=sourceSet.audio(),ext=audioPath.split(".").at(-1).toLowerCase(),audioFile="audio."+ext,ab=await download(audioPath);
+    assert(["mp3","m4a","ogg"].includes(ext),"AUDIO_EXTENSION");writeFileSync(resolve(work,audioFile),ab,{mode:0o600});
+    stage="AUDIO_DECODE";
+    const duration=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",resolve(work,audioFile)],{encoding:"utf8",timeout:30000,stdio:["ignore","pipe","pipe"]}));
+    assert(Number.isFinite(duration)&&duration>=600&&duration<=5400,"AUDIO_DURATION");
+    execFileSync("ffmpeg",["-v","error","-xerror","-i",resolve(work,audioFile),"-map","0:a:0","-f","null","-"],{timeout:120000,stdio:"pipe"});
+    const assets=[],ids=new Set();
+    function asset(id,file,type,extension){
+      assert(/^[a-z][a-z0-9]{1,30}$/.test(id)&&!ids.has(id),"MEDIA_ID");ids.add(id);
+      const body=readFileSync(resolve(work,file)),h=sha(body);assert(body.length>0,"MEDIA_EMPTY");
+      assets.push({localId:id,file,sha256:h,type,objectKey:"private-jlpt/"+slug+"/"+id+"-"+h.slice(0,16)+"."+extension});
+    }
+    asset("audio",audioFile,"audio",ext);
+    stage="RENDER_CROPS";
+    const previews=[];
+    for(const c of draft.crops){
+      assert(/^[a-z][a-z0-9]{1,30}$/.test(c.id)&&c.source==="scan"&&Number.isInteger(c.page)&&c.page>=1&&c.page<=draft.sourcePageCount,"CROP_ID");
+      assert([c.x,c.y,c.w,c.h,c.baseW,c.baseH].every(Number.isInteger)&&c.baseW>=300&&c.baseH>=300&&c.baseW<=3000&&c.baseH<=3000&&c.x>=0&&c.y>=0&&c.w>60&&c.h>30&&c.x+c.w<=c.baseW&&c.y+c.h<=c.baseH,"CROP_BOUNDS");
+      const render=(factor,out,quality)=>execFileSync("pdftoppm",["-f",String(c.page),"-l",String(c.page),"-singlefile","-scale-to-x",String(c.baseW*factor),"-scale-to-y",String(c.baseH*factor),"-x",String(c.x*factor),"-y",String(c.y*factor),"-W",String(c.w*factor),"-H",String(c.h*factor),"-jpeg","-jpegopt","quality="+quality,resolve(work,"source.pdf"),resolve(work,out)],{timeout:30000,stdio:"pipe"});
+      render(2,c.id,94);let img=readFileSync(resolve(work,c.id+".jpg"));assert(img.length>1000&&img.length<2*1024*1024,"CROP_SIZE");asset(c.id,c.id+".jpg","image","jpg");
+      if(img.length>600000){render(1,c.id+"-preview",83);img=readFileSync(resolve(work,c.id+"-preview.jpg"));}
+      assert(img.length>1000&&img.length<=600000,"PREVIEW_SIZE");previews.push({id:c.id,base64:img.toString("base64")});
+    }
+    stage="PREFLIGHT";
+    const level=sourceSet.level,year=sourceSet.year,month=sourceSet.month,period=String(year)+(month?"-"+String(month).padStart(2,"0"):"");
+    const manifest={slug,title:level+" "+(month?String(month).padStart(2,"0")+"/":"")+year+" · Bản kiểm tra · "+draft.questions.length+" câu",periodLabel:period+" (Bản kiểm tra; audio chưa đối chiếu)",year,...(month?{month}:{}),level,expectedCount:draft.questions.length,review:{...rv,images:true,audio:true,rightsBasis:draft.rightsBasis},sources,questions:draft.questions,assets};
+    const manifestPath=resolve(work,"manifest.json");writeFileSync(manifestPath,JSON.stringify(manifest),{mode:0o600});
+    const prepared=prepare(manifestPath);
+    stage="R2_MEDIA_VERIFY";
+    for(const item of assets){
+      const Body=readFileSync(resolve(work,item.file)),Key=item.objectKey;let h;
+      try{h=await s3.send(new HeadObjectCommand({Bucket:bucket,Key}));}catch(e){if(e?.$metadata?.httpStatusCode!==404)throw e;}
+      const ContentType=item.type==="image"?"image/jpeg":ext==="mp3"?"audio/mpeg":ext==="ogg"?"audio/ogg":"audio/mp4";
+      if(!h)await s3.send(new PutObjectCommand({Bucket:bucket,Key,Body,ContentLength:Body.length,ContentType,Metadata:{sha256:item.sha256},IfNoneMatch:"*"}));
+      const g=await s3.send(new GetObjectCommand({Bucket:bucket,Key}));const back=Buffer.from(await g.Body.transformToByteArray());assert(back.length===Body.length&&sha(back)===item.sha256,"R2_HASH_MISMATCH");
+    }
+    stage="PRIVATE_MEDIA_PREVIEWS";
+    for(let i=0;i<previews.length;i++){
+      const p=previews[i],old=await db.from("jp_jlpt_import_review_pages").select("page_no").eq("slug",mediaSlug).eq("source_sha256",hash).eq("page_no",i+1).maybeSingle();
+      assert(!old.error,"PREVIEW_READ");
+      if(!old.data){const w=await db.from("jp_jlpt_import_review_pages").insert({slug:mediaSlug,source_sha256:hash,page_no:i+1,page_count:previews.length,extracted_text:p.id,preview_base64:p.base64});assert(!w.error,"PREVIEW_WRITE");}
+    }
+    const verified=await db.from("jp_jlpt_import_review_pages").select("page_no",{count:"exact",head:true}).eq("slug",mediaSlug).eq("source_sha256",hash);assert(!verified.error&&verified.count===previews.length,"PREVIEW_COUNT");
+    stage="MEDIA_AUDIT";
+    const audit={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:hash,audioSha256:sha(ab),durationSeconds:duration,audioComparison:{decodeVerified:true,verified:false,reason:"NO_AUTHENTICATED_REFERENCE"},imagesReviewed:false,rightsBasis:draft.rightsBasis,publish:false};
+    const save=await db.from("jp_jlpt_import_review_audits").insert({slug:mediaSlug,source_sha256:hash,audit});assert(!save.error,"MEDIA_AUDIT_WRITE");
+    console.log(JSON.stringify({status:"PRIVATE_MEDIA_REVIEW_READY",questions:prepared.paper.questions.length,mediaObjects:assets.length,mediaBytes:prepared.audit.mediaBytes,durationSeconds:Math.round(duration),audioMatched:false}));
+  }finally{rmSync(work,{recursive:true,force:true});}
+}
+
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   main().catch(()=>{console.error("JLPT_IMPORT_FAILED stage="+stage);process.exitCode=1;});
 }
