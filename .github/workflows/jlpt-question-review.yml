@@ -1,0 +1,20 @@
+name: Private JLPT question review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/practice/private/**'
+      - 'ops/sql/jlpt-question-review.sql'
+      - '.github/workflows/jlpt-question-review.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test -- 'app/practice/private/[slug]/question-review.test.ts'
