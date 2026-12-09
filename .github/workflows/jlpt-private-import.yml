@@ -1,0 +1,62 @@
+name: JLPT private import
+on:
+  push:
+    branches: [main, feat/jlpt-private-ingestion]
+    paths:
+      - '.github/workflows/jlpt-private-import.yml'
+      - 'ops/jlpt-import-request.json'
+      - 'scripts/jlpt-private-ingest.mjs'
+      - 'scripts/jlpt-private-ingest.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jlpt-private-import
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      active: ${{ steps.request.outputs.active }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate request and timing (no credentials)
+        run: node --test scripts/jlpt-private-ingest.test.mjs
+      - name: Check request
+        id: request
+        run: node scripts/jlpt-private-ingest.mjs --request
+  import:
+    needs: smoke
+    if: github.ref == 'refs/heads/main' && needs.smoke.outputs.active == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: jlpt-import
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check request
+        id: request
+        run: node scripts/jlpt-private-ingest.mjs --request
+      - name: Install locked dependencies
+        if: steps.request.outputs.active == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify or import one private paper
+        if: steps.request.outputs.active == 'true'
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_SOURCE_ROOT: ${{ vars.DROPBOX_SOURCE_ROOT }}
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_IMPORT_KEY: ${{ secrets.SUPABASE_IMPORT_KEY }}
+          JLPT_IMPORT_OWNER: ${{ secrets.JLPT_IMPORT_OWNER }}
+          JLPT_IMPORT_ENABLED: ${{ vars.JLPT_IMPORT_ENABLED }}
+        run: node scripts/jlpt-private-ingest.mjs
