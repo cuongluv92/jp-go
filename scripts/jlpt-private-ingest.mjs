@@ -1,4 +1,5 @@
 // Only sanitized status codes and aggregate counts may reach public Actions logs.
+import { execFileSync } from "node:child_process";
 import { createHash, createCipheriv, createDecipheriv, randomBytes, hkdfSync } from "node:crypto";
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync, appendFileSync } from "node:fs";
 import { resolve, dirname, relative, isAbsolute } from "node:path";
@@ -7,11 +8,11 @@ import { fileURLToPath } from "node:url";
 import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
-  if(!r || !["disabled","probe","import","diagnose","bootstrap"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract"].includes(r.mode)) throw Error("INVALID_MODE");
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
-  if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
+  if(["probe","extract"].includes(r.mode) && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
   return r;
 }
 const MAX_BYTES=150*1024*1024, MAX_OBJECTS=100, MAX_QUESTIONS=200;
@@ -186,6 +187,43 @@ async function main(){
   const existing=await db.from("jp_private_papers").select("id,ready,level,questions").eq("owner_id",owner).eq("slug",r.slug).maybeSingle();
   assert(!existing.error,"DB_READ_FAILED");
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
+  if(r.mode==="extract"){
+    stage="EXTRACT_SOURCE";
+    const pdf=await download(paths.pilot+"/2012年12月/N5-2012年12月.pdf");
+    assert(pdf.subarray(0,5).toString()==="%PDF-","SOURCE_FORMAT");
+    const hash=sha(pdf);
+    const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-review-"));
+    try{
+      const source=resolve(work,"source.pdf");writeFileSync(source,pdf,{mode:0o600});
+      const info=execFileSync("pdfinfo",[source],{encoding:"utf8",timeout:20000});
+      const count=Number(info.match(/^Pages:\s+(\d+)\s*$/m)?.[1]);
+      assert(Number.isInteger(count)&&count>=1&&count<=120,"PAGE_LIMIT");
+      const old=await db.from("jp_jlpt_import_review_pages").select("page_no,page_count").eq("slug",r.slug).eq("source_sha256",hash);
+      assert(!old.error,"REVIEW_DB_READ_FAILED");
+      const seen=new Set(old.data.map(x=>x.page_no));
+      let textPages=0, previewBytes=0, added=0;
+      for(let page=1;page<=count;page++){
+        if(seen.has(page))continue;
+        stage="EXTRACT_PAGE";
+        const args=["-f",String(page),"-l",String(page)];
+        const txt=execFileSync("pdftotext",[...args,"-layout",source,"-"],{encoding:"utf8",timeout:20000,maxBuffer:100000});
+        const dest=resolve(work,"preview");
+        execFileSync("pdftoppm",[...args,"-singlefile","-scale-to","1600","-jpeg","-jpegopt","quality=75",source,dest],{stdio:"ignore",timeout:20000});
+        const img=readFileSync(dest+".jpg");
+        assert(img.length>0&&img.length<=600000,"PREVIEW_SIZE_LIMIT");
+        previewBytes+=img.length;assert(previewBytes<=24*1024*1024,"REVIEW_TOTAL_SIZE_LIMIT");
+        if(txt.trim().length>0)textPages++;
+        stage="REVIEW_DB_INSERT";
+        const row=await db.from("jp_jlpt_import_review_pages").insert({slug:r.slug,source_sha256:hash,page_no:page,page_count:count,extracted_text:txt,preview_base64:img.toString("base64")});
+        assert(!row.error,"REVIEW_DB_INSERT_FAILED");added++;
+        rmSync(dest+".jpg");
+      }
+      const verified=await db.from("jp_jlpt_import_review_pages").select("page_no",{count:"exact",head:true}).eq("slug",r.slug).eq("source_sha256",hash);
+      assert(!verified.error&&verified.count===count,"REVIEW_COUNT_MISMATCH");
+      console.log(JSON.stringify({status:"PRIVATE_REVIEW_READY",pages:count,added,textPages,previewBytes,sourceBytes:pdf.length}));
+    }finally{rmSync(work,{recursive:true,force:true});}
+    return;
+  }
   if(r.mode==="probe"){
     stage="SOURCE_PROBE";
     const pdf=await download(paths.pilot+"/2012年12月/N5-2012年12月.pdf");
