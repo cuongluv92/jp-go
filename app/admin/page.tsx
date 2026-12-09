@@ -10,7 +10,6 @@ import {
   validateVocabRow,
   vocabRowToWord,
 } from "@/lib/data/excel-import";
-import { buildVocabularyWorkbook, downloadBlob } from "@/lib/data/excel-export";
 import { sampleImportExampleRows, sampleImportRows } from "@/lib/data/sample-import-rows";
 import { listAllVocabQuestions } from "@/lib/data/vocab-content-service";
 import { useVocabulary } from "@/lib/data/vocabulary-context";
@@ -259,6 +258,7 @@ function ExportSection() {
     try {
       const supabase = createClient();
       const vocabQuestions = await listAllVocabQuestions(supabase);
+      const { buildVocabularyWorkbook, downloadBlob } = await import("@/lib/data/excel-export");
       const blob = await buildVocabularyWorkbook(words, examples, vocabQuestions);
       downloadBlob(blob, `jp-go-vocabulary-${new Date().toISOString().slice(0, 10)}.xlsx`);
     } finally {

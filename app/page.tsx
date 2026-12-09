@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { LevelChips } from "@/components/level-chips";
 import { SectionTiles } from "@/components/section-tiles";
 import { StatCard } from "@/components/stat-card";
-import { getCached, setCached } from "@/lib/data/client-cache";
+import { getCached, getFreshCached, setCached } from "@/lib/data/client-cache";
 import { getGrammarLevelCounts } from "@/lib/data/grammar-service";
 import { getKanjiLevelCounts } from "@/lib/data/kanji-service";
 import { getDueWords } from "@/lib/data/selectors";
@@ -40,6 +40,7 @@ export default function HomePage() {
   const [selectedLevel, setSelectedLevel] = useState<JlptLevel>("N5");
 
   useEffect(() => {
+    if (getFreshCached<HomeCachedData>(HOME_CACHE_KEY, 15_000)) return;
     let cancelled = false;
 
     async function load() {

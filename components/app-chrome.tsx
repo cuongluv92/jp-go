@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { BottomNav } from "@/components/bottom-nav";
@@ -40,6 +40,30 @@ function getPageKind(pathname: string): string {
  */
 export function AppChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  useEffect(() => {
+    if (pathname !== "/" && pathname !== "/practice") return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || connection?.effectiveType?.endsWith("2g")) return;
+    const warm = () => router.prefetch(pathname === "/" ? "/practice" : "/");
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(warm, 700);
+    return () => window.clearTimeout(timer);
+  }, [pathname, router]);
+  useEffect(() => {
+    const mode = new URLSearchParams(location.search).get("jp-perf");
+    try {
+      if (mode === "1") sessionStorage.setItem("jp-perf", "1");
+      if (mode === "0") sessionStorage.removeItem("jp-perf");
+      if (sessionStorage.getItem("jp-perf") === "1") void import("@/lib/performance-probe").then(module => module.installPerformanceProbe());
+    } catch { /* Optional diagnostics only. */ }
+  }, [pathname]);
+  useEffect(() => {
+    document.dispatchEvent(new Event("jp-route-commit"));
+  }, [pathname]);
   const isLoginPage = pathname === "/login";
   const isDenkenExamCatalog = pathname === "/denken/kakomon";
   const [preferredLayout, setPreferredLayout] = useState<LayoutMode | null>(null);

@@ -1,4 +1,4 @@
-import ExcelJS from "exceljs";
+import type ExcelJS from "exceljs";
 
 import {
   EXAMPLE_COLUMNS,
@@ -242,7 +242,8 @@ export async function parseVocabWorkbookFile(
   file: File,
 ): Promise<{ headers: string[]; rows: VocabExcelRow[]; exampleRows: ExampleExcelRow[] }> {
   const buffer = await file.arrayBuffer();
-  const workbook = new ExcelJS.Workbook();
+  const { default: runtime } = await import("exceljs");
+  const workbook = new runtime.Workbook();
   await workbook.xlsx.load(buffer);
 
   const vocabSheet = workbook.getWorksheet(EXCEL_SHEET_NAMES.vocab) ?? workbook.worksheets[0];

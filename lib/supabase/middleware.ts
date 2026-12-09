@@ -6,6 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * đăng nhập. Gọi từ middleware.ts ở root — pattern chuẩn @supabase/ssr.
  */
 export async function updateSession(request: NextRequest) {
+  const authStarted = performance.now();
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -41,5 +42,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  const authDuration = Math.round(performance.now() - authStarted);
+  supabaseResponse.headers.set("Server-Timing", `session;dur=${authDuration}`);
   return supabaseResponse;
 }

@@ -11,14 +11,19 @@
  * qua bước "Đang tải..."), đồng thời vẫn fetch ngầm để cập nhật dữ liệu mới
  * nếu có, tránh vừa tránh nhảy layout vừa không hiển thị dữ liệu cũ mãi mãi.
  */
-const cache = new Map<string, unknown>();
+const cache = new Map<string, { value: unknown; updatedAt: number }>();
 
 export function getCached<T>(key: string): T | undefined {
-  return cache.get(key) as T | undefined;
+  return cache.get(key)?.value as T | undefined;
 }
 
 export function setCached<T>(key: string, value: T): void {
-  cache.set(key, value);
+  cache.set(key, { value, updatedAt: Date.now() });
+}
+
+export function getFreshCached<T>(key: string, maxAgeMs: number): T | undefined {
+  const entry = cache.get(key);
+  return entry && Date.now() - entry.updatedAt < maxAgeMs ? entry.value as T : undefined;
 }
 
 /** Xoá 1 mục khỏi cache — dùng khi biết chắc dữ liệu cũ đã lỗi thời (vd vừa tạo lộ trình mới). */
