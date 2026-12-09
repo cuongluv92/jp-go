@@ -9,6 +9,7 @@ import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
   if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(r.referenceAuditSha!==undefined&&(r.mode!=="review_media"||!["n4-2018","n5-2018"].includes(r.slug)||typeof r.referenceAuditSha!=="string"||!/^[0-9a-f]{64}$/.test(r.referenceAuditSha))) throw Error("REFERENCE_SCOPE");
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -224,6 +225,10 @@ async function main(){
   assert(!existing.error,"DB_READ_FAILED");
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
   if(r.mode==="review_media"){
+    if(r.referenceAuditSha){
+      const {verifyOfficialAudio}=await import("./jlpt-audio-reference.mjs");
+      await verifyOfficialAudio({db,s3,bucket,GetObjectCommand,slug:r.slug,reviewHash:r.referenceAuditSha,setStage:value=>{stage=value;}});return;
+    }
     if(["n4-2012","n5-2012-12"].includes(r.slug)){
       const {reviewMedia}=await import("./jlpt-review-media.mjs");
       await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner,requestedSlug:r.slug});return;
