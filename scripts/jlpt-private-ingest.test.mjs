@@ -81,3 +81,9 @@ test("full four-section fingerprint coverage and order required",()=>{
  assert.equal(compareFour(owner,refs.slice(0,3)).verified,false);
  assert.equal(compareFour(Uint32Array.from(owner,v=>v^0x01010101),refs).verified,true);
 });
+
+test("local technical QA is restricted to 2021 draft sources and cannot publish",()=>{
+ const good={mode:"review_media",slug:"n4-2021-07",requestId:"local-test",localQaSha:"b".repeat(64)};
+ assert.deepEqual(validateRequest(good),good);
+ for(const bad of [{...good,slug:"n4-2018"},{...good,mode:"import"},{...good,mode:"disabled"},{...good,localQaSha:"bad"},{...good,referenceAuditSha:"a".repeat(64)}])assert.throws(()=>validateRequest(bad));
+});
