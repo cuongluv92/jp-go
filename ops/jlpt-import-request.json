@@ -1,5 +1,6 @@
 {
-  "mode": "extract",
-  "slug": "n5-2021-12",
-  "requestId": "n5-2021-12-source-review-1"
+  "mode": "review_media",
+  "slug": "n4-2021-07",
+  "requestId": "n4-2021-07-local-qa-1",
+  "localQaSha": "013be0c7c32574334a7da76236747466827e2e820e05956fccb429053009632b"
 }
