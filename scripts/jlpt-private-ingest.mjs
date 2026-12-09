@@ -328,15 +328,14 @@ async function main(){
 
 /** Generic owner-only media preparation. No publication or public source output. */
 async function reviewPrivatePeriod({db,download,sourceSet,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,slug}){
-  const mediaSlug=slug+"-media";
+  // Derived media-review bundle has its own content identity, under the same valid exam slug.
+  const mediaSlug=slug;
   stage="REVIEW_DRAFT";
-  const a=await db.from("jp_jlpt_import_review_audits").select("source_sha256,audit").eq("slug",slug).single();
+  const a=await db.from("jp_jlpt_import_review_audits").select("source_sha256,audit").eq("slug",slug).eq("audit->>status","reviewed_content_pending_audio_media_qa").single();
   const draft=a.data?.audit,rv=draft?.review;
   assert(!a.error&&draft?.status==="reviewed_content_pending_audio_media_qa"&&rv?.content===true&&rv?.answers===true&&rv?.usageRights===true&&typeof draft.rightsBasis==="string"&&draft.rightsBasis.length>0,"REVIEW_REQUIRED");
   assert(Array.isArray(draft.questions)&&draft.questions.length>0&&draft.questions.length<=MAX_QUESTIONS&&Array.isArray(draft.crops)&&draft.crops.length<MAX_OBJECTS&&typeof draft.answerSource==="string"&&draft.answerSource.length>0,"REVIEW_INVALID");
   assert(Number.isInteger(draft.sourcePageCount)&&draft.sourcePageCount>=1&&draft.sourcePageCount<=120,"PAGE_LIMIT");
-  const prior=await db.from("jp_jlpt_import_review_audits").select("slug").eq("slug",mediaSlug).eq("source_sha256",a.data.source_sha256).maybeSingle();
-  assert(!prior.error,"MEDIA_AUDIT_READ");if(prior.data){console.log("PRIVATE_MEDIA_REVIEW_ALREADY_READY");return;}
   const work=mkdtempSync(resolve(tmpdir(),"jlpt-review-period-"));
   try{
     stage="REVIEW_DOWNLOAD";
@@ -352,6 +351,12 @@ async function reviewPrivatePeriod({db,download,sourceSet,s3,bucket,GetObjectCom
     stage="REVIEW_AUDIO_DOWNLOAD";
     const audioPath=sourceSet.audio(),ext=audioPath.split(".").at(-1).toLowerCase(),audioFile="audio."+ext,ab=await download(audioPath);
     assert(["mp3","m4a","ogg"].includes(ext),"AUDIO_EXTENSION");writeFileSync(resolve(work,audioFile),ab,{mode:0o600});
+    // Hash the inputs defining the derived review bundle, not the original PDF alone.
+    const mediaHash=sha(Buffer.from(JSON.stringify({kind:"private-media-review-v1",sourceSha256:hash,audioSha256:sha(ab),draftSha256:sha(Buffer.from(JSON.stringify(draft)))})));
+    assert(mediaHash!==hash,"MEDIA_ID_COLLISION");
+    const prior=await db.from("jp_jlpt_import_review_audits").select("audit").eq("slug",mediaSlug).eq("source_sha256",mediaHash).maybeSingle();
+    assert(!prior.error,"MEDIA_AUDIT_READ");
+    if(prior.data){assert(prior.data.audit?.status==="media_review_ready"&&prior.data.audit?.sourceSha256===hash,"MEDIA_AUDIT_COLLISION");console.log("PRIVATE_MEDIA_REVIEW_ALREADY_READY");return;}
     stage="AUDIO_DECODE";
     const duration=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",resolve(work,audioFile)],{encoding:"utf8",timeout:30000,stdio:["ignore","pipe","pipe"]}));
     assert(Number.isFinite(duration)&&duration>=600&&duration<=5400,"AUDIO_DURATION");
@@ -386,16 +391,17 @@ async function reviewPrivatePeriod({db,download,sourceSet,s3,bucket,GetObjectCom
       if(!h)await s3.send(new PutObjectCommand({Bucket:bucket,Key,Body,ContentLength:Body.length,ContentType,Metadata:{sha256:item.sha256},IfNoneMatch:"*"}));
       const g=await s3.send(new GetObjectCommand({Bucket:bucket,Key}));const back=Buffer.from(await g.Body.transformToByteArray());assert(back.length===Body.length&&sha(back)===item.sha256,"R2_HASH_MISMATCH");
     }
+    // Preview rows are keyed by the derived bundle identity, leaving the original PDF rows untouched.
     stage="PRIVATE_MEDIA_PREVIEWS";
     for(let i=0;i<previews.length;i++){
-      const p=previews[i],old=await db.from("jp_jlpt_import_review_pages").select("page_no").eq("slug",mediaSlug).eq("source_sha256",hash).eq("page_no",i+1).maybeSingle();
+      const p=previews[i],old=await db.from("jp_jlpt_import_review_pages").select("page_no").eq("slug",mediaSlug).eq("source_sha256",mediaHash).eq("page_no",i+1).maybeSingle();
       assert(!old.error,"PREVIEW_READ");
-      if(!old.data){const w=await db.from("jp_jlpt_import_review_pages").insert({slug:mediaSlug,source_sha256:hash,page_no:i+1,page_count:previews.length,extracted_text:p.id,preview_base64:p.base64});assert(!w.error,"PREVIEW_WRITE");}
+      if(!old.data){const w=await db.from("jp_jlpt_import_review_pages").insert({slug:mediaSlug,source_sha256:mediaHash,page_no:i+1,page_count:previews.length,extracted_text:p.id,preview_base64:p.base64});assert(!w.error,"PREVIEW_WRITE");}
     }
-    const verified=await db.from("jp_jlpt_import_review_pages").select("page_no",{count:"exact",head:true}).eq("slug",mediaSlug).eq("source_sha256",hash);assert(!verified.error&&verified.count===previews.length,"PREVIEW_COUNT");
+    const verified=await db.from("jp_jlpt_import_review_pages").select("page_no",{count:"exact",head:true}).eq("slug",mediaSlug).eq("source_sha256",mediaHash);assert(!verified.error&&verified.count===previews.length,"PREVIEW_COUNT");
     stage="MEDIA_AUDIT";
-    const audit={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:hash,audioSha256:sha(ab),durationSeconds:duration,audioComparison:{decodeVerified:true,verified:false,reason:"NO_AUTHENTICATED_REFERENCE"},imagesReviewed:false,rightsBasis:draft.rightsBasis,publish:false};
-    const save=await db.from("jp_jlpt_import_review_audits").insert({slug:mediaSlug,source_sha256:hash,audit});assert(!save.error,"MEDIA_AUDIT_WRITE");
+    const audit={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:hash,reviewArtifactSha256:mediaHash,audioSha256:sha(ab),durationSeconds:duration,audioComparison:{decodeVerified:true,verified:false,reason:"NO_AUTHENTICATED_REFERENCE"},imagesReviewed:false,rightsBasis:draft.rightsBasis,publish:false};
+    const save=await db.from("jp_jlpt_import_review_audits").insert({slug:mediaSlug,source_sha256:mediaHash,audit});assert(!save.error,"MEDIA_AUDIT_WRITE");
     console.log(JSON.stringify({status:"PRIVATE_MEDIA_REVIEW_READY",questions:prepared.paper.questions.length,mediaObjects:assets.length,mediaBytes:prepared.audit.mediaBytes,durationSeconds:Math.round(duration),audioMatched:false}));
   }finally{rmSync(work,{recursive:true,force:true});}
 }
