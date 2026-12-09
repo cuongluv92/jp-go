@@ -1,4 +1,5 @@
 {
-  "mode": "disabled",
-  "requestId": "n5-2012-12-reviewed-incomplete"
+  "mode": "extract",
+  "slug": "n4-2012-12",
+  "requestId": "review-source-n4-2012-12"
 }
