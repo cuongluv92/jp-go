@@ -107,10 +107,13 @@ function progressToRow(userId: string, wordId: string, progress: LearningProgres
   };
 }
 
+const RequestVocabularyContext = createContext<() => void>(() => {});
+
 export function VocabularyProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isReaderRoute = /^\/(?:exam|denken|login)(?:\/|$)/.test(pathname);
+  const isReaderRoute = /^\/(?:exam|denken|login|practice)(?:\/|$)/.test(pathname);
   const [hasRequestedVocabulary, setHasRequestedVocabulary] = useState(!isReaderRoute);
+  const requestVocabulary = useCallback(() => setHasRequestedVocabulary(true), []);
   // Keep loaded vocabulary and unsaved edits when returning from a reader.
   if (!isReaderRoute && !hasRequestedVocabulary) setHasRequestedVocabulary(true);
 
@@ -348,10 +351,14 @@ export function VocabularyProvider({ children }: { children: ReactNode }) {
     [catalogState, retryCatalog, activeWords, archivedWords, examples, getWordById, toggleFavorite, setStatus, gradeFlashcard, saveReviewGrade, addWord, updateWord, setHidden, upsertExamples],
   );
 
-  return <VocabularyContext.Provider value={value}>{children}</VocabularyContext.Provider>;
+  return <RequestVocabularyContext.Provider value={requestVocabulary}>
+    <VocabularyContext.Provider value={value}>{children}</VocabularyContext.Provider>
+  </RequestVocabularyContext.Provider>;
 }
 
 export function useVocabulary(): VocabularyContextValue {
+  const requestVocabulary = useContext(RequestVocabularyContext);
+  useEffect(() => { requestVocabulary(); }, [requestVocabulary]);
   const ctx = useContext(VocabularyContext);
   if (!ctx) throw new Error("useVocabulary phải được dùng bên trong <VocabularyProvider>");
   return ctx;
