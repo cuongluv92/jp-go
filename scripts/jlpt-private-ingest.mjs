@@ -228,7 +228,7 @@ async function main(){
       const {reviewMedia}=await import("./jlpt-review-media.mjs");
       await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner,requestedSlug:r.slug});return;
     }
-    assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
+    // Private media review does not stage or publish a paper; retain the import gate for mode=import.
     stage="REVIEW_SOURCE_LIST";
     await reviewPrivatePeriod({db,download,sourceSet:await periodSources(),s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,slug:r.slug});return;
   }
