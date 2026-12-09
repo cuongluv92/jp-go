@@ -25,6 +25,12 @@ export function safeRelative(name) {
   if(typeof name!=="string"||!name||name.length>400||name.includes("\\")||name.includes("\0")||isAbsolute(name)||name.split("/").some(x=>!x||x==="."||x==="..")) throw Error("UNSAFE_PATH");
   return name;
 }
+// One account connection for every level; constrain reads to explicit JLPT locations.
+export function sourcePaths(raw) {
+  if(typeof raw!=="string"||!raw.startsWith("/")||raw.includes("..")||raw.includes("//")||raw.includes("\\")) throw Error("INVALID_ROOT");
+  const root=raw.replace(/\/$/,"");
+  return {pilot:root==="/n5-n4"?root:root+"/n5-n4",reviewed:root==="/n5-n4"?root+"/reviewed":root+"/JLPT/reviewed"};
+}
 const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
 const assert=(v,code)=>{if(!v) throw Error(code);};
 let stage="REQUEST";
@@ -45,12 +51,12 @@ async function diagnose(){
     try{await client.send(new ListObjectsV2Command({Bucket:requireEnv("R2_BUCKET"),MaxKeys:1,Prefix:"private-jlpt/"}),{abortSignal:AbortSignal.timeout(20000)});return {status:"read_ok",writeTested:false};}finally{client.destroy();}
   });
   await check("dropbox",["DROPBOX_APP_KEY","DROPBOX_APP_SECRET","DROPBOX_REFRESH_TOKEN","DROPBOX_SOURCE_ROOT"],async()=>{
-  const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\/$/,"");
-    assert(root.startsWith("/")&&!root.includes(".."),"INVALID_ROOT");
+  const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
+    
     const resp=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:requireEnv("DROPBOX_REFRESH_TOKEN"),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
     assert(resp.ok,"AUTH_FAILED");
     const {access_token:token}=await resp.json();assert(token,"NO_TOKEN");
-    const meta=await fetch("https://api.dropboxapi.com/2/files/get_metadata",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:root+"/2012年12月/N5-2012年12月.pdf"}),signal:AbortSignal.timeout(20000),redirect:"error"});
+    const meta=await fetch("https://api.dropboxapi.com/2/files/get_metadata",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:paths.pilot+"/2012年12月/N5-2012年12月.pdf"}),signal:AbortSignal.timeout(20000),redirect:"error"});
     assert(meta.ok,"METADATA_FAILED");
     const m=await meta.json();assert(m.size>0,"EMPTY_SOURCE");return {status:"metadata_ok",bytes:m.size,downloadTested:false};
   });
@@ -76,8 +82,8 @@ async function main(){
   if(r.mode==="diagnose"){await diagnose();return;}
   assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
   stage="CONFIG";
-  const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\/$/,"");
-  assert(root.startsWith("/")&&!root.includes(".."),"INVALID_ROOT");
+  const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
+  
   const endpoint=new URL(requireEnv("R2_ENDPOINT"));
   assert(endpoint.protocol==="https:"&&/^[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(endpoint.hostname)&&endpoint.pathname==="/"&&!endpoint.username&&!endpoint.password&&!endpoint.search&&!endpoint.hash,"INVALID_R2_ENDPOINT");
   const bucket=requireEnv("R2_BUCKET");
@@ -111,8 +117,8 @@ async function main(){
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
   if(r.mode==="probe"){
     stage="SOURCE_PROBE";
-    const pdf=await download(root+"/2012年12月/N5-2012年12月.pdf");
-    const audio=await download(root+"/2012年12月/Nghe N5-2012年12月.m4a");
+    const pdf=await download(paths.pilot+"/2012年12月/N5-2012年12月.pdf");
+    const audio=await download(paths.pilot+"/2012年12月/Nghe N5-2012年12月.m4a");
     assert(pdf.subarray(0,5).toString()==="%PDF-"&&audio.subarray(4,8).toString()==="ftyp","SOURCE_FORMAT");
     stage="R2_READ_PROBE";
     const old=await db.from("jp_private_papers").select("id").eq("owner_id",owner).eq("slug","n5-2010-2011").eq("ready",true).single();assert(!old.error,"EXISTING_PAPER_NOT_FOUND");
@@ -125,7 +131,7 @@ async function main(){
   const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-"));
   try{
     stage="REVIEWED_MANIFEST";
-    const base=root+"/reviewed/"+r.slug;
+    const base=paths.reviewed+"/"+r.slug;
     const raw=await download(base+"/manifest.json");
     assert(raw.length<=2*1024*1024,"MANIFEST_TOO_LARGE");
     const m=JSON.parse(raw.toString("utf8"));
