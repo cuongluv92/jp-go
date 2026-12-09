@@ -17,15 +17,20 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    outputs:
+      active: ${{ steps.request.outputs.active }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - name: Validate request and timing (no credentials)
         run: node --test scripts/jlpt-private-ingest.test.mjs
+      - name: Check request
+        id: request
+        run: node scripts/jlpt-private-ingest.mjs --request
   import:
     needs: smoke
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.smoke.outputs.active == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: jlpt-import
