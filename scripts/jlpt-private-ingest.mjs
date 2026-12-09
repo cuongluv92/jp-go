@@ -14,7 +14,7 @@ export function validateRequest(r) {
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
   if(r.mode==="extract" && !["n5-2012-12","n4-2012-12"].includes(r.slug)) throw Error("EXTRACT_NOT_CONFIGURED");
-  if(r.mode==="review_media" && r.slug!=="n4-2012") throw Error("REVIEW_NOT_CONFIGURED");
+  if(r.mode==="review_media" && !["n4-2012","n5-2012-12"].includes(r.slug)) throw Error("REVIEW_NOT_CONFIGURED");
   return r;
 }
 const MAX_BYTES=150*1024*1024, MAX_OBJECTS=100, MAX_QUESTIONS=200;
@@ -191,7 +191,7 @@ async function main(){
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
   if(r.mode==="review_media"){
     const {reviewMedia}=await import("./jlpt-review-media.mjs");
-    await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner});return;
+    await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner,requestedSlug:r.slug});return;
   }
   if(r.mode==="extract"){
     stage="EXTRACT_SOURCE";
