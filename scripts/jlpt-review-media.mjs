@@ -9,8 +9,11 @@ const sha=b=>createHash("sha256").update(b).digest("hex");
 const assert=(x,c)=>{if(!x)throw Error(c);};
 async function official(path,limit){
   assert(/^samples\/sample(?:2012|2017)\/(?:pdf\/N4V\.pdf|mp3\/N4Q[1-4]\.mp3)$/.test(path),"OFFICIAL_PATH");
-  const r=await fetch("https://www.jlpt.jp/"+path,{redirect:"error",signal:AbortSignal.timeout(45000)});
-  assert(r.ok,"OFFICIAL_SOURCE");
+  let r;
+  for(const host of ["www.jlpt.jp","ns2.jlpt.jp"]){
+    try{const candidate=await fetch("https://"+host+"/"+path,{redirect:"error",signal:AbortSignal.timeout(12000)});if(candidate.ok){r=candidate;break;}await candidate.body?.cancel();}catch{}
+  }
+  assert(r?.ok,"OFFICIAL_SOURCE");
   const reader=r.body.getReader(),parts=[];let n=0;
   try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=limit,"OFFICIAL_LIMIT");parts.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
   return Buffer.concat(parts);
@@ -64,13 +67,27 @@ export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,
     setStage("REVIEW_DOWNLOAD");
     const source=await download(paths.pilot+"/2012年12月/N4-2012年12月.pdf");
     assert(sha(source)===a.data.source_sha256&&source.subarray(0,5).toString()==="%PDF-","SOURCE_CHANGED");
+    setStage("REVIEW_AUDIO_DOWNLOAD");
     const originalAudio=await download(paths.pilot+"/2012年12月/Nghe N4-2012年12月.m4a");
     assert(originalAudio.subarray(4,8).toString()==="ftyp","AUDIO_FORMAT");
     const original=resolve(work,"source.pdf"),audio=resolve(work,"audio.m4a");
     writeFileSync(original,source,{mode:0o600});writeFileSync(audio,originalAudio,{mode:0o600});
-    const officialPdf=await official("samples/sample2012/pdf/N4V.pdf",8*1024*1024);
-    assert(officialPdf.subarray(0,5).toString()==="%PDF-","OFFICIAL_PDF_FORMAT");
-    const officialFile=resolve(work,"official.pdf");writeFileSync(officialFile,officialPdf,{mode:0o600});
+    setStage("OFFICIAL_REFERENCE");
+    let officialPdf=null;
+    const officialFile=resolve(work,"official.pdf");
+    try{const b=await official("samples/sample2012/pdf/N4V.pdf",8*1024*1024);if(b.subarray(0,5).toString()==="%PDF-"){officialPdf=b;writeFileSync(officialFile,b,{mode:0o600});}}catch{}
+    const usedOfficial=Boolean(officialPdf);
+    if(!usedOfficial){
+      const bounds=[[75,1090,860,65],[75,1160,860,66],[75,1227,860,70],[75,1297,860,80]];
+      review.crops=review.crops.map(c=>{
+        const i=["v11","v12","v13","v14"].indexOf(c.id);
+        if(i<0)return c;
+        const [x,y,w,h]=bounds[i];
+        return {...c,source:"scan",page:3,x,y,w,h,baseW:1023,baseH:1447};
+      });
+      // Supplied scan changes the printed options for vocabulary #12. Grade the displayed scan.
+      review.questions=review.questions.map(q=>q.image==="v12"?{...q,answer:3,answerRef:"PDF p3 printed option 4 (歩いて); differs from supplied answer table"}:q);
+    }
     setStage("AUDIO_DECODE");
     const duration=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",audio],{encoding:"utf8",timeout:30000}));
     assert(Number.isFinite(duration)&&duration>=900&&duration<=3600,"AUDIO_DURATION");
@@ -109,12 +126,12 @@ export async function reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,
       const g=await s3.send(new GetObjectCommand({Bucket:bucket,Key}));
       const b=Buffer.from(await g.Body.transformToByteArray());assert(sha(b)===item.sha256&&b.length===Body.length,"R2_HASH");mediaBytes+=b.length;
     }
-    const manifest={slug,title:"N4 · Bộ đề chính thức 2012 · 97 câu",periodLabel:"2012 (bộ đề chính thức)",year:2012,level:"N4",expectedCount:97,review:{...review.review,reviewer:"ChatGPT review; crop QA and audio alignment separate",rightsBasis:review.rightsBasis,images:true,audio:true},sources:[{role:"questions",file:"source.pdf",sha256:sha(source)},{role:"answers",file:"source.pdf",sha256:sha(source)},{role:"supplement",file:"official.pdf",sha256:sha(officialPdf)}],questions:review.questions,assets};
+    const manifest={slug,title:"N4 · Bộ đề chính thức 2012 · 97 câu",periodLabel:"2012 (bộ đề chính thức)",year:2012,level:"N4",expectedCount:97,review:{...review.review,reviewer:"ChatGPT review; crop QA and audio alignment separate",rightsBasis:review.rightsBasis,images:true,audio:true},sources:[{role:"questions",file:"source.pdf",sha256:sha(source)},{role:"answers",file:"source.pdf",sha256:sha(source)},...(officialPdf?[{role:"supplement",file:"official.pdf",sha256:sha(officialPdf)}]:[])],questions:review.questions,assets};
     // A structural preflight is not visual/audio approval: don't stage into app tables here.
     const m=resolve(work,"manifest.json");writeFileSync(m,JSON.stringify(manifest),{mode:0o600});
     const prepared=prepare(m);
     assert(prepared.paper.questions.length===97&&prepared.assets.length===16,"PREFLIGHT_COUNT");
-    const status={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:sha(source),officialPdfSha256:sha(officialPdf),audioSha256:sha(originalAudio),durationSeconds:duration,audioComparison,imagesReviewed:false,rightsBasis:review.rightsBasis,publish:false};
+    const status={status:"media_review_ready",paper:prepared.paper,assets:prepared.assets.map(({file,...rest})=>rest),audit:prepared.audit,sourceSha256:sha(source),officialPdfSha256:officialPdf?sha(officialPdf):null,usedOfficial,audioSha256:sha(originalAudio),durationSeconds:duration,audioComparison,imagesReviewed:false,rightsBasis:review.rightsBasis,publish:false};
     const old=await db.from("jp_jlpt_import_review_audits").select("slug").eq("slug",slug).eq("source_sha256",sha(source)).maybeSingle();assert(!old.error,"AUDIT_CHECK");
     if(!old.data){const save=await db.from("jp_jlpt_import_review_audits").insert({slug,source_sha256:sha(source),audit:status});assert(!save.error,"AUDIT_WRITE");}
     console.log(JSON.stringify({status:"PRIVATE_MEDIA_REVIEW_READY",questions:prepared.paper.questions.length,mediaObjects:assets.length,mediaBytes,durationSeconds:Math.round(duration),audioMatched:audioComparison.verified}));
