@@ -66,3 +66,18 @@ test("generic private audio selection rejects multiple versions or missing level
   assert.throws(()=>selectSourceAudio([...docs,file("N5-alt.ogg")],"N5"));
   assert.equal(validateRequest({mode:"review_media",slug:"n5-2013-07",requestId:"test"}).mode,"review_media");
 });
+
+import {compareFour} from "./jlpt-audio-reference.mjs";
+test("official audio reference is restricted to 2018 and exact media audit identity",()=>{
+ const good={mode:"review_media",slug:"n4-2018",requestId:"reference-test",referenceAuditSha:"a".repeat(64)};
+ assert.deepEqual(validateRequest(good),good);
+ for(const bad of [{...good,slug:"n4-2017-07"},{...good,mode:"import"},{...good,referenceAuditSha:"bad"},{...good,mode:"disabled"}])assert.throws(()=>validateRequest(bad));
+});
+test("full four-section fingerprint coverage and order required",()=>{
+ let seed=17;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed};
+ const refs=Array.from({length:4},()=>Array.from({length:1000},rnd));const owner=Uint32Array.from(refs.flat());
+ assert.equal(compareFour(owner,refs).verified,true);
+ assert.equal(compareFour(owner,[refs[0],refs[2],refs[1],refs[3]]).verified,false);
+ assert.equal(compareFour(owner,refs.slice(0,3)).verified,false);
+ assert.equal(compareFour(Uint32Array.from(owner,v=>v^0x01010101),refs).verified,true);
+});
