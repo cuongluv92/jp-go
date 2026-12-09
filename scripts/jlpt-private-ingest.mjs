@@ -9,8 +9,8 @@ import { prepare } from "./jlpt-private-import-preflight.mjs";
 export function validateRequest(r) {
   if(!r || !["disabled","probe","import"].includes(r.mode)) throw Error("INVALID_MODE");
   if(r.mode==="disabled") return r;
-  if(!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
-  if(!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
+  if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
+  if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
   return r;
 }
@@ -49,7 +49,7 @@ async function main(){
   const owner=requireEnv("JLPT_IMPORT_OWNER");
   assert(/^[0-9a-f-]{36}$/i.test(owner),"INVALID_OWNER");
   const {createClient}=await import("@supabase/supabase-js");
-  const {S3Client,GetObjectCommand,HeadObjectCommand,PutObjectCommand,ListObjectsV2Command}=await import("@aws-sdk/client-s3");
+  const {S3Client,GetObjectCommand,HeadObjectCommand,PutObjectCommand}=await import("@aws-sdk/client-s3");
   const db=createClient(supabaseUrl.origin,requireEnv("SUPABASE_IMPORT_KEY"),{auth:{persistSession:false,autoRefreshToken:false}});
   const s3=new S3Client({endpoint:endpoint.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
   stage="DROPBOX_AUTH";
