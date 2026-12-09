@@ -37,6 +37,27 @@ export function sourcePaths(raw) {
   const base=root||"/JLPT";
   return {pilot:base==="/n5-n4"?base:base+"/n5-n4",reviewed:base+"/reviewed"};
 }
+// Only enumerated, existing Dropbox period folders; never accept caller-provided paths.
+const N3_PERIOD_FOLDERS=Object.freeze({
+  "n3-2018-07": "N3 7-2018",
+  "n3-2018-12": "N3_12-2018",
+  "n3-2019-07": "N3 7-2019",
+  "n3-2019-12": "N3 12-2019",
+  "n3-2020-12": "N3_12-2020",
+  "n3-2021-07": "N3 7-2021",
+  "n3-2021-12": "N3_12-2021",
+  "n3-2022-07": "N3 7-2022",
+  "n3-2022-12": "N3_12-2022",
+  "n3-2023-07": "N3 7-2023",
+  "n3-2023-12": "N3_12-2023",
+  "n3-2024-07": "N3 T7-2024"
+});
+export function periodFolder(base,slug){
+  if(!/^n[1-5]-20\d{2}(?:-(?:07|12))?$/.test(slug))throw Error("INVALID_PERIOD_FOLDER");
+  const [,year,month]=slug.split("-");
+  const name=Object.hasOwn(N3_PERIOD_FOLDERS,slug)?N3_PERIOD_FOLDERS[slug]:year+"年"+(month?Number(month)+"月":"");
+  return base+"/"+safeRelative(name);
+}
 // Resolve exactly one source PDF in the requested period; reject ambiguous or answer-only files.
 export function selectExtractPdf(entries,level){
   const candidates=entries.filter(e=>e[".tag"]==="file" && typeof e.name==="string" && new RegExp("(?:^|[^A-Za-z0-9])"+level+"(?![0-9])","i").test(e.name) && /\.pdf$/i.test(e.name) && !/đáp án|dap an|script|answer|解答|答案|听力原文|聴解原文/i.test(e.name));
@@ -202,7 +223,7 @@ async function main(){
     const [levelCode,year,month]=r.slug.split("-");
     const level=levelCode.toUpperCase();
     const base=Number(levelCode[1])>=4?paths.pilot:paths.reviewed.replace(/\/reviewed$/,"")+"/"+level;
-    const folder=base+"/"+year+"年"+(month?Number(month)+"月":"");
+    const folder=periodFolder(base,r.slug);
     let res=await fetch("https://api.dropboxapi.com/2/files/list_folder",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({path:folder,recursive:true,limit:100}),signal:AbortSignal.timeout(20000),redirect:"error"});
     assert(res.ok,"SOURCE_LIST_FAILED");
     let listing=await res.json(), entries=listing.entries;
