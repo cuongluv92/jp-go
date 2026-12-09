@@ -7,7 +7,7 @@ import Link from "next/link";
 import { PracticeSaveNotice, usePracticeAttempt } from "./practice-attempt-status";
 import { QuizRunner } from "@/components/quiz-runner";
 import { SegmentedTabs } from "@/components/segmented-tabs";
-import { getCached, setCached } from "@/lib/data/client-cache";
+import { getCached, getFreshCached, setCached } from "@/lib/data/client-cache";
 import { createCustomTest, deleteCustomTest, listCustomTests, type CustomTestQuestion, type CustomTestRow } from "@/lib/data/custom-test-service";
 import {
   ALL_SKILL_KINDS,
@@ -74,34 +74,40 @@ export default function PracticePage() {
   );
 }
 
+type PaperSummary = { slug: string; title: string };
+
 function PaperShelf({ userId }: { userId: string | null }) {
   const [level, setLevel] = useState<JlptLevel>("N5");
-  const [papers, setPapers] = useState<Partial<Record<JlptLevel, { slug:string; title:string }[]>>>({});
-  const loadingLevel = papers[level] === undefined;
+  const [papers, setPapers] = useState<Partial<Record<JlptLevel, PaperSummary[]>>>({});
+  const cacheKey = userId ? `jlpt-catalog:${userId}:${level}` : null;
+  const cached = cacheKey ? getCached<PaperSummary[]>(cacheKey) : undefined;
+  const available = papers[level] ?? cached;
   const [status, setStatus] = useState("Đang tải kho đề…");
   useEffect(() => {
-    if (!userId || !loadingLevel) return;
+    if (!cacheKey || getFreshCached<PaperSummary[]>(cacheKey, 30_000)) return;
     let active = true;
     setStatus("Đang tải kho đề…");
     void createClient().from("jp_private_papers").select("slug,title").eq("ready",true).eq("level",level).order("slug")
       .then(({data,error}) => {
         if (!active) return;
-        if (!error) setPapers(previous => ({...previous, [level]: data ?? []}));
+        if (!error) {
+          setCached(cacheKey, data ?? []);
+          setPapers(previous => ({...previous, [level]: data ?? []}));
+        }
         setStatus(error ? "Chưa tải được kho đề." : "");
       });
     return () => { active=false; };
-  },[userId,level,loadingLevel]);
-  const available = papers[level] ?? [];
+  },[cacheKey,level]);
   return <section className="space-y-3">
     <SegmentedTabs value={level} onChange={setLevel} options={JLPT_LEVELS.map(value=>({value,label:value}))} />
-    {available.map(p => <article key={p.slug} className="rounded-2xl border border-border bg-surface p-3 shadow-sm">
+    {(available ?? []).map(p => <article key={p.slug} className="rounded-2xl border border-border bg-surface p-3 shadow-sm">
       <h2 className="mb-2 font-semibold">{p.title}</h2>
       <div className="grid grid-cols-2 gap-2">{(["theory","listening"] as const).map(part=>
         <Link key={part} prefetch={false} href={`/practice/private/${p.slug}?part=${part}`} className="rounded-xl border border-border bg-accent-soft px-2 py-2 text-center text-sm font-semibold text-accent">
           {part==="theory" ? "Lý thuyết" : "Nghe hiểu"}
         </Link>)}</div>
     </article>)}
-    {available.length===0 && <p className="text-sm text-muted">{loadingLevel ? status || "Đang tải kho đề…" : `Chưa có đề thật ${level}.`}</p>}
+    {!available?.length && <p className="text-sm text-muted">{available === undefined ? status || "Đang tải kho đề…" : `Chưa có đề thật ${level}.`}</p>}
   </section>;
 }
 
