@@ -32,8 +32,8 @@ jobs:
   import:
     needs: smoke
     if: github.ref == 'refs/heads/main' && needs.smoke.outputs.active == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: jlpt-import
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -49,20 +49,29 @@ jobs:
         if: steps.request.outputs.active == 'true'
         run: |
           mode="$(node -p 'JSON.parse(require("fs").readFileSync("ops/jlpt-import-request.json")).mode')"
+          packages=()
           if [ "$mode" = "extract" ] || [ "$mode" = "review_media" ]; then
             if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null; then
-              sudo apt-get update -qq
-              sudo apt-get install -y --no-install-recommends poppler-utils
+              packages+=(poppler-utils)
             fi
+          fi
+          if [ "$mode" = "review_media" ]; then
+            if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+              packages+=(ffmpeg)
+            fi
+          fi
+          if [ "${#packages[@]}" -gt 0 ]; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends "${packages[@]}"
+          fi
+          if [ "$mode" = "extract" ] || [ "$mode" = "review_media" ]; then
             command -v pdfinfo
             command -v pdftotext
             command -v pdftoppm
           fi
           if [ "$mode" = "review_media" ]; then
-            if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
-              sudo apt-get update -qq
-              sudo apt-get install -y --no-install-recommends ffmpeg
-            fi
+            command -v ffprobe
+            command -v ffmpeg
           fi
       - name: Verify or import one private paper
         if: steps.request.outputs.active == 'true'
