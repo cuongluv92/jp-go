@@ -40,9 +40,16 @@ function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(1);
   const [airPlay, setAirPlay] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
-    setAirPlay(typeof audio.current?.webkitShowPlaybackTargetPicker === "function");
+    const element = audio.current;
+    if (!element) return;
+    setPlaying(!element.paused);
+    setTime(element.currentTime);
+    setDuration(Number.isFinite(element.duration) ? element.duration : 0);
+    setAirPlay(typeof element.webkitShowPlaybackTargetPicker === "function");
+    setHydrated(true);
   }, []);
   useEffect(()=>{if(stop) audio.current?.pause();},[stop]);
   function sync(a: HTMLAudioElement) {
@@ -88,13 +95,14 @@ function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean
   }
   const control = "flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-0.5 rounded-lg px-1 text-xs font-semibold disabled:opacity-40";
   return <>
-    <audio ref={audio} preload="metadata" src={`/api/private-paper-media/${audioId}`}
+    <audio ref={audio} controls={!hydrated} hidden={hydrated} className="w-full" aria-label="Bản nghe gốc toàn đề" preload="metadata" src={`/api/private-paper-media/${audioId}`}
       onLoadedMetadata={e=>sync(e.currentTarget)} onDurationChange={e=>sync(e.currentTarget)}
       onTimeUpdate={e=>sync(e.currentTarget)} onSeeked={e=>sync(e.currentTarget)}
       onRateChange={e=>setRate(e.currentTarget.playbackRate)}
       onVolumeChange={e=>{setMuted(e.currentTarget.muted);setVolume(e.currentTarget.volume);}}
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}
       onError={()=>{setPlaying(false);setError("Chưa tải được audio. Hãy thử lại.");}} />
+    <div hidden={!hydrated}>
     <div className="flex items-center gap-2 text-[10px] tabular-nums text-muted">
       <span>{audioClock(time)}</span>
       <div className="min-w-0 flex-1">
@@ -133,6 +141,7 @@ function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean
       </details>
     </div>
     {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
+    </div>
   </>;
 }
 
