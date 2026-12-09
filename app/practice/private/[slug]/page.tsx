@@ -8,7 +8,7 @@ export default async function PaperPage({ params, searchParams }: PageProps<"/pr
   const query = await searchParams;
   const mainPart = query.part === "listening" ? "listening" : "theory";
   const mock = query.mode === "mock";
-  const paper = await db.from("jp_private_papers").select("id,title,level,questions,exam_period,exam_minutes").eq("slug", slug).maybeSingle();
+  const paper = await db.rpc("jp_private_paper_review_view", { p_slug: slug });
   if (paper.error) throw new Error("Chưa tải được đề.");
   if (!paper.data) notFound();
   const split = ["N3","N4","N5"].includes(paper.data.level);
