@@ -27,3 +27,18 @@ test("historical cutoff cannot be guessed",()=>{
  assert.deepEqual(examMinutes("N4",2020,12),{mock_vocab:25,mock_grammar_reading:55,mock_listening:35});
  assert.deepEqual(examMinutes("N1",2022,12),{mock_theory:110,mock_listening:55});
 });
+
+import { encryptRefresh, decryptRefresh, sourcePaths } from "./jlpt-private-ingest.mjs";
+test("encrypted OAuth token round trip and tampering rejection",()=>{
+  const key=Buffer.alloc(32,7);
+  const plain="synthetic-test-token-not-a-credential";
+  const sealed=encryptRefresh(plain,key);
+  assert.equal(decryptRefresh(sealed,key),plain);
+  assert.equal(sealed.includes(Buffer.from(plain)),false);
+  assert.notDeepEqual(encryptRefresh(plain,key),sealed);
+  assert.throws(()=>decryptRefresh(sealed,Buffer.alloc(32,8)));
+  const tampered=Buffer.from(sealed);tampered[15]^=1;
+  assert.throws(()=>decryptRefresh(tampered,key));
+  assert.equal(validateRequest({mode:"bootstrap"}).mode,"bootstrap");
+  assert.deepEqual(sourcePaths("/JLPT"),{pilot:"/JLPT/n5-n4",reviewed:"/JLPT/reviewed"});
+});
