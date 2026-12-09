@@ -93,6 +93,16 @@ async function bootstrap(){
   }finally{store.client.destroy();}
 }
 
+// Derive the sole existing private-paper owner only when both original papers agree.
+async function resolveOwner(db){
+  const {data,error}=await db.from("jp_private_papers").select("owner_id,slug").in("slug",["n5-2010-2011","n4-2010-2011"]).eq("ready",true).limit(3);
+  assert(!error&&data?.length===2&&new Set(data.map(x=>x.slug)).size===2&&new Set(data.map(x=>x.owner_id)).size===1,"OWNER_NOT_UNIQUE");
+  const owner=data[0].owner_id;
+  assert(/^[0-9a-f-]{36}$/i.test(owner),"INVALID_OWNER");
+  if(process.env.JLPT_IMPORT_OWNER)assert(process.env.JLPT_IMPORT_OWNER===owner,"OWNER_MISMATCH");
+  return owner;
+}
+
 // Read-only independent checks: never print credentials, object names, document contents or API errors.
 async function diagnose(){
   const result={mode:"diagnose",importEnabled:process.env.JLPT_IMPORT_ENABLED==="yes"};
@@ -119,12 +129,12 @@ async function diagnose(){
     assert(meta.ok,"METADATA_FAILED");
     const m=await meta.json();assert(m.size>0,"EMPTY_SOURCE");return {status:"metadata_ok",bytes:m.size,downloadTested:false};
   });
-  await check("supabase",["SUPABASE_URL","SUPABASE_IMPORT_KEY","JLPT_IMPORT_OWNER"],async()=>{
+  await check("supabase",["SUPABASE_URL","SUPABASE_IMPORT_KEY"],async()=>{
     const url=new URL(requireEnv("SUPABASE_URL"));
     assert(url.protocol==="https:"&&url.hostname==="frqujwlswqmtsxnqnwwc.supabase.co"&&url.pathname==="/"&&!url.username&&!url.password&&!url.search&&!url.hash,"INVALID_TARGET");
     const {createClient}=await import("@supabase/supabase-js");
     const db=createClient(url.origin,requireEnv("SUPABASE_IMPORT_KEY"),{auth:{persistSession:false,autoRefreshToken:false}});
-    const {data,error}=await db.from("jp_private_papers").select("id").eq("owner_id",requireEnv("JLPT_IMPORT_OWNER")).eq("slug","n5-2010-2011").eq("ready",true).maybeSingle();
+    const {data,error}=await db.from("jp_private_papers").select("id").eq("owner_id",await resolveOwner(db)).eq("slug","n5-2010-2011").eq("ready",true).maybeSingle();
     assert(!error&&data,"PAPER_NOT_FOUND");return {status:"read_ok",writeTested:false};
   });
   console.log("JLPT_DIAGNOSTICS "+JSON.stringify(result));
@@ -140,7 +150,7 @@ async function main(){
   assert(process.env.GITHUB_REF==="refs/heads/main","WRONG_BRANCH");
   if(r.mode==="diagnose"){await diagnose();return;}
   if(r.mode==="bootstrap"){await bootstrap();return;}
-  assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
+  if(r.mode==="import")assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
   stage="CONFIG";
   const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
   
@@ -150,11 +160,12 @@ async function main(){
   assert(/^[a-z0-9-]{3,63}$/.test(bucket),"INVALID_BUCKET");
   const supabaseUrl=new URL(requireEnv("SUPABASE_URL"));
   assert(supabaseUrl.protocol==="https:"&&supabaseUrl.hostname==="frqujwlswqmtsxnqnwwc.supabase.co"&&supabaseUrl.pathname==="/"&&!supabaseUrl.username&&!supabaseUrl.password&&!supabaseUrl.search&&!supabaseUrl.hash,"INVALID_SUPABASE_TARGET");
-  const owner=requireEnv("JLPT_IMPORT_OWNER");
-  assert(/^[0-9a-f-]{36}$/i.test(owner),"INVALID_OWNER");
+
   const {createClient}=await import("@supabase/supabase-js");
   const {S3Client,GetObjectCommand,HeadObjectCommand,PutObjectCommand}=await import("@aws-sdk/client-s3");
   const db=createClient(supabaseUrl.origin,requireEnv("SUPABASE_IMPORT_KEY"),{auth:{persistSession:false,autoRefreshToken:false}});
+  stage="DB_OWNER_CHECK";
+  const owner=await resolveOwner(db);
   const s3=new S3Client({endpoint:endpoint.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
   stage="DROPBOX_AUTH";
   const tokenResponse=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:await getRefresh(),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
