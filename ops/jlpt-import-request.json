@@ -1,4 +1,5 @@
 {
-  "mode": "disabled",
-  "requestId": "setup"
+  "mode": "probe",
+  "slug": "n5-2012-12",
+  "requestId": "pilot-20261209-1255"
 }
