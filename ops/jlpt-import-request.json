@@ -1,5 +1,4 @@
 {
-  "mode": "review_media",
-  "slug": "n5-2013-07",
-  "requestId": "n5-2013-07-media-review-1"
+  "mode": "diagnose",
+  "requestId": "verify-existing-import-config"
 }
