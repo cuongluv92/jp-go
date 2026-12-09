@@ -8,12 +8,13 @@ import { fileURLToPath } from "node:url";
 import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
-  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media"].includes(r.mode)) throw Error("INVALID_MODE");
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
   if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
   if(r.mode==="extract" && !["n5-2012-12","n4-2012-12"].includes(r.slug)) throw Error("EXTRACT_NOT_CONFIGURED");
+  if(r.mode==="review_media" && r.slug!=="n4-2012") throw Error("REVIEW_NOT_CONFIGURED");
   return r;
 }
 const MAX_BYTES=150*1024*1024, MAX_OBJECTS=100, MAX_QUESTIONS=200;
@@ -188,6 +189,10 @@ async function main(){
   const existing=await db.from("jp_private_papers").select("id,ready,level,questions").eq("owner_id",owner).eq("slug",r.slug).maybeSingle();
   assert(!existing.error,"DB_READ_FAILED");
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
+  if(r.mode==="review_media"){
+    const {reviewMedia}=await import("./jlpt-review-media.mjs");
+    await reviewMedia({db,download,paths,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,setStage:value=>{stage=value;},owner});return;
+  }
   if(r.mode==="extract"){
     stage="EXTRACT_SOURCE";
     const level=r.slug.startsWith("n4-")?"N4":"N5";
