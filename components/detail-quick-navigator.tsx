@@ -66,6 +66,7 @@ async function loadDbNeighbors(kind: "grammar" | "kanji", id: string): Promise<N
 
 export function DetailQuickNavigator({ variant }: { variant: Variant }) {
   const pathname = usePathname();
+  if (!parseDetailRoute(pathname)) return null;
   return <DetailNavigation key={pathname} variant={variant} />;
 }
 
