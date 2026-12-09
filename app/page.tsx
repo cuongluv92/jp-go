@@ -44,15 +44,15 @@ export default function HomePage() {
 
     async function load() {
       const supabase = createClient();
-      const [counts, grammarLevelCounts] = await Promise.all([getKanjiLevelCounts(supabase), getGrammarLevelCounts(supabase)]);
+      const [[counts, grammarLevelCounts], { data: { user } }] = await Promise.all([
+        Promise.all([getKanjiLevelCounts(supabase), getGrammarLevelCounts(supabase)]),
+        supabase.auth.getUser(),
+      ]);
       if (!cancelled) {
         setKanjiCounts(counts);
         setGrammarCounts(grammarLevelCounts);
       }
 
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
       if (!user || cancelled) {
         if (!cancelled) {
           setCached<HomeCachedData>(HOME_CACHE_KEY, { plan: null, days: [], kanjiCounts: counts, grammarCounts: grammarLevelCounts, dueCount: 0 });
