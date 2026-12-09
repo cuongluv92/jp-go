@@ -1,0 +1,131 @@
+// Only sanitized status codes and aggregate counts may reach public Actions logs.
+import { createHash } from "node:crypto";
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync, appendFileSync } from "node:fs";
+import { resolve, dirname, relative, isAbsolute } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { prepare } from "./jlpt-private-import-preflight.mjs";
+
+export function validateRequest(r) {
+  if(!r || !["disabled","probe","import"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(r.mode==="disabled") return r;
+  if(!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
+  if(!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
+  if(r.mode==="probe" && r.slug!=="n5-2012-12") throw Error("PROBE_NOT_CONFIGURED");
+  return r;
+}
+const MAX_BYTES=150*1024*1024, MAX_OBJECTS=100, MAX_QUESTIONS=200;
+const sha=b=>createHash("sha256").update(b).digest("hex");
+export function dropboxHash(b) {
+  const h=createHash("sha256");
+  for(let i=0;i<b.length;i+=4*1024*1024) h.update(createHash("sha256").update(b.subarray(i,i+4*1024*1024)).digest());
+  return h.digest("hex");
+}
+export function safeRelative(name) {
+  if(typeof name!=="string"||!name||name.length>400||name.includes("\\")||name.includes("\0")||isAbsolute(name)||name.split("/").some(x=>!x||x==="."||x==="..")) throw Error("UNSAFE_PATH");
+  return name;
+}
+const requireEnv=k=>{if(!process.env[k]) throw Error("MISSING_"+k);return process.env[k];};
+const assert=(v,code)=>{if(!v) throw Error(code);};
+let stage="REQUEST";
+async function main(){
+  const r=validateRequest(JSON.parse(readFileSync("ops/jlpt-import-request.json","utf8")));
+  if(process.argv.includes("--request")){
+    appendFileSync(requireEnv("GITHUB_OUTPUT"),"active="+(r.mode!=="disabled")+"\n");
+    return;
+  }
+  if(r.mode==="disabled") return;
+  assert(process.env.GITHUB_REF==="refs/heads/main","WRONG_BRANCH");
+  assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
+  stage="CONFIG";
+  const root=requireEnv("DROPBOX_SOURCE_ROOT").replace(/\/$/,"");
+  assert(root.startsWith("/")&&!root.includes(".."),"INVALID_ROOT");
+  const endpoint=new URL(requireEnv("R2_ENDPOINT"));
+  assert(endpoint.protocol==="https:"&&/^[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(endpoint.hostname)&&endpoint.pathname==="/"&&!endpoint.username&&!endpoint.password&&!endpoint.search&&!endpoint.hash,"INVALID_R2_ENDPOINT");
+  const bucket=requireEnv("R2_BUCKET");
+  assert(/^[a-z0-9-]{3,63}$/.test(bucket),"INVALID_BUCKET");
+  const supabaseUrl=new URL(requireEnv("SUPABASE_URL"));
+  assert(supabaseUrl.protocol==="https:"&&supabaseUrl.hostname==="frqujwlswqmtsxnqnwwc.supabase.co"&&supabaseUrl.pathname==="/"&&!supabaseUrl.username&&!supabaseUrl.password&&!supabaseUrl.search&&!supabaseUrl.hash,"INVALID_SUPABASE_TARGET");
+  const owner=requireEnv("JLPT_IMPORT_OWNER");
+  assert(/^[0-9a-f-]{36}$/i.test(owner),"INVALID_OWNER");
+  const {createClient}=await import("@supabase/supabase-js");
+  const {S3Client,GetObjectCommand,HeadObjectCommand,PutObjectCommand,ListObjectsV2Command}=await import("@aws-sdk/client-s3");
+  const db=createClient(supabaseUrl.origin,requireEnv("SUPABASE_IMPORT_KEY"),{auth:{persistSession:false,autoRefreshToken:false}});
+  const s3=new S3Client({endpoint:endpoint.origin,region:"auto",forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED",credentials:{accessKeyId:requireEnv("R2_ACCESS_KEY_ID"),secretAccessKey:requireEnv("R2_SECRET_ACCESS_KEY")}});
+  stage="DROPBOX_AUTH";
+  const tokenResponse=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:requireEnv("DROPBOX_REFRESH_TOKEN"),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
+  assert(tokenResponse.ok,"DROPBOX_AUTH_FAILED");
+  const {access_token:token}=await tokenResponse.json();assert(token,"DROPBOX_NO_TOKEN");
+  let total=0,files=0;
+  async function download(path){
+    assert(++files<=MAX_OBJECTS,"TOO_MANY_FILES");
+    const p=await fetch("https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{Authorization:"Bearer "+token,"Dropbox-API-Arg":JSON.stringify({path}).replace(/[\u007f-\uffff]/g,x=>"\\u"+x.charCodeAt(0).toString(16).padStart(4,"0"))},signal:AbortSignal.timeout(90000),redirect:"error"});
+    assert(p.ok,"DROPBOX_DOWNLOAD_FAILED");
+    const meta=JSON.parse(p.headers.get("dropbox-api-result")??"{}");
+    assert(Number.isSafeInteger(meta.size)&&meta.size>0&&total+meta.size<=MAX_BYTES,"SOURCE_SIZE_LIMIT");
+    const reader=p.body.getReader();const chunks=[];let n=0;
+    try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=meta.size&&total+n<=MAX_BYTES,"SOURCE_SIZE_LIMIT");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
+    const b=Buffer.concat(chunks);assert(b.length===meta.size&&dropboxHash(b)===meta.content_hash,"DROPBOX_HASH_MISMATCH");total+=b.length;return b;
+  }
+  stage="DB_CHECK";
+  const existing=await db.from("jp_private_papers").select("id,ready,level,questions").eq("owner_id",owner).eq("slug",r.slug).maybeSingle();
+  assert(!existing.error,"DB_READ_FAILED");
+  if(existing.data?.ready){console.log("ALREADY_READY");return;}
+  if(r.mode==="probe"){
+    stage="SOURCE_PROBE";
+    const pdf=await download(root+"/2012年12月/N5-2012年12月.pdf");
+    const audio=await download(root+"/2012年12月/Nghe N5-2012年12月.m4a");
+    assert(pdf.subarray(0,5).toString()==="%PDF-"&&audio.subarray(4,8).toString()==="ftyp","SOURCE_FORMAT");
+    stage="R2_READ_PROBE";
+    const old=await db.from("jp_private_papers").select("id").eq("owner_id",owner).eq("slug","n5-2010-2011").eq("ready",true).single();assert(!old.error,"EXISTING_PAPER_NOT_FOUND");
+    const assets=await db.from("jp_private_paper_assets").select("object_key").eq("paper_id",old.data.id);assert(!assets.error&&assets.data.length>0,"ASSET_LIST_FAILED");
+    let bytes=0;for(const a of assets.data){const h=await s3.send(new HeadObjectCommand({Bucket:bucket,Key:a.object_key}));assert(h.ContentLength>0,"R2_ASSET_EMPTY");bytes+=h.ContentLength;}
+    // No new objects or DB rows in probe mode; this is not exam publication.
+    console.log(JSON.stringify({status:"SOURCE_AND_READ_PROBE_OK",files,sourceBytes:total,existingObjects:assets.data.length,existingBytes:bytes}));return;
+  }
+  const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-"));
+  try{
+    stage="REVIEWED_MANIFEST";
+    const base=root+"/reviewed/"+r.slug;
+    const raw=await download(base+"/manifest.json");
+    assert(raw.length<=2*1024*1024,"MANIFEST_TOO_LARGE");
+    const m=JSON.parse(raw.toString("utf8"));
+    assert(m.slug===r.slug&&Array.isArray(m.questions)&&m.questions.length<=MAX_QUESTIONS&&Array.isArray(m.assets)&&Array.isArray(m.sources),"MANIFEST_INVALID");
+    const manifest=resolve(work,"manifest.json");writeFileSync(manifest,raw,{mode:0o600});
+    const fetched=new Set(["manifest.json"]);
+    for(const item of [...m.sources,...m.assets]){
+      const name=safeRelative(item.file);
+      if(fetched.has(name))continue;
+      const dest=resolve(work,name), rel=relative(work,dest);assert(!rel.startsWith("..")&&!isAbsolute(rel),"UNSAFE_PATH");
+      mkdirSync(dirname(dest),{recursive:true,mode:0o700});writeFileSync(dest,await download(base+"/"+name),{mode:0o600});fetched.add(name);
+    }
+    const staged=prepare(manifest);
+    assert(staged.paper.questions.length<=MAX_QUESTIONS&&staged.assets.length<=MAX_OBJECTS,"IMPORT_LIMIT");
+    stage="R2_UPLOAD";
+    // Content-addressed keys only. Existing objects must hash-match; no overwrite of a different asset.
+    for(const a of staged.assets){
+      assert(a.object_key.includes(a.sha256.slice(0,16)),"OBJECT_KEY_NOT_CONTENT_ADDRESSED");
+      const body=readFileSync(resolve(work,safeRelative(a.file)));
+      let h;try{h=await s3.send(new HeadObjectCommand({Bucket:bucket,Key:a.object_key}));}catch(e){if(e?.$metadata?.httpStatusCode!==404)throw e;}
+      if(!h){await s3.send(new PutObjectCommand({Bucket:bucket,Key:a.object_key,Body:body,ContentLength:body.length,Metadata:{sha256:a.sha256},IfNoneMatch:"*"}));}
+      const g=await s3.send(new GetObjectCommand({Bucket:bucket,Key:a.object_key}));const back=Buffer.from(await g.Body.transformToByteArray());
+      assert(back.length===body.length&&sha(back)===a.sha256,"R2_VERIFY_FAILED");
+    }
+    stage="DB_STAGE";
+    // No overwrite of an existing paper, even if an interrupted import left it unready.
+    assert(!existing.data,"UNREADY_PAPER_REQUIRES_REVIEW");
+    const insert=await db.from("jp_private_papers").insert({...staged.paper,owner_id:owner}).select("id").single();
+    assert(!insert.error,"DB_INSERT_FAILED");
+    const id=insert.data.id;
+    const a=await db.from("jp_private_paper_assets").insert(staged.assets.map(x=>({id:x.id,paper_id:id,object_key:x.object_key})));assert(!a.error,"DB_ASSET_INSERT_FAILED");
+    const v=await db.from("jp_private_papers").select("id,ready,questions,level").eq("id",id).single();
+    const va=await db.from("jp_private_paper_assets").select("id,object_key").eq("paper_id",id);
+    assert(!v.error&&!va.error&&v.data.ready===false&&v.data.questions.length===staged.paper.questions.length&&va.data.length===staged.assets.length,"DB_VERIFY_FAILED");
+    const ids=new Set(va.data.map(x=>x.id));assert(v.data.questions.every(q=>!q.image||ids.has(q.image)),"DB_IMAGE_LINK_FAILED");
+    // Keep staged until an authorized in-app media/answer QA pass. Never publish from an unreviewed automated extraction.
+    console.log(JSON.stringify({status:"STAGED_NOT_PUBLISHED",questions:staged.audit.questionCount,mediaObjects:staged.assets.length,mediaBytes:staged.audit.mediaBytes,sourceBytes:total}));
+  }finally{rmSync(work,{recursive:true,force:true});}
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  main().catch(()=>{console.error("JLPT_IMPORT_FAILED stage="+stage);process.exitCode=1;});
+}
