@@ -44,6 +44,18 @@ jobs:
       - name: Install locked dependencies
         if: steps.request.outputs.active == 'true'
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Ensure PDF renderer for source review
+        if: steps.request.outputs.active == 'true'
+        run: |
+          if [ "$(node -p 'JSON.parse(require("fs").readFileSync("ops/jlpt-import-request.json")).mode')" = "extract" ]; then
+            if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y --no-install-recommends poppler-utils
+            fi
+            command -v pdfinfo
+            command -v pdftotext
+            command -v pdftoppm
+          fi
       - name: Verify or import one private paper
         if: steps.request.outputs.active == 'true'
         env:
