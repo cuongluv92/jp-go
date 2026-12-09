@@ -2,8 +2,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { QuestionReview, canRevealReview, type ReviewAvailable } from "./question-review";
 
-type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string };
+type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string; reviewAvailable?: ReviewAvailable };
 function Prompt({ question }: { question: Question }) {
   const { prompt, underline } = question;
   const at = underline ? prompt.indexOf(underline) : -1;
@@ -336,17 +337,16 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
       <fieldset disabled={locked} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
         const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
-        const correct=submitted && i===q.answer;
-        const wrong=submitted && chosen && !correct;
-        const tone=correct?green:wrong?red:chosen?"border-accent bg-accent-soft text-accent":"border-border";
+        const tone=chosen?"border-accent bg-accent-soft text-accent":"border-border";
         return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""}`}>
           <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className="shrink-0 accent-[var(--accent)]"/>
           <span lang="ja" className="min-w-0 flex-1">{i+1}{option===String(i+1)?"":". "+option}</span>
-          {correct?<span className="shrink-0 text-[11px] font-semibold">{chosen?"✓ Bạn chọn · Đúng":"✓ Đáp án đúng"}</span>:wrong?<span className="shrink-0 text-[11px] font-semibold">✕ Bạn chọn · Sai</span>:chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
+          {chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
         </label>;
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
       {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
+      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable}/>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
