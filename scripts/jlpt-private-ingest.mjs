@@ -83,6 +83,7 @@ async function main(){
     // No new objects or DB rows in probe mode; this is not exam publication.
     console.log(JSON.stringify({status:"SOURCE_AND_READ_PROBE_OK",files,sourceBytes:total,existingObjects:assets.data.length,existingBytes:bytes}));return;
   }
+  assert(!existing.data,"UNREADY_PAPER_REQUIRES_REVIEW");
   const work=mkdtempSync(resolve(tmpdir(),"jp-jlpt-"));
   try{
     stage="REVIEWED_MANIFEST";
@@ -113,7 +114,6 @@ async function main(){
     }
     stage="DB_STAGE";
     // No overwrite of an existing paper, even if an interrupted import left it unready.
-    assert(!existing.data,"UNREADY_PAPER_REQUIRES_REVIEW");
     const insert=await db.from("jp_private_papers").insert({...staged.paper,owner_id:owner}).select("id").single();
     assert(!insert.error,"DB_INSERT_FAILED");
     const id=insert.data.id;
