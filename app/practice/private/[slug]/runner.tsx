@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { QuestionReview, canRevealReview, type ReviewAvailable } from "./question-review";
+import { QuestionReview, canRevealReview, type ReviewAvailable, type AudioSegmentPlayer } from "./question-review";
 
 type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string; reviewAvailable?: ReviewAvailable };
 function Prompt({ question }: { question: Question }) {
@@ -32,8 +32,18 @@ function audioClock(seconds: number) {
 
 type AirPlayAudio = HTMLAudioElement & { webkitShowPlaybackTargetPicker?: () => void };
 
-function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean }) {
+function PaperAudio({ audioId, stop = false, onRegister }: { audioId: string; stop?: boolean; onRegister?: (player: AudioSegmentPlayer | null) => void }) {
   const audio = useRef<AirPlayAudio>(null);
+  const segmentEnd = useRef<number | null>(null);
+  const [error, setError] = useState("");
+  const playSegment = useCallback<AudioSegmentPlayer>((startMs, endMs) => {
+    const a = audio.current;
+    if (!a || !Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs < 0 || endMs <= startMs) return;
+    segmentEnd.current = endMs / 1000;
+    a.currentTime = startMs / 1000;
+    setError("");
+    void a.play().catch(() => { segmentEnd.current = null; setError("Chưa phát được đoạn audio. Hãy thử lại."); });
+  }, []);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -42,7 +52,6 @@ function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean
   const [volume, setVolume] = useState(1);
   const [airPlay, setAirPlay] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [error, setError] = useState("");
   useEffect(() => {
     const element = audio.current;
     if (!element) return;
@@ -53,13 +62,22 @@ function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean
     setHydrated(true);
   }, []);
   useEffect(()=>{if(stop) audio.current?.pause();},[stop]);
+  useEffect(() => {
+    onRegister?.(playSegment);
+    return () => onRegister?.(null);
+  }, [onRegister, playSegment]);
   function sync(a: HTMLAudioElement) {
     setTime(a.currentTime);
     setDuration(Number.isFinite(a.duration) ? a.duration : 0);
+    if (segmentEnd.current !== null && a.currentTime >= segmentEnd.current) {
+      segmentEnd.current = null;
+      a.pause();
+    }
   }
   function seek(value: number) {
     const a = audio.current;
     if (!a || !Number.isFinite(a.duration)) return;
+    segmentEnd.current = null;
     a.currentTime = Math.max(0, Math.min(a.duration, value));
     setTime(a.currentTime);
   }
@@ -89,7 +107,8 @@ function PaperAudio({ audioId, stop = false }: { audioId: string; stop?: boolean
   async function toggle() {
     const a = audio.current;
     if (!a) return;
-    if (!a.paused) { a.pause(); return; }
+    if (!a.paused) { segmentEnd.current = null; a.pause(); return; }
+    segmentEnd.current = null;
     setError("");
     try { await a.play(); }
     catch { setError("Chưa phát được audio. Hãy thử lại."); }
@@ -154,6 +173,8 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const split=["N3","N4","N5"].includes(paper.level);
   const duration=paper.exam_minutes?.[part]??0;
   const timingAvailable=Number.isInteger(duration)&&duration>0;
+  const [audioSegmentPlayer, setAudioSegmentPlayer] = useState<AudioSegmentPlayer | null>(null);
+  const registerAudio = useCallback((player: AudioSegmentPlayer | null) => setAudioSegmentPlayer(() => player), []);
   const [history,setHistory]=useState(runs);
   const [now,setNow]=useState(serverNow?Date.parse(serverNow):0);
   const clock=useRef<{server:number;mono:number}|null>(null);
@@ -305,7 +326,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
     {mock&&!timingAvailable?<p className="rounded-xl border border-border bg-surface p-3 text-sm">Chưa xác minh được thời lượng thi của bộ đề này. Bạn vẫn có thể chọn Luyện tập.</p>:mock&&notStarted?<section className="space-y-2 rounded-xl border border-border bg-surface p-3"><p className="text-sm">Thời gian: <b>{duration} phút</b>{paper.exam_period?` · ${paper.exam_period}`:""}</p><p className="text-xs text-muted">Đồng hồ bắt đầu khi bấm Làm bài và tiếp tục chạy khi rời trang.</p><button type="button" disabled={busy||!entries.length||(listening&&!audioId)} onClick={()=>void save("restart")} className="w-full rounded-xl bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Làm bài</button>{error&&<p role="alert" className="text-xs text-red-600">{error}</p>}</section>:<>
     {(mock||listening&&audioId) && <section className="sticky top-[calc(var(--app-header-h)+env(safe-area-inset-top))] z-10 rounded-xl border border-border bg-surface px-2 py-1 shadow-sm">
       {mock&&<div className={`flex items-center justify-between gap-2 px-1 py-1 text-xs font-semibold ${!submitted&&remaining<=60?"text-rose-700 dark:text-rose-300":!submitted&&remaining<=300?"text-amber-700 dark:text-amber-300":"text-foreground"}`}><span>{submitted?"Đã kết thúc":expired?"Hết giờ · Đang đồng bộ":remaining<=60?"Còn dưới 1 phút":remaining<=300?"Còn dưới 5 phút":"Thời gian còn lại"}</span><span role="timer" className="font-mono text-base tabular-nums">{submitted?"—":audioClock(remaining)}</span></div>}
-      {listening&&audioId&&<><h2 className="text-[11px] font-semibold text-muted">Bản nghe gốc toàn đề</h2><PaperAudio key={audioId} audioId={audioId} stop={mock&&(expired||submitted)}/></>}
+      {listening&&audioId&&<><h2 className="text-[11px] font-semibold text-muted">Bản nghe gốc toàn đề</h2><PaperAudio key={audioId} audioId={audioId} stop={mock&&(expired||submitted)} onRegister={paper.level==="N5"?registerAudio:undefined}/></>}
     </section>}
     {history.length>1 && <select aria-label="Lịch sử phần thi" className="max-w-full rounded-lg border border-border bg-surface p-2 text-sm" value={run.id} disabled={busy} onChange={e=>{setSelected(e.target.value);setWrongOnly(false);setPosition(0);setError("");}}>{history.map(r=><option key={r.id} value={r.id}>{r.completed_at?"Đã nộp":"Đang làm"} · {new Date(r.created_at).toLocaleString("vi-VN")}</option>)}</select>}
     {submitted && <div className="space-y-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm">
@@ -346,7 +367,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
       {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
-      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable}/>}
+      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"} playSegment={audioSegmentPlayer??undefined}/>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{

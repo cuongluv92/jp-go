@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { QuestionReview, canRevealReview, availableReviewFields } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -22,5 +22,57 @@ describe("private question review",()=>{
   expect(availableReviewFields(undefined,true)).toEqual([]);
   expect(availableReviewFields(props.available,true)).toEqual(["explanation","script","translation"]);
   expect(availableReviewFields(props.available,false)).toEqual(["explanation","translation"]);
+ });
+});
+
+describe("N5 dialogue study",()=>{
+ it("pairs only source lines whose speaker labels and line counts agree",()=>{
+  expect(dialogueRows("女：こんにちは。\n男：はい。","Nữ: Xin chào.\nNam: Vâng.")).toEqual([
+   {japanese:"女：こんにちは。",vietnamese:"Nữ: Xin chào."},{japanese:"男：はい。",vietnamese:"Nam: Vâng."}
+  ]);
+  expect(dialogueRows("女：こんにちは。\\n男：はい。","Nữ: Xin chào.\\nNam: Vâng.")).toHaveLength(2);
+  expect(dialogueRows("女：こんにちは。\n男：はい。","Nam: Xin chào.\nNữ: Vâng.").every(row=>row.vietnamese===undefined)).toBe(true);
+  expect(dialogueRows("女：こんにちは。\n男：はい。","Nữ: Xin chào.").every(row=>row.vietnamese===undefined)).toBe(true);
+  expect(dialogueRows("こんにちは。","Xin chào.")).toEqual([{japanese:"こんにちは。"}]);
+ });
+ it("keeps enhanced listening answers and scripts collapsed and mock locked",()=>{
+  const listening={...props,listening:true,part:"listening",enhanced:true};
+  const html=renderToStaticMarkup(createElement(QuestionReview,listening));
+  expect(html).toContain("Xem lời thoại");
+  expect(html).not.toContain("secret-answer");
+  expect(html).not.toContain("Hiện tất cả");
+  expect(renderToStaticMarkup(createElement(QuestionReview,{...listening,part:"mock_listening"}))).toBe("");
+ });
+});
+
+describe("N5 structured study material",()=>{
+ it("only exposes fields explicitly present in the private review projection",()=>{
+  const available={explanation:true,script:true,translation:true,furigana:true,optionAnalysis:true,grammar:true,vocabulary:true};
+  expect(availableReviewFields(available,false,true)).toEqual(["explanation","translation","furigana","optionAnalysis","grammar","vocabulary"]);
+  expect(availableReviewFields(available,true,true)).toEqual(["explanation","script","translation","furigana","optionAnalysis","grammar","vocabulary"]);
+  expect(availableReviewFields(undefined,false)).toEqual([]);
+  expect(availableReviewFields(available,false)).toEqual(["explanation","translation"]);
+  expect(availableReviewFields(available,true)).toEqual(["explanation","script","translation"]);
+ });
+ it("renders explicit furigana markers as ruby only when enabled",()=>{
+  const marked="⟦学校|がっこう⟧へ行きます";
+  const withKana=renderToStaticMarkup(createElement(FuriganaText,{value:marked,show:true}));
+  const withoutKana=renderToStaticMarkup(createElement(FuriganaText,{value:marked,show:false}));
+  expect(withKana).toContain("<ruby>学校<rt");
+  expect(withKana).toContain("がっこう");
+  expect(withoutKana).toContain("学校");
+  expect(withoutKana).not.toContain("がっこう");
+ });
+ it("keeps N5 transcript lines hidden and only offers line audio with verified timings and player",()=>{
+  const transcript=[{japanese:"女：⟦学校|がっこう⟧へ行きます。",translation:"Nữ: Tôi đi đến trường.",furiganaText:"女：⟦学校|がっこう⟧へ行きます。",startMs:1000,endMs:2200}];
+  const hidden=renderToStaticMarkup(createElement(N5Dialogue,{script:"",transcript}));
+  expect(hidden).toContain("Dòng 1");
+  expect(hidden).toContain("Hiện dịch");
+  expect(hidden).toContain("Hiện furigana");
+  expect(hidden).not.toContain("学校");
+  expect(hidden).not.toContain("Nghe dòng");
+  const playable=renderToStaticMarkup(createElement(N5Dialogue,{script:"",transcript,playSegment:()=>{}}));
+  expect(playable).toContain("Nghe dòng");
+  expect(playable).not.toContain("学校");
  });
 });

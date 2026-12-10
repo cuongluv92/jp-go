@@ -1,6 +1,6 @@
 -- Additive read-only projections. No table, ownership, grant or RLS changes to existing data.
 -- reviewDetail remains nested in each existing question, keyed by its unchanged array index.
-create function public.jp_private_paper_review_view(p_slug text)
+create or replace function public.jp_private_paper_review_view(p_slug text)
 returns jsonb
 language sql stable security invoker
 set search_path = ''
@@ -10,9 +10,26 @@ as $$
  coalesce((select jsonb_agg(
   (q - 'reviewDetail') || jsonb_build_object('reviewAvailable',jsonb_build_object(
    'explanation',coalesce(jsonb_typeof(q->'reviewDetail'->'explanation')='string' and length(btrim(q->'reviewDetail'->>'explanation'))>0,false),
-   'script',coalesce(jsonb_typeof(q->'reviewDetail'->'script')='string' and length(btrim(q->'reviewDetail'->>'script'))>0,false),
-   'translation',coalesce(jsonb_typeof(q->'reviewDetail'->'translation')='string' and length(btrim(q->'reviewDetail'->>'translation'))>0,false)
-  )) order by ord)
+   'script',coalesce(
+     (jsonb_typeof(q->'reviewDetail'->'script')='string' and length(btrim(q->'reviewDetail'->>'script'))>0)
+     or case when p.level='N5' and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line where jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0) else false end,false),
+   'translation',coalesce(
+     (jsonb_typeof(q->'reviewDetail'->'translation')='string' and length(btrim(q->'reviewDetail'->>'translation'))>0)
+     or case when p.level='N5' and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
+       select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line
+       where jsonb_typeof(line->'translation')='string' and length(btrim(line->>'translation'))>0 and jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0
+     ) else false end,false)
+  ) || case when p.level='N5' then jsonb_build_object(
+   'furigana',coalesce(
+     jsonb_typeof(q->'reviewDetail'->'furigana')='object' and (
+       length(btrim(q->'reviewDetail'->'furigana'->>'prompt'))>0
+       or length(btrim(q->'reviewDetail'->'furigana'->>'passage'))>0
+       or case when jsonb_typeof(q->'reviewDetail'->'furigana'->'options')='array' then jsonb_array_length(q->'reviewDetail'->'furigana'->'options')>0 else false end
+     ),false),
+   'optionAnalysis',coalesce(case when jsonb_typeof(q->'reviewDetail'->'optionAnalysis')='array' then jsonb_array_length(q->'reviewDetail'->'optionAnalysis')>0 else false end,false),
+   'grammar',coalesce(case when jsonb_typeof(q->'reviewDetail'->'grammar')='array' then jsonb_array_length(q->'reviewDetail'->'grammar')>0 else false end,false),
+   'vocabulary',coalesce(case when jsonb_typeof(q->'reviewDetail'->'vocabulary')='array' then jsonb_array_length(q->'reviewDetail'->'vocabulary')>0 else false end,false)
+  ) else '{}'::jsonb end) order by ord)
   from jsonb_array_elements(p.questions) with ordinality as x(q,ord)), '[]'::jsonb))
  from public.jp_private_papers p
  where p.slug=p_slug and p.ready and p.owner_id=(select auth.uid())
@@ -20,7 +37,7 @@ $$;
 revoke all on function public.jp_private_paper_review_view(text) from public, anon;
 grant execute on function public.jp_private_paper_review_view(text) to authenticated;
 
-create function public.jp_private_paper_question_review(p_paper uuid,p_index integer,p_part text,p_run uuid default null)
+create or replace function public.jp_private_paper_question_review(p_paper uuid,p_index integer,p_part text,p_run uuid default null)
 returns jsonb
 language sql stable security invoker
 set search_path = ''
@@ -30,7 +47,13 @@ as $$
    'script',q->'reviewDetail'->'script',
    'translation',q->'reviewDetail'->'translation',
    'source',q->'reviewDetail'->'source'
- ))
+ ) || case when p.level='N5' then jsonb_build_object(
+   'furigana',q->'reviewDetail'->'furigana',
+   'optionAnalysis',q->'reviewDetail'->'optionAnalysis',
+   'grammar',q->'reviewDetail'->'grammar',
+   'vocabulary',q->'reviewDetail'->'vocabulary',
+   'transcript',q->'reviewDetail'->'transcript'
+ ) else '{}'::jsonb end)
  from public.jp_private_papers p
  cross join lateral (select p.questions->p_index as q) x
  where p.id=p_paper and p.ready and p.owner_id=(select auth.uid())
