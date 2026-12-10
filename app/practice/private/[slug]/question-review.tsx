@@ -41,10 +41,11 @@ function sourceLines(value: string | undefined): string[] {
   return (value ?? "").replace(/\\r\\n|\\n|\\r/g, "\n").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 }
 function speaker(line: string): string | undefined {
-  const prefix = line.match(/^([^:：]{1,16})[:：]/)?.[1].trim().toLowerCase();
-  if (!prefix) return undefined;
-  if (["男", "男性", "男の人", "nam", "người nam"].includes(prefix)) return "male";
-  if (["女", "女性", "女の人", "nữ", "người nữ"].includes(prefix)) return "female";
+  const raw = line.match(/^([^:：]{1,16})[:：]/)?.[1].trim();
+  if (!raw) return undefined;
+  const prefix = raw.normalize("NFKC").toLowerCase();
+  if (["男", "男性", "男の人", "nam", "người nam", "m", "male"].includes(prefix)) return "male";
+  if (["女", "女性", "女の人", "nữ", "người nữ", "f", "female"].includes(prefix)) return "female";
   if (["問", "質問", "問題", "câu hỏi", "hỏi"].includes(prefix)) return "question";
   if (["先生", "giáo viên", "thầy", "cô"].includes(prefix)) return "teacher";
   if (["a", "b", "c", "d", "1", "2", "3", "4"].includes(prefix)) return prefix;
