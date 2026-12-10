@@ -98,7 +98,7 @@ function N5Dialogue({ script, translation, transcript, playSegment }: {
     ? transcript
     : dialogueRows(script, translation);
   const paired = rows.length > 0 && rows.every(row => !!row.vietnamese || !!(row as TranscriptLine).translation);
-  const hasKana = rows.some(row => !!row.furiganaText?.includes("⟦"));
+  const hasKana = rows.some(row => (row.furiganaText || row.japanese).includes("⟦"));
   const hasSegments = rows.some(row => typeof row.startMs === "number" && typeof row.endMs === "number");
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showTranslation, setShowTranslation] = useState(false);
