@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, isN4StudyPilot } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -74,5 +74,20 @@ describe("N5 structured study material",()=>{
   const playable=renderToStaticMarkup(createElement(N5Dialogue,{script:"",transcript,playSegment:()=>{}}));
   expect(playable).toContain("Nghe dòng");
   expect(playable).not.toContain("学校");
+ });
+});
+
+describe("N4 July 2013 study pilot",()=>{
+ it("limits enhanced review to precisely 15 source indices on this paper",()=>{
+  expect(Array.from({length:98},(_,i)=>i).filter(i=>isN4StudyPilot("n4-2013-07",i))).toEqual([0,9,15,25,30,35,50,55,60,64,68,70,78,85,90]);
+  expect(isN4StudyPilot("n4-2013-12",0)).toBe(false);
+ });
+ it("shows a collapsed pilot panel and preserves the mock lock",()=>{
+  const p={...props,pilot:true,enhanced:true,available:{...props.available,optionAnalysis:true,vocabulary:true}};
+  const html=renderToStaticMarkup(createElement(QuestionReview,p));
+  expect(html).toContain("Bản mẫu học sâu");
+  expect(html).toContain("Phân tích từng lựa chọn");
+  expect(html).not.toContain("secret-answer");
+  expect(renderToStaticMarkup(createElement(QuestionReview,{...p,part:"mock_theory"}))).toBe("");
  });
 });
