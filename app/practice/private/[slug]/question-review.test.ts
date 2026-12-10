@@ -35,6 +35,15 @@ describe("N5 dialogue study",()=>{
   expect(dialogueRows("女：こんにちは。\n男：はい。","Nữ: Xin chào.").every(row=>row.vietnamese===undefined)).toBe(true);
   expect(dialogueRows("こんにちは。","Xin chào.")).toEqual([{japanese:"こんにちは。"}]);
  });
+ it("pairs short listening question options only when normalized option numbers match",()=>{
+  expect(dialogueRows("この雑誌、誰のですか。\\n１．日本語のです。\\n２．五冊です。\\n３．わたしのです。","Tạp chí này của ai?\\n1. Bằng tiếng Nhật.\\n2. Năm cuốn.\\n3. Của tôi.")).toEqual([
+   {japanese:"この雑誌、誰のですか。",vietnamese:"Tạp chí này của ai?"},
+   {japanese:"１．日本語のです。",vietnamese:"1. Bằng tiếng Nhật."},
+   {japanese:"２．五冊です。",vietnamese:"2. Năm cuốn."},
+   {japanese:"３．わたしのです。",vietnamese:"3. Của tôi."}
+  ]);
+  expect(dialogueRows("この雑誌、誰のですか。\\n１．日本語のです。","Tạp chí này của ai?\\n2. Bằng tiếng Nhật.").every(row=>row.vietnamese===undefined)).toBe(true);
+ });
  it("pairs Japanese full-width M/F speaker labels with Vietnamese Nam/Nữ",()=>{
   expect(dialogueRows("Ｍ：はい。\\nＦ：いいえ。","Nam: Vâng.\\nNữ: Không.")).toEqual([
    {japanese:"Ｍ：はい。",vietnamese:"Nam: Vâng."},
