@@ -52,7 +52,8 @@ function speaker(line: string): string | undefined {
   return undefined;
 }
 function optionNumber(line: string): string | undefined {
-  return line.normalize("NFKC").match(/^\s*(\d+)\s*[.、)]/)?.[1];
+  const withoutSpeaker = line.replace(/^[^:：]{1,16}[:：]\s*/, "");
+  return withoutSpeaker.normalize("NFKC").match(/^\s*(\d+)\s*[.、)]/)?.[1];
 }
 export function dialogueRows(script: string | undefined, translation: string | undefined): DialogueRow[] {
   const jp = sourceLines(script), vi = sourceLines(translation);
