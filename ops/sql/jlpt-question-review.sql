@@ -12,13 +12,14 @@ as $$
    'explanation',coalesce(jsonb_typeof(q->'reviewDetail'->'explanation')='string' and length(btrim(q->'reviewDetail'->>'explanation'))>0,false),
    'script',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'script')='string' and length(btrim(q->'reviewDetail'->>'script'))>0)
-     or case when jsonb_typeof(q->'reviewDetail'->'transcript')='array' then jsonb_array_length(q->'reviewDetail'->'transcript')>0 else false end,false),
+     or case when p.level='N5' and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line where jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0) else false end,false),
    'translation',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'translation')='string' and length(btrim(q->'reviewDetail'->>'translation'))>0)
-     or case when jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
+     or case when p.level='N5' and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
        select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line
-       where length(btrim(line->>'translation'))>0
-     ) else false end,false),
+       where jsonb_typeof(line->'translation')='string' and length(btrim(line->>'translation'))>0 and jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0
+     ) else false end,false)
+  ) || case when p.level='N5' then jsonb_build_object(
    'furigana',coalesce(
      jsonb_typeof(q->'reviewDetail'->'furigana')='object' and (
        length(btrim(q->'reviewDetail'->'furigana'->>'prompt'))>0
@@ -28,7 +29,7 @@ as $$
    'optionAnalysis',coalesce(case when jsonb_typeof(q->'reviewDetail'->'optionAnalysis')='array' then jsonb_array_length(q->'reviewDetail'->'optionAnalysis')>0 else false end,false),
    'grammar',coalesce(case when jsonb_typeof(q->'reviewDetail'->'grammar')='array' then jsonb_array_length(q->'reviewDetail'->'grammar')>0 else false end,false),
    'vocabulary',coalesce(case when jsonb_typeof(q->'reviewDetail'->'vocabulary')='array' then jsonb_array_length(q->'reviewDetail'->'vocabulary')>0 else false end,false)
-  )) order by ord)
+  ) else '{}'::jsonb end) order by ord)
   from jsonb_array_elements(p.questions) with ordinality as x(q,ord)), '[]'::jsonb))
  from public.jp_private_papers p
  where p.slug=p_slug and p.ready and p.owner_id=(select auth.uid())
@@ -45,13 +46,14 @@ as $$
    'explanation',q->'reviewDetail'->'explanation',
    'script',q->'reviewDetail'->'script',
    'translation',q->'reviewDetail'->'translation',
-   'source',q->'reviewDetail'->'source',
+   'source',q->'reviewDetail'->'source'
+ ) || case when p.level='N5' then jsonb_build_object(
    'furigana',q->'reviewDetail'->'furigana',
    'optionAnalysis',q->'reviewDetail'->'optionAnalysis',
    'grammar',q->'reviewDetail'->'grammar',
    'vocabulary',q->'reviewDetail'->'vocabulary',
    'transcript',q->'reviewDetail'->'transcript'
- ))
+ ) else '{}'::jsonb end)
  from public.jp_private_papers p
  cross join lateral (select p.questions->p_index as q) x
  where p.id=p_paper and p.ready and p.owner_id=(select auth.uid())
