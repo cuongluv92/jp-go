@@ -35,6 +35,12 @@ describe("N5 dialogue study",()=>{
   expect(dialogueRows("女：こんにちは。\n男：はい。","Nữ: Xin chào.").every(row=>row.vietnamese===undefined)).toBe(true);
   expect(dialogueRows("こんにちは。","Xin chào.")).toEqual([{japanese:"こんにちは。"}]);
  });
+ it("pairs Japanese full-width M/F speaker labels with Vietnamese Nam/Nữ",()=>{
+  expect(dialogueRows("Ｍ：はい。\\nＦ：いいえ。","Nam: Vâng.\\nNữ: Không.")).toEqual([
+   {japanese:"Ｍ：はい。",vietnamese:"Nam: Vâng."},
+   {japanese:"Ｆ：いいえ。",vietnamese:"Nữ: Không."}
+  ]);
+ });
  it("keeps enhanced listening answers and scripts collapsed and mock locked",()=>{
   const listening={...props,listening:true,part:"listening",enhanced:true};
   const html=renderToStaticMarkup(createElement(QuestionReview,listening));
