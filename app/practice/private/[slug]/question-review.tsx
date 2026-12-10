@@ -62,8 +62,9 @@ export function dialogueRows(script: string | undefined, translation: string | u
 function validTranscript(value: unknown): TranscriptLine[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item): TranscriptLine[] => {
-    if (!item || typeof item !== "object" || typeof (item as Record<string, unknown>).japanese !== "string") return [];
+    if (!item || typeof item !== "object") return [];
     const row = item as Record<string, unknown>;
+    if (typeof row.japanese !== "string") return [];
     const startMs = typeof row.startMs === "number" && Number.isFinite(row.startMs) && row.startMs >= 0 ? row.startMs : undefined;
     const endMs = typeof row.endMs === "number" && Number.isFinite(row.endMs) && startMs !== undefined && row.endMs > startMs ? row.endMs : undefined;
     return [{
@@ -98,7 +99,7 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
     ? transcript
     : dialogueRows(script, translation);
   const paired = rows.length > 0 && rows.every(row => !!row.vietnamese || !!(row as TranscriptLine).translation);
-  const hasKana = rows.some(row => (row.furiganaText || row.japanese).includes("⟦"));
+  const hasKana = rows.some(row => !!row.furiganaText?.includes("⟦") || row.japanese.includes("⟦"));
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showTranslation, setShowTranslation] = useState(false);
   const [showKana, setShowKana] = useState(false);
