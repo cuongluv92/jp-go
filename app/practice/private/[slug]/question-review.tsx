@@ -51,12 +51,23 @@ function speaker(line: string): string | undefined {
   if (["a", "b", "c", "d", "1", "2", "3", "4"].includes(prefix)) return prefix;
   return undefined;
 }
+function optionNumber(line: string): string | undefined {
+  return line.normalize("NFKC").match(/^\s*(\d+)\s*[.、)]/)?.[1];
+}
 export function dialogueRows(script: string | undefined, translation: string | undefined): DialogueRow[] {
   const jp = sourceLines(script), vi = sourceLines(translation);
-  const paired = jp.length > 0 && jp.length === vi.length && jp.every((line, i) => {
+  const sameSpeaker = jp.length > 0 && jp.length === vi.length && jp.every((line, i) => {
     const role = speaker(line);
     return role !== undefined && role === speaker(vi[i]);
   });
+  const numberedOptions = jp.length > 1 && jp.length === vi.length
+    && !speaker(jp[0]) && !speaker(vi[0])
+    && !optionNumber(jp[0]) && !optionNumber(vi[0])
+    && jp.slice(1).every((line, i) => {
+      const sourceNumber = optionNumber(line);
+      return !!sourceNumber && sourceNumber === optionNumber(vi[i + 1]);
+    });
+  const paired = sameSpeaker || numberedOptions;
   return jp.map((japanese, i) => paired ? { japanese, vietnamese: vi[i] } : { japanese });
 }
 function validTranscript(value: unknown): TranscriptLine[] {
