@@ -60,13 +60,16 @@ export function dialogueRows(script: string | undefined, translation: string | u
     const role = speaker(line);
     return role !== undefined && role === speaker(vi[i]);
   });
-  const numberedOptions = jp.length > 1 && jp.length === vi.length
-    && !speaker(jp[0]) && !speaker(vi[0])
-    && !optionNumber(jp[0]) && !optionNumber(vi[0])
-    && jp.slice(1).every((line, i) => {
-      const sourceNumber = optionNumber(line);
-      return !!sourceNumber && sourceNumber === optionNumber(vi[i + 1]);
-    });
+  const firstLineCompatible = jp.length > 1 && jp.length === vi.length && (
+    (!speaker(jp[0]) && !speaker(vi[0]) && !optionNumber(jp[0]) && !optionNumber(vi[0]))
+    || (!!speaker(jp[0]) && speaker(jp[0]) === speaker(vi[0]))
+  );
+  const numberedOptions = firstLineCompatible && jp.slice(1).every((line, i) => {
+    const sourceNumber = optionNumber(line);
+    const sourceRole = speaker(line), translationRole = speaker(vi[i + 1]);
+    const rolesCompatible = (!sourceRole && !translationRole) || (!!sourceRole && sourceRole === translationRole);
+    return !!sourceNumber && sourceNumber === optionNumber(vi[i + 1]) && rolesCompatible;
+  });
   const paired = sameSpeaker || numberedOptions;
   return jp.map((japanese, i) => paired ? { japanese, vietnamese: vi[i] } : { japanese });
 }
