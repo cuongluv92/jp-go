@@ -99,7 +99,6 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
     : dialogueRows(script, translation);
   const paired = rows.length > 0 && rows.every(row => !!row.vietnamese || !!(row as TranscriptLine).translation);
   const hasKana = rows.some(row => (row.furiganaText || row.japanese).includes("⟦"));
-  const hasSegments = rows.some(row => typeof row.startMs === "number" && typeof row.endMs === "number");
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showTranslation, setShowTranslation] = useState(false);
   const [showKana, setShowKana] = useState(false);
@@ -122,7 +121,6 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
       </div>}
     </div>)}
     {!paired && translation && <p className="text-xs text-muted">Bản dịch chưa ghép chắc chắn theo từng dòng; mở mục Xem bản dịch để đọc riêng.</p>}
-    {hasSegments && !playSegment && <p className="text-xs text-muted">Có mốc câu nhưng trình phát chưa sẵn sàng.</p>}
   </div>;
 }
 function StudyNotes({ items }: { items: StudyNote[] }) {
