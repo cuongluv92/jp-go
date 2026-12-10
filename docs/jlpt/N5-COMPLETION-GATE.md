@@ -105,11 +105,12 @@ Known baseline gaps:
 
 ## Current engineering work
 
-- PR #206: N5 listening study panel, per-line reveal with conservative script/translation pairing.
-- Branch: `n5/listening-study-panel-v01`.
-- CI and Vercel preview checks passed at last verification.
-- PR is still draft/unmerged. Production has not been changed by this PR.
-- This PR is only the first UI slice; it does not satisfy the N5 completion gate.
+- PR #206: merged to `main` as `9c8d33e82d933720dd0bdbe66debc23c77c12e90`.
+- Vercel Production deployment `dpl_EkHFJwQjW8fesYd4H1S1JDvcUfSX` is `READY` at `jp-goo.vercel.app`.
+- CI typecheck, lint and targeted N5 review tests passed. Live Supabase checks confirmed owner access, lazy review, mock lock, non-owner denial and N4 projection compatibility.
+- This deployment is the N5 study UI/code foundation only. It did not import additional papers or mark N5 content/media complete.
+- N5 completion gate remains open; do not begin N4/N3 until the N5 content scope is accepted.
+- LearnWithSubs N2 is the UI reference only; it has N1–N3 exam material, not N5. Do not attempt further N5 access there.
 
 ## Session handover template
 
