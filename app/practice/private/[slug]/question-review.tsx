@@ -64,11 +64,12 @@ function validTranscript(value: unknown): TranscriptLine[] {
   return value.flatMap((item): TranscriptLine[] => {
     if (!item || typeof item !== "object") return [];
     const row = item as Record<string, unknown>;
-    if (typeof row.japanese !== "string") return [];
+    const japanese = row.japanese;
+    if (typeof japanese !== "string") return [];
     const startMs = typeof row.startMs === "number" && Number.isFinite(row.startMs) && row.startMs >= 0 ? row.startMs : undefined;
     const endMs = typeof row.endMs === "number" && Number.isFinite(row.endMs) && startMs !== undefined && row.endMs > startMs ? row.endMs : undefined;
     return [{
-      japanese: row.japanese,
+      japanese,
       translation: typeof row.translation === "string" ? row.translation : undefined,
       furiganaText: typeof row.furiganaText === "string" ? row.furiganaText : undefined,
       startMs,
@@ -148,10 +149,12 @@ function OptionAnalysis({ items, options }: { items: OptionNote[]; options: stri
 function validNotes(value: unknown): StudyNote[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item): StudyNote[] => {
-    if (!item || typeof item !== "object" || typeof (item as Record<string, unknown>).term !== "string") return [];
+    if (!item || typeof item !== "object") return [];
     const row = item as Record<string, unknown>;
+    const term = row.term;
+    if (typeof term !== "string") return [];
     return [{
-      term: row.term,
+      term,
       reading: typeof row.reading === "string" ? row.reading : undefined,
       meaning: typeof row.meaning === "string" ? row.meaning : undefined,
       note: typeof row.note === "string" ? row.note : undefined,
