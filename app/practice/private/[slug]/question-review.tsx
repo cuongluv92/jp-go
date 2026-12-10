@@ -30,10 +30,9 @@ const labels: Record<Field, string> = {
 export function canRevealReview(part: string, submitted: boolean) {
   return !part.startsWith("mock_") || submitted;
 }
-export function availableReviewFields(available: ReviewAvailable | undefined, listening: boolean): Field[] {
-  const fields: Field[] = listening
-    ? ["explanation", "script", "translation", "furigana", "grammar", "vocabulary"]
-    : ["explanation", "translation", "furigana", "optionAnalysis", "grammar", "vocabulary"];
+export function availableReviewFields(available: ReviewAvailable | undefined, listening: boolean, enhanced = false): Field[] {
+  const base: Field[] = listening ? ["explanation", "script", "translation"] : ["explanation", "translation"];
+  const fields: Field[] = enhanced ? [...base, "furigana", "optionAnalysis", "grammar", "vocabulary"] : base;
   return fields.filter(field => available?.[field] === true);
 }
 
@@ -99,7 +98,7 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
   const rows: DialogueRow[] = transcript?.length
     ? transcript
     : dialogueRows(script, translation);
-  const paired = rows.length > 0 && rows.every(row => !!row.vietnamese || !!(row as TranscriptLine).translation);
+  const paired = rows.length > 0 && rows.some(row => !!row.vietnamese || !!row.translation);
   const hasKana = rows.some(row => !!row.furiganaText?.includes("⟦") || row.japanese.includes("⟦"));
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showTranslation, setShowTranslation] = useState(false);
@@ -218,17 +217,19 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
       for (const field of ["explanation", "script", "translation", "source"] as const) {
         if (typeof data[field] === "string") next[field] = data[field];
       }
-      next.optionAnalysis = validOptionNotes(data.optionAnalysis);
-      next.grammar = validNotes(data.grammar);
-      next.vocabulary = validNotes(data.vocabulary);
-      next.transcript = validTranscript(data.transcript);
-      next.furigana = validFurigana(data.furigana);
+      if (enhanced) {
+        next.optionAnalysis = validOptionNotes(data.optionAnalysis);
+        next.grammar = validNotes(data.grammar);
+        next.vocabulary = validNotes(data.vocabulary);
+        next.transcript = validTranscript(data.transcript);
+        next.furigana = validFurigana(data.furigana);
+      }
       cached.current = next; setDetail(next);
     } catch { setFailed(true); }
     finally { inFlight.current = false; setLoading(false); }
   }
   if (!allowed) return null;
-  const fields = availableReviewFields(available, listening);
+  const fields = availableReviewFields(available, listening, enhanced);
   function toggle(field: Field | "answer") {
     const opening = !open[field];
     setOpen(old => ({ ...old, [field]: !old[field] }));
@@ -249,10 +250,10 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
       {open[field] && <div className="space-y-2 pb-3 text-sm leading-relaxed">
         {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button> : <>
           {field === "explanation" && <p className="whitespace-pre-wrap break-words">{detail?.explanation || "Chưa có nội dung."}</p>}
-          {field === "script" && enhanced && listening && detail?.script
+          {field === "script" && enhanced && listening && (detail?.script || detail?.transcript?.length)
             ? <N5Dialogue script={detail.script || ""} translation={detail.translation} transcript={detail.transcript} playSegment={playSegment} />
             : field === "script" && <p lang="ja" className="whitespace-pre-wrap break-words">{detail?.script || "Chưa có nội dung."}</p>}
-          {field === "translation" && <p lang="vi" className="whitespace-pre-wrap break-words">{detail?.translation || "Chưa có nội dung."}</p>}
+          {field === "translation" && <p lang="vi" className="whitespace-pre-wrap break-words">{detail?.translation || detail?.transcript?.map(line => line.translation).filter(Boolean).join("\n") || "Chưa có nội dung."}</p>}
           {field === "furigana" && <div className="space-y-2">
             {furiganaPrompt && <p lang="ja" className="whitespace-pre-wrap"><FuriganaText value={furiganaPrompt} show /></p>}
             {furiganaPassage && <p lang="ja" className="whitespace-pre-wrap"><FuriganaText value={furiganaPassage} show /></p>}
