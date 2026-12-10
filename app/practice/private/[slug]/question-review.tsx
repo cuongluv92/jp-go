@@ -75,7 +75,7 @@ function validTranscript(value: unknown): TranscriptLine[] {
     }];
   });
 }
-function FuriganaText({ value, show }: { value: string; show: boolean }) {
+export function FuriganaText({ value, show }: { value: string; show: boolean }) {
   const parts = value.split(/⟦([^|⟧]+)\|([^⟧]+)⟧/g);
   const nodes: ReactNode[] = [];
   for (let i = 0; i < parts.length; i++) {
@@ -88,7 +88,7 @@ function FuriganaText({ value, show }: { value: string; show: boolean }) {
   }
   return <>{nodes}</>;
 }
-function N5Dialogue({ script, translation, transcript, playSegment }: {
+export function N5Dialogue({ script, translation, transcript, playSegment }: {
   script: string;
   translation?: string;
   transcript?: TranscriptLine[];
@@ -194,13 +194,11 @@ type Props = {
   listening: boolean;
   answer: number;
   options: string[];
-  prompt?: string;
-  passage?: string;
   available?: ReviewAvailable;
   enhanced?: boolean;
   playSegment?: AudioSegmentPlayer;
 };
-export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, prompt, passage, available, enhanced = false, playSegment }: Props) {
+export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, playSegment }: Props) {
   const [open, setOpen] = useState<Partial<Record<Field | "answer", boolean>>>({});
   const [detail, setDetail] = useState<ReviewDetail | null>(null);
   const [loading, setLoading] = useState(false);
