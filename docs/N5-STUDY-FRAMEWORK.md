@@ -1,6 +1,6 @@
 # JP-GO N5 Study Framework
 
-**Scope:** N5 only. Do not start N4, N3, other levels, or unrelated redesign until every N5 release gate below is either passed or explicitly recorded as a source blocker.
+**Scope:** N5 only. Owner decision (2026-12-10): missing listening explanations, scripts, translations, furigana, or line timestamps are optional and must not block release of verified N5 core features. Record NOT_IN_SOURCE or HOLD for unavailable/unverified details; never fabricate them. Missing original exam audio, incorrect keys, broken access, or invalid media remain core blockers for the affected exam/section.
 
 **Reference:** LearnWithSubs N2 listening page is a UX reference only. Its public catalogue currently exposes N1–N3, not N5. Do not copy its question text, transcripts, audio, or translations into N5. N5 content must come from the owner's Dropbox source package; where that package is incomplete, record the gap rather than inventing data.
 
@@ -73,7 +73,7 @@ Prior audio comparison found strong but non-identical signal similarity between 
 
 The LearnWithSubs N5 route checked during this task did not provide an N5 paper. It cannot fill these gaps. Do not use unrelated public exam sites or invent missing audio/answers.
 
-## 6. Acceptance gates — every gate is mandatory
+## 6. Acceptance gates — core integrity mandatory; learning extras optional
 
 ### A. Source and content
 - [ ] Every N5 paper has a source manifest with exact Dropbox file names and SHA-256.
@@ -116,6 +116,6 @@ The LearnWithSubs N5 route checked during this task did not provide an N5 paper.
 3. Complete and verify additional source-complete N5 periods (2018, 2021-12) only when content, rights, and media gates pass.
 4. Keep PDF-only periods in a visible HOLD inventory until a matching audio source is found; theory-only publication must be explicitly labelled as partial.
 5. Run the full N5 regression and iPhone check.
-6. Only after all eligible N5 material passes, prepare the final N5 release and handover. Do not begin N4/N3 or unrelated work before then.
+6. Release verified N5 functionality and source-backed material without waiting for unavailable optional learning fields. Record remaining gaps in the handover; do not begin N4/N3 until N5 core is accepted.
 
-**Current code work:** PR #206 is a draft branch for N5-only study controls. It is not merged and Production has not been changed by this UI branch.
+**Release authorization:** owner requested development and production release of the verified N5 scope on 2026-12-10. Missing optional learning details are not release blockers; core security, build and correctness checks remain mandatory.
