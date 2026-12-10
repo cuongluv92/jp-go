@@ -13,6 +13,8 @@ Source root inspected: Dropbox `/アプリ/jp-go-jlpt-import/JLPT/N5`. Hashes be
 
 Audio formats: 2010, 2012, 2017 AAC stereo 44.1 kHz; 2013 MP3 stereo 44.1 kHz. All four audio files decode locally. The 2010 and 2017 tracks have high but non-identical signal similarity in the prior audit; their SHA-256 and durations differ. Keep them separate. Semantic script/audio matching remains a separate QA gate.
 
+Four 2010–2011 theory image entries remain held because the R2-served image bytes have not been visually read back: app question indexes 14, 26, 27, and 60. Their current private object keys are `private-jlpt/n5-vocab-15.webp`, `private-jlpt/n5-3-1.webp`, `private-jlpt/n5-3-2.webp`, and `private-jlpt/n5-7-1.webp`. The database references all resolve; source answer numbers are 4, 2, 4, and 3 respectively. This does not substitute for checking the bytes actually served by the private media endpoint.
+
 ## Additional source-complete candidates
 
 ### 2018
