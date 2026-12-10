@@ -44,6 +44,14 @@ describe("N5 dialogue study",()=>{
   ]);
   expect(dialogueRows("この雑誌、誰のですか。\\n１．日本語のです。","Tạp chí này của ai?\\n2. Bằng tiếng Nhật.").every(row=>row.vietnamese===undefined)).toBe(true);
  });
+ it("pairs a speaker-labelled listening question with numbered answer options",()=>{
+  expect(dialogueRows("Ｆ：今日は何日ですか。\\nＭ：１．三日です。\\n２．３週間です。\\n３．３時です。","Nữ: Hôm nay ngày mấy?\\nNam: 1. Ngày mùng 3.\\n2. Ba tuần.\\n3. Ba giờ.")).toEqual([
+   {japanese:"Ｆ：今日は何日ですか。",vietnamese:"Nữ: Hôm nay ngày mấy?"},
+   {japanese:"Ｍ：１．三日です。",vietnamese:"Nam: 1. Ngày mùng 3."},
+   {japanese:"２．３週間です。",vietnamese:"2. Ba tuần."},
+   {japanese:"３．３時です。",vietnamese:"3. Ba giờ."}
+  ]);
+ });
  it("pairs Japanese full-width M/F speaker labels with Vietnamese Nam/Nữ",()=>{
   expect(dialogueRows("Ｍ：はい。\\nＦ：いいえ。","Nam: Vâng.\\nNữ: Không.")).toEqual([
    {japanese:"Ｍ：はい。",vietnamese:"Nam: Vâng."},
