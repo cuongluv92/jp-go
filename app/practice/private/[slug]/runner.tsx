@@ -35,6 +35,7 @@ type AirPlayAudio = HTMLAudioElement & { webkitShowPlaybackTargetPicker?: () => 
 function PaperAudio({ audioId, stop = false, onRegister }: { audioId: string; stop?: boolean; onRegister?: (player: AudioSegmentPlayer | null) => void }) {
   const audio = useRef<AirPlayAudio>(null);
   const segmentEnd = useRef<number | null>(null);
+  const [error, setError] = useState("");
   const playSegment = useCallback<AudioSegmentPlayer>((startMs, endMs) => {
     const a = audio.current;
     if (!a || !Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs < 0 || endMs <= startMs) return;
@@ -51,7 +52,6 @@ function PaperAudio({ audioId, stop = false, onRegister }: { audioId: string; st
   const [volume, setVolume] = useState(1);
   const [airPlay, setAirPlay] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [error, setError] = useState("");
   useEffect(() => {
     const element = audio.current;
     if (!element) return;
