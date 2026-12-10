@@ -17,4 +17,6 @@ jobs:
         with:
           persist-credentials: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint -- 'app/practice/private/[slug]/question-review.tsx' 'app/practice/private/[slug]/runner.tsx'
       - run: npm test -- 'app/practice/private/[slug]/question-review.test.ts'
