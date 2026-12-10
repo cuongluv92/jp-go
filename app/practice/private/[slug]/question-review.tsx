@@ -27,6 +27,11 @@ const labels: Record<Field, string> = {
   vocabulary: "Từ vựng trọng điểm",
 };
 
+const n4PilotIndices = new Set([0,9,15,25,30,35,50,55,60,64,68,70,78,85,90]);
+export function isN4StudyPilot(slug: string, index: number) {
+  return slug === "n4-2013-07" && n4PilotIndices.has(index);
+}
+
 export function canRevealReview(part: string, submitted: boolean) {
   return !part.startsWith("mock_") || submitted;
 }
@@ -135,11 +140,11 @@ function StudyNotes({ items }: { items: StudyNote[] }) {
     </div>)}
   </div>;
 }
-function OptionAnalysis({ items, options }: { items: OptionNote[]; options: string[] }) {
+function OptionAnalysis({ items, options, correct }: { items: OptionNote[]; options: string[]; correct?: number }) {
   if (!items.length) return null;
   return <div className="space-y-2">
-    {items.filter(item => Number.isInteger(item.index) && item.index >= 0 && item.index < options.length).map(item => <div key={item.index} className="rounded-lg border border-border px-3 py-2">
-      <p lang="ja" className="font-semibold">{item.index + 1}. {options[item.index]}</p>
+    {items.filter(item => Number.isInteger(item.index) && item.index >= 0 && item.index < options.length).map(item => <div key={item.index} className={`rounded-lg border px-3 py-2 ${correct === item.index ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20" : "border-border"}`}>
+      <p lang="ja" className={`font-semibold ${correct === item.index ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{item.index + 1}. {options[item.index]}</p>
       {item.translation && <p className="text-sm text-muted">{item.translation}</p>}
       {item.explanation && <p className="mt-1 text-sm">{item.explanation}</p>}
     </div>)}
@@ -197,9 +202,10 @@ type Props = {
   options: string[];
   available?: ReviewAvailable;
   enhanced?: boolean;
+  pilot?: boolean;
   playSegment?: AudioSegmentPlayer;
 };
-export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, playSegment }: Props) {
+export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, pilot = false, playSegment }: Props) {
   const [open, setOpen] = useState<Partial<Record<Field | "answer", boolean>>>({});
   const [detail, setDetail] = useState<ReviewDetail | null>(null);
   const [loading, setLoading] = useState(false);
@@ -244,6 +250,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const furiganaPassage = detail?.furigana?.passage;
   const furiganaOptions = detail?.furigana?.options;
   return <div className="mt-2 divide-y divide-border border-t border-border">
+    {pilot && <p className="py-2 text-xs font-semibold text-accent">Bản mẫu học sâu · N4 7/2013</p>}
     <div>{heading("answer", "Xem đáp án")}{open.answer && <p className="pb-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">Đáp án {answer + 1}{options[answer] === String(answer + 1) ? "" : " — " + options[answer]}</p>}</div>
     {fields.map(field => <div key={field}>
       {heading(field, labels[field])}
@@ -259,7 +266,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
             {furiganaPassage && <p lang="ja" className="whitespace-pre-wrap"><FuriganaText value={furiganaPassage} show /></p>}
             {furiganaOptions?.map((option, i) => <p key={i} lang="ja"><FuriganaText value={option} show /></p>)}
           </div>}
-          {field === "optionAnalysis" && <OptionAnalysis items={detail?.optionAnalysis || []} options={options} />}
+          {field === "optionAnalysis" && <OptionAnalysis items={detail?.optionAnalysis || []} options={options} correct={pilot ? answer : undefined} />}
           {field === "grammar" && <StudyNotes items={detail?.grammar || []} />}
           {field === "vocabulary" && <StudyNotes items={detail?.vocabulary || []} />}
           {detail?.source && <p className="text-xs text-muted">Nguồn: {detail.source}</p>}

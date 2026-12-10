@@ -12,14 +12,14 @@ as $$
    'explanation',coalesce(jsonb_typeof(q->'reviewDetail'->'explanation')='string' and length(btrim(q->'reviewDetail'->>'explanation'))>0,false),
    'script',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'script')='string' and length(btrim(q->'reviewDetail'->>'script'))>0)
-     or case when p.level='N5' and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line where jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0) else false end,false),
+     or case when (p.level='N5' or (p.slug='n4-2013-07' and ord-1 in (0,9,15,25,30,35,50,55,60,64,68,70,78,85,90) and q->'reviewDetail'->'pilotV01'='true'::jsonb)) and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line where jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0) else false end,false),
    'translation',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'translation')='string' and length(btrim(q->'reviewDetail'->>'translation'))>0)
-     or case when p.level='N5' and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
+     or case when (p.level='N5' or (p.slug='n4-2013-07' and ord-1 in (0,9,15,25,30,35,50,55,60,64,68,70,78,85,90) and q->'reviewDetail'->'pilotV01'='true'::jsonb)) and jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
        select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line
        where jsonb_typeof(line->'translation')='string' and length(btrim(line->>'translation'))>0 and jsonb_typeof(line->'japanese')='string' and length(btrim(line->>'japanese'))>0
      ) else false end,false)
-  ) || case when p.level='N5' then jsonb_build_object(
+  ) || case when (p.level='N5' or (p.slug='n4-2013-07' and ord-1 in (0,9,15,25,30,35,50,55,60,64,68,70,78,85,90) and q->'reviewDetail'->'pilotV01'='true'::jsonb)) then jsonb_build_object(
    'furigana',coalesce(
      jsonb_typeof(q->'reviewDetail'->'furigana')='object' and (
        length(btrim(q->'reviewDetail'->'furigana'->>'prompt'))>0
@@ -47,7 +47,7 @@ as $$
    'script',q->'reviewDetail'->'script',
    'translation',q->'reviewDetail'->'translation',
    'source',q->'reviewDetail'->'source'
- ) || case when p.level='N5' then jsonb_build_object(
+ ) || case when (p.level='N5' or (p.slug='n4-2013-07' and p_index in (0,9,15,25,30,35,50,55,60,64,68,70,78,85,90) and q->'reviewDetail'->'pilotV01'='true'::jsonb)) then jsonb_build_object(
    'furigana',q->'reviewDetail'->'furigana',
    'optionAnalysis',q->'reviewDetail'->'optionAnalysis',
    'grammar',q->'reviewDetail'->'grammar',
