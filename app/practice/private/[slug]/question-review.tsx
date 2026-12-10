@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type Field = "explanation" | "script" | "translation" | "furigana" | "optionAnalysis" | "grammar" | "vocabulary";
@@ -37,7 +37,7 @@ export function availableReviewFields(available: ReviewAvailable | undefined, li
   return fields.filter(field => available?.[field] === true);
 }
 
-type DialogueRow = { japanese: string; vietnamese?: string; furiganaText?: string; startMs?: number; endMs?: number };
+type DialogueRow = { japanese: string; vietnamese?: string; translation?: string; furiganaText?: string; startMs?: number; endMs?: number };
 function sourceLines(value: string | undefined): string[] {
   return (value ?? "").replace(/\\r\\n|\\n|\\r/g, "\n").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 }
@@ -65,7 +65,7 @@ function validTranscript(value: unknown): TranscriptLine[] {
     if (!item || typeof item !== "object" || typeof (item as Record<string, unknown>).japanese !== "string") return [];
     const row = item as Record<string, unknown>;
     const startMs = typeof row.startMs === "number" && Number.isFinite(row.startMs) && row.startMs >= 0 ? row.startMs : undefined;
-    const endMs = typeof row.endMs === "number" && Number.isFinite(row.endMs) && row.endMs > (startMs ?? -1) ? row.endMs : undefined;
+    const endMs = typeof row.endMs === "number" && Number.isFinite(row.endMs) && startMs !== undefined && row.endMs > startMs ? row.endMs : undefined;
     return [{
       japanese: row.japanese,
       translation: typeof row.translation === "string" ? row.translation : undefined,
@@ -77,7 +77,7 @@ function validTranscript(value: unknown): TranscriptLine[] {
 }
 function FuriganaText({ value, show }: { value: string; show: boolean }) {
   const parts = value.split(/⟦([^|⟧]+)\|([^⟧]+)⟧/g);
-  const nodes = [];
+  const nodes: ReactNode[] = [];
   for (let i = 0; i < parts.length; i++) {
     if (i % 3 === 1) {
       nodes.push(show
@@ -125,7 +125,7 @@ function N5Dialogue({ script, translation, transcript, playSegment }: {
     {hasSegments && !playSegment && <p className="text-xs text-muted">Có mốc câu nhưng trình phát chưa sẵn sàng.</p>}
   </div>;
 }
-function StudyNotes({ items, title }: { items: StudyNote[]; title: string }) {
+function StudyNotes({ items }: { items: StudyNote[] }) {
   if (!items.length) return null;
   return <div className="space-y-2">
     {items.map((item, i) => <div key={i} className="rounded-lg border border-border px-3 py-2">
@@ -250,7 +250,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
         {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button> : <>
           {field === "explanation" && <p className="whitespace-pre-wrap break-words">{detail?.explanation || "Chưa có nội dung."}</p>}
           {field === "script" && enhanced && listening && detail?.script
-            ? <N5Dialogue script={detail.script} translation={detail.translation} transcript={detail.transcript} playSegment={playSegment} />
+            ? <N5Dialogue script={detail.script || ""} translation={detail.translation} transcript={detail.transcript} playSegment={playSegment} />
             : field === "script" && <p lang="ja" className="whitespace-pre-wrap break-words">{detail?.script || "Chưa có nội dung."}</p>}
           {field === "translation" && <p lang="vi" className="whitespace-pre-wrap break-words">{detail?.translation || "Chưa có nội dung."}</p>}
           {field === "furigana" && <div className="space-y-2">
@@ -259,8 +259,8 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
             {furiganaOptions?.map((option, i) => <p key={i} lang="ja"><FuriganaText value={option} show /></p>)}
           </div>}
           {field === "optionAnalysis" && <OptionAnalysis items={detail?.optionAnalysis || []} options={options} />}
-          {field === "grammar" && <StudyNotes items={detail?.grammar || []} title="Ngữ pháp" />}
-          {field === "vocabulary" && <StudyNotes items={detail?.vocabulary || []} title="Từ vựng" />}
+          {field === "grammar" && <StudyNotes items={detail?.grammar || []} />}
+          {field === "vocabulary" && <StudyNotes items={detail?.vocabulary || []} />}
           {detail?.source && <p className="text-xs text-muted">Nguồn: {detail.source}</p>}
         </>}
       </div>}
