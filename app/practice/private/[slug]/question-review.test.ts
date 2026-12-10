@@ -48,9 +48,11 @@ describe("N5 dialogue study",()=>{
 describe("N5 structured study material",()=>{
  it("only exposes fields explicitly present in the private review projection",()=>{
   const available={explanation:true,script:true,translation:true,furigana:true,optionAnalysis:true,grammar:true,vocabulary:true};
-  expect(availableReviewFields(available,false)).toEqual(["explanation","translation","furigana","optionAnalysis","grammar","vocabulary"]);
-  expect(availableReviewFields(available,true)).toEqual(["explanation","script","translation","furigana","grammar","vocabulary"]);
+  expect(availableReviewFields(available,false,true)).toEqual(["explanation","translation","furigana","optionAnalysis","grammar","vocabulary"]);
+  expect(availableReviewFields(available,true,true)).toEqual(["explanation","script","translation","furigana","optionAnalysis","grammar","vocabulary"]);
   expect(availableReviewFields(undefined,false)).toEqual([]);
+  expect(availableReviewFields(available,false)).toEqual(["explanation","translation"]);
+  expect(availableReviewFields(available,true)).toEqual(["explanation","script","translation"]);
  });
  it("renders explicit furigana markers as ruby only when enabled",()=>{
   const marked="⟦学校|がっこう⟧へ行きます";
