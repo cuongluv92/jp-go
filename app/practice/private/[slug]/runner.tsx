@@ -367,7 +367,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
       {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
-      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"&&listening} prompt={q.prompt} passage={q.passage} playSegment={audioSegmentPlayer??undefined}/>}
+      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"&&listening} playSegment={audioSegmentPlayer??undefined}/>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
