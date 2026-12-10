@@ -12,7 +12,7 @@ as $$
    'explanation',coalesce(jsonb_typeof(q->'reviewDetail'->'explanation')='string' and length(btrim(q->'reviewDetail'->>'explanation'))>0,false),
    'script',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'script')='string' and length(btrim(q->'reviewDetail'->>'script'))>0)
-     or (jsonb_typeof(q->'reviewDetail'->'transcript')='array' and jsonb_array_length(q->'reviewDetail'->'transcript')>0),false),
+     or case when jsonb_typeof(q->'reviewDetail'->'transcript')='array' then jsonb_array_length(q->'reviewDetail'->'transcript')>0 else false end,false),
    'translation',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'translation')='string' and length(btrim(q->'reviewDetail'->>'translation'))>0)
      or case when jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
@@ -20,18 +20,14 @@ as $$
        where length(btrim(line->>'translation'))>0
      ) else false end,false),
    'furigana',coalesce(
-     (jsonb_typeof(q->'reviewDetail'->'furigana')='object' and (
+     jsonb_typeof(q->'reviewDetail'->'furigana')='object' and (
        length(btrim(q->'reviewDetail'->'furigana'->>'prompt'))>0
        or length(btrim(q->'reviewDetail'->'furigana'->>'passage'))>0
-       or (jsonb_typeof(q->'reviewDetail'->'furigana'->'options')='array' and jsonb_array_length(q->'reviewDetail'->'furigana'->'options')>0)
-     ))
-     or case when jsonb_typeof(q->'reviewDetail'->'transcript')='array' then exists(
-       select 1 from jsonb_array_elements(q->'reviewDetail'->'transcript') line
-       where length(btrim(line->>'furiganaText'))>0
-     ) else false end,false),
-   'optionAnalysis',coalesce(jsonb_typeof(q->'reviewDetail'->'optionAnalysis')='array' and jsonb_array_length(q->'reviewDetail'->'optionAnalysis')>0,false),
-   'grammar',coalesce(jsonb_typeof(q->'reviewDetail'->'grammar')='array' and jsonb_array_length(q->'reviewDetail'->'grammar')>0,false),
-   'vocabulary',coalesce(jsonb_typeof(q->'reviewDetail'->'vocabulary')='array' and jsonb_array_length(q->'reviewDetail'->'vocabulary')>0,false)
+       or case when jsonb_typeof(q->'reviewDetail'->'furigana'->'options')='array' then jsonb_array_length(q->'reviewDetail'->'furigana'->'options')>0 else false end
+     ),false),
+   'optionAnalysis',coalesce(case when jsonb_typeof(q->'reviewDetail'->'optionAnalysis')='array' then jsonb_array_length(q->'reviewDetail'->'optionAnalysis')>0 else false end,false),
+   'grammar',coalesce(case when jsonb_typeof(q->'reviewDetail'->'grammar')='array' then jsonb_array_length(q->'reviewDetail'->'grammar')>0 else false end,false),
+   'vocabulary',coalesce(case when jsonb_typeof(q->'reviewDetail'->'vocabulary')='array' then jsonb_array_length(q->'reviewDetail'->'vocabulary')>0 else false end,false)
   )) order by ord)
   from jsonb_array_elements(p.questions) with ordinality as x(q,ord)), '[]'::jsonb))
  from public.jp_private_papers p
