@@ -85,6 +85,7 @@ LearnWithSubs is used only as the N2 layout reference. It has N1–N3 material, 
 
 ### B. Media
 - [ ] Audio container decodes; duration and SHA-256 match the source manifest.
+- [ ] Audio speech/transcript alignment is verified. The current local environment has FFmpeg decoding but no Japanese ASR/forced-alignment model. A third-party transcription connector was suggested; do not upload owner audio to it unless the owner explicitly approves the external transfer.
 - [ ] Spoken content is semantically verified against the script before pairing or releasing it.
 - [ ] R2 object keys remain private; object bytes/hash are read back and compared.
 - [ ] Per-line time ranges are aligned to the correct spoken line; no estimated ranges.
