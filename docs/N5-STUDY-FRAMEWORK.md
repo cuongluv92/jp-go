@@ -2,7 +2,7 @@
 
 **Scope:** N5 only. Owner decision (2026-12-10): missing listening explanations, scripts, translations, furigana, or line timestamps are optional and must not block release of verified N5 core features. Record NOT_IN_SOURCE or HOLD for unavailable/unverified details; never fabricate them. Missing original exam audio, incorrect keys, broken access, or invalid media remain core blockers for the affected exam/section.
 
-**Reference:** LearnWithSubs N2 listening page is a UX reference only. Its public catalogue currently exposes N1–N3, not N5. Do not copy its question text, transcripts, audio, or translations into N5. N5 content must come from the owner's Dropbox source package; where that package is incomplete, record the gap rather than inventing data.
+**Reference:** Use the existing LearnWithSubs N2 listening page as the UI/interaction reference only. The site has exam material for N1–N3; it does not provide N5. Do not try to access or search for an N5 page there again. Do not copy N2/N3 question text, transcripts, audio, or translations into N5. N5 content must come from the owner's Dropbox source package; where that package is incomplete, record the gap rather than inventing data.
 
 ## 1. Fixed rules
 
@@ -71,7 +71,7 @@ Prior audio comparison found strong but non-identical signal similarity between 
 | 2021-12 | Question PDF, answer PDF, script PDF, MP3 | 67-question source inventory and 16 technical crops exist. Current audit marks content, answers, audio, images, and usage rights unverified; script PDF requests attribution. HOLD pending rights/source review and media verification. |
 | 2022-12 | Answer-reference inventory only | No complete N5 question/audio package found in the current Dropbox N5 folder; HOLD. |
 
-The LearnWithSubs N5 route checked during this task did not provide an N5 paper. It cannot fill these gaps. Do not use unrelated public exam sites or invent missing audio/answers.
+LearnWithSubs is used only as the N2 layout reference. It has N1–N3 material, not N5; do not attempt further N5 access there. It cannot fill these content gaps. Do not use unrelated public exam sites or invent missing audio/answers.
 
 ## 6. Acceptance gates — core integrity mandatory; learning extras optional
 
