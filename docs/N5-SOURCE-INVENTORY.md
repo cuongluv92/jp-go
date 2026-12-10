@@ -38,7 +38,7 @@ Audio formats: 2010, 2012, 2017 AAC stereo 44.1 kHz; 2013 MP3 stereo 44.1 kHz. A
   - SHA-256: `f33f2ef39098d309e5f0373e25af376afb204fd9c166ace64b5e58d21dd28020`
   - Audio decode: MP3 mono 44.1 kHz, 1747.200 s.
 - Script/answer PDFs identify Yuuki Bùi and request source credit if re-uploaded/shared. Keep attribution with any permitted private use.
-- Existing audit: 67-question source/answer package is only partially reviewed; 16 crops passed technical rendering but not visual review. Content, answer key, images, audio semantics, and usage rights remain unverified; `publish=false`. HOLD until these gates are completed and the use basis is confirmed.
+- Existing audit: 67-question source/answer package is only partially reviewed; 16 crops passed technical rendering but not visual review. The companion script remaps two Problem 2 listening items (printed Q4/Q6 are reversed relative to the script's Q4/Q6); the audio order is explicitly still pending. Do not silently swap these questions or answers. Content, answer key, images, audio semantics, and usage rights remain unverified; `publish=false`. HOLD until these gates are completed and the use basis is confirmed.
 
 ## PDF-only candidates — not complete exam packages
 
