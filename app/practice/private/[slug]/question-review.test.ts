@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -42,5 +42,35 @@ describe("N5 dialogue study",()=>{
   expect(html).not.toContain("secret-answer");
   expect(html).not.toContain("Hiện tất cả");
   expect(renderToStaticMarkup(createElement(QuestionReview,{...listening,part:"mock_listening"}))).toBe("");
+ });
+});
+
+describe("N5 structured study material",()=>{
+ it("only exposes fields explicitly present in the private review projection",()=>{
+  const available={explanation:true,script:true,translation:true,furigana:true,optionAnalysis:true,grammar:true,vocabulary:true};
+  expect(availableReviewFields(available,false)).toEqual(["explanation","translation","furigana","optionAnalysis","grammar","vocabulary"]);
+  expect(availableReviewFields(available,true)).toEqual(["explanation","script","translation","furigana","grammar","vocabulary"]);
+  expect(availableReviewFields(undefined,false)).toEqual([]);
+ });
+ it("renders explicit furigana markers as ruby only when enabled",()=>{
+  const marked="⟦学校|がっこう⟧へ行きます";
+  const withKana=renderToStaticMarkup(createElement(FuriganaText,{value:marked,show:true}));
+  const withoutKana=renderToStaticMarkup(createElement(FuriganaText,{value:marked,show:false}));
+  expect(withKana).toContain("<ruby>学校<rt");
+  expect(withKana).toContain("がっこう");
+  expect(withoutKana).toContain("学校");
+  expect(withoutKana).not.toContain("がっこう");
+ });
+ it("keeps N5 transcript lines hidden and only offers line audio with verified timings and player",()=>{
+  const transcript=[{japanese:"女：⟦学校|がっこう⟧へ行きます。",translation:"Nữ: Tôi đi đến trường.",furiganaText:"女：⟦学校|がっこう⟧へ行きます。",startMs:1000,endMs:2200}];
+  const hidden=renderToStaticMarkup(createElement(N5Dialogue,{script:"",transcript}));
+  expect(hidden).toContain("Dòng 1");
+  expect(hidden).toContain("Hiện dịch");
+  expect(hidden).toContain("Hiện furigana");
+  expect(hidden).not.toContain("学校");
+  expect(hidden).not.toContain("Nghe dòng");
+  const playable=renderToStaticMarkup(createElement(N5Dialogue,{script:"",transcript,playSegment:()=>{}}));
+  expect(playable).toContain("Nghe dòng");
+  expect(playable).not.toContain("学校");
  });
 });
