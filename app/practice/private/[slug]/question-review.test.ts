@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { PaperFuriganaTokens } from "./paper-furigana";
-import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, isN4StudyPilot, n4ReviewSample } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, VocabularyNotes, isN4StudyPilot, n4ReviewSample } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -134,4 +134,14 @@ describe("N4 July 2013 sample layout", () => {
     expect(html).not.toMatch(/<details[^>]+\sopen(?:[ =>])/);
     expect(html).not.toMatch(/<(?:audio|button)[ >]/);
   });
+});
+
+it("lists vocabulary inline and emphasizes only important headwords", () => {
+ const html = renderToStaticMarkup(createElement(VocabularyNotes, {
+  items: [{ term: "味", meaning: "vị", important: true }, { term: "匂い", meaning: "mùi", note: "Dùng cho mùi." }],
+  showKana: false,
+ }));
+ expect(html).toContain('<strong lang="ja" class="text-accent">味</strong> (vị)');
+ expect(html).toContain(', <span lang="ja">匂い</span> (mùi)');
+ expect(html).toContain("Ví dụ và ghi chú từ vựng");
 });
