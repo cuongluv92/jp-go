@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
+import { n4SampleExplanations } from "./n4-sample-explanations";
 import { createClient } from "@/lib/supabase/client";
 
 type Field = "explanation" | "script" | "translation" | "furigana" | "optionAnalysis" | "grammar" | "vocabulary";
@@ -294,6 +295,8 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const sampleHasKana = [furiganaPrompt, furiganaPassage, ...(furiganaOptions ?? []),
     detail?.script, ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? [])
   ].some(value => value?.includes("⟦"));
+  const sampleExplanation = sample ? n4SampleExplanations[index] : undefined;
+  const sampleOptions = sampleExplanation?.options.map((explanation, index) => ({ ...detail?.optionAnalysis?.find(item => item.index === index), index, explanation }));
   if (sample) return <div className="mt-2 border-t border-border">
     {heading("answer", "Đáp án và giải thích")}
     {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
@@ -309,13 +312,22 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
       {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed
         ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button>
         : <>
-          {detail?.explanation && <div className="space-y-1 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-950/25">
-            <h3 className="font-semibold">Cách suy luận</h3>
-            <HighlightedExplanation text={detail.explanation} />
+          {sampleExplanation && <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-900 dark:bg-amber-950/25">
+            <h3 className="font-semibold">Căn cứ chọn đáp án</h3>
+            <ul className="mt-2 space-y-2">
+              {sampleExplanation.evidence.map(({ japanese, why }) => <li key={japanese}>
+                <strong lang="ja" className="rounded bg-amber-100 px-1 text-amber-950 dark:bg-amber-900 dark:text-amber-100">{japanese}</strong>
+                <p className="mt-0.5">{why}</p>
+              </li>)}
+            </ul>
           </div>}
-          {!!detail?.optionAnalysis?.length && <div className="space-y-1">
+          {(sampleExplanation?.reasoning || detail?.explanation) && <div className="space-y-1">
+            <h3 className="font-semibold">Cách suy luận</h3>
+            <HighlightedExplanation text={sampleExplanation?.reasoning || detail?.explanation || ""} />
+          </div>}
+          {!!(sampleOptions || detail?.optionAnalysis)?.length && <div className="space-y-1">
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
-            <OptionAnalysis items={detail.optionAnalysis} options={options} correct={answer} />
+            <OptionAnalysis items={sampleOptions || detail?.optionAnalysis || []} options={options} correct={answer} />
           </div>}
           {listening ? detail && <FullDialogue {...detail} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
