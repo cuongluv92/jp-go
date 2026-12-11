@@ -1,3 +1,4 @@
+import { scopeRestoredListening } from "./restored-listening-order";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -168,4 +169,27 @@ it("resolves sourced audio-only options without replacing existing question choi
  expect(reviewOptionText(["1", "2", "3"], 2, notes)).toBe("3");
  expect(reviewOptionText(["みっか", "ふつか"], 0, notes)).toBe("みっか");
  expect(reviewOptionText(["1", "2"], 1, [{index: 1, japanese: "  "}])).toBe("2");
+});
+
+
+describe("restored listening order and old attempts", () => {
+  const items = [
+    { index: 68, question: { label: "問題1 · Câu 4" } },
+    { index: 69, question: { label: "問題3 · Câu 1" } },
+    { index: 74, question: { label: "問題4 · Câu 1" } },
+    { index: 80, question: { label: "問題1 · Câu 5", introducedAt: "2026-12-01T00:00:00Z" } },
+    { index: 83, question: { label: "問題2 · Câu 1", introducedAt: "2026-12-01T00:00:00Z" } },
+  ];
+  it("does not change the IDs or scope of a historical attempt", () => {
+    expect(scopeRestoredListening(items,"2026-11-30T23:59:59Z").map(x=>x.index)).toEqual([68,69,74]);
+    expect(items.map(x=>x.index)).toEqual([68,69,74,80,83]);
+  });
+  it("displays new questions in source order while preserving storage indices", () => {
+    expect(scopeRestoredListening(items,"2026-12-01T00:00:00Z").map(x=>x.index)).toEqual([68,80,83,69,74]);
+    expect(scopeRestoredListening(items).map(x=>x.index)).toEqual([68,80,83,69,74]);
+  });
+  it("does not introduce restored items into a run with an invalid date", () => {
+    expect(scopeRestoredListening(items,"invalid").map(x=>x.index)).toEqual([68,69,74]);
+    expect(scopeRestoredListening([...items,{index:88,question:{label:"問題2 · Câu 6",introducedAt:"invalid"}}]).some(x=>x.index===88)).toBe(false);
+  });
 });
