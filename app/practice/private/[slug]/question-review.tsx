@@ -295,6 +295,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const reviewTokens = useFuriganaTokens(paperId, showKana && allowed && (open.answer || Object.values(open).some(Boolean)), [
     ...(sampleExplanation?.evidence.map(item => item.japanese) ?? []),
     ...(sampleExplanation?.reasoning || detail?.explanation || "").split(quotePattern),
+    ...(sampleExplanation?.examTip || "").split(quotePattern),
     detail?.explanation, detail?.script, sourceLines(detail?.script).join("\n"), ...sourceLines(detail?.script),
     detail?.transcript?.map(line => line.furiganaText || line.japanese).join("\n"),
     ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? []),
@@ -327,6 +328,10 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
           {(sampleExplanation?.reasoning || detail?.explanation) && <div className="space-y-1">
             <h3 className="font-semibold">Cách suy luận</h3>
             <HighlightedExplanation showKana={showKana} text={sampleExplanation?.reasoning || detail?.explanation || ""} />
+            {sampleExplanation?.examTip && <aside className="mt-2 rounded-lg border-l-2 border-accent bg-accent-soft px-3 py-2">
+              <h4 className="mb-0.5 text-xs font-semibold text-accent">Mẹo khi thi</h4>
+              <HighlightedExplanation showKana={showKana} text={sampleExplanation.examTip} />
+            </aside>}
           </div>}
           {!!(sampleOptions || detail?.optionAnalysis)?.length && <div className="space-y-1">
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
