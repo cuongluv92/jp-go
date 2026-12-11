@@ -62,21 +62,37 @@ function sourceLines(value: string | undefined): string[] {
   return (value ?? "").replace(/\\r\\n|\\n|\\r/g, "\n").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 }
 function speaker(line: string): string | undefined {
-  const prefix = line.match(/^([^:：]{1,16})[:：]/)?.[1].trim().toLowerCase();
-  if (!prefix) return undefined;
-  if (["男", "男性", "男の人", "nam", "người nam"].includes(prefix)) return "male";
-  if (["女", "女性", "女の人", "nữ", "người nữ"].includes(prefix)) return "female";
+  const raw = line.match(/^([^:：]{1,16})[:：]/)?.[1].trim();
+  if (!raw) return undefined;
+  const prefix = raw.normalize("NFKC").toLowerCase();
+  if (["男", "男性", "男の人", "nam", "người nam", "m", "male"].includes(prefix)) return "male";
+  if (["女", "女性", "女の人", "nữ", "người nữ", "f", "female"].includes(prefix)) return "female";
   if (["問", "質問", "問題", "câu hỏi", "hỏi"].includes(prefix)) return "question";
   if (["先生", "giáo viên", "thầy", "cô"].includes(prefix)) return "teacher";
   if (["a", "b", "c", "d", "1", "2", "3", "4"].includes(prefix)) return prefix;
   return undefined;
 }
+function optionNumber(line: string): string | undefined {
+  const withoutSpeaker = line.replace(/^[^:：]{1,16}[:：]\s*/, "");
+  return withoutSpeaker.normalize("NFKC").match(/^\s*(\d+)\s*[.、)]/)?.[1];
+}
 export function dialogueRows(script: string | undefined, translation: string | undefined): DialogueRow[] {
   const jp = sourceLines(script), vi = sourceLines(translation);
-  const paired = jp.length > 0 && jp.length === vi.length && jp.every((line, i) => {
+  const sameSpeaker = jp.length > 0 && jp.length === vi.length && jp.every((line, i) => {
     const role = speaker(line);
     return role !== undefined && role === speaker(vi[i]);
   });
+  const firstLineCompatible = jp.length > 1 && jp.length === vi.length && (
+    (!speaker(jp[0]) && !speaker(vi[0]) && !optionNumber(jp[0]) && !optionNumber(vi[0]))
+    || (!!speaker(jp[0]) && speaker(jp[0]) === speaker(vi[0]))
+  );
+  const numberedOptions = firstLineCompatible && jp.slice(1).every((line, i) => {
+    const sourceNumber = optionNumber(line);
+    const sourceRole = speaker(line), translationRole = speaker(vi[i + 1]);
+    const rolesCompatible = (!sourceRole && !translationRole) || (!!sourceRole && sourceRole === translationRole);
+    return !!sourceNumber && sourceNumber === optionNumber(vi[i + 1]) && rolesCompatible;
+  });
+  const paired = sameSpeaker || numberedOptions;
   return jp.map((japanese, i) => paired ? { japanese, vietnamese: vi[i] } : { japanese });
 }
 function validTranscript(value: unknown): TranscriptLine[] {
