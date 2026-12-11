@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { QuestionReview, canRevealReview, isN4StudyPilot, type ReviewAvailable, type AudioSegmentPlayer } from "./question-review";
+import { QuestionReview, canRevealReview, isN4StudyPilot, n4ReviewSample, type ReviewAvailable, type AudioSegmentPlayer } from "./question-review";
 
 type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string; reviewAvailable?: ReviewAvailable };
 function Prompt({ question }: { question: Question }) {
@@ -263,6 +263,7 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const entry=entries[current];
   const q=entry?.question;
   const pilot = !!entry && isN4StudyPilot(slug, entry.index);
+  const sample = !mock && !!entry && !!n4ReviewSample(slug, entry.index);
   async function start() {
     const db=createClient();
     if(mock&&!timingAvailable) throw new Error("Chưa xác minh thời gian thi");
@@ -346,12 +347,21 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
         const item=entries[i];
         const done=responses.has(item.index);
         const correct=done && responses.get(item.index)===item.question.answer;
-        const tone=submitted?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
-        const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
+        const showResult = submitted && (mock || !n4ReviewSample(slug, item.index));
+        const tone=showResult?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
+        const status=showResult?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
         return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} style={{minWidth:0,minHeight:34,width:"100%",boxSizing:"border-box",padding:0}} className={`h-[34px] max-w-full rounded-md border text-xs tabular-nums font-semibold ${tone} ${submitted&&i===current?"ring-1 ring-inset ring-accent":""}`}>{i+1}</button>;
       })}</div></div>)}
     </details>
-    {slug==="n4-2013-07"&&!mock&&<section className="rounded-xl border border-border bg-surface p-3"><p className="text-xs font-semibold text-accent">Xem thử 15 câu mẫu · {listening?"4 câu nghe":"11 câu lý thuyết"}</p><div className="mt-2 flex flex-wrap gap-1.5">{entries.map((item,i)=>isN4StudyPilot(slug,item.index)?<button key={item.index} type="button" onClick={()=>{setWrongOnly(false);setPosition(i);}} className={`min-h-9 rounded-lg border px-2 text-xs ${i===current?"border-accent bg-accent-soft text-accent":"border-border text-muted"}`}>{item.question.label}</button>:null)}</div></section>}
+    {slug === "n4-2013-07" && !mock && <nav aria-label="Câu mẫu N4 tháng 7/2013" className="rounded-xl border border-border bg-surface p-3">
+      <p className="text-xs font-semibold text-accent">Câu mẫu · {listening ? "Nghe hiểu" : "Ngôn ngữ và đọc hiểu"}</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">{entries.map((item, i) => {
+        const label = n4ReviewSample(slug, item.index);
+        return label && <button key={item.index} type="button" onClick={() => { setWrongOnly(false); setPosition(i); }}
+          aria-current={i === current ? "step" : undefined}
+          className={`min-h-9 rounded-lg border px-2 text-xs ${i === current ? "border-accent bg-accent-soft text-accent" : "border-border text-muted"}`}>{label}</button>;
+      })}</div>
+    </nav>}
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
     {q && <section className="space-y-2 rounded-2xl border border-border bg-surface p-3 sm:p-4">
       <p className="text-xs font-semibold text-muted">{sectionLabel(q)} · {q.label} · {current+1}/{entries.length}</p>
@@ -360,16 +370,16 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
       <fieldset disabled={locked} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
         const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
-        const tone=pilot&&!mock&&(submitted||responses.has(entry.index))?(i===q.answer?green:chosen?red:"border-border"):chosen?"border-accent bg-accent-soft text-accent":"border-border";
-        return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""}`}>
-          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className="shrink-0 accent-[var(--accent)]"/>
+        const tone=sample ? (chosen ? "border-foreground font-semibold" : "border-border") : pilot&&!mock&&(submitted||responses.has(entry.index))?(i===q.answer?green:chosen?red:"border-border"):chosen?"border-accent bg-accent-soft text-accent":"border-border";
+        return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""} focus-within:ring-2 focus-within:ring-accent`}>
+          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className={sample ? "sr-only" : "shrink-0 accent-[var(--accent)]"}/>
           <span lang="ja" className="min-w-0 flex-1">{i+1}{option===String(i+1)?"":". "+option}</span>
-          {chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
+          {chosen&&!sample?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
         </label>;
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
       {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
-      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"||pilot} pilot={pilot} playSegment={audioSegmentPlayer??undefined}/>}
+      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"||pilot} pilot={pilot} sample={sample} playSegment={audioSegmentPlayer??undefined}/>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{

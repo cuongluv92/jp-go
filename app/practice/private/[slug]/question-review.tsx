@@ -32,6 +32,20 @@ export function isN4StudyPilot(slug: string, index: number) {
   return slug === "n4-2013-07" && n4PilotIndices.has(index);
 }
 
+const n4SampleTypes: Readonly<Partial<Record<number, string>>> = {
+  0: "Cách đọc",
+  15: "Điền chỗ trống",
+  25: "Nghĩa gần",
+  30: "Cách dùng từ",
+  50: "Câu ★",
+  60: "Đọc hiểu",
+  70: "Nghe hiểu",
+};
+
+export function n4ReviewSample(slug: string, index: number) {
+  return slug === "n4-2013-07" ? n4SampleTypes[index] : undefined;
+}
+
 export function canRevealReview(part: string, submitted: boolean) {
   return !part.startsWith("mock_") || submitted;
 }
@@ -129,6 +143,26 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
     {!paired && translation && <p className="text-xs text-muted">Bản dịch chưa ghép chắc chắn theo từng dòng; mở mục Xem bản dịch để đọc riêng.</p>}
   </div>;
 }
+export function FullDialogue({ script, translation, transcript }: Pick<ReviewDetail, "script" | "translation" | "transcript">) {
+  const japanese = transcript?.map(line => line.japanese).join("\n") || sourceLines(script).join("\n");
+  const translatedLines = transcript?.every(line => line.translation?.trim())
+    ? transcript.map(line => line.translation).join("\n")
+    : undefined;
+  const vietnamese = sourceLines(translation).join("\n") || translatedLines;
+  if (!japanese && !vietnamese) return null;
+  return <details className="rounded-xl border border-border px-3 py-2">
+    <summary className="cursor-pointer py-1 font-semibold">Xem toàn bộ đoạn thoại</summary>
+    {japanese && <div className="mt-2 space-y-1">
+      <h4 className="text-xs font-semibold text-muted">原文 · Tiếng Nhật</h4>
+      <p lang="ja" className="whitespace-pre-wrap break-words"><FuriganaText value={japanese} show={false} /></p>
+    </div>}
+    {vietnamese && <div className="mt-3 space-y-1">
+      <h4 className="text-xs font-semibold text-muted">Bản dịch tiếng Việt</h4>
+      <p lang="vi" className="whitespace-pre-wrap break-words">{vietnamese}</p>
+    </div>}
+  </details>;
+}
+
 function StudyNotes({ items }: { items: StudyNote[] }) {
   if (!items.length) return null;
   return <div className="space-y-2">
@@ -203,9 +237,10 @@ type Props = {
   available?: ReviewAvailable;
   enhanced?: boolean;
   pilot?: boolean;
+  sample?: boolean;
   playSegment?: AudioSegmentPlayer;
 };
-export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, pilot = false, playSegment }: Props) {
+export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, pilot = false, sample = false, playSegment }: Props) {
   const [open, setOpen] = useState<Partial<Record<Field | "answer", boolean>>>({});
   const [detail, setDetail] = useState<ReviewDetail | null>(null);
   const [loading, setLoading] = useState(false);
@@ -239,7 +274,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   function toggle(field: Field | "answer") {
     const opening = !open[field];
     setOpen(old => ({ ...old, [field]: !old[field] }));
-    if (opening && field !== "answer") void load();
+    if (opening && (field !== "answer" || sample)) void load();
   }
   function heading(field: Field | "answer", label: string) {
     return <button type="button" aria-expanded={!!open[field]} onClick={() => toggle(field)} className="flex min-h-10 w-full items-center justify-between gap-2 py-1 text-left text-sm font-semibold">
@@ -249,6 +284,46 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const furiganaPrompt = detail?.furigana?.prompt;
   const furiganaPassage = detail?.furigana?.passage;
   const furiganaOptions = detail?.furigana?.options;
+  if (sample) return <div className="mt-2 border-t border-border">
+    {heading("answer", "Đáp án và giải thích")}
+    {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
+      <p className="rounded-lg bg-accent-soft px-3 py-2 font-semibold text-accent">
+        Đáp án {answer + 1}{options[answer] && options[answer] !== String(answer + 1) ? " — " + options[answer] : ""}
+      </p>
+      {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed
+        ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button>
+        : <>
+          {detail?.explanation && <div className="space-y-1">
+            <h3 className="font-semibold">Cách suy luận</h3>
+            <p className="whitespace-pre-wrap break-words">{detail.explanation}</p>
+          </div>}
+          {!!detail?.optionAnalysis?.length && <div className="space-y-1">
+            <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
+            <OptionAnalysis items={detail.optionAnalysis} options={options} correct={answer} />
+          </div>}
+          {listening ? detail && <FullDialogue {...detail} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
+            <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
+            <p lang="vi" className="mt-2 whitespace-pre-wrap break-words">{detail.translation}</p>
+          </details>}
+          {detail?.furigana && <details className="rounded-xl border border-border px-3 py-2">
+            <summary className="cursor-pointer font-semibold">Hiện furigana</summary>
+            <div lang="ja" className="mt-2 space-y-2 whitespace-pre-wrap">
+              {furiganaPassage && <p><FuriganaText value={furiganaPassage} show /></p>}
+              {furiganaPrompt && <p><FuriganaText value={furiganaPrompt} show /></p>}
+              {furiganaOptions?.map((option, i) => <p key={i}><FuriganaText value={option} show /></p>)}
+            </div>
+          </details>}
+          {!!detail?.grammar?.length && <details className="rounded-xl border border-border px-3 py-2">
+            <summary className="mb-2 cursor-pointer font-semibold">Ngữ pháp trọng điểm</summary>
+            <StudyNotes items={detail.grammar} />
+          </details>}
+          {!!detail?.vocabulary?.length && <details className="rounded-xl border border-border px-3 py-2">
+            <summary className="mb-2 cursor-pointer font-semibold">Từ vựng trọng điểm</summary>
+            <StudyNotes items={detail.vocabulary} />
+          </details>}
+        </>}
+    </div>}
+  </div>;
   return <div className="mt-2 divide-y divide-border border-t border-border">
     {pilot && <p className="py-2 text-xs font-semibold text-accent">Bản mẫu học sâu · N4 7/2013</p>}
     <div>{heading("answer", "Xem đáp án")}{open.answer && <p className="pb-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">Đáp án {answer + 1}{options[answer] === String(answer + 1) ? "" : " — " + options[answer]}</p>}</div>

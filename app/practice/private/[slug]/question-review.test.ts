@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, isN4StudyPilot } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, isN4StudyPilot, n4ReviewSample } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -90,4 +90,33 @@ describe("N4 July 2013 study pilot",()=>{
   expect(html).not.toContain("secret-answer");
   expect(renderToStaticMarkup(createElement(QuestionReview,{...p,part:"mock_theory"}))).toBe("");
  });
+});
+
+describe("N4 July 2013 sample layout", () => {
+  it("uses seven existing pilot questions for the new layout", () => {
+    expect(Array.from({ length: 98 }, (_, i) => i).filter(i => n4ReviewSample("n4-2013-07", i)))
+      .toEqual([0, 15, 25, 30, 50, 60, 70]);
+    expect(n4ReviewSample("n4-2013-12", 70)).toBeUndefined();
+  });
+
+  it("leaves answers behind one collapsed control", () => {
+    const html = renderToStaticMarkup(createElement(QuestionReview, { ...props, sample: true }));
+    expect(html).toContain("Đáp án và giải thích");
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain("secret-answer");
+  });
+
+  it("puts the complete bilingual conversation inside one disclosure with no playback controls", () => {
+    const transcript = [
+      { japanese: "女：どこへ行きますか。", translation: "Nữ: Bạn sẽ đi đâu?", startMs: 0, endMs: 1000 },
+      { japanese: "男：学校へ行きます。", translation: "Nam: Tôi đến trường." },
+    ];
+    const html = renderToStaticMarkup(createElement(FullDialogue, { transcript }));
+    expect(html.match(/<details[ >]/g)).toHaveLength(1);
+    expect(html).toContain("Xem toàn bộ đoạn thoại");
+    expect(html).toContain("女：どこへ行きますか。\n男：学校へ行きます。");
+    expect(html).toContain("Nữ: Bạn sẽ đi đâu?\nNam: Tôi đến trường.");
+    expect(html).not.toMatch(/<details[^>]+\sopen(?:[ =>])/);
+    expect(html).not.toMatch(/<(?:audio|button)[ >]/);
+  });
 });
