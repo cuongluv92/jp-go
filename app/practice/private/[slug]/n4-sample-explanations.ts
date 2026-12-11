@@ -34,7 +34,7 @@ export const n4SampleExplanations: Readonly<Partial<Record<number, SampleExplana
       { japanese: "父が 買ってきた【★ ケーキが】残っていた", why: "ケーキが là chủ ngữ của 残っていた. Thứ tự ② → ③ → ① → ④." },
     ],
     reasoning: "Ghép 「父が買ってきた」 với ケーキ trước, rồi dùng が đánh dấu chiếc bánh là thứ còn lại. Cả cụm kết thúc bằng 「残っていたので」 để nêu lý do người nói đã ăn bánh.",
-    options: ["ケーキが đứng thứ ba, đúng ô ★.", "父が đứng đầu cụm bổ nghĩa, chỉ người đi mua bánh.", "買ってきた đứng ngay trước ケーキ để bổ nghĩa cho chiếc bánh.", "残っていた là vị ngữ chính, đứng trước ので."],
+    options: ["ケーキが đứng thứ ba, đúng ô ★.", "父が ở ô 1, đứng đầu cụm bổ nghĩa và chỉ người đi mua bánh.", "買ってきた ở ô 2, đứng ngay trước ケーキ để bổ nghĩa cho chiếc bánh.", "残っていた ở ô 4, là vị ngữ chính đứng trước ので."],
   },
   60: {
     evidence: [

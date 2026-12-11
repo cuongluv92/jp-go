@@ -181,13 +181,18 @@ function StudyNotes({ items }: { items: StudyNote[] }) {
     </div>)}
   </div>;
 }
-function OptionAnalysis({ items, options, correct }: { items: OptionNote[]; options: string[]; correct?: number }) {
+function OptionAnalysis({ items, options, correct, showVerdict = false }: { items: OptionNote[]; options: string[]; correct?: number; showVerdict?: boolean }) {
   if (!items.length) return null;
   return <div className="space-y-2">
     {items.filter(item => Number.isInteger(item.index) && item.index >= 0 && item.index < options.length).map(item => <div key={item.index} className={`rounded-lg border px-3 py-2 ${correct === item.index ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20" : "border-border"}`}>
       <p lang="ja" className={`font-semibold ${correct === item.index ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{item.index + 1}. {options[item.index]}</p>
       {item.translation && <p className="text-sm text-muted">{item.translation}</p>}
-      {item.explanation && <p className="mt-1 text-sm">{item.explanation}</p>}
+      {item.explanation && <p className="mt-1 text-sm">
+        {showVerdict && <strong className={correct === item.index
+          ? "mr-2 text-emerald-700 dark:text-emerald-300"
+          : "mr-2 text-rose-700 dark:text-rose-300"}>{correct === item.index ? "Đúng" : "Sai"}</strong>}
+        {showVerdict ? item.explanation.replace(/^(?:Đúng|Sai)\.\s*/, "") : item.explanation}
+      </p>}
     </div>)}
   </div>;
 }
@@ -327,7 +332,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
           </div>}
           {!!(sampleOptions || detail?.optionAnalysis)?.length && <div className="space-y-1">
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
-            <OptionAnalysis items={sampleOptions || detail?.optionAnalysis || []} options={options} correct={answer} />
+            <OptionAnalysis items={sampleOptions || detail?.optionAnalysis || []} options={options} correct={answer} showVerdict />
           </div>}
           {listening ? detail && <FullDialogue {...detail} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
