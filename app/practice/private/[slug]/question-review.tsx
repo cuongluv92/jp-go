@@ -143,8 +143,14 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
     {!paired && translation && <p className="text-xs text-muted">Bản dịch chưa ghép chắc chắn theo từng dòng; mở mục Xem bản dịch để đọc riêng.</p>}
   </div>;
 }
-export function FullDialogue({ script, translation, transcript }: Pick<ReviewDetail, "script" | "translation" | "transcript">) {
-  const japanese = transcript?.map(line => line.japanese).join("\n") || sourceLines(script).join("\n");
+function HighlightedExplanation({ text }: { text: string }) {
+  return <p className="whitespace-pre-wrap break-words">{text.split(/(「[^」]+」|『[^』]+』|“[^”]+”)/g).map((part, i) =>
+    i % 2 ? <strong key={i} className="rounded bg-amber-100 px-0.5 text-amber-950 dark:bg-amber-950 dark:text-amber-100">{part}</strong> : part
+  )}</p>;
+}
+
+export function FullDialogue({ script, translation, transcript, showKana = false }: Pick<ReviewDetail, "script" | "translation" | "transcript"> & { showKana?: boolean }) {
+  const japanese = transcript?.map(line => line.furiganaText || line.japanese).join("\n") || sourceLines(script).join("\n");
   const translatedLines = transcript?.every(line => line.translation?.trim())
     ? transcript.map(line => line.translation).join("\n")
     : undefined;
@@ -154,7 +160,7 @@ export function FullDialogue({ script, translation, transcript }: Pick<ReviewDet
     <summary className="cursor-pointer py-1 font-semibold">Xem toàn bộ đoạn thoại</summary>
     {japanese && <div className="mt-2 space-y-1">
       <h4 className="text-xs font-semibold text-muted">原文 · Tiếng Nhật</h4>
-      <p lang="ja" className="whitespace-pre-wrap break-words"><FuriganaText value={japanese} show={false} /></p>
+      <p lang="ja" className="whitespace-pre-wrap break-words"><FuriganaText value={japanese} show={showKana} /></p>
     </div>}
     {vietnamese && <div className="mt-3 space-y-1">
       <h4 className="text-xs font-semibold text-muted">Bản dịch tiếng Việt</h4>
@@ -241,6 +247,7 @@ type Props = {
   playSegment?: AudioSegmentPlayer;
 };
 export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, pilot = false, sample = false, playSegment }: Props) {
+  const [showKana, setShowKana] = useState(false);
   const [open, setOpen] = useState<Partial<Record<Field | "answer", boolean>>>({});
   const [detail, setDetail] = useState<ReviewDetail | null>(null);
   const [loading, setLoading] = useState(false);
@@ -284,35 +291,41 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const furiganaPrompt = detail?.furigana?.prompt;
   const furiganaPassage = detail?.furigana?.passage;
   const furiganaOptions = detail?.furigana?.options;
+  const sampleHasKana = [furiganaPrompt, furiganaPassage, ...(furiganaOptions ?? []),
+    detail?.script, ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? [])
+  ].some(value => value?.includes("⟦"));
   if (sample) return <div className="mt-2 border-t border-border">
     {heading("answer", "Đáp án và giải thích")}
     {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
-      <p className="rounded-lg bg-accent-soft px-3 py-2 font-semibold text-accent">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 dark:border-emerald-800 dark:bg-emerald-950/40">
+      <p className="min-w-0 break-words font-semibold text-emerald-800 dark:text-emerald-200">
         Đáp án {answer + 1}{options[answer] && options[answer] !== String(answer + 1) ? " — " + options[answer] : ""}
       </p>
+      {sampleHasKana && <button type="button" aria-pressed={showKana} onClick={() => setShowKana(value => !value)}
+        className="min-h-9 rounded-lg border border-border bg-surface px-2 text-xs font-semibold">
+        {showKana ? "Tắt furigana" : "Bật furigana"}
+      </button>}
+      </div>
       {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed
         ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button>
         : <>
-          {detail?.explanation && <div className="space-y-1">
+          {detail?.explanation && <div className="space-y-1 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-950/25">
             <h3 className="font-semibold">Cách suy luận</h3>
-            <p className="whitespace-pre-wrap break-words">{detail.explanation}</p>
+            <HighlightedExplanation text={detail.explanation} />
           </div>}
           {!!detail?.optionAnalysis?.length && <div className="space-y-1">
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
             <OptionAnalysis items={detail.optionAnalysis} options={options} correct={answer} />
           </div>}
-          {listening ? detail && <FullDialogue {...detail} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
+          {listening ? detail && <FullDialogue {...detail} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
             <p lang="vi" className="mt-2 whitespace-pre-wrap break-words">{detail.translation}</p>
           </details>}
-          {detail?.furigana && <details className="rounded-xl border border-border px-3 py-2">
-            <summary className="cursor-pointer font-semibold">Hiện furigana</summary>
-            <div lang="ja" className="mt-2 space-y-2 whitespace-pre-wrap">
-              {furiganaPassage && <p><FuriganaText value={furiganaPassage} show /></p>}
-              {furiganaPrompt && <p><FuriganaText value={furiganaPrompt} show /></p>}
-              {furiganaOptions?.map((option, i) => <p key={i}><FuriganaText value={option} show /></p>)}
-            </div>
-          </details>}
+          {showKana && detail?.furigana && <div lang="ja" className="space-y-1 rounded-lg bg-accent-soft px-3 py-2 whitespace-pre-wrap">
+            {furiganaPassage && <p><FuriganaText value={furiganaPassage} show /></p>}
+            {furiganaPrompt && <p><FuriganaText value={furiganaPrompt} show /></p>}
+            {furiganaOptions?.map((option, i) => <p key={i}>{i + 1}. <FuriganaText value={option} show /></p>)}
+          </div>}
           {!!detail?.grammar?.length && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="mb-2 cursor-pointer font-semibold">Ngữ pháp trọng điểm</summary>
             <StudyNotes items={detail.grammar} />

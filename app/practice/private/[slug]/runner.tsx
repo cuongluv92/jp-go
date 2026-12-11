@@ -347,9 +347,8 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
         const item=entries[i];
         const done=responses.has(item.index);
         const correct=done && responses.get(item.index)===item.question.answer;
-        const showResult = submitted && (mock || !n4ReviewSample(slug, item.index));
-        const tone=showResult?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
-        const status=showResult?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
+        const tone=submitted?(correct?green:done?red:unanswered):i===current?"border-accent bg-accent text-accent-foreground":done?"border-accent bg-accent-soft text-accent":"border-border text-muted";
+        const status=submitted?(correct?"đúng":done?"sai":"bỏ trống"):done?"đã trả lời":"chưa trả lời";
         return <button type="button" key={i} aria-current={i===current?"step":undefined} aria-label={`Câu ${i+1}, ${status}`} onClick={()=>setPosition(i)} style={{minWidth:0,minHeight:34,width:"100%",boxSizing:"border-box",padding:0}} className={`h-[34px] max-w-full rounded-md border text-xs tabular-nums font-semibold ${tone} ${submitted&&i===current?"ring-1 ring-inset ring-accent":""}`}>{i+1}</button>;
       })}</div></div>)}
     </details>
@@ -370,16 +369,16 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
       <fieldset disabled={locked} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
         const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
-        const tone=sample ? (chosen ? "border-foreground font-semibold" : "border-border") : pilot&&!mock&&(submitted||responses.has(entry.index))?(i===q.answer?green:chosen?red:"border-border"):chosen?"border-accent bg-accent-soft text-accent":"border-border";
+        const tone=pilot&&!mock&&(submitted||responses.has(entry.index))?(i===q.answer?green:chosen?red:"border-border"):chosen?"border-accent bg-accent-soft text-accent":"border-border";
         return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""} focus-within:ring-2 focus-within:ring-accent`}>
-          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className={sample ? "sr-only" : "shrink-0 accent-[var(--accent)]"}/>
+          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className="shrink-0 accent-[var(--accent)]"/>
           <span lang="ja" className="min-w-0 flex-1">{i+1}{option===String(i+1)?"":". "+option}</span>
-          {chosen&&!sample?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
+          {chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
         </label>;
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
       {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
-      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${run?.id??"new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"||pilot} pilot={pilot} sample={sample} playSegment={audioSegmentPlayer??undefined}/>}
+      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${sample ? "sample" : run?.id ?? "new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"||pilot} pilot={pilot} sample={sample} playSegment={audioSegmentPlayer??undefined}/>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
