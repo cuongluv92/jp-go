@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 type Field = "explanation" | "script" | "translation" | "furigana" | "optionAnalysis" | "grammar" | "vocabulary";
 export type ReviewAvailable = Partial<Record<Field, boolean>>;
 type StudyNote = { term: string; reading?: string; meaning?: string; note?: string; example?: string };
-type OptionNote = { index: number; translation?: string; explanation?: string };
+type OptionNote = { index: number; translation?: string; explanation?: string; label?: string };
 type TranscriptLine = { japanese: string; translation?: string; furiganaText?: string; startMs?: number; endMs?: number };
 type FuriganaDetail = { prompt?: string; passage?: string; options?: string[] };
 export type ReviewDetail = Partial<Record<"explanation" | "script" | "translation" | "source", string>> & {
@@ -190,8 +190,11 @@ function OptionAnalysis({ items, options, correct, showVerdict = false }: { item
       {item.explanation && <p className="mt-1 text-sm">
         {showVerdict && <strong className={correct === item.index
           ? "mr-2 text-emerald-700 dark:text-emerald-300"
-          : "mr-2 text-rose-700 dark:text-rose-300"}>{correct === item.index ? "Đúng" : "Sai"}</strong>}
-        {showVerdict ? item.explanation.replace(/^(?:Đúng|Sai)\.\s*/, "") : item.explanation}
+          : "mr-2 text-rose-700 dark:text-rose-300"}>{correct === item.index ? "Đúng" : "Sai"}{item.label ? " · " + item.label : ""}</strong>}
+        {showVerdict && " "}
+        {showVerdict
+          ? item.explanation.replace(/^(?:Đúng|Sai)\.\s*/, "").split(/\*\*([^*]+)\*\*/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)
+          : item.explanation}
       </p>}
     </div>)}
   </div>;
@@ -301,7 +304,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
     detail?.script, ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? [])
   ].some(value => value?.includes("⟦"));
   const sampleExplanation = sample ? n4SampleExplanations[index] : undefined;
-  const sampleOptions = sampleExplanation?.options.map((explanation, index) => ({ ...detail?.optionAnalysis?.find(item => item.index === index), index, explanation }));
+  const sampleOptions = sampleExplanation?.options.map((explanation, index) => ({ ...detail?.optionAnalysis?.find(item => item.index === index), index, explanation, label: sampleExplanation.labels[index] }));
   if (sample) return <div className="mt-2 border-t border-border">
     {heading("answer", "Đáp án và giải thích")}
     {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
