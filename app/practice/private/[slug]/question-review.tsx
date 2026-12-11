@@ -8,8 +8,8 @@ import { createClient } from "@/lib/supabase/client";
 
 type Field = "explanation" | "script" | "translation" | "furigana" | "optionAnalysis" | "grammar" | "vocabulary";
 export type ReviewAvailable = Partial<Record<Field | "studyV2", boolean>>;
-type OptionNote = { index: number; translation?: string; explanation?: string; label?: string };
-type StructuredStudy = { evidence: { japanese: string; why: string }[]; reasoning: string; caution: string; optionAnalysis: OptionNote[]; grammar: StudyNote[]; vocabulary: StudyNote[] };
+type OptionNote = { index: number; japanese?: string; translation?: string; explanation?: string; label?: string };
+type StructuredStudy = { evidence: { japanese: string; why: string }[]; reasoning: string; caution: string; optionAnalysis: OptionNote[]; grammar: StudyNote[]; vocabulary: StudyNote[]; transcript?: TranscriptLine[] };
 type TranscriptLine = { japanese: string; translation?: string; furiganaText?: string; startMs?: number; endMs?: number };
 export type ReviewDetail = Partial<Record<"explanation" | "script" | "translation" | "source", string>> & {
   optionAnalysis?: OptionNote[];
@@ -226,11 +226,17 @@ function mergeStudyNotes(existing: StudyNote[] = [], additions: StudyNote[] = []
   return [...merged.values()];
 }
 
+export function reviewOptionText(options: string[], index: number, notes?: OptionNote[]): string {
+  const original = options[index] ?? "";
+  if (original && original !== String(index + 1)) return original;
+  return notes?.find(item => item.index === index)?.japanese?.trim() || original;
+}
+
 function OptionAnalysis({ items, options, correct, showVerdict = false, showKana }: { items: OptionNote[]; options: string[]; correct?: number; showVerdict?: boolean; showKana: boolean }) {
   if (!items.length) return null;
   return <div className="space-y-2">
     {items.filter(item => Number.isInteger(item.index) && item.index >= 0 && item.index < options.length).map(item => <div key={item.index} className={`rounded-lg border px-3 py-2 ${correct === item.index ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20" : "border-border"}`}>
-      <p lang="ja" className={`font-semibold ${correct === item.index ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{item.index + 1}. <FuriganaText value={options[item.index]} show={showKana} /></p>
+      <p lang="ja" className={`font-semibold ${correct === item.index ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{item.index + 1}. <FuriganaText value={reviewOptionText(options, item.index, items)} show={showKana} /></p>
       {item.translation && <p className="text-sm text-muted">{item.translation}</p>}
       {item.explanation && <p className="mt-1 text-sm">
         {showVerdict && <strong className={correct === item.index
@@ -269,6 +275,7 @@ function validOptionNotes(value: unknown): OptionNote[] {
     if (!Number.isInteger(row.index) || typeof row.index !== "number" || row.index < 0) return [];
     return [{
       index: row.index,
+      japanese: typeof row.japanese === "string" ? row.japanese : undefined,
       translation: typeof row.translation === "string" ? row.translation : undefined,
       explanation: typeof row.explanation === "string" ? row.explanation : undefined,
       label: typeof row.label === "string" ? row.label : undefined,
@@ -281,7 +288,7 @@ function validStructuredStudy(value: unknown): StructuredStudy | undefined {
   if (row.version !== 2 || typeof row.reasoning !== "string" || !row.reasoning.trim() || typeof row.caution !== "string" || !row.caution.trim() || !Array.isArray(row.evidence)) return undefined;
   const evidence = row.evidence.flatMap(item => item && typeof item.japanese === "string" && typeof item.why === "string" ? [{ japanese: item.japanese, why: item.why }] : []);
   if (!evidence.length) return undefined;
-  return { evidence, reasoning: row.reasoning, caution: row.caution, optionAnalysis: validOptionNotes(row.optionAnalysis), grammar: validNotes(row.grammar), vocabulary: validNotes(row.vocabulary) };
+  return { evidence, reasoning: row.reasoning, caution: row.caution, optionAnalysis: validOptionNotes(row.optionAnalysis), grammar: validNotes(row.grammar), vocabulary: validNotes(row.vocabulary), transcript: validTranscript(row.transcript) };
 }
 type Props = {
   paperId: string;
@@ -343,7 +350,9 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const sampleExplanation = sample ? n4SampleExplanations[index] : undefined;
   const sampleOptions = sampleExplanation?.options.map((explanation, index) => ({ ...detail?.optionAnalysis?.find(item => item.index === index), index, explanation, label: sampleExplanation.labels[index] }));
   const structured = sampleExplanation ?? detail?.studyV2;
-  const structuredOptions = sampleOptions ?? detail?.studyV2?.optionAnalysis ?? detail?.optionAnalysis;
+  const structuredOptions: OptionNote[] | undefined = sampleOptions ?? detail?.studyV2?.optionAnalysis ?? detail?.optionAnalysis;
+  const resolvedAnswer = reviewOptionText(options, answer, structuredOptions);
+  const structuredTranscript = detail?.studyV2?.transcript?.length ? detail.studyV2.transcript : detail?.transcript;
   const sampleStudy = sample ? n4SampleStudyNotes[index] : undefined;
   const grammar = mergeStudyNotes(detail?.grammar, sampleStudy?.grammar ?? detail?.studyV2?.grammar);
   const vocabulary = mergeStudyNotes(detail?.vocabulary, sampleStudy?.vocabulary ?? detail?.studyV2?.vocabulary);
@@ -353,8 +362,9 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
     ...(structured?.reasoning || detail?.explanation || "").split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, "")),
     ...(structured?.caution || "").split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, "")),
     detail?.explanation, detail?.script, sourceLines(detail?.script).join("\n"), ...sourceLines(detail?.script),
-    detail?.transcript?.map(line => line.furiganaText || line.japanese).join("\n"),
-    ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? []),
+    structuredTranscript?.map(line => line.furiganaText || line.japanese).join("\n"),
+    ...(structuredTranscript?.map(line => line.furiganaText || line.japanese) ?? []),
+    resolvedAnswer, ...(structuredOptions || []).map(item => item.japanese),
     ...(structuredOptions || []).flatMap(item =>
       (item.explanation || "").replace(/^(?:Đúng|Sai)\.\s*/, "").split(emphasisPattern)),
     ...[...grammar, ...vocabulary].flatMap(item => [item.term, item.meaning, item.note, item.example]),
@@ -366,7 +376,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
     {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 dark:border-emerald-800 dark:bg-emerald-950/40">
       <p className="min-w-0 break-words font-semibold text-emerald-800 dark:text-emerald-200">
-        Đáp án {answer + 1}{options[answer] && options[answer] !== String(answer + 1) && <> — <FuriganaText value={options[answer]} show={showKana} /></>}
+        Đáp án {answer + 1}{resolvedAnswer && resolvedAnswer !== String(answer + 1) && <> — <FuriganaText value={resolvedAnswer} show={showKana} /></>}
       </p>
       </div>
       {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed
@@ -393,7 +403,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
             <OptionAnalysis items={structuredOptions || []} options={options} correct={answer} showKana={showKana} showVerdict />
           </div>}
-          {listening ? detail && <FullDialogue {...detail} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
+          {listening ? detail && <FullDialogue {...detail} transcript={structuredTranscript} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
             <p lang="vi" className="mt-2 whitespace-pre-wrap break-words">{detail.translation}</p>
           </details>}
