@@ -149,7 +149,6 @@ export function N5Dialogue({ script, translation, transcript, playSegment, showK
     {!paired && translation && <p className="text-xs text-muted">Bản dịch chưa ghép chắc chắn theo từng dòng; mở mục Xem bản dịch để đọc riêng.</p>}
   </div>;
 }
-const quotePattern = /(「[^」]+」|『[^』]+』|“[^”]+”)/g;
 const emphasisPattern = /\*\*([^*]+)\*\*/g;
 
 const reviewEmphasisPattern = /(\*\*[^*]+\*\*|「[^」]+」|『[^』]+』|“[^”]+”)/g;
@@ -350,7 +349,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const vocabulary = mergeStudyNotes(detail?.vocabulary, sampleStudy?.vocabulary ?? detail?.studyV2?.vocabulary);
   const parentTokens = useContext(PaperFuriganaTokens);
   const reviewTokens = useFuriganaTokens(paperId, showKana && allowed && (open.answer || Object.values(open).some(Boolean)), [
-    ...(structured?.evidence.map(item => item.japanese) ?? []),
+    ...(structured?.evidence.flatMap(item => [item.japanese, ...item.why.split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, ""))]) ?? []),
     ...(structured?.reasoning || detail?.explanation || "").split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, "")),
     ...(structured?.caution || "").split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, "")),
     detail?.explanation, detail?.script, sourceLines(detail?.script).join("\n"), ...sourceLines(detail?.script),
