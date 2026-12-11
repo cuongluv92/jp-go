@@ -39,6 +39,7 @@ AS $function$
    select 1 from public.jp_private_paper_runs r
    where r.id=p_run and r.paper_id=p.id and r.owner_id=(select auth.uid())
     and r.part=p_part and r.completed_at is not null
+    and (p.slug<>'n5-2010-2011' or q->>'introducedAt' is null or r.created_at >= (q->>'introducedAt')::timestamptz)
  ))
 $function$;
 
@@ -78,4 +79,28 @@ AS $function$
  from public.jp_private_papers p
  where p.slug=p_slug and p.ready and p.owner_id=(select auth.uid())
 $function$;
+-- Preserve original attempt membership if restored questions are appended.
+CREATE OR REPLACE FUNCTION public.jp_private_paper_response_guard()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare r record; q jsonb; sec text;
+begin
+ select rr.part,rr.deadline_at,rr.completed_at,rr.paper_id,rr.created_at,p.slug, p.questions->new.question_index->>'introducedAt' as introduced_at into r from public.jp_private_paper_runs rr join public.jp_private_papers p on p.id=rr.paper_id where rr.id=new.run_id;
+ if not found or r.completed_at is not null then raise exception 'Attempt is closed'; end if;
+ -- For the restored workbook only, never accept newly introduced items into an older attempt.
+ if r.slug='n5-2010-2011' and r.introduced_at is not null and r.created_at < r.introduced_at::timestamptz then raise exception 'Question was not part of this attempt'; end if;
+ if r.deadline_at is null then return new; end if;
+ -- Serialize timed answer writes against submission and check the real clock after lock acquisition.
+ select rr.part,rr.deadline_at,rr.completed_at,rr.paper_id,rr.created_at,p.slug,p.questions->new.question_index->>'introducedAt' as introduced_at into r from public.jp_private_paper_runs rr join public.jp_private_papers p on p.id=rr.paper_id where rr.id=new.run_id for update of rr;
+ if not found or r.completed_at is not null or clock_timestamp()>=r.deadline_at then raise exception 'Exam time is over'; end if;
+ if r.slug='n5-2010-2011' and r.introduced_at is not null and r.created_at < r.introduced_at::timestamptz then raise exception 'Question was not part of this attempt'; end if;
+ select p.questions->new.question_index into q from public.jp_private_papers p where p.id=r.paper_id;
+ sec:=q->>'section';
+ if q is null or sec is null or new.choice<0 or new.choice>=jsonb_array_length(q->'options') or
+   not (case r.part when 'mock_vocab' then sec='文字・語彙' when 'mock_grammar_reading' then sec not in ('文字・語彙','聴解') when 'mock_theory' then sec<>'聴解' when 'mock_listening' then sec='聴解' else false end)
+ then raise exception 'Question is outside this exam section'; end if;
+ return new;
+end $function$;
 COMMIT;
