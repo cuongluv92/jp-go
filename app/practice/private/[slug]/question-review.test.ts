@@ -1,4 +1,4 @@
-import { scopeRestoredListening } from "./restored-listening-order";
+import { scopeRestoredListening, type IndexedListeningQuestion, type ListeningOrderQuestion } from "./restored-listening-order";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -173,7 +173,7 @@ it("resolves sourced audio-only options without replacing existing question choi
 
 
 describe("restored listening order and old attempts", () => {
-  const items = [
+  const items: IndexedListeningQuestion<ListeningOrderQuestion>[] = [
     { index: 68, question: { label: "問題1 · Câu 4" } },
     { index: 69, question: { label: "問題3 · Câu 1" } },
     { index: 74, question: { label: "問題4 · Câu 1" } },
