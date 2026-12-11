@@ -296,6 +296,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
     ...(sampleExplanation?.evidence.map(item => item.japanese) ?? []),
     ...(sampleExplanation?.reasoning || detail?.explanation || "").split(quotePattern),
     ...(sampleExplanation?.examTip || "").split(quotePattern),
+    ...(sampleExplanation?.caution || "").split(quotePattern),
     detail?.explanation, detail?.script, sourceLines(detail?.script).join("\n"), ...sourceLines(detail?.script),
     detail?.transcript?.map(line => line.furiganaText || line.japanese).join("\n"),
     ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? []),
@@ -328,6 +329,10 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
           {(sampleExplanation?.reasoning || detail?.explanation) && <div className="space-y-1">
             <h3 className="font-semibold">Cách suy luận</h3>
             <HighlightedExplanation showKana={showKana} text={sampleExplanation?.reasoning || detail?.explanation || ""} />
+            {sampleExplanation?.caution && <aside className="mt-2 rounded-lg border-l-2 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-950/25">
+              <h4 className="mb-0.5 text-xs font-semibold text-amber-900 dark:text-amber-200">Chú ý</h4>
+              <HighlightedExplanation showKana={showKana} text={sampleExplanation.caution} />
+            </aside>}
             {sampleExplanation?.examTip && <aside className="mt-2 rounded-lg border-l-2 border-accent bg-accent-soft px-3 py-2">
               <h4 className="mb-0.5 text-xs font-semibold text-accent">Mẹo khi thi</h4>
               <HighlightedExplanation showKana={showKana} text={sampleExplanation.examTip} />
