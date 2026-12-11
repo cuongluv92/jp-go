@@ -145,3 +145,18 @@ it("lists vocabulary inline and emphasizes only important headwords", () => {
  expect(html).toContain(', <span lang="ja">匂い</span> (mùi)');
  expect(html).toContain("Ví dụ và ghi chú từ vựng");
 });
+
+
+describe("opt-in structured private review", () => {
+ it("uses the single collapsed sample layout only for a structured question", () => {
+  const p={...props,enhanced:true,available:{...props.available,studyV2:true}};
+  const html=renderToStaticMarkup(createElement(QuestionReview,p));
+  expect(html).toContain("Đáp án và giải thích");
+  expect(html).not.toContain("Xem lời thoại");
+  expect(html).not.toContain("secret-answer");
+  expect(renderToStaticMarkup(createElement(QuestionReview,{...p,part:"mock_theory"}))).toBe("");
+ });
+ it("retains existing review controls for non-upgraded questions", () => {
+  expect(renderToStaticMarkup(createElement(QuestionReview,{...props,enhanced:true}))).toContain("Xem giải thích");
+ });
+});
