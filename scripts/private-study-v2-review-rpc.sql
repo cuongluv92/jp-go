@@ -1,5 +1,7 @@
 -- Proposed rollout SQL. Do not execute before CI and authorization/owner checks.
 -- Only the existing owner-scoped review RPC exposes the structured content.
+-- Explicit release status is required; staged and source-conflict records stay hidden.
+-- Internal source metadata is not returned. Scope this rollout to the current paper.
 -- The initial view returns a boolean flag, not private study data.
 BEGIN;
 CREATE OR REPLACE FUNCTION public.jp_private_paper_question_review(p_paper uuid, p_index integer, p_part text, p_run uuid DEFAULT NULL::uuid)
@@ -13,7 +15,7 @@ AS $function$
    'script',q->'reviewDetail'->'script',
    'translation',q->'reviewDetail'->'translation',
    'source',q->'reviewDetail'->'source',
-   'studyV2',case when p.level='N5' and q->'reviewDetail'->'studyV2'->>'status'='draft_content_reviewed' and q->'reviewDetail'->'studyV2'->'version'='2'::jsonb then q->'reviewDetail'->'studyV2' else null end
+   'studyV2',case when p.level='N5' and p.slug='n5-2010-2011' and q->'reviewDetail'->'studyV2'->>'status'='released' and q->'reviewDetail'->'studyV2'->'version'='2'::jsonb then (q->'reviewDetail'->'studyV2') - 'sourceCheck' - 'status' - 'sourceAudit' else null end
  ) || case when (p.level='N5' or (p.slug='n4-2013-07' and p_index in (0,9,15,25,30,35,50,55,60,64,68,70,78,85,90) and q->'reviewDetail'->'pilotV01'='true'::jsonb)) then jsonb_build_object(
    'furigana',q->'reviewDetail'->'furigana',
    'optionAnalysis',q->'reviewDetail'->'optionAnalysis',
@@ -50,7 +52,7 @@ AS $function$
  'exam_period',p.exam_period,'exam_minutes',p.exam_minutes,'questions',
  coalesce((select jsonb_agg(
   (q - 'reviewDetail') || jsonb_build_object('reviewAvailable',jsonb_build_object(
-   'studyV2',coalesce(p.level='N5' and q->'reviewDetail'->'studyV2'->>'status'='draft_content_reviewed' and q->'reviewDetail'->'studyV2'->'version'='2'::jsonb,false),
+   'studyV2',coalesce(p.level='N5' and p.slug='n5-2010-2011' and q->'reviewDetail'->'studyV2'->>'status'='released' and q->'reviewDetail'->'studyV2'->'version'='2'::jsonb,false),
    'explanation',coalesce(jsonb_typeof(q->'reviewDetail'->'explanation')='string' and length(btrim(q->'reviewDetail'->>'explanation'))>0,false),
    'script',coalesce(
      (jsonb_typeof(q->'reviewDetail'->'script')='string' and length(btrim(q->'reviewDetail'->>'script'))>0)
