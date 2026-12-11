@@ -7,14 +7,16 @@ import { n4SampleExplanations } from "./n4-sample-explanations";
 import { createClient } from "@/lib/supabase/client";
 
 type Field = "explanation" | "script" | "translation" | "furigana" | "optionAnalysis" | "grammar" | "vocabulary";
-export type ReviewAvailable = Partial<Record<Field, boolean>>;
+export type ReviewAvailable = Partial<Record<Field | "studyV2", boolean>>;
 type OptionNote = { index: number; translation?: string; explanation?: string; label?: string };
+type StructuredStudy = { evidence: { japanese: string; why: string }[]; reasoning: string; caution: string; optionAnalysis: OptionNote[]; grammar: StudyNote[]; vocabulary: StudyNote[] };
 type TranscriptLine = { japanese: string; translation?: string; furiganaText?: string; startMs?: number; endMs?: number };
 export type ReviewDetail = Partial<Record<"explanation" | "script" | "translation" | "source", string>> & {
   optionAnalysis?: OptionNote[];
   grammar?: StudyNote[];
   vocabulary?: StudyNote[];
   transcript?: TranscriptLine[];
+  studyV2?: StructuredStudy;
 };
 export type AudioSegmentPlayer = (startMs: number, endMs: number) => void;
 
@@ -150,9 +152,10 @@ export function N5Dialogue({ script, translation, transcript, playSegment, showK
 const quotePattern = /(「[^」]+」|『[^』]+』|“[^”]+”)/g;
 const emphasisPattern = /\*\*([^*]+)\*\*/g;
 
+const reviewEmphasisPattern = /(\*\*[^*]+\*\*|「[^」]+」|『[^』]+』|“[^”]+”)/g;
 function HighlightedExplanation({ text, showKana }: { text: string; showKana: boolean }) {
-  return <p className="whitespace-pre-wrap break-words">{text.split(quotePattern).map((part, i) =>
-    i % 2 ? <strong key={i} className="rounded bg-amber-100 px-0.5 text-amber-950 dark:bg-amber-950 dark:text-amber-100"><FuriganaText value={part} show={showKana} /></strong> : <FuriganaText key={i} value={part} show={showKana} />
+  return <p className="whitespace-pre-wrap break-words">{text.split(reviewEmphasisPattern).map((part, i) =>
+    i % 2 ? <strong key={i} className="rounded bg-amber-100 px-0.5 text-amber-950 dark:bg-amber-950 dark:text-amber-100"><FuriganaText value={part.replace(/^\*\*|\*\*$/g, "")} show={showKana} /></strong> : <FuriganaText key={i} value={part} show={showKana} />
   )}</p>;
 }
 
@@ -269,8 +272,17 @@ function validOptionNotes(value: unknown): OptionNote[] {
       index: row.index,
       translation: typeof row.translation === "string" ? row.translation : undefined,
       explanation: typeof row.explanation === "string" ? row.explanation : undefined,
+      label: typeof row.label === "string" ? row.label : undefined,
     }];
   });
+}
+function validStructuredStudy(value: unknown): StructuredStudy | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const row = value as Record<string, unknown>;
+  if (row.version !== 2 || typeof row.reasoning !== "string" || !row.reasoning.trim() || typeof row.caution !== "string" || !row.caution.trim() || !Array.isArray(row.evidence)) return undefined;
+  const evidence = row.evidence.flatMap(item => item && typeof item.japanese === "string" && typeof item.why === "string" ? [{ japanese: item.japanese, why: item.why }] : []);
+  if (!evidence.length) return undefined;
+  return { evidence, reasoning: row.reasoning, caution: row.caution, optionAnalysis: validOptionNotes(row.optionAnalysis), grammar: validNotes(row.grammar), vocabulary: validNotes(row.vocabulary) };
 }
 type Props = {
   paperId: string;
@@ -296,6 +308,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   const cached = useRef<ReviewDetail | null>(null);
   const inFlight = useRef(false);
   const allowed = canRevealReview(part, submitted);
+  const unified = sample || available?.studyV2 === true;
   async function load() {
     if (!allowed || cached.current || inFlight.current) return;
     inFlight.current = true; setLoading(true); setFailed(false);
@@ -312,6 +325,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
         next.vocabulary = validNotes(data.vocabulary);
         next.transcript = validTranscript(data.transcript);
       }
+      if (available?.studyV2) next.studyV2 = validStructuredStudy(data.studyV2);
       cached.current = next; setDetail(next);
     } catch { setFailed(true); }
     finally { inFlight.current = false; setLoading(false); }
@@ -320,7 +334,7 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   function toggle(field: Field | "answer") {
     const opening = !open[field];
     setOpen(old => ({ ...old, [field]: !old[field] }));
-    if (opening && (field !== "answer" || sample)) void load();
+    if (opening && (field !== "answer" || unified)) void load();
   }
   function heading(field: Field | "answer", label: string) {
     return <button type="button" aria-expanded={!!open[field]} onClick={() => toggle(field)} className="flex min-h-10 w-full items-center justify-between gap-2 py-1 text-left text-sm font-semibold">
@@ -329,25 +343,26 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
   }
   const sampleExplanation = sample ? n4SampleExplanations[index] : undefined;
   const sampleOptions = sampleExplanation?.options.map((explanation, index) => ({ ...detail?.optionAnalysis?.find(item => item.index === index), index, explanation, label: sampleExplanation.labels[index] }));
+  const structured = sampleExplanation ?? detail?.studyV2;
+  const structuredOptions = sampleOptions ?? detail?.studyV2?.optionAnalysis ?? detail?.optionAnalysis;
   const sampleStudy = sample ? n4SampleStudyNotes[index] : undefined;
-  const grammar = mergeStudyNotes(detail?.grammar, sampleStudy?.grammar);
-  const vocabulary = mergeStudyNotes(detail?.vocabulary, sampleStudy?.vocabulary);
+  const grammar = mergeStudyNotes(detail?.grammar, sampleStudy?.grammar ?? detail?.studyV2?.grammar);
+  const vocabulary = mergeStudyNotes(detail?.vocabulary, sampleStudy?.vocabulary ?? detail?.studyV2?.vocabulary);
   const parentTokens = useContext(PaperFuriganaTokens);
   const reviewTokens = useFuriganaTokens(paperId, showKana && allowed && (open.answer || Object.values(open).some(Boolean)), [
-    ...(sampleExplanation?.evidence.map(item => item.japanese) ?? []),
-    ...(sampleExplanation?.reasoning || detail?.explanation || "").split(quotePattern),
-    ...(sampleExplanation?.examTip || "").split(quotePattern),
-    ...(sampleExplanation?.caution || "").split(quotePattern),
+    ...(structured?.evidence.map(item => item.japanese) ?? []),
+    ...(structured?.reasoning || detail?.explanation || "").split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, "")),
+    ...(structured?.caution || "").split(reviewEmphasisPattern).map(part => part.replace(/^\*\*|\*\*$/g, "")),
     detail?.explanation, detail?.script, sourceLines(detail?.script).join("\n"), ...sourceLines(detail?.script),
     detail?.transcript?.map(line => line.furiganaText || line.japanese).join("\n"),
     ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? []),
-    ...(sampleOptions || detail?.optionAnalysis || []).flatMap(item =>
+    ...(structuredOptions || []).flatMap(item =>
       (item.explanation || "").replace(/^(?:Đúng|Sai)\.\s*/, "").split(emphasisPattern)),
     ...[...grammar, ...vocabulary].flatMap(item => [item.term, item.meaning, item.note, item.example]),
   ]);
   const tokens = { ...parentTokens, ...reviewTokens };
   if (!allowed) return null;
-  if (sample) return <PaperFuriganaTokens.Provider value={tokens}><div className="mt-2 border-t border-border">
+  if (unified) return <PaperFuriganaTokens.Provider value={tokens}><div className="mt-2 border-t border-border">
     {heading("answer", "Đáp án và giải thích")}
     {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 dark:border-emerald-800 dark:bg-emerald-950/40">
@@ -358,30 +373,26 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
       {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed
         ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button>
         : <>
-          {sampleExplanation && <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-900 dark:bg-amber-950/25">
+          {structured && <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-900 dark:bg-amber-950/25">
             <h3 className="font-semibold">Căn cứ chọn đáp án</h3>
             <ul className="mt-2 space-y-2">
-              {sampleExplanation.evidence.map(({ japanese, why }) => <li key={japanese}>
+              {structured.evidence.map(({ japanese, why }) => <li key={japanese}>
                 <strong lang="ja" className="rounded bg-amber-100 px-1 text-amber-950 dark:bg-amber-900 dark:text-amber-100"><FuriganaText value={japanese} show={showKana} /></strong>
-                <p className="mt-0.5">{why}</p>
+                <div className="mt-0.5"><HighlightedExplanation text={why} showKana={showKana} /></div>
               </li>)}
             </ul>
           </div>}
-          {(sampleExplanation?.reasoning || detail?.explanation) && <div className="space-y-1">
+          {(structured?.reasoning || detail?.explanation) && <div className="space-y-1">
             <h3 className="font-semibold">Cách suy luận</h3>
-            <HighlightedExplanation showKana={showKana} text={sampleExplanation?.reasoning || detail?.explanation || ""} />
-            {sampleExplanation?.caution && <aside className="mt-2 rounded-lg border-l-2 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-950/25">
+            <HighlightedExplanation showKana={showKana} text={structured?.reasoning || detail?.explanation || ""} />
+            {structured?.caution && <aside className="mt-2 rounded-lg border-l-2 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-950/25">
               <h4 className="mb-0.5 text-xs font-semibold text-amber-900 dark:text-amber-200">Chú ý</h4>
-              <HighlightedExplanation showKana={showKana} text={sampleExplanation.caution} />
-            </aside>}
-            {sampleExplanation?.examTip && <aside className="mt-2 rounded-lg border-l-2 border-accent bg-accent-soft px-3 py-2">
-              <h4 className="mb-0.5 text-xs font-semibold text-accent">Mẹo khi thi</h4>
-              <HighlightedExplanation showKana={showKana} text={sampleExplanation.examTip} />
+              <HighlightedExplanation showKana={showKana} text={structured.caution} />
             </aside>}
           </div>}
-          {!!(sampleOptions || detail?.optionAnalysis)?.length && <div className="space-y-1">
+          {!!structuredOptions?.length && <div className="space-y-1">
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
-            <OptionAnalysis items={sampleOptions || detail?.optionAnalysis || []} options={options} correct={answer} showKana={showKana} showVerdict />
+            <OptionAnalysis items={structuredOptions || []} options={options} correct={answer} showKana={showKana} showVerdict />
           </div>}
           {listening ? detail && <FullDialogue {...detail} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
