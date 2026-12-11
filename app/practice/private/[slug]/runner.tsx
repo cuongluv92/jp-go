@@ -2,14 +2,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { QuestionReview, canRevealReview, isN4StudyPilot, n4ReviewSample, type ReviewAvailable, type AudioSegmentPlayer } from "./question-review";
+import { PaperFuriganaTokens, setPaperFurigana, useFuriganaTokens, usePaperFurigana } from "./paper-furigana";
+import { FuriganaText, QuestionReview, canRevealReview, isN4StudyPilot, n4ReviewSample, type ReviewAvailable, type AudioSegmentPlayer } from "./question-review";
 
 type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string; reviewAvailable?: ReviewAvailable };
-function Prompt({ question }: { question: Question }) {
-  const { prompt, underline } = question;
+function promptParts({ prompt, underline }: Question) {
   const at = underline ? prompt.indexOf(underline) : -1;
-  if (!underline || at < 0) return <>{prompt}</>;
-  return <>{prompt.slice(0, at)}<u>{underline}</u>{prompt.slice(at + underline.length)}</>;
+  return underline && at >= 0
+    ? [prompt.slice(0, at), underline, prompt.slice(at + underline.length)]
+    : [prompt];
 }
 
 type Paper = { id: string; title: string; level: string; questions: Question[]; exam_period?: string | null; exam_minutes?: Record<string,number> | null };
@@ -168,6 +169,7 @@ function PaperAudio({ audioId, stop = false, onRegister }: { audioId: string; st
 export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   paper:Paper; runs:Run[]; slug:string; part:Part; audioId?:string; serverNow?:string;
 }) {
+  const showKana = usePaperFurigana();
   const mock=part.startsWith("mock_");
   const listening=part==="listening"||part==="mock_listening";
   const split=["N3","N4","N5"].includes(paper.level);
@@ -262,6 +264,13 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const current=visible.includes(position)?position:visible[0];
   const entry=entries[current];
   const q=entry?.question;
+  const prompt = q ? promptParts(q) : [];
+  const readingQuestion = q ? /ひらがなで|読み方|ひらがなに/.test(q.prompt) : false;
+  const showPromptKana = showKana && !(readingQuestion && prompt.length === 1);
+  const kanaTokens = useFuriganaTokens(paper.id, showKana, [
+    q?.passage, ...(q?.options ?? []),
+    ...prompt.filter((_, i) => showPromptKana && (!readingQuestion || i !== 1)),
+  ]);
   const pilot = !!entry && isN4StudyPilot(slug, entry.index);
   const sample = !mock && !!entry && !!n4ReviewSample(slug, entry.index);
   async function start() {
@@ -318,9 +327,13 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const green="border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300";
   const red="border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300";
   const unanswered="border-border bg-surface text-muted";
-  return <main className="mx-auto w-full max-w-3xl space-y-3 pb-6">
+  return <PaperFuriganaTokens.Provider value={kanaTokens}><main className="mx-auto w-full max-w-3xl space-y-3 pb-6">
     <Link href="/practice" className="text-sm font-semibold text-accent">← Đề JLPT</Link>
     <h1 className="text-lg font-bold">{paper.title}</h1>
+    <div className="flex justify-end">
+      <button type="button" aria-label="Furigana" aria-pressed={showKana} onClick={() => setPaperFurigana(!showKana)}
+        className={`${button} ${showKana ? "border-accent text-accent" : ""}`}>Furigana {showKana ? "· Bật" : "· Tắt"}</button>
+    </div>
     <nav aria-label="Phần thi" className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-surface p-1">{(["theory","listening"] as const).map(p=>
       <Link key={p} aria-current={(p==="listening")===listening?"page":undefined} href={paperUrl(p)} className={`rounded-xl py-2 text-center text-sm font-semibold ${(p==="listening")===listening?"bg-accent text-accent-foreground":"text-muted"}`}>{p==="theory"?"Lý thuyết":"Nghe hiểu"}</Link>)}</nav>
     <nav aria-label="Chế độ làm bài" className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-surface p-1">{[false,true].map(timed=><Link key={String(timed)} aria-current={mock===timed?"page":undefined} href={paperUrl(listening?"listening":"theory",timed)} className={`rounded-lg py-1.5 text-center text-xs font-semibold ${mock===timed?"bg-accent-soft text-accent":"text-muted"}`}>{timed?"Thi thử":"Luyện tập"}</Link>)}</nav>
@@ -364,8 +377,8 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
     {q && <section className="space-y-2 rounded-2xl border border-border bg-surface p-3 sm:p-4">
       <p className="text-xs font-semibold text-muted">{sectionLabel(q)} · {q.label} · {current+1}/{entries.length}</p>
-      {q.passage && <p lang="ja" className="whitespace-pre-line text-sm leading-relaxed">{q.passage}</p>}
-      <h2 lang="ja" className="whitespace-pre-line font-semibold"><Prompt question={q}/></h2>
+      {q.passage && <p lang="ja" className="whitespace-pre-line text-sm leading-relaxed"><FuriganaText value={q.passage} show={showKana} /></p>}
+      <h2 lang="ja" className="whitespace-pre-line font-semibold">{prompt.map((text, i) => i === 1 ? <u key={i}><FuriganaText value={text} show={showPromptKana && !readingQuestion} /></u> : <FuriganaText key={i} value={text} show={showPromptKana} />)}</h2>
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
       <fieldset disabled={locked} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
         const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
@@ -378,13 +391,13 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
           : (chosen ? selectedTone : "border-border");
         return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""} focus-within:ring-2 focus-within:ring-accent`}>
           <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className="shrink-0 accent-[var(--accent)]"/>
-          <span lang="ja" className="min-w-0 flex-1">{i+1}{option===String(i+1)?"":". "+option}</span>
+          <span lang="ja" className="min-w-0 flex-1">{i + 1}{option !== String(i + 1) && <>. <FuriganaText value={option} show={showKana} /></>}</span>
           {chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
         </label>;
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
       {submitted && !responses.has(entry.index) && <p className="text-xs font-medium text-muted">– Bạn chưa trả lời câu này.</p>}
-      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${sample ? "sample" : run?.id ?? "new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"||pilot} pilot={pilot} sample={sample} playSegment={audioSegmentPlayer??undefined}/>}
+      {canRevealReview(part,submitted)&&<QuestionReview key={`${paper.id}:${part}:${sample ? "sample" : run?.id ?? "new"}:${submitted}:${entry.index}`} paperId={paper.id} index={entry.index} part={part} runId={run?.id} submitted={submitted} listening={listening} answer={q.answer} options={q.options} available={q.reviewAvailable} enhanced={paper.level==="N5"||pilot} pilot={pilot} sample={sample} showKana={showKana} playSegment={audioSegmentPlayer??undefined}/>}
     </section>}
     {!q && wrongOnly && <p>Bạn đã trả lời đúng tất cả các câu.</p>}
     <div className="flex items-center gap-2">{[-1,1].map(step=>{
@@ -392,5 +405,5 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       return <button key={step} className={button} disabled={target===undefined} onClick={()=>setPosition(target)}>{step<0?"← Câu trước":"Câu tiếp →"}</button>;
     })}{submitted?<button type="button" disabled={busy} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>void save("restart")}>{openRun?"Tiếp tục":"Làm lại"}</button>:<button type="button" disabled={locked || !q} className="ml-auto min-h-10 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-foreground disabled:opacity-50" onClick={()=>{if(window.confirm( answered<entries.length?`Còn ${entries.length-answered} câu chưa trả lời. Bạn muốn nộp bài?`:"Nộp phần này để xem kết quả?")) void save("finish");}}>Nộp bài</button>}</div>
     </>}
-  </main>;
+  </main></PaperFuriganaTokens.Provider>;
 }

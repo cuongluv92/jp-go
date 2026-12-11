@@ -1,5 +1,7 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useContext, useRef, useState, type ReactNode } from "react";
+import { segmentJapaneseText } from "@/lib/japanese-text";
+import { PaperFuriganaTokens, useFuriganaTokens } from "./paper-furigana";
 import { n4SampleExplanations } from "./n4-sample-explanations";
 import { createClient } from "@/lib/supabase/client";
 
@@ -8,9 +10,7 @@ export type ReviewAvailable = Partial<Record<Field, boolean>>;
 type StudyNote = { term: string; reading?: string; meaning?: string; note?: string; example?: string };
 type OptionNote = { index: number; translation?: string; explanation?: string; label?: string };
 type TranscriptLine = { japanese: string; translation?: string; furiganaText?: string; startMs?: number; endMs?: number };
-type FuriganaDetail = { prompt?: string; passage?: string; options?: string[] };
 export type ReviewDetail = Partial<Record<"explanation" | "script" | "translation" | "source", string>> & {
-  furigana?: FuriganaDetail;
   optionAnalysis?: OptionNote[];
   grammar?: StudyNote[];
   vocabulary?: StudyNote[];
@@ -18,11 +18,10 @@ export type ReviewDetail = Partial<Record<"explanation" | "script" | "translatio
 };
 export type AudioSegmentPlayer = (startMs: number, endMs: number) => void;
 
-const labels: Record<Field, string> = {
+const labels: Record<Exclude<Field, "furigana">, string> = {
   explanation: "Xem giải thích",
   script: "Xem lời thoại",
   translation: "Xem bản dịch",
-  furigana: "Hiện furigana",
   optionAnalysis: "Phân tích từng lựa chọn",
   grammar: "Ngữ pháp trọng điểm",
   vocabulary: "Từ vựng trọng điểm",
@@ -50,9 +49,9 @@ export function n4ReviewSample(slug: string, index: number) {
 export function canRevealReview(part: string, submitted: boolean) {
   return !part.startsWith("mock_") || submitted;
 }
-export function availableReviewFields(available: ReviewAvailable | undefined, listening: boolean, enhanced = false): Field[] {
-  const base: Field[] = listening ? ["explanation", "script", "translation"] : ["explanation", "translation"];
-  const fields: Field[] = enhanced ? [...base, "furigana", "optionAnalysis", "grammar", "vocabulary"] : base;
+export function availableReviewFields(available: ReviewAvailable | undefined, listening: boolean, enhanced = false): Exclude<Field, "furigana">[] {
+  const base: Exclude<Field, "furigana">[] = listening ? ["explanation", "script", "translation"] : ["explanation", "translation"];
+  const fields: Exclude<Field, "furigana">[] = enhanced ? [...base, "optionAnalysis", "grammar", "vocabulary"] : base;
   return fields.filter(field => available?.[field] === true);
 }
 
@@ -97,6 +96,12 @@ function validTranscript(value: unknown): TranscriptLine[] {
   });
 }
 export function FuriganaText({ value, show }: { value: string; show: boolean }) {
+  const tokens = useContext(PaperFuriganaTokens)[value];
+  if (show && tokens?.length && !value.includes("⟦")) {
+    return <>{segmentJapaneseText(value, [], tokens).map(({ text, start, reading }) => reading
+      ? <ruby key={start}>{text}<rt className="text-[0.65em] font-normal">{reading}</rt></ruby>
+      : <span key={start}>{text}</span>)}</>;
+  }
   const parts = value.split(/⟦([^|⟧]+)\|([^⟧]+)⟧/g);
   const nodes: ReactNode[] = [];
   for (let i = 0; i < parts.length; i++) {
@@ -109,26 +114,24 @@ export function FuriganaText({ value, show }: { value: string; show: boolean }) 
   }
   return <>{nodes}</>;
 }
-export function N5Dialogue({ script, translation, transcript, playSegment }: {
+export function N5Dialogue({ script, translation, transcript, playSegment, showKana = false }: {
   script: string;
   translation?: string;
   transcript?: TranscriptLine[];
   playSegment?: AudioSegmentPlayer;
+  showKana?: boolean;
 }) {
   const rows: DialogueRow[] = transcript?.length
     ? transcript
     : dialogueRows(script, translation);
   const paired = rows.length > 0 && rows.some(row => !!row.vietnamese || !!row.translation);
-  const hasKana = rows.some(row => !!row.furiganaText?.includes("⟦") || row.japanese.includes("⟦"));
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [showTranslation, setShowTranslation] = useState(false);
-  const [showKana, setShowKana] = useState(false);
   const all = rows.length > 0 && rows.every((_, i) => revealed[i]);
   return <div className="space-y-2">
     <div className="flex flex-wrap gap-1.5">
       <button type="button" onClick={() => setRevealed(all ? {} : Object.fromEntries(rows.map((_, i) => [i, true])))} aria-pressed={all} className="min-h-9 rounded-lg border border-border px-2 text-xs font-semibold">{all ? "Ẩn tất cả" : "Hiện tất cả"}</button>
       {paired && <button type="button" aria-pressed={showTranslation} onClick={() => setShowTranslation(old => !old)} className="min-h-9 rounded-lg border border-border px-2 text-xs font-semibold">{showTranslation ? "Ẩn dịch" : "Hiện dịch"}</button>}
-      {hasKana && <button type="button" aria-pressed={showKana} onClick={() => setShowKana(old => !old)} className="min-h-9 rounded-lg border border-border px-2 text-xs font-semibold">{showKana ? "Ẩn furigana" : "Hiện furigana"}</button>}
     </div>
     <p className="text-xs text-muted">Chạm từng dòng để hiện lời thoại. Nút nghe từng dòng chỉ xuất hiện khi có mốc audio đã kiểm chứng.</p>
     {rows.map((row, i) => <div key={i} className="rounded-lg border border-border px-2 py-1">
@@ -144,9 +147,12 @@ export function N5Dialogue({ script, translation, transcript, playSegment }: {
     {!paired && translation && <p className="text-xs text-muted">Bản dịch chưa ghép chắc chắn theo từng dòng; mở mục Xem bản dịch để đọc riêng.</p>}
   </div>;
 }
-function HighlightedExplanation({ text }: { text: string }) {
-  return <p className="whitespace-pre-wrap break-words">{text.split(/(「[^」]+」|『[^』]+』|“[^”]+”)/g).map((part, i) =>
-    i % 2 ? <strong key={i} className="rounded bg-amber-100 px-0.5 text-amber-950 dark:bg-amber-950 dark:text-amber-100">{part}</strong> : part
+const quotePattern = /(「[^」]+」|『[^』]+』|“[^”]+”)/g;
+const emphasisPattern = /\*\*([^*]+)\*\*/g;
+
+function HighlightedExplanation({ text, showKana }: { text: string; showKana: boolean }) {
+  return <p className="whitespace-pre-wrap break-words">{text.split(quotePattern).map((part, i) =>
+    i % 2 ? <strong key={i} className="rounded bg-amber-100 px-0.5 text-amber-950 dark:bg-amber-950 dark:text-amber-100"><FuriganaText value={part} show={showKana} /></strong> : <FuriganaText key={i} value={part} show={showKana} />
   )}</p>;
 }
 
@@ -170,22 +176,22 @@ export function FullDialogue({ script, translation, transcript, showKana = false
   </details>;
 }
 
-function StudyNotes({ items }: { items: StudyNote[] }) {
+function StudyNotes({ items, showKana }: { items: StudyNote[]; showKana: boolean }) {
   if (!items.length) return null;
   return <div className="space-y-2">
     {items.map((item, i) => <div key={i} className="rounded-lg border border-border px-3 py-2">
-      <p lang="ja" className="font-semibold">{item.term}{item.reading ? <span className="ml-2 text-xs font-normal text-muted">{item.reading}</span> : null}</p>
-      {item.meaning && <p className="text-sm">{item.meaning}</p>}
-      {item.note && <p className="text-xs text-muted">{item.note}</p>}
-      {item.example && <p className="whitespace-pre-wrap text-sm">{item.example}</p>}
+      <p lang="ja" className="font-semibold">{showKana && item.reading ? <FuriganaText value={`⟦${item.term}|${item.reading}⟧`} show /> : <FuriganaText value={item.term} show={showKana} />}</p>
+      {item.meaning && <p className="text-sm"><FuriganaText value={item.meaning} show={showKana} /></p>}
+      {item.note && <p className="text-xs text-muted"><FuriganaText value={item.note} show={showKana} /></p>}
+      {item.example && <p className="whitespace-pre-wrap text-sm"><FuriganaText value={item.example} show={showKana} /></p>}
     </div>)}
   </div>;
 }
-function OptionAnalysis({ items, options, correct, showVerdict = false }: { items: OptionNote[]; options: string[]; correct?: number; showVerdict?: boolean }) {
+function OptionAnalysis({ items, options, correct, showVerdict = false, showKana }: { items: OptionNote[]; options: string[]; correct?: number; showVerdict?: boolean; showKana: boolean }) {
   if (!items.length) return null;
   return <div className="space-y-2">
     {items.filter(item => Number.isInteger(item.index) && item.index >= 0 && item.index < options.length).map(item => <div key={item.index} className={`rounded-lg border px-3 py-2 ${correct === item.index ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20" : "border-border"}`}>
-      <p lang="ja" className={`font-semibold ${correct === item.index ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{item.index + 1}. {options[item.index]}</p>
+      <p lang="ja" className={`font-semibold ${correct === item.index ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{item.index + 1}. <FuriganaText value={options[item.index]} show={showKana} /></p>
       {item.translation && <p className="text-sm text-muted">{item.translation}</p>}
       {item.explanation && <p className="mt-1 text-sm">
         {showVerdict && <strong className={correct === item.index
@@ -193,8 +199,8 @@ function OptionAnalysis({ items, options, correct, showVerdict = false }: { item
           : "mr-2 text-rose-700 dark:text-rose-300"}>{correct === item.index ? "Đúng" : "Sai"}{item.label ? " · " + item.label : ""}</strong>}
         {showVerdict && " "}
         {showVerdict
-          ? item.explanation.replace(/^(?:Đúng|Sai)\.\s*/, "").split(/\*\*([^*]+)\*\*/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)
-          : item.explanation}
+          ? item.explanation.replace(/^(?:Đúng|Sai)\.\s*/, "").split(emphasisPattern).map((part, i) => i % 2 ? <strong key={i}><FuriganaText value={part} show={showKana} /></strong> : <FuriganaText key={i} value={part} show={showKana} />)
+          : <FuriganaText value={item.explanation} show={showKana} />}
       </p>}
     </div>)}
   </div>;
@@ -228,18 +234,6 @@ function validOptionNotes(value: unknown): OptionNote[] {
     }];
   });
 }
-function validFurigana(value: unknown): FuriganaDetail | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
-  const row = value as Record<string, unknown>;
-  const options = Array.isArray(row.options) ? row.options.filter((item): item is string => typeof item === "string") : undefined;
-  const result = {
-    prompt: typeof row.prompt === "string" ? row.prompt : undefined,
-    passage: typeof row.passage === "string" ? row.passage : undefined,
-    options,
-  };
-  return result.prompt || result.passage || result.options?.length ? result : undefined;
-}
-
 type Props = {
   paperId: string;
   index: number;
@@ -253,10 +247,10 @@ type Props = {
   enhanced?: boolean;
   pilot?: boolean;
   sample?: boolean;
+  showKana?: boolean;
   playSegment?: AudioSegmentPlayer;
 };
-export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, pilot = false, sample = false, playSegment }: Props) {
-  const [showKana, setShowKana] = useState(false);
+export function QuestionReview({ paperId, index, part, runId, submitted, listening, answer, options, available, enhanced = false, pilot = false, sample = false, showKana = false, playSegment }: Props) {
   const [open, setOpen] = useState<Partial<Record<Field | "answer", boolean>>>({});
   const [detail, setDetail] = useState<ReviewDetail | null>(null);
   const [loading, setLoading] = useState(false);
@@ -279,13 +273,11 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
         next.grammar = validNotes(data.grammar);
         next.vocabulary = validNotes(data.vocabulary);
         next.transcript = validTranscript(data.transcript);
-        next.furigana = validFurigana(data.furigana);
       }
       cached.current = next; setDetail(next);
     } catch { setFailed(true); }
     finally { inFlight.current = false; setLoading(false); }
   }
-  if (!allowed) return null;
   const fields = availableReviewFields(available, listening, enhanced);
   function toggle(field: Field | "answer") {
     const opening = !open[field];
@@ -297,25 +289,28 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
       <span>{label}</span><span aria-hidden="true" className="text-muted">{open[field] ? "⌃" : "⌄"}</span>
     </button>;
   }
-  const furiganaPrompt = detail?.furigana?.prompt;
-  const furiganaPassage = detail?.furigana?.passage;
-  const furiganaOptions = detail?.furigana?.options;
-  const sampleHasKana = [furiganaPrompt, furiganaPassage, ...(furiganaOptions ?? []),
-    detail?.script, ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? [])
-  ].some(value => value?.includes("⟦"));
   const sampleExplanation = sample ? n4SampleExplanations[index] : undefined;
   const sampleOptions = sampleExplanation?.options.map((explanation, index) => ({ ...detail?.optionAnalysis?.find(item => item.index === index), index, explanation, label: sampleExplanation.labels[index] }));
-  if (sample) return <div className="mt-2 border-t border-border">
+  const parentTokens = useContext(PaperFuriganaTokens);
+  const reviewTokens = useFuriganaTokens(paperId, showKana && allowed && (open.answer || Object.values(open).some(Boolean)), [
+    ...(sampleExplanation?.evidence.map(item => item.japanese) ?? []),
+    ...(sampleExplanation?.reasoning || detail?.explanation || "").split(quotePattern),
+    detail?.explanation, detail?.script, sourceLines(detail?.script).join("\n"), ...sourceLines(detail?.script),
+    detail?.transcript?.map(line => line.furiganaText || line.japanese).join("\n"),
+    ...(detail?.transcript?.map(line => line.furiganaText || line.japanese) ?? []),
+    ...(sampleOptions || detail?.optionAnalysis || []).flatMap(item =>
+      (item.explanation || "").replace(/^(?:Đúng|Sai)\.\s*/, "").split(emphasisPattern)),
+    ...[...(detail?.grammar || []), ...(detail?.vocabulary || [])].flatMap(item => [item.term, item.meaning, item.note, item.example]),
+  ]);
+  const tokens = { ...parentTokens, ...reviewTokens };
+  if (!allowed) return null;
+  if (sample) return <PaperFuriganaTokens.Provider value={tokens}><div className="mt-2 border-t border-border">
     {heading("answer", "Đáp án và giải thích")}
     {open.answer && <div className="space-y-3 pb-3 text-sm leading-relaxed">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 dark:border-emerald-800 dark:bg-emerald-950/40">
       <p className="min-w-0 break-words font-semibold text-emerald-800 dark:text-emerald-200">
-        Đáp án {answer + 1}{options[answer] && options[answer] !== String(answer + 1) ? " — " + options[answer] : ""}
+        Đáp án {answer + 1}{options[answer] && options[answer] !== String(answer + 1) && <> — <FuriganaText value={options[answer]} show={showKana} /></>}
       </p>
-      {sampleHasKana && <button type="button" aria-pressed={showKana} onClick={() => setShowKana(value => !value)}
-        className="min-h-9 rounded-lg border border-border bg-surface px-2 text-xs font-semibold">
-        {showKana ? "Tắt furigana" : "Bật furigana"}
-      </button>}
       </div>
       {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed
         ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button>
@@ -324,62 +319,52 @@ export function QuestionReview({ paperId, index, part, runId, submitted, listeni
             <h3 className="font-semibold">Căn cứ chọn đáp án</h3>
             <ul className="mt-2 space-y-2">
               {sampleExplanation.evidence.map(({ japanese, why }) => <li key={japanese}>
-                <strong lang="ja" className="rounded bg-amber-100 px-1 text-amber-950 dark:bg-amber-900 dark:text-amber-100">{japanese}</strong>
+                <strong lang="ja" className="rounded bg-amber-100 px-1 text-amber-950 dark:bg-amber-900 dark:text-amber-100"><FuriganaText value={japanese} show={showKana} /></strong>
                 <p className="mt-0.5">{why}</p>
               </li>)}
             </ul>
           </div>}
           {(sampleExplanation?.reasoning || detail?.explanation) && <div className="space-y-1">
             <h3 className="font-semibold">Cách suy luận</h3>
-            <HighlightedExplanation text={sampleExplanation?.reasoning || detail?.explanation || ""} />
+            <HighlightedExplanation showKana={showKana} text={sampleExplanation?.reasoning || detail?.explanation || ""} />
           </div>}
           {!!(sampleOptions || detail?.optionAnalysis)?.length && <div className="space-y-1">
             <h3 className="font-semibold">Phân tích từng lựa chọn</h3>
-            <OptionAnalysis items={sampleOptions || detail?.optionAnalysis || []} options={options} correct={answer} showVerdict />
+            <OptionAnalysis items={sampleOptions || detail?.optionAnalysis || []} options={options} correct={answer} showKana={showKana} showVerdict />
           </div>}
           {listening ? detail && <FullDialogue {...detail} showKana={showKana} /> : detail?.translation && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="cursor-pointer font-semibold">Xem bản dịch</summary>
             <p lang="vi" className="mt-2 whitespace-pre-wrap break-words">{detail.translation}</p>
           </details>}
-          {showKana && detail?.furigana && <div lang="ja" className="space-y-1 rounded-lg bg-accent-soft px-3 py-2 whitespace-pre-wrap">
-            {furiganaPassage && <p><FuriganaText value={furiganaPassage} show /></p>}
-            {furiganaPrompt && <p><FuriganaText value={furiganaPrompt} show /></p>}
-            {furiganaOptions?.map((option, i) => <p key={i}>{i + 1}. <FuriganaText value={option} show /></p>)}
-          </div>}
           {!!detail?.grammar?.length && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="mb-2 cursor-pointer font-semibold">Ngữ pháp trọng điểm</summary>
-            <StudyNotes items={detail.grammar} />
+            <StudyNotes showKana={showKana} items={detail.grammar} />
           </details>}
           {!!detail?.vocabulary?.length && <details className="rounded-xl border border-border px-3 py-2">
             <summary className="mb-2 cursor-pointer font-semibold">Từ vựng trọng điểm</summary>
-            <StudyNotes items={detail.vocabulary} />
+            <StudyNotes showKana={showKana} items={detail.vocabulary} />
           </details>}
         </>}
     </div>}
-  </div>;
-  return <div className="mt-2 divide-y divide-border border-t border-border">
+  </div></PaperFuriganaTokens.Provider>;
+  return <PaperFuriganaTokens.Provider value={tokens}><div className="mt-2 divide-y divide-border border-t border-border">
     {pilot && <p className="py-2 text-xs font-semibold text-accent">Bản mẫu học sâu · N4 7/2013</p>}
-    <div>{heading("answer", "Xem đáp án")}{open.answer && <p className="pb-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">Đáp án {answer + 1}{options[answer] === String(answer + 1) ? "" : " — " + options[answer]}</p>}</div>
+    <div>{heading("answer", "Xem đáp án")}{open.answer && <p className="pb-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">Đáp án {answer + 1}{options[answer] && options[answer] !== String(answer + 1) && <> — <FuriganaText value={options[answer]} show={showKana} /></>}</p>}</div>
     {fields.map(field => <div key={field}>
       {heading(field, labels[field])}
       {open[field] && <div className="space-y-2 pb-3 text-sm leading-relaxed">
         {loading ? <p role="status" className="text-muted">Đang tải…</p> : failed ? <button type="button" className="text-accent" onClick={() => void load()}>Chưa tải được. Thử lại</button> : <>
-          {field === "explanation" && <p className="whitespace-pre-wrap break-words">{detail?.explanation || "Chưa có nội dung."}</p>}
+          {field === "explanation" && <p className="whitespace-pre-wrap break-words"><FuriganaText value={detail?.explanation || "Chưa có nội dung."} show={showKana} /></p>}
           {field === "script" && enhanced && listening && (detail?.script || detail?.transcript?.length)
-            ? <N5Dialogue script={detail.script || ""} translation={detail.translation} transcript={detail.transcript} playSegment={playSegment} />
-            : field === "script" && <p lang="ja" className="whitespace-pre-wrap break-words">{detail?.script || "Chưa có nội dung."}</p>}
+            ? <N5Dialogue script={detail.script || ""} translation={detail.translation} transcript={detail.transcript} playSegment={playSegment} showKana={showKana} />
+            : field === "script" && <p lang="ja" className="whitespace-pre-wrap break-words"><FuriganaText value={detail?.script || "Chưa có nội dung."} show={showKana} /></p>}
           {field === "translation" && <p lang="vi" className="whitespace-pre-wrap break-words">{detail?.translation || detail?.transcript?.map(line => line.translation).filter(Boolean).join("\n") || "Chưa có nội dung."}</p>}
-          {field === "furigana" && <div className="space-y-2">
-            {furiganaPrompt && <p lang="ja" className="whitespace-pre-wrap"><FuriganaText value={furiganaPrompt} show /></p>}
-            {furiganaPassage && <p lang="ja" className="whitespace-pre-wrap"><FuriganaText value={furiganaPassage} show /></p>}
-            {furiganaOptions?.map((option, i) => <p key={i} lang="ja"><FuriganaText value={option} show /></p>)}
-          </div>}
-          {field === "optionAnalysis" && <OptionAnalysis items={detail?.optionAnalysis || []} options={options} correct={pilot ? answer : undefined} />}
-          {field === "grammar" && <StudyNotes items={detail?.grammar || []} />}
-          {field === "vocabulary" && <StudyNotes items={detail?.vocabulary || []} />}
+          {field === "optionAnalysis" && <OptionAnalysis items={detail?.optionAnalysis || []} options={options} correct={pilot ? answer : undefined} showKana={showKana} />}
+          {field === "grammar" && <StudyNotes showKana={showKana} items={detail?.grammar || []} />}
+          {field === "vocabulary" && <StudyNotes showKana={showKana} items={detail?.vocabulary || []} />}
           {detail?.source && <p className="text-xs text-muted">Nguồn: {detail.source}</p>}
         </>}
       </div>}
     </div>)}
-  </div>;
+  </div></PaperFuriganaTokens.Provider>;
 }

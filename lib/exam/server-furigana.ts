@@ -16,7 +16,7 @@ function katakanaToHiragana(value: string): string {
   );
 }
 
-async function generatedTokens(text: string): Promise<FuriganaToken[]> {
+export async function generatedTokens(text: string): Promise<FuriganaToken[]> {
   if (!text || !KANJI_RE.test(text)) return [];
   const cached = tokenCache.get(text);
   if (cached) return raceWithTimeout(cached, TOKENIZE_TIMEOUT_MS, []);
