@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
+      - name: Ensure standard media tools
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
       - name: Check public official reference files without storing source content
         shell: bash
         run: |
@@ -23,12 +28,16 @@ jobs:
                   req=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0 (JLPT reference verification)'})
                   with urllib.request.urlopen(req,timeout=20) as response:
                       data=response.read(20000000)
+                      mime=response.headers.get('Content-Type','')
+                      final_url=response.geturl()
                   if len(data)>=20000000: raise ValueError('file too large')
                   p=pathlib.Path('/tmp/jlpt-'+name)
                   p.write_bytes(data)
-                  result={'reference':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+                  result={'reference':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'mime':mime,'final_url':final_url}
                   if name == 'listening_pdf':
                       result['pdf_header']=data[:5]==b'%PDF-'
+                  elif data.lstrip().startswith((b'<',b'{')) or 'html' in mime.lower():
+                      result['invalid_media_response']=True
                   else:
                       result['duration']=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(p)]))
                       fp=subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-map','0:a:0','-f','chromaprint','-fp_format','raw','-'])
