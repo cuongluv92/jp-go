@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { PaperFuriganaTokens } from "./paper-furigana";
-import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, VocabularyNotes, isN4StudyPilot, n4ReviewSample } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, VocabularyNotes, isN4StudyPilot, n4ReviewSample, reviewOptionText } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -159,4 +159,13 @@ describe("opt-in structured private review", () => {
  it("retains existing review controls for non-upgraded questions", () => {
   expect(renderToStaticMarkup(createElement(QuestionReview,{...props,enhanced:true}))).toContain("Xem giải thích");
  });
+});
+
+
+it("resolves sourced audio-only options without replacing existing question choices", () => {
+ const notes = [{index: 0, japanese: "三日です。"}, {index: 1, japanese: "三週間です。"}];
+ expect(reviewOptionText(["1", "2", "3"], 0, notes)).toBe("三日です。");
+ expect(reviewOptionText(["1", "2", "3"], 2, notes)).toBe("3");
+ expect(reviewOptionText(["みっか", "ふつか"], 0, notes)).toBe("みっか");
+ expect(reviewOptionText(["1", "2"], 1, [{index: 1, japanese: "  "}])).toBe("2");
 });
