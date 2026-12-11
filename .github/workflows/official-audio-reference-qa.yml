@@ -1,0 +1,44 @@
+name: Official JLPT audio reference QA
+on:
+  push:
+    branches: [qa/n5-official-audio-reference]
+    paths: ['.github/workflows/official-audio-reference-qa.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check public official reference files without storing source content
+        shell: bash
+        run: |
+          set -eu
+          python - <<'PY'
+          import urllib.request, hashlib, pathlib, subprocess, struct, json
+          base = 'https://www.jlpt.jp/samples/'
+          files = {'listening_pdf':'sample2012/pdf/N5L.pdf','q1':'sample2012/mp3/N5Q1.mp3','q2':'sample2012/mp3/N5Q2.mp3','q2_link':'sample2017/mp3/N5Q2.mp3','q3':'sample2012/mp3/N5Q3.mp3','q4':'sample2012/mp3/N5Q4.mp3'}
+          for name, path in files.items():
+              try:
+                  req=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0 (JLPT reference verification)'})
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      data=response.read(20000000)
+                  if len(data)>=20000000: raise ValueError('file too large')
+                  p=pathlib.Path('/tmp/jlpt-'+name)
+                  p.write_bytes(data)
+                  result={'reference':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+                  if name == 'listening_pdf':
+                      result['pdf_header']=data[:5]==b'%PDF-'
+                  else:
+                      result['duration']=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(p)]))
+                      fp=subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-map','0:a:0','-f','chromaprint','-fp_format','raw','-'])
+                      vals=list(struct.unpack('<'+'I'*(len(fp)//4),fp))
+                      # Sparse perceptual fingerprints are not audio or source text.
+                      result['frames']=len(vals)
+                      result['samples_every_16_frames']=[f'{x:08x}' for x in vals[::16]]
+                  print('REFERENCE_QA '+json.dumps(result,separators=(',',':')),flush=True)
+              except Exception as exc:
+                  print('REFERENCE_QA '+json.dumps({'reference':name,'error':str(exc)[:300]}),flush=True)
+              finally:
+                  pathlib.Path('/tmp/jlpt-'+name).unlink(missing_ok=True)
+          PY
