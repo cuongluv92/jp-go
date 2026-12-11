@@ -382,17 +382,13 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
       {q.image && <img src={`/api/private-paper-media/${q.image}`} alt="Hình trong đề" className="max-w-full rounded-lg"/>}
       <fieldset disabled={locked} className="grid gap-1.5" aria-label="Chọn đáp án">{q.options.map((option,i)=>{
         const chosen=(pending?.index===entry.index?pending.choice:responses.get(entry.index))===i;
-        const showPilotResult = submitted && pilot && !mock;
-        const selectedTone = pilot && !mock
-          ? "border-blue-500 bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200"
-          : "border-accent bg-accent-soft text-accent";
-        const tone = showPilotResult
+        const selectedTone = "border-blue-500 bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200";
+        const tone = submitted
           ? (i === q.answer ? green : chosen ? red : "border-border")
           : (chosen ? selectedTone : "border-border");
         return <label key={i} className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${tone} ${!submitted&&!busy?"cursor-pointer":""} focus-within:ring-2 focus-within:ring-accent`}>
-          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className="shrink-0 accent-[var(--accent)]"/>
+          <input type="radio" name="answer" checked={chosen} onChange={()=>void save("answer",i)} className={`shrink-0 ${submitted ? i === q.answer ? "accent-emerald-600" : "accent-rose-600" : "accent-blue-600"}`}/>
           <span lang="ja" className="min-w-0 flex-1">{i + 1}{option !== String(i + 1) && <>. <FuriganaText value={option} show={showKana} /></>}</span>
-          {chosen?<span className="shrink-0 text-[11px] font-semibold">✓</span>:null}
         </label>;
       })}</fieldset>
       {pending?.index===entry.index && <p role="status" className="text-xs text-muted">Đang lưu đáp án…</p>}
