@@ -1,8 +1,9 @@
+import { scopeRestoredListening, type IndexedListeningQuestion, type ListeningOrderQuestion } from "./restored-listening-order";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { PaperFuriganaTokens } from "./paper-furigana";
-import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, VocabularyNotes, isN4StudyPilot, n4ReviewSample } from "./question-review";
+import { QuestionReview, canRevealReview, availableReviewFields, dialogueRows, FuriganaText, N5Dialogue, FullDialogue, VocabularyNotes, isN4StudyPilot, n4ReviewSample, reviewOptionText } from "./question-review";
 vi.mock("@/lib/supabase/client",()=>({createClient:()=>{throw new Error("Must not fetch on initial render");}}));
 const props={paperId:"paper",index:4,part:"theory",submitted:false,listening:false,answer:1,options:["one","secret-answer"],available:{explanation:true,script:true,translation:true}};
 describe("private question review",()=>{
@@ -144,4 +145,51 @@ it("lists vocabulary inline and emphasizes only important headwords", () => {
  expect(html).toContain('<strong lang="ja" class="text-accent">味</strong> (vị)');
  expect(html).toContain(', <span lang="ja">匂い</span> (mùi)');
  expect(html).toContain("Ví dụ và ghi chú từ vựng");
+});
+
+
+describe("opt-in structured private review", () => {
+ it("uses the single collapsed sample layout only for a structured question", () => {
+  const p={...props,enhanced:true,available:{...props.available,studyV2:true}};
+  const html=renderToStaticMarkup(createElement(QuestionReview,p));
+  expect(html).toContain("Đáp án và giải thích");
+  expect(html).not.toContain("Xem lời thoại");
+  expect(html).not.toContain("secret-answer");
+  expect(renderToStaticMarkup(createElement(QuestionReview,{...p,part:"mock_theory"}))).toBe("");
+ });
+ it("retains existing review controls for non-upgraded questions", () => {
+  expect(renderToStaticMarkup(createElement(QuestionReview,{...props,enhanced:true}))).toContain("Xem giải thích");
+ });
+});
+
+
+it("resolves sourced audio-only options without replacing existing question choices", () => {
+ const notes = [{index: 0, japanese: "三日です。"}, {index: 1, japanese: "三週間です。"}];
+ expect(reviewOptionText(["1", "2", "3"], 0, notes)).toBe("三日です。");
+ expect(reviewOptionText(["1", "2", "3"], 2, notes)).toBe("3");
+ expect(reviewOptionText(["みっか", "ふつか"], 0, notes)).toBe("みっか");
+ expect(reviewOptionText(["1", "2"], 1, [{index: 1, japanese: "  "}])).toBe("2");
+});
+
+
+describe("restored listening order and old attempts", () => {
+  const items: IndexedListeningQuestion<ListeningOrderQuestion>[] = [
+    { index: 68, question: { label: "問題1 · Câu 4" } },
+    { index: 69, question: { label: "問題3 · Câu 1" } },
+    { index: 74, question: { label: "問題4 · Câu 1" } },
+    { index: 80, question: { label: "問題1 · Câu 5", introducedAt: "2026-12-01T00:00:00Z" } },
+    { index: 83, question: { label: "問題2 · Câu 1", introducedAt: "2026-12-01T00:00:00Z" } },
+  ];
+  it("does not change the IDs or scope of a historical attempt", () => {
+    expect(scopeRestoredListening(items,"2026-11-30T23:59:59Z").map(x=>x.index)).toEqual([68,69,74]);
+    expect(items.map(x=>x.index)).toEqual([68,69,74,80,83]);
+  });
+  it("displays new questions in source order while preserving storage indices", () => {
+    expect(scopeRestoredListening(items,"2026-12-01T00:00:00Z").map(x=>x.index)).toEqual([68,80,83,69,74]);
+    expect(scopeRestoredListening(items).map(x=>x.index)).toEqual([68,80,83,69,74]);
+  });
+  it("does not introduce restored items into a run with an invalid date", () => {
+    expect(scopeRestoredListening(items,"invalid").map(x=>x.index)).toEqual([68,69,74]);
+    expect(scopeRestoredListening([...items,{index:88,question:{label:"問題2 · Câu 6",introducedAt:"invalid"}}]).some(x=>x.index===88)).toBe(false);
+  });
 });
