@@ -1,11 +1,12 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { scopeRestoredListening } from "./restored-listening-order";
 import { createClient } from "@/lib/supabase/client";
 import { PaperFuriganaTokens, setPaperFurigana, useFuriganaTokens, usePaperFurigana } from "./paper-furigana";
 import { FuriganaText, QuestionReview, canRevealReview, isN4StudyPilot, n4ReviewSample, type ReviewAvailable, type AudioSegmentPlayer } from "./question-review";
 
-type Question = { section: string; label: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string; reviewAvailable?: ReviewAvailable };
+type Question = { section: string; label: string; introducedAt?: string; passage?: string; prompt: string; underline?: string; options: string[]; answer: number; image?: string; audio?: string; reviewAvailable?: ReviewAvailable };
 function promptParts({ prompt, underline }: Question) {
   const at = underline ? prompt.indexOf(underline) : -1;
   return underline && at >= 0
@@ -188,7 +189,10 @@ export function PrivateRunner({paper,runs,slug,part,audioId,serverNow}:{
   const [selected,setSelected]=useState("");
   const openRun=history.find(r=>!r.completed_at);
   const run=history.find(r=>r.id===selected) ?? openRun ?? history[0];
-  const entries=useMemo(() => paper.questions.map((question,index)=>({question,index})).filter(({question})=>belongsToPart(question.section,part)), [paper.questions,part]);
+  const entries=useMemo(() => {
+    const scoped=paper.questions.map((question,index)=>({question,index})).filter(({question})=>belongsToPart(question.section,part));
+    return slug==="n5-2010-2011" && listening ? scopeRestoredListening(scoped,run?.created_at) : scoped;
+  }, [paper.questions,part,slug,listening,run?.created_at]);
   const responses=new Map(run?.jp_private_paper_responses.map(r=>[r.question_index,r.choice]));
   const [position,setPosition]=useState(0);
   const [wrongOnly,setWrongOnly]=useState(false);
