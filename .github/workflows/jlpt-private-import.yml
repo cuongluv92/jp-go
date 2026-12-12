@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate request and timing (no credentials)
-        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs
+        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs scripts/batch-image-n3.test.mjs
       - name: Check request
         id: request
         run: node scripts/jlpt-private-ingest.mjs --request

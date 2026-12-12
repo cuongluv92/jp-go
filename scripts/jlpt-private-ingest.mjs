@@ -13,7 +13,7 @@ export function validateRequest(r) {
   if(r.localQaSha!==undefined&&(r.mode!=="review_media"||!["n4-2021-07","n4-2021-12","n5-2021-12"].includes(r.slug)||r.referenceAuditSha!==undefined||typeof r.localQaSha!=="string"||!/^[0-9a-f]{64}$/.test(r.localQaSha))) throw Error("LOCAL_QA_SCOPE");
   if(r.mode==="resume_media"){if(typeof r.resumeAuditSha!=="string"||!/^[a-f0-9]{64}$/.test(r.resumeAuditSha)||!/^n[1-5]-20\d{2}-(07|12)$/.test(r.slug))throw Error("RESUME_REQUEST_INVALID");}
   else if(r.resumeAuditSha!==undefined)throw Error("RESUME_SCOPE");
-  if(r.mode==="batch_images"){assert(r.requestId==="v07-batch-images-20261212"&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
+  if(r.mode==="batch_images"){assert(["v07-batch-images-20261212","v09-n3-batch-images-20261212"].includes(r.requestId)&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -225,7 +225,7 @@ async function main(){
   }
   if(r.mode==="batch_images"){
     const {runImageBatch}=await import("./jlpt-private-batch-image.mjs");
-    await runImageBatch({db,download,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,owner,dryRun:!batchUpload,gate:process.env.JLPT_IMPORT_ENABLED,setStage:value=>{stage=value;}});return;
+    await runImageBatch({db,download,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,owner,scope:r.requestId==="v09-n3-batch-images-20261212"?"n3":"n45",dryRun:!batchUpload,gate:process.env.JLPT_IMPORT_ENABLED,setStage:value=>{stage=value;}});return;
   }
   async function periodSources(){
     const [levelCode,year,month]=r.slug.split("-");
