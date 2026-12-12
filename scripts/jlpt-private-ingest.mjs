@@ -8,9 +8,11 @@ import { fileURLToPath } from "node:url";
 import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
-  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media","resume_media"].includes(r.mode)) throw Error("INVALID_MODE");
   if(r.referenceAuditSha!==undefined&&(r.mode!=="review_media"||!["n4-2018","n5-2018"].includes(r.slug)||typeof r.referenceAuditSha!=="string"||!/^[0-9a-f]{64}$/.test(r.referenceAuditSha))) throw Error("REFERENCE_SCOPE");
   if(r.localQaSha!==undefined&&(r.mode!=="review_media"||!["n4-2021-07","n4-2021-12","n5-2021-12"].includes(r.slug)||r.referenceAuditSha!==undefined||typeof r.localQaSha!=="string"||!/^[0-9a-f]{64}$/.test(r.localQaSha))) throw Error("LOCAL_QA_SCOPE");
+  if(r.mode==="resume_media"){if(typeof r.resumeAuditSha!=="string"||!/^[a-f0-9]{64}$/.test(r.resumeAuditSha)||!/^n[1-5]-20\d{2}-(07|12)$/.test(r.slug))throw Error("RESUME_REQUEST_INVALID");}
+  else if(r.resumeAuditSha!==undefined)throw Error("RESUME_SCOPE");
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -187,7 +189,7 @@ async function main(){
   assert(process.env.GITHUB_REF==="refs/heads/main","WRONG_BRANCH");
   if(r.mode==="diagnose"){await diagnose();return;}
   if(r.mode==="bootstrap"){await bootstrap();return;}
-  if(r.mode==="import")assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
+  if(r.mode==="import"||r.mode==="resume_media")assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
   stage="CONFIG";
   const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
   
@@ -245,6 +247,12 @@ async function main(){
   stage="DB_CHECK";
   const existing=await db.from("jp_private_papers").select("id,ready,level,questions").eq("owner_id",owner).eq("slug",r.slug).maybeSingle();
   assert(!existing.error,"DB_READ_FAILED");
+  if(r.mode==="resume_media"){
+    assert(existing.data&&!existing.data.ready,"RESUME_STAGE_REQUIRED");
+    const {resumeMedia}=await import("./jlpt-private-resume-media.mjs");
+    await resumeMedia({db,download,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,owner,slug:r.slug,manifestHash:r.resumeAuditSha,existing:existing.data,setStage:value=>{stage=value;}});
+    return;
+  }
   if(existing.data?.ready){console.log("ALREADY_READY");return;}
   if(r.mode==="review_media"){
     if(r.localQaSha){await localPeriodMediaQa({db,download,sourceSet:await periodSources(),slug:r.slug,sourceHash:r.localQaSha});return;}
