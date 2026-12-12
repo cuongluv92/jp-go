@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {planBatch,makeStageSql,validateStage} from './jlpt-private-batch-stage.mjs';
+const fixture=()=>({slug:'n3-2011-07',level:'N3',title:'test',exam_period:'2011-07',ready:false,exam_minutes:null,questions:[{stableId:'n3-2011-07-vocab-01',section:'文字・語彙',label:'1',prompt:'test',options:['a','b'],answer:0,sourceRef:{page:1},reviewDetail:{studyV2:{version:2,status:'draft'}}}]});
+test('new draft',()=>assert.equal(planBatch([fixture()])[0].action,'INSERT_STAGING'));
+test('resume identical',()=>assert.equal(planBatch([fixture()],[fixture()])[0].action,'RESUME_IDENTICAL_STAGE'));
+test('published never overwritten',()=>assert.equal(planBatch([fixture()],[{...fixture(),ready:true}])[0].action,'KEEP_PUBLISHED'));
+test('changed answer conflicts',()=>{const p=fixture();p.questions[0].answer=1;assert.equal(planBatch([fixture()],[p])[0].action,'HOLD_STAGE_CONFLICT')});
+test('no duplicate period',()=>assert.throws(()=>planBatch([fixture(),fixture()]),/DUPLICATE_PERIOD/));
+test('no duplicate question',()=>{const p=fixture();p.questions.push({...p.questions[0]});assert.throws(()=>validateStage(p),/DUPLICATE_OR_INVALID_ID/)});
+test('no release in stage',()=>assert.throws(()=>validateStage({...fixture(),ready:true}),/STAGING_ONLY/));
+test('no published review',()=>{const p=fixture();p.questions[0].reviewDetail.studyV2.status='released';assert.throws(()=>validateStage(p),/REVIEW_NOT_DRAFT/)});
+test('invalid answer blocked',()=>{const p=fixture();p.questions[0].answer=2;assert.throws(()=>validateStage(p),/INVALID_ANSWER/)});
+test('explicit hold allowed',()=>{const p=fixture();p.questions[0].answer=null;p.questions[0].contentStatus='HOLD_SOURCE';assert.equal(validateStage(p),p)});
+test('raw asset ID rejected',()=>{const p=fixture();p.questions[0].image='fake';assert.throws(()=>validateStage(p),/UNBOUND_MEDIA_ID/)});
+test('SQL owner and transaction guard',()=>{const s=makeStageSql([fixture()],'owner@example.com');assert.match(s,/begin;/);assert.match(s,/EXISTING_PAPER_CONFLICT/);assert.match(s,/pg_advisory_xact_lock/);assert.match(s,/STAGE_HASH_MISMATCH/);assert.doesNotMatch(s,/update public\.jp_private_papers/i);assert.throws(()=>makeStageSql([fixture()],"x'@example.com"),/INVALID_OWNER_EMAIL/)});

@@ -13,6 +13,9 @@ export default async function PaperPage({ params, searchParams }: PageProps<"/pr
   if (!paper.data) notFound();
   const split = ["N3","N4","N5"].includes(paper.data.level);
   const part: Part = !mock ? mainPart : mainPart==="listening"?"mock_listening":split?(query.stage==="grammar_reading"?"mock_grammar_reading":"mock_vocab"):"mock_theory";
+  const questions = paper.data.questions as { section: string }[];
+  const hasPart = Array.isArray(questions) && questions.some(q => part==="mock_vocab" ? q.section==="文字・語彙" : part==="mock_grammar_reading" ? q.section!=="文字・語彙" && q.section!=="聴解" : (q.section==="聴解")===(mainPart==="listening"));
+  if (!hasPart) notFound();
   const minutes = Number(paper.data.exam_minutes?.[part] ?? 0);
   const audioQuery = mainPart === "listening"
     ? db.from("jp_private_paper_assets").select("id").eq("paper_id",paper.data.id).or("object_key.like.%.m4a,object_key.like.%.mp3,object_key.like.%.ogg").maybeSingle()
@@ -34,5 +37,6 @@ export default async function PaperPage({ params, searchParams }: PageProps<"/pr
     history = runs.data;
   }
   if (audio?.error) throw new Error("Chưa tải được thông tin bài nghe.");
+  if (mainPart==="listening" && !audio?.data?.id) notFound();
   return <PrivateRunner key={slug + part} paper={paper.data} runs={history} slug={slug} part={part} audioId={audio?.data?.id} serverNow={serverNow} />;
 }

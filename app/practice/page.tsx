@@ -74,12 +74,12 @@ export default function PracticePage() {
   );
 }
 
-type PaperSummary = { slug: string; title: string };
+type PaperSummary = { slug: string; title: string; theory_count: number; listening_count: number; listening_ready: boolean };
 
 function PaperShelf({ userId }: { userId: string | null }) {
   const [level, setLevel] = useState<JlptLevel>("N5");
   const [papers, setPapers] = useState<Partial<Record<JlptLevel, PaperSummary[]>>>({});
-  const cacheKey = userId ? `jlpt-catalog:${userId}:${level}` : null;
+  const cacheKey = userId ? `jlpt-catalog-v2:${userId}:${level}` : null;
   const cached = cacheKey ? getCached<PaperSummary[]>(cacheKey) : undefined;
   const available = papers[level] ?? cached;
   const [status, setStatus] = useState("Đang tải kho đề…");
@@ -87,12 +87,13 @@ function PaperShelf({ userId }: { userId: string | null }) {
     if (!cacheKey || getFreshCached<PaperSummary[]>(cacheKey, 30_000)) return;
     let active = true;
     setStatus("Đang tải kho đề…");
-    void createClient().from("jp_private_papers").select("slug,title").eq("ready",true).eq("level",level).order("slug")
+    void createClient().rpc("jp_private_paper_catalog", { p_level: level })
       .then(({data,error}) => {
         if (!active) return;
         if (!error) {
-          setCached(cacheKey, data ?? []);
-          setPapers(previous => ({...previous, [level]: data ?? []}));
+          const rows = (data ?? []) as PaperSummary[];
+          setCached(cacheKey, rows);
+          setPapers(previous => ({...previous, [level]: rows}));
         }
         setStatus(error ? "Chưa tải được kho đề." : "");
       });
@@ -102,10 +103,12 @@ function PaperShelf({ userId }: { userId: string | null }) {
     <SegmentedTabs value={level} onChange={setLevel} options={JLPT_LEVELS.map(value=>({value,label:value}))} />
     {(available ?? []).map(p => <article key={p.slug} className="rounded-2xl border border-border bg-surface p-3 shadow-sm">
       <h2 className="mb-2 font-semibold">{p.title}</h2>
-      <div className="grid grid-cols-2 gap-2">{(["theory","listening"] as const).map(part=>
-        <Link key={part} prefetch={false} href={`/practice/private/${p.slug}?part=${part}`} className="rounded-xl border border-border bg-accent-soft px-2 py-2 text-center text-sm font-semibold text-accent">
-          {part==="theory" ? "Lý thuyết" : "Nghe hiểu"}
-        </Link>)}</div>
+      <div className="grid grid-cols-2 gap-2">{(["theory","listening"] as const).map(part=>{
+        const label = part==="theory" ? "Lý thuyết" : "Nghe hiểu";
+        const enabled = part==="theory" ? p.theory_count>0 : p.listening_ready;
+        return enabled ? <Link key={part} prefetch={false} href={`/practice/private/${p.slug}?part=${part}`} className="rounded-xl border border-border bg-accent-soft px-2 py-2 text-center text-sm font-semibold text-accent">{label}</Link>
+          : <span key={part} aria-disabled="true" className="rounded-xl border border-border px-2 py-2 text-center text-xs text-muted">{label} · Chưa đủ dữ liệu</span>;
+      })}</div>
     </article>)}
     {!available?.length && <p className="text-sm text-muted">{available === undefined ? status || "Đang tải kho đề…" : `Chưa có đề thật ${level}.`}</p>}
   </section>;
