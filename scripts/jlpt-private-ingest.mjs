@@ -8,11 +8,12 @@ import { fileURLToPath } from "node:url";
 import { prepare } from "./jlpt-private-import-preflight.mjs";
 
 export function validateRequest(r) {
-  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media","resume_media"].includes(r.mode)) throw Error("INVALID_MODE");
+  if(!r || !["disabled","probe","import","diagnose","bootstrap","extract","review_media","resume_media","batch_images"].includes(r.mode)) throw Error("INVALID_MODE");
   if(r.referenceAuditSha!==undefined&&(r.mode!=="review_media"||!["n4-2018","n5-2018"].includes(r.slug)||typeof r.referenceAuditSha!=="string"||!/^[0-9a-f]{64}$/.test(r.referenceAuditSha))) throw Error("REFERENCE_SCOPE");
   if(r.localQaSha!==undefined&&(r.mode!=="review_media"||!["n4-2021-07","n4-2021-12","n5-2021-12"].includes(r.slug)||r.referenceAuditSha!==undefined||typeof r.localQaSha!=="string"||!/^[0-9a-f]{64}$/.test(r.localQaSha))) throw Error("LOCAL_QA_SCOPE");
   if(r.mode==="resume_media"){if(typeof r.resumeAuditSha!=="string"||!/^[a-f0-9]{64}$/.test(r.resumeAuditSha)||!/^n[1-5]-20\d{2}-(07|12)$/.test(r.slug))throw Error("RESUME_REQUEST_INVALID");}
   else if(r.resumeAuditSha!==undefined)throw Error("RESUME_SCOPE");
+  if(r.mode==="batch_images"){assert(r.requestId==="v07-batch-images-20261212"&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -189,7 +190,8 @@ async function main(){
   assert(process.env.GITHUB_REF==="refs/heads/main","WRONG_BRANCH");
   if(r.mode==="diagnose"){await diagnose();return;}
   if(r.mode==="bootstrap"){await bootstrap();return;}
-  if(r.mode==="import"||r.mode==="resume_media")assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
+  const batchUpload=r.mode==="batch_images"&&process.env.GITHUB_EVENT_NAME==="workflow_dispatch"&&process.env.JLPT_BATCH_UPLOAD==="true";
+  if(r.mode==="import"||r.mode==="resume_media"||batchUpload)assert(process.env.JLPT_IMPORT_ENABLED==="yes","IMPORT_NOT_ENABLED");
   stage="CONFIG";
   const paths=sourcePaths(requireEnv("DROPBOX_SOURCE_ROOT"));
   
@@ -220,6 +222,10 @@ async function main(){
     const reader=p.body.getReader();const chunks=[];let n=0;
     try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=meta.size&&total+n<=MAX_BYTES,"SOURCE_SIZE_LIMIT");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
     const b=Buffer.concat(chunks);assert(b.length===meta.size&&dropboxHash(b)===meta.content_hash,"DROPBOX_HASH_MISMATCH");total+=b.length;return b;
+  }
+  if(r.mode==="batch_images"){
+    const {runImageBatch}=await import("./jlpt-private-batch-image.mjs");
+    await runImageBatch({db,download,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,owner,dryRun:!batchUpload,gate:process.env.JLPT_IMPORT_ENABLED,setStage:value=>{stage=value;}});return;
   }
   async function periodSources(){
     const [levelCode,year,month]=r.slug.split("-");

@@ -9,6 +9,12 @@ on:
       - 'scripts/jlpt-private-ingest.test.mjs'
       - 'scripts/jlpt-review-media.mjs'
   workflow_dispatch:
+    inputs:
+      upload_images:
+        description: 'Upload the pinned image-only batch (false = read-only dry run)'
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -25,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate request and timing (no credentials)
-        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs
+        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs
       - name: Check request
         id: request
         run: node scripts/jlpt-private-ingest.mjs --request
@@ -89,4 +95,5 @@ jobs:
           SUPABASE_IMPORT_KEY: ${{ secrets.SUPABASE_IMPORT_KEY }}
           JLPT_IMPORT_OWNER: ${{ secrets.JLPT_IMPORT_OWNER }}
           JLPT_IMPORT_ENABLED: ${{ vars.JLPT_IMPORT_ENABLED }}
+          JLPT_BATCH_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_images == true }}
         run: node scripts/jlpt-private-ingest.mjs

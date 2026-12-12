@@ -1,6 +1,4 @@
 {
-  "mode": "resume_media",
-  "slug": "n3-2011-07",
-  "requestId": "v03-pilot-media-20261212",
-  "resumeAuditSha": "fa9a05f646ce9f44c1a6ceac404766ce779c394893b2db82c2edabe363e750bc"
+  "mode": "batch_images",
+  "requestId": "v07-batch-images-20261212"
 }
