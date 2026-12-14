@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       upload_images:
-        description: 'Upload the pinned image-only batch (false = read-only dry run)'
+        description: 'Upload the pinned private media batch (false = read-only dry run)'
         required: false
         default: false
         type: boolean
@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate request and timing (no credentials)
-        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs scripts/batch-image-n3.test.mjs
+        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs scripts/batch-image-n3.test.mjs scripts/jlpt-private-r20-media.test.mjs
       - name: Check request
         id: request
         run: node scripts/jlpt-private-ingest.mjs --request
