@@ -13,7 +13,7 @@ export function validateRequest(r) {
   if(r.localQaSha!==undefined&&(r.mode!=="review_media"||!["n4-2021-07","n4-2021-12","n5-2021-12"].includes(r.slug)||r.referenceAuditSha!==undefined||typeof r.localQaSha!=="string"||!/^[0-9a-f]{64}$/.test(r.localQaSha))) throw Error("LOCAL_QA_SCOPE");
   if(r.mode==="resume_media"){if(typeof r.resumeAuditSha!=="string"||!/^[a-f0-9]{64}$/.test(r.resumeAuditSha)||!/^n[1-5]-20\d{2}-(07|12)$/.test(r.slug))throw Error("RESUME_REQUEST_INVALID");}
   else if(r.resumeAuditSha!==undefined)throw Error("RESUME_SCOPE");
-  if(r.mode==="batch_images"){assert(["v07-batch-images-20261212","v09-n3-batch-images-20261212","r20-n3-2023-12-media"].includes(r.requestId)&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
+  if(r.mode==="batch_images"){assert(["v07-batch-images-20261212","v09-n3-batch-images-20261212","r20-n3-2023-12-media","r25-n5-n4-combined-media"].includes(r.requestId)&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -222,6 +222,10 @@ async function main(){
     const reader=p.body.getReader();const chunks=[];let n=0;
     try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=meta.size&&total+n<=MAX_BYTES,"SOURCE_SIZE_LIMIT");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
     const b=Buffer.concat(chunks);assert(b.length===meta.size&&dropboxHash(b)===meta.content_hash,"DROPBOX_HASH_MISMATCH");total+=b.length;return b;
+  }
+  if(r.mode==="batch_images"&&r.requestId==="r25-n5-n4-combined-media"){
+    const {runR25MediaBatch}=await import("./jlpt-private-r25-media.mjs");
+    await runR25MediaBatch({db,download,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,owner,dryRun:!batchUpload,gate:process.env.JLPT_IMPORT_ENABLED,eventName:process.env.GITHUB_EVENT_NAME,setStage:value=>{stage=value;}});return;
   }
   if(r.mode==="batch_images"&&r.requestId==="r20-n3-2023-12-media"){
     const {runR20MediaBatch}=await import("./jlpt-private-r20-media.mjs");

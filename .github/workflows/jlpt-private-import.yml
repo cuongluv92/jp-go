@@ -7,6 +7,8 @@ on:
       - 'ops/jlpt-import-request.json'
       - 'scripts/jlpt-private-ingest.mjs'
       - 'scripts/jlpt-private-ingest.test.mjs'
+      - 'scripts/jlpt-private-r25-media.mjs'
+      - 'scripts/jlpt-private-r25-media.test.mjs'
       - 'scripts/jlpt-review-media.mjs'
   workflow_dispatch:
     inputs:
@@ -31,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate request and timing (no credentials)
-        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs scripts/batch-image-n3.test.mjs scripts/jlpt-private-r20-media.test.mjs
+        run: node --test scripts/jlpt-private-ingest.test.mjs scripts/jlpt-private-batch-stage.test.mjs scripts/jlpt-private-resume-media.test.mjs scripts/batch-image-adapter.test.mjs scripts/batch-image-n3.test.mjs scripts/jlpt-private-r20-media.test.mjs scripts/jlpt-private-r25-media.test.mjs
       - name: Check request
         id: request
         run: node scripts/jlpt-private-ingest.mjs --request
