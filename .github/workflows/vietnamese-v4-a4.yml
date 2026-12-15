@@ -1,4 +1,4 @@
-name: Vietnamese V7 decorative artwork A4 validation
+name: Vietnamese V8 photograph A4 validation
 on:
   push:
     branches: [feature/vietnamese-print-modes-v2]
@@ -34,6 +34,8 @@ jobs:
               const errors=[];page.on('pageerror',e=>errors.push(String(e)));const failures=[];
               await page.goto('http://127.0.0.1:8765/tieng-viet.html');
               assert.equal(await page.locator('#mode option').count(),3);
+              assert.equal(await page.locator('#photo-credits li').count(),50);
+              assert.equal(await page.evaluate(async()=>{const urls=Object.values(photoAssets).map(a=>a.data);await Promise.all(urls.map(async u=>{const im=new Image();im.src=u;await im.decode();if(!im.naturalWidth)throw Error('invalid image')}));return urls.length}),50);
               for(const [mode,count,unique] of [['vi-uppercase',15,58],['vi-handwriting',15,58],['numbers',6,11]]){
                 try{
                 await page.emulateMedia({media:'screen'});
@@ -41,6 +43,7 @@ jobs:
                 await page.click('#all');
                 await page.waitForFunction(()=>!document.querySelector('#print').disabled);
                 if(mode==='vi-handwriting') assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Playwrite VN')&&f.status==='loaded')));
+                await page.evaluate(()=>Promise.all([...document.querySelectorAll('svg image')].map(el=>new Promise((resolve,reject)=>{const im=new Image();im.onload=resolve;im.onerror=reject;im.src=el.getAttribute('href')}))));
                 await page.emulateMedia({media:'print'});
                 const audit=await page.evaluate(()=>{
                   const sheets=[...document.querySelectorAll('.sheet')],seen=new Set(),faults=[];
@@ -63,12 +66,16 @@ jobs:
                     if(s.getAttribute('aria-label')!==(num?expected.join(' – '):cases.slice(0,2).join(' ')+' – '+cases.slice(2).join(' ')))faults.push('page '+i+' title');
                     if(blocks.map(b=>b.dataset.item).join('|')!==expected.join('|'))faults.push('wrong pair '+i);
                     if(rows.map(r=>r.dataset.char).join('|')!==cases.join('|'))faults.push('wrong rows '+i);
-                    const sv=s.getBoundingClientRect(),sx=sv.width/760,sy=sv.height/1050,coords=e=>{const r=e.getBoundingClientRect();return {x:(r.left-sv.left)/sx,y:(r.top-sv.top)/sy,r:(r.right-sv.left)/sx,b:(r.bottom-sv.top)/sy}};
+                    const sv=s.getBoundingClientRect(),sx=sv.width/760,sy=sv.height/1096,coords=e=>{const r=e.getBoundingClientRect();return {x:(r.left-sv.left)/sx,y:(r.top-sv.top)/sy,r:(r.right-sv.left)/sx,b:(r.bottom-sv.top)/sy}};
                     if(s.querySelectorAll('.page-decoration').length!==1)faults.push('decoration '+i);
                     const hdr=coords(s.querySelector('.decor-header')),ftr=coords(s.querySelector('.decor-footer'));
                     if(hdr.x<245||hdr.r>465||hdr.y<0||hdr.b>53)faults.push('header decor bounds '+i+' '+JSON.stringify(hdr));
-                    if(ftr.y<964||ftr.b>1006||ftr.x<40||ftr.r>720)faults.push('footer decor bounds '+i+' '+JSON.stringify(ftr));
-                    for(const d of s.querySelectorAll('.side-decoration')){const r=coords(d);if((r.r>45&&r.x<715)||r.y<0||r.b>1050)faults.push('side decor bounds '+i)}
+                    if(ftr.y<964||ftr.b>1082||ftr.x<40||ftr.r>720)faults.push('footer decor bounds '+i+' '+JSON.stringify(ftr));
+                    for(const d of s.querySelectorAll('.side-decoration')){const r=coords(d);if((r.r>45&&r.x<715)||r.y<0||r.b>1096)faults.push('side decor bounds '+i)}
+                    const rail=s.querySelector('.rail-photo'),railBounds=coords(rail);
+                    if(railBounds.r-railBounds.x<260||railBounds.b-railBounds.y<100)faults.push('small rail photo '+i);
+                    if([...s.querySelectorAll('image')].some(im=>!im.getAttribute('href').startsWith('data:image/jpeg;base64,')))faults.push('not local photo '+i);
+                    if([...s.querySelectorAll('[data-art]')].some(a=>a.querySelector('image')?.dataset.photo!==a.dataset.art))faults.push('mismatched photo '+i);
                     const sources={A:'shirt','Ă':'bamboo','Â':'kettle',B:'ball',C:'fish',D:'goat','Đ':'lamp',E:'baby','Ê':'frog',G:'chicken',H:'flower',I:'printer',K:'candy',L:'leaf',M:'cat',N:'deer',O:'bee','Ô':'car','Ơ':'pepper',P:'battery',Q:'gift',R:'turtle',S:'star',T:'apple',U:'boot','Ư':'bird',V:'elephant',X:'bike',Y:'yoyo'},numberArt=['empty','cat','fish','apple','flower','star','bee','ball','chicken','car','train'];
                     for(const b of blocks){
                       const item=b.dataset.item;seen.add(item);seen.add(item.toLocaleLowerCase('vi'));
@@ -116,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vietnamese-v7-artwork-pdfs
+          name: vietnamese-v8-photo-pdfs
           path: /tmp/vietnamese-a4/*.pdf
           if-no-files-found: ignore
           retention-days: 7
