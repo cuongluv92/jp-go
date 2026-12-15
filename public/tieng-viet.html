@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Vietnamese V5 (2026-12-16 JST): one uppercase/lowercase pair of the same Vietnamese letter per A4 sheet, two rows per case, 29 pages per alphabet mode; number sheets unchanged. Previous Vietnamese V4 checkpoint 2026-12-16 JST: V2/V3 inherited; V4.2 corrects glyph geometry, removes overlapping labels, and replaces heavyweight handwriting PDF font-pattern rasterization with original vector dot worksheet artwork derived from Playwrite VN Regular (OFL 1.1). Two items / four traced rows per A4, 29 letters and 0–10, exact object counts. V4 final X–Y / 9–10 repeated preceding item; V5 only retains the number pairing. Release evidence maintained separately on feature branch. Original artwork retained. -->
+<!-- Vietnamese V6 (2026-12-16 JST): two Vietnamese letters per A4 sheet, one uppercase row and one lowercase row per letter (four rows), 15 pages per alphabet mode; final X/Y sheet revisits X. Number sheets unchanged. Previous Vietnamese V4 checkpoint 2026-12-16 JST: V2/V3 inherited; V4.2 corrects glyph geometry, removes overlapping labels, and replaces heavyweight handwriting PDF font-pattern rasterization with original vector dot worksheet artwork derived from Playwrite VN Regular (OFL 1.1). Two items / four traced rows per A4, 29 letters and 0–10, exact object counts. V4 final X–Y / 9–10 repeated preceding item; V6 restores both original pairs, with upper and lower rows. Release evidence maintained separately on feature branch. Original artwork retained. -->
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bé tập tô · Vietnamese · JP-GO</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -46,7 +46,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #0d9
 <button class="primary" id="print" type="button">🖨️ In bài tập</button>
 </div>
 <p id="status" class="status" role="status"></p><p id="font-status" class="status">Chọn chế độ để bắt đầu.</p>
-<p class="status">Mỗi trang chữ có 1 chữ hoa và 1 chữ thường cùng một chữ cái, mỗi dạng 2 hàng nét chấm. Bộ số giữ 2 số/trang. Chọn khổ A4 khi in.</p>
+<p class="status">Mỗi trang có 2 chữ cái; mỗi chữ gồm 1 hàng hoa và 1 hàng thường, tổng 4 hàng nét chấm. Bộ số giữ 2 số/trang. Chọn khổ A4 khi in.</p>
 </section><div id="sheets"></div></main>
 <script>
 "use strict";
@@ -152,7 +152,7 @@ function glyph(ch,cx,base,sc,dotted,style,pattern){
 function numberGlyph(s,cx,base,sc,dotted,pattern){return Array.from(s).map((c,i)=>glyph(c,cx+(i-(s.length-1)/2)*42*sc,base,sc,dotted,"print",pattern)).join("")}
 function text(x,y,s,size=22,weight=500,fill="#263b50",anchor="start"){return '<text x="'+x+'" y="'+y+'" font-family="Arial, sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(s)+'</text>'}
 function modeItems(mode){return mode==="numbers"?numberArt.map((a,n)=>({upper:String(n),lower:String(n),word:n===0?"Không có đồ vật":String(n),art:a,n,style:"print"})):letters.map(a=>({upper:a[0],lower:a[1],word:a[2],art:a[3],style:mode==="vi-handwriting"?"handwriting":"print"}))}
-function pairs(mode){const a=modeItems(mode);if(mode!=="numbers")return a.map(item=>[{...item,lower:item.upper,letterCase:"upper"},{...item,upper:item.lower,letterCase:"lower"}]);const out=[];for(let i=0;i<a.length;i+=2)out.push(a.slice(Math.min(i,a.length-2),Math.min(i,a.length-2)+2));return out}
+function pairs(mode){const a=modeItems(mode);const out=[];for(let i=0;i<a.length;i+=2)out.push(a.slice(Math.min(i,a.length-2),Math.min(i,a.length-2)+2));return out}
 function traceRow(item,ch,y,pattern){
  const n=4,w=165,h=150,x0=50,base=y+(item.style==="handwriting"?100:110);
  let out='<g class="trace-row" data-trace-row="true" data-letter="'+esc(item.upper)+'" data-char="'+esc(ch)+'">';
@@ -173,14 +173,15 @@ function block(mode,item,y,pattern){
   if(item.n===0){out+='<g class="zero-basket">'+illustration("empty",408,y+18,78)+'</g>'+text(502,y+67,"Không có đồ vật",21,700,"#52636d")}
   else{const size=item.n<=5?70:49,cols=5;for(let i=0;i<item.n;i++)out+='<g class="count-object">'+illustration(item.art,315+(i%cols)*(size+6),y+7+Math.floor(i/cols)*(size+4),size)+'</g>'}
  }else{
-  out+=glyph(ch,118,y+(hw?72:item.letterCase==="lower"?79:102),hw?.60:1.15,false,item.style,pattern);
+  out+=glyph(ch,118,y+(hw?72:88),hw?.60:1.04,false,item.style,pattern)+glyph(item.lower,220,y+(hw?72:88),hw?.60:1.04,false,item.style,pattern);
   out+='<g class="letter-art">'+illustration(item.art,506,y+7,93)+'</g><g class="letter-word">'+text(500,y+66,item.word,23,700,"#39777b","end")+'</g>';
  }
- out+=traceRow(item,ch,y+120,pattern)+traceRow(item,hw?item.lower:ch,y+286,pattern);
+ out+=traceRow(item,ch,y+120,pattern)+traceRow(item,item.lower,y+286,pattern);
  return out+"</g>";
 }
+function pairTitle(mode,items){return items.map(a=>mode==="numbers"?a.upper:a.upper+" "+a.lower).join(" – ")}
 function sheet(mode,index){
- const items=pairs(mode)[index],pattern="dots-"+mode+"-"+index,title=items.map(a=>a.upper).join(" – ");
+ const items=pairs(mode)[index],pattern="dots-"+mode+"-"+index,title=pairTitle(mode,items);
  let out='<svg class="sheet" data-mode="'+mode+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1050" role="img" aria-label="'+esc(title)+'"><defs><pattern id="'+pattern+'" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" fill="#687b88"/></pattern></defs><rect width="760" height="1050" fill="#fff"/>';
  out+=text(50,34,"BÉ TẬP TÔ",24,800,"#39777b")+text(710,34,"Tên bé: __________________",17,500,"#52636d","end");
  out+=block(mode,items[0],55,pattern)+block(mode,items[1],527,pattern);
@@ -202,12 +203,12 @@ async function ensureHandwritingFont(){
 function render(){
  const list=pairs(mode.value),ids=lesson.value==="all"?list.map((_,i)=>i):[Number(lesson.value)];
  sheets.innerHTML=ids.map(i=>sheet(mode.value,i)).join("");
- status.textContent=ids.length+(mode.value==="numbers"?" trang A4 · 2 ký tự, 4 hàng nét chấm/trang. Trang cuối ôn lại một ký tự để đủ cặp.":" trang A4 · 1 chữ hoa + 1 chữ thường cùng chữ cái, mỗi dạng 2 hàng nét chấm.");
+ status.textContent=ids.length+(mode.value==="numbers"?" trang A4 · 2 ký tự, 4 hàng nét chấm/trang. Trang cuối ôn lại một ký tự để đủ cặp.":" trang A4 · 2 chữ cái, mỗi chữ 1 hàng hoa + 1 hàng thường. Trang cuối ôn lại X để đủ cặp.");
  ensureHandwritingFont();
 }
 function options(){
  lesson.replaceChildren();const list=pairs(mode.value);
- list.forEach((a,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=a.map(item=>item.upper).join(" – ");lesson.appendChild(o)});
+ list.forEach((a,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=pairTitle(mode.value,a);lesson.appendChild(o)});
  const all=document.createElement("option");all.value="all";all.textContent="Cả bộ ("+list.length+" trang)";lesson.appendChild(all);render();
 }
 mode.addEventListener("change",options);lesson.addEventListener("change",render);
