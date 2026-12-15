@@ -1,4 +1,4 @@
-name: Vietnamese V6 two-letter paired-case A4 validation
+name: Vietnamese V7 decorative artwork A4 validation
 on:
   push:
     branches: [feature/vietnamese-print-modes-v2]
@@ -20,7 +20,7 @@ jobs:
           "$RUNNER_TEMP/vnqa/node_modules/.bin/playwright" install chromium --only-shell
           command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           mkdir -p /tmp/vietnamese-a4
-      - name: Validate 30 changed letter pages only (numbers unchanged)
+      - name: Validate 36 visually changed A4 pages without rebuilding JP-GO
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/vnqa-server.log 2>&1 &
           node <<'NODE'
@@ -34,7 +34,7 @@ jobs:
               const errors=[];page.on('pageerror',e=>errors.push(String(e)));const failures=[];
               await page.goto('http://127.0.0.1:8765/tieng-viet.html');
               assert.equal(await page.locator('#mode option').count(),3);
-              for(const [mode,count,unique] of [['vi-uppercase',15,58],['vi-handwriting',15,58]]){
+              for(const [mode,count,unique] of [['vi-uppercase',15,58],['vi-handwriting',15,58],['numbers',6,11]]){
                 try{
                 await page.emulateMedia({media:'screen'});
                 await page.selectOption('#mode',mode);
@@ -59,26 +59,35 @@ jobs:
                   for(const [i,s] of sheets.entries()){
                     const blocks=[...s.querySelectorAll('.practice-block')],rows=[...s.querySelectorAll('.trace-row')];
                     if(blocks.length!==2||rows.length!==4)faults.push('page '+i+' blocks/rows');
-                    const start=Math.min(i*2,upper.length-2),expected=upper.slice(start,start+2),cases=expected.flatMap(c=>[c,c.toLocaleLowerCase('vi')]);
-                    if(s.getAttribute('aria-label')!==cases.slice(0,2).join(' ')+' – '+cases.slice(2).join(' '))faults.push('page '+i+' title');
+                    const num=s.dataset.mode==='numbers',items=num?Array.from({length:11},(_,n)=>String(n)):upper,start=Math.min(i*2,items.length-2),expected=items.slice(start,start+2),cases=expected.flatMap(c=>[c,c.toLocaleLowerCase('vi')]);
+                    if(s.getAttribute('aria-label')!==(num?expected.join(' – '):cases.slice(0,2).join(' ')+' – '+cases.slice(2).join(' ')))faults.push('page '+i+' title');
                     if(blocks.map(b=>b.dataset.item).join('|')!==expected.join('|'))faults.push('wrong pair '+i);
                     if(rows.map(r=>r.dataset.char).join('|')!==cases.join('|'))faults.push('wrong rows '+i);
+                    const sv=s.getBoundingClientRect(),sx=sv.width/760,sy=sv.height/1050,coords=e=>{const r=e.getBoundingClientRect();return {x:(r.left-sv.left)/sx,y:(r.top-sv.top)/sy,r:(r.right-sv.left)/sx,b:(r.bottom-sv.top)/sy}};
+                    if(s.querySelectorAll('.page-decoration').length!==1)faults.push('decoration '+i);
+                    const hdr=coords(s.querySelector('.decor-header')),ftr=coords(s.querySelector('.decor-footer'));
+                    if(hdr.x<245||hdr.r>465||hdr.y<0||hdr.b>53)faults.push('header decor bounds '+i+' '+JSON.stringify(hdr));
+                    if(ftr.y<964||ftr.b>1006||ftr.x<40||ftr.r>720)faults.push('footer decor bounds '+i+' '+JSON.stringify(ftr));
+                    for(const d of s.querySelectorAll('.side-decoration')){const r=coords(d);if((r.r>45&&r.x<715)||r.y<0||r.b>1050)faults.push('side decor bounds '+i)}
+                    const sources={A:'shirt','Ă':'bamboo','Â':'kettle',B:'ball',C:'fish',D:'goat','Đ':'lamp',E:'baby','Ê':'frog',G:'chicken',H:'flower',I:'printer',K:'candy',L:'leaf',M:'cat',N:'deer',O:'bee','Ô':'car','Ơ':'pepper',P:'battery',Q:'gift',R:'turtle',S:'star',T:'apple',U:'boot','Ư':'bird',V:'elephant',X:'bike',Y:'yoyo'},numberArt=['empty','cat','fish','apple','flower','star','bee','ball','chicken','car','train'];
                     for(const b of blocks){
                       const item=b.dataset.item;seen.add(item);seen.add(item.toLocaleLowerCase('vi'));
+                      const arts=[...b.querySelectorAll('[data-art]')],n=num?Math.max(1,Number(item)):1;
+                      if(arts.length!==n||arts.some(a=>a.dataset.art!==(num?numberArt[Number(item)]:sources[item])))faults.push('art meaning/count '+item);
                       if(b.querySelectorAll('.trace-row').length!==2)faults.push('item '+item+' rows');
                       if(s.dataset.mode==='numbers'&&b.querySelectorAll('.count-object').length!==Number(item))faults.push('item '+item+' objects');
                       if(s.dataset.mode==='numbers'&&Number(item)===0&&b.querySelectorAll('.zero-basket').length!==1)faults.push('zero basket');
                       if(s.dataset.mode!=='numbers'&&b.querySelectorAll('.letter-art').length!==1)faults.push('illustration '+item);
                       const rowTop=b.querySelector('.trace-row').getBoundingClientRect().top,top=b.firstElementChild.getBoundingClientRect().top,bb=b.getBoundingClientRect(),models=[...b.querySelectorAll('.model-glyph')];
-                      if(models.length!==2||models.map(g=>g.dataset.char).join('|')!==[item,item.toLocaleLowerCase('vi')].join('|'))faults.push('model case '+item);
-                      if(models.length===2&&ink(models[0]).right>=ink(models[1]).left)faults.push('model overlap '+item);
+                      if(models.length!==(num?item.length:2)||models.map(g=>g.dataset.char).join('')!==(num?item:item+item.toLocaleLowerCase('vi')))faults.push('model case '+item);
+                      if(!num&&models.length===2&&ink(models[0]).right>=ink(models[1]).left)faults.push('model overlap '+item);
                       for(const g of models){const r=ink(g);if(r.width<=0||r.height<=0||r.top<top||r.bottom>rowTop-2||r.left<bb.left-1||r.right>bb.right+1)faults.push('model ink '+item);}
                       const art=[...b.querySelectorAll('.letter-art,.letter-word,.count-object,.zero-basket')];
                       for(const a of art){const r=a.getBoundingClientRect();if(r.top<top-1||r.bottom>rowTop-2||r.right>bb.right+1)faults.push('illustration bounds '+item);for(const g of models){const m=ink(g);if(r.left<m.right&&r.right>m.left&&r.top<m.bottom&&r.bottom>m.top)faults.push('model overlaps art '+item);}}
                     }
                     for(const row of rows){
                       const box=row.getBoundingClientRect(),glyphs=[...row.querySelectorAll('.trace-glyph')];
-                      if(glyphs.length!==4||glyphs.some(g=>g.dataset.char!==row.dataset.char))faults.push('wrong glyphs '+i+' '+row.dataset.char);
+                      if(glyphs.length!==4*row.dataset.char.length||glyphs.map(g=>g.dataset.char).join('')!==row.dataset.char.repeat(4))faults.push('wrong glyphs '+i+' '+row.dataset.char);
                       for(const g of glyphs){
                         const r=ink(g);
                         if(r.width<=0||r.height<=0||r.top<box.top-1||r.bottom>box.bottom+1||r.left<box.left-1||r.right>box.right+1)faults.push('glyph bounds '+g.dataset.char+' page '+i);
@@ -107,7 +116,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vietnamese-v6-two-letter-pdfs
+          name: vietnamese-v7-artwork-pdfs
           path: /tmp/vietnamese-a4/*.pdf
           if-no-files-found: ignore
           retention-days: 7
