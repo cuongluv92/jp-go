@@ -47,6 +47,12 @@ jobs:
               assert.deepEqual(invalid,[]);
               const pdf=await PDFDocument.load(await page.pdf({preferCSSPageSize:true,printBackground:true}));
               assert.equal(pdf.getPageCount(),count);
+              if(mode==='numbers'){
+                const four=await page.locator('svg.sheet').nth(4).locator('path').evaluateAll(ps=>ps.some(p=>p.getAttribute('d')==='M48 20 L19 64 H57 M48 35 V79'));
+                const seven=await page.locator('svg.sheet').nth(7).locator('path').evaluateAll(ps=>ps.some(p=>p.getAttribute('d')==='M25 20 H55 L28 79 M28 50 H53'));
+                assert.ok(four,'type-1 numeral 4 should be open-top');
+                assert.ok(seven,'type-1 numeral 7 should have its crossbar');
+              }
               for(const p of pdf.getPages()){const {width,height}=p.getSize();assert.ok(Math.abs(width-595.28)<2&&Math.abs(height-841.89)<2);}
               console.log(mode+': '+count+' A4 pages');
             }
