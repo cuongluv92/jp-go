@@ -1,0 +1,74 @@
+name: Vietnamese print modes validation
+on:
+  push:
+    branches: [feature/vietnamese-print-modes]
+permissions:
+  contents: read
+jobs:
+  print-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate all modes and A4 print output
+        run: |
+          tmp=$(mktemp -d)
+          npm install --prefix "$tmp" --no-audit --no-fund playwright@1.58.2 pdf-lib@1.17.1
+          "$tmp/node_modules/.bin/playwright" install chromium
+          cat > "$tmp/check.cjs" <<'NODE'
+          const {chromium}=require('playwright');
+          const {PDFDocument}=require('pdf-lib');
+          const assert=require('node:assert/strict');
+          const path=require('node:path');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844}});
+            const errors=[],fontResponses=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('response',r=>{if(r.url().includes('fonts.gstatic.com'))fontResponses.push(r.status())});
+            await page.goto('file://'+path.resolve('public/tieng-viet.html'));
+            const cases=[['numbers',11],['vi-uppercase',29],['vi-handwriting',29],['english',26]];
+            for(const [mode,count] of cases){
+              await page.selectOption('#mode',mode);
+              await page.selectOption('#lesson','all');
+              assert.equal(await page.locator('svg.sheet').count(),count,mode+' worksheet count');
+              const audit=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.map(s=>({
+                mode:s.dataset.mode,
+                rows:s.querySelectorAll('.trace-row').length,
+                samples:[...s.querySelectorAll('.trace-row')].map(r=>r.querySelectorAll('rect').length),
+                blank:/Bé tự viết|write it yourself/i.test(s.textContent),
+                dotted:s.querySelectorAll('[fill="url(#traceDots)"],[stroke-dasharray]').length
+              })));
+              for(const item of audit){
+                assert.equal(item.rows,3,mode+' must have exactly three tracing rows');
+                assert.deepEqual(item.samples,[4,4,4],mode+' must have four large samples in each row');
+                assert.equal(item.blank,false,'no blank self-writing row');
+                assert.ok(item.dotted>=12,'tracing glyphs must be dotted');
+              }
+              const pdf=await PDFDocument.load(await page.pdf({preferCSSPageSize:true,printBackground:true}));
+              assert.equal(pdf.getPageCount(),count,mode+' A4 page count');
+              for(const p of pdf.getPages()){const {width,height}=p.getSize();assert.ok(Math.abs(width-595.28)<2&&Math.abs(height-841.89)<2,mode+' A4 portrait dimensions');}
+              console.log(mode+': '+count+' A4 pages, 3 dotted rows x 4 large samples');
+            }
+            await page.selectOption('#mode','vi-uppercase');
+            const vi=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.map(s=>s.getAttribute('aria-label')));
+            assert.ok(vi.some(x=>x.includes('Đ'))&&vi.some(x=>x.includes('Ă'))&&vi.some(x=>x.includes('Ư')),'Vietnamese uppercase diacritics');
+            await page.selectOption('#mode','english');
+            const en=await page.locator('#lesson option').allTextContents();
+            assert.ok(en.some(x=>x.startsWith('Z z')),'English A-Z complete');
+            assert.deepEqual(errors,[]);
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+          node "$tmp/check.cjs"
+      - run: npm ci
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
