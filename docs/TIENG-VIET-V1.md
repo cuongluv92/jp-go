@@ -1,4 +1,4 @@
-# Tiếng Việt Nam — V1
+# Vietnamese — V1
 
 - 11 bài số (0–10), 29 bài chữ tiếng Việt; một bài trên một trang A4. Hình vector tự vẽ, không phụ thuộc mạng, nét chấm đơn tuyến và hàng tự viết. Chữ dạng in đơn giản, chưa được đối chiếu chuẩn chữ viết tiểu học.
 - Menu chính và Trang chủ; không thay đổi 5 tab mobile, StudyV2, dữ liệu, quyền truy cập, Supabase hay R2. Trang HTML độc lập dùng print của trình duyệt.

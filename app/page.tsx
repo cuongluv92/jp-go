@@ -129,7 +129,7 @@ export default function HomePage() {
           <HomeTile href="/flashcards" title="Flashcard" />
           <HomeTile href="/review" title="Ôn tập" detail={hasDue ? "Có mục đến hạn" : undefined} />
           <HomeTile href="/study-tools" title="Học nâng cao" />
-          <HomeTile href="/tieng-viet.html" title="Tiếng Việt Nam" detail="Bé tập tô · In A4" />
+          <HomeTile href="/tieng-viet.html" title="Vietnamese" detail="Bé tập tô · In A4" />
         </div>
       </section>
 
