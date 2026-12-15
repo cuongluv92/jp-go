@@ -55,7 +55,7 @@ empty:()=>path("M11 35 H89 L78 86 H22 Z","#fff")+path("M22 50 H78 M28 66 H72 M35
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function illustration(name,x,y,size){return '<g transform="translate('+x+' '+y+') scale('+(size/100)+')" stroke="#34465a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+art[name]()+'</g>'}
 function glyph(ch,x,y,scale,dotted){
-if(/^\\d$/.test(ch)){const d=nums[Number(ch)];return '<path transform="translate('+x+' '+y+') scale('+scale+')" d="'+d+'" fill="none" stroke="'+(dotted?"#a0aab2":"#263b50")+'" stroke-width="'+(dotted?2.4:3.2)+'" stroke-linecap="round" stroke-linejoin="round" '+(dotted?'stroke-dasharray="0.1 4.8"':'')+'/>'}
+if(/^\d$/.test(ch)){const d=nums[Number(ch)];return '<path transform="translate('+x+' '+y+') scale('+scale+')" d="'+d+'" fill="none" stroke="'+(dotted?"#a0aab2":"#263b50")+'" stroke-width="'+(dotted?2.4:3.2)+'" stroke-linecap="round" stroke-linejoin="round" '+(dotted?'stroke-dasharray="0.1 4.8"':'')+'/>'}
 return '<text transform="translate('+x+' '+y+') scale('+scale+')" x="40" y="76" text-anchor="middle" font-family="Playwrite VN, cursive" font-size="60" font-weight="300" font-feature-settings="&quot;calt&quot; 1" fill="'+(dotted?'url(#traceDots)':'#263b50')+'">'+esc(ch)+'</text>';
 }
 function wordGlyph(s,x,y,scale,dotted){return Array.from(s).map((ch,i)=>glyph(ch,x+i*74*scale,y,scale,dotted)).join("")}
