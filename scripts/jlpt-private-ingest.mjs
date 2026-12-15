@@ -13,7 +13,7 @@ export function validateRequest(r) {
   if(r.localQaSha!==undefined&&(r.mode!=="review_media"||!["n4-2021-07","n4-2021-12","n5-2021-12"].includes(r.slug)||r.referenceAuditSha!==undefined||typeof r.localQaSha!=="string"||!/^[0-9a-f]{64}$/.test(r.localQaSha))) throw Error("LOCAL_QA_SCOPE");
   if(r.mode==="resume_media"){if(typeof r.resumeAuditSha!=="string"||!/^[a-f0-9]{64}$/.test(r.resumeAuditSha)||!/^n[1-5]-20\d{2}-(07|12)$/.test(r.slug))throw Error("RESUME_REQUEST_INVALID");}
   else if(r.resumeAuditSha!==undefined)throw Error("RESUME_SCOPE");
-  if(r.mode==="batch_images"){assert(["v07-batch-images-20261212","v09-n3-batch-images-20261212","r20-n3-2023-12-media","r25-n5-n4-combined-media"].includes(r.requestId)&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
+  if(r.mode==="batch_images"){assert(["v07-batch-images-20261212","v09-n3-batch-images-20261212","r20-n3-2023-12-media","r25-n5-n4-combined-media","r29-n54-n3-combined-media"].includes(r.requestId)&&Object.keys(r).length===2,"BATCH_REQUEST_INVALID");return r;}
   if(r.mode==="disabled"||r.mode==="diagnose"||r.mode==="bootstrap") return r;
   if(typeof r.slug!=="string"||r.slug.trim()!==r.slug||!/^n[1-5]-20\d{2}(?:-(?:07|12|20\d{2}))?$/.test(r.slug)) throw Error("INVALID_SLUG");
   if(typeof r.requestId!=="string"||r.requestId.trim()!==r.requestId||!/^[-A-Za-z0-9_]{1,60}$/.test(r.requestId)) throw Error("INVALID_REQUEST_ID");
@@ -212,16 +212,22 @@ async function main(){
   const tokenResponse=await fetch("https://api.dropboxapi.com/oauth2/token",{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:await getRefresh(),client_id:requireEnv("DROPBOX_APP_KEY"),client_secret:requireEnv("DROPBOX_APP_SECRET")}),signal:AbortSignal.timeout(20000),redirect:"error"});
   assert(tokenResponse.ok,"DROPBOX_AUTH_FAILED");
   const {access_token:token}=await tokenResponse.json();assert(token,"DROPBOX_NO_TOKEN");
+  const r29Media=r.mode==="batch_images"&&r.requestId==="r29-n54-n3-combined-media";
+  const sourceBudget=r29Media?300*1024*1024:MAX_BYTES;
   let total=0,files=0;
   async function download(path){
     assert(++files<=MAX_OBJECTS,"TOO_MANY_FILES");
-    const p=await fetch("https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{Authorization:"Bearer "+token,"Dropbox-API-Arg":JSON.stringify({path}).replace(/[\u007f-\uffff]/g,x=>"\\u"+x.charCodeAt(0).toString(16).padStart(4,"0"))},signal:AbortSignal.timeout(90000),redirect:"error"});
+    const p=await fetch("https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{Authorization:"Bearer "+token,"Dropbox-API-Arg":JSON.stringify({path}).replace(/[\u007f-\uffff]/g,x=>"\\u"+x.charCodeAt(0).toString(16).padStart(4,"0"))},signal:AbortSignal.timeout(r29Media?180000:90000),redirect:"error"});
     assert(p.ok,"DROPBOX_DOWNLOAD_FAILED");
     const meta=JSON.parse(p.headers.get("dropbox-api-result")??"{}");
-    assert(Number.isSafeInteger(meta.size)&&meta.size>0&&total+meta.size<=MAX_BYTES,"SOURCE_SIZE_LIMIT");
+    assert(Number.isSafeInteger(meta.size)&&meta.size>0&&total+meta.size<=sourceBudget,"SOURCE_SIZE_LIMIT");
     const reader=p.body.getReader();const chunks=[];let n=0;
-    try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=meta.size&&total+n<=MAX_BYTES,"SOURCE_SIZE_LIMIT");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
+    try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;assert(n<=meta.size&&total+n<=sourceBudget,"SOURCE_SIZE_LIMIT");chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
     const b=Buffer.concat(chunks);assert(b.length===meta.size&&dropboxHash(b)===meta.content_hash,"DROPBOX_HASH_MISMATCH");total+=b.length;return b;
+  }
+  if(r29Media){
+    const {runR29MediaBatch}=await import("./jlpt-private-r29-media.mjs");
+    await runR29MediaBatch({db,download,s3,bucket,GetObjectCommand,HeadObjectCommand,PutObjectCommand,owner,dryRun:!batchUpload,gate:process.env.JLPT_IMPORT_ENABLED,eventName:process.env.GITHUB_EVENT_NAME,setStage:value=>{stage=value;}});return;
   }
   if(r.mode==="batch_images"&&r.requestId==="r25-n5-n4-combined-media"){
     const {runR25MediaBatch}=await import("./jlpt-private-r25-media.mjs");
