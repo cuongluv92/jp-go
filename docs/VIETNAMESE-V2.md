@@ -1,0 +1,15 @@
+# Vietnamese V2 — chuẩn chữ viết, số
+
+Base Production V1: 9d1503746fcc8e3ec74886c94ec36e9bab9dcbeb, deployment dpl_Fmc95cBj2dDcsmnfNWjEFMLqu4hf READY, alias jp-goo.vercel.app verified.
+
+## Reference
+- Quyết định 31/2002/QĐ-BGD&ĐT ngày 14/6/2002: https://thuvienphapluat.vn/van-ban/Giao-duc/Quyet-dinh-31-2002-QD-BGD-DT-mau-chu-viet-truong-tieu-hoc-87903.aspx
+- Hướng dẫn luyện viết chữ đẹp, trang 12–14: https://butmaithayanh.vn/wp-content/uploads/2016/08/huong-dan-luyen-viet-chu-dep.pdf (secondary exemplars visually checked; not official appendix). Open-top 4 with 3 component strokes, crossed 7, flat-top 3, no foot on 1, narrower forms.
+- https://primarium.info/handwriting-models/mau-chu-thao-tieng-viet/ — upright monoline cursive; no official digital typeface. Do not represent Playwrite VN or arbitrary glyphs as certified official samples.
+
+## Completed in draft
+- Redrew 10 numeral centerlines after reference; four equal grid intervals, solid exemplar and dotted tracing share geometry; generated all 40 SVGs without script errors. Original letter paths unchanged. No external font dependency.
+- Numeral drawings are independent approximations, not certified copies. Full official appendix comparison, optical inspection and iPhone A4 print remain NOT RUN. No deploy; do not claim whole alphabet compliant.
+
+## Next
+- Obtain and compare complete 29 uppercase and lowercase upright monoline model, correct paths, diacritics, height ratios (including descenders); validate each in print. Add numbers 11–20 only after numeral review. Preserve V1, StudyV2, JLPT. Follow V1 roadmap and Canva rights. User requested Vietnamese primary-school standard; no arbitrary closed 4. Release only after validation and user approval, one deployment. End with mini command.
