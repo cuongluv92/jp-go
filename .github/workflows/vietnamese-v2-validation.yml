@@ -48,8 +48,8 @@ jobs:
               const pdf=await PDFDocument.load(await page.pdf({preferCSSPageSize:true,printBackground:true}));
               assert.equal(pdf.getPageCount(),count);
               if(mode==='numbers'){
-                const four=await page.locator('svg.sheet').nth(4).locator('path').evaluateAll(ps=>ps.some(p=>p.getAttribute('d')==='M48 20 L19 64 H57 M48 35 V79'));
-                const seven=await page.locator('svg.sheet').nth(7).locator('path').evaluateAll(ps=>ps.some(p=>p.getAttribute('d')==='M25 20 H55 L28 79 M28 50 H53'));
+                const four=await page.locator('svg.sheet').nth(4).locator('path').evaluateAll(ps=>ps.some(p=>p.getAttribute('d')==='M48 28 L22 64 H52 M44 40 V76'));
+                const seven=await page.locator('svg.sheet').nth(7).locator('path').evaluateAll(ps=>ps.some(p=>p.getAttribute('d')==='M28 28 H52 L29 76 M28 52 H47'));
                 assert.ok(four,'type-1 numeral 4 should be open-top');
                 assert.ok(seven,'type-1 numeral 7 should have its crossbar');
               }
