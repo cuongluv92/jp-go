@@ -43,11 +43,8 @@ jobs:
               await page.selectOption('#kind',mode);
               await page.selectOption('#lesson','all');
               assert.equal(await page.locator('svg.sheet').count(),count);
-              const trace=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.map((s,i)=>{
-                const els=Array.from(s.querySelectorAll(modePlaceholder));
-                return {i,invalid:els.filter(e=>{const b=e.getBBox();return !Number.isFinite(b.width)||!Number.isFinite(b.height)||b.width<=0||b.height<=0}).length};
-              }));
-              assert.ok(trace.every(x=>x.invalid===0));
+              const invalid=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.flatMap((s,i)=>Array.from(s.querySelectorAll('text[fill="url(#traceDots)"],path[stroke-dasharray]')).filter(e=>{const b=e.getBBox();return !Number.isFinite(b.width)||!Number.isFinite(b.height)||b.width<=0||b.height<=0}).map(()=>i)));
+              assert.deepEqual(invalid,[]);
               const pdf=await PDFDocument.load(await page.pdf({preferCSSPageSize:true,printBackground:true}));
               assert.equal(pdf.getPageCount(),count);
               for(const p of pdf.getPages()){const {width,height}=p.getSize();assert.ok(Math.abs(width-595.28)<2&&Math.abs(height-841.89)<2);}
@@ -57,5 +54,4 @@ jobs:
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
-          sed -i 's/modePlaceholder/mode==="letters" ? "text[fill=\"url(#traceDots)\"]" : "path[stroke-dasharray]"/' "$tmp/check.cjs"
           node "$tmp/check.cjs"
