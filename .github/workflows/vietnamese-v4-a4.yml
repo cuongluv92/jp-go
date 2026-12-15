@@ -1,4 +1,4 @@
-name: Vietnamese V5 paired-case A4 validation
+name: Vietnamese V6 two-letter paired-case A4 validation
 on:
   push:
     branches: [feature/vietnamese-print-modes-v2]
@@ -20,7 +20,7 @@ jobs:
           "$RUNNER_TEMP/vnqa/node_modules/.bin/playwright" install chromium --only-shell
           command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           mkdir -p /tmp/vietnamese-a4
-      - name: Validate 58 changed letter pages only (numbers unchanged)
+      - name: Validate 30 changed letter pages only (numbers unchanged)
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/vnqa-server.log 2>&1 &
           node <<'NODE'
@@ -34,7 +34,7 @@ jobs:
               const errors=[];page.on('pageerror',e=>errors.push(String(e)));const failures=[];
               await page.goto('http://127.0.0.1:8765/tieng-viet.html');
               assert.equal(await page.locator('#mode option').count(),3);
-              for(const [mode,count,unique] of [['vi-uppercase',29,58],['vi-handwriting',29,58]]){
+              for(const [mode,count,unique] of [['vi-uppercase',15,58],['vi-handwriting',15,58]]){
                 try{
                 await page.emulateMedia({media:'screen'});
                 await page.selectOption('#mode',mode);
@@ -59,17 +59,19 @@ jobs:
                   for(const [i,s] of sheets.entries()){
                     const blocks=[...s.querySelectorAll('.practice-block')],rows=[...s.querySelectorAll('.trace-row')];
                     if(blocks.length!==2||rows.length!==4)faults.push('page '+i+' blocks/rows');
-                    const capital=upper[i],small=capital?.toLocaleLowerCase('vi'),expected=[capital,small];
-                    if(s.getAttribute('aria-label')!==capital+' – '+small)faults.push('page '+i+' title');
+                    const start=Math.min(i*2,upper.length-2),expected=upper.slice(start,start+2),cases=expected.flatMap(c=>[c,c.toLocaleLowerCase('vi')]);
+                    if(s.getAttribute('aria-label')!==cases.slice(0,2).join(' ')+' – '+cases.slice(2).join(' '))faults.push('page '+i+' title');
                     if(blocks.map(b=>b.dataset.item).join('|')!==expected.join('|'))faults.push('wrong pair '+i);
-                    if(rows.map(r=>r.dataset.char).join('|')!==[capital,capital,small,small].join('|'))faults.push('wrong rows '+i);
+                    if(rows.map(r=>r.dataset.char).join('|')!==cases.join('|'))faults.push('wrong rows '+i);
                     for(const b of blocks){
-                      const item=b.dataset.item;seen.add(item);
+                      const item=b.dataset.item;seen.add(item);seen.add(item.toLocaleLowerCase('vi'));
                       if(b.querySelectorAll('.trace-row').length!==2)faults.push('item '+item+' rows');
                       if(s.dataset.mode==='numbers'&&b.querySelectorAll('.count-object').length!==Number(item))faults.push('item '+item+' objects');
                       if(s.dataset.mode==='numbers'&&Number(item)===0&&b.querySelectorAll('.zero-basket').length!==1)faults.push('zero basket');
                       if(s.dataset.mode!=='numbers'&&b.querySelectorAll('.letter-art').length!==1)faults.push('illustration '+item);
                       const rowTop=b.querySelector('.trace-row').getBoundingClientRect().top,top=b.firstElementChild.getBoundingClientRect().top,bb=b.getBoundingClientRect(),models=[...b.querySelectorAll('.model-glyph')];
+                      if(models.length!==2||models.map(g=>g.dataset.char).join('|')!==[item,item.toLocaleLowerCase('vi')].join('|'))faults.push('model case '+item);
+                      if(models.length===2&&ink(models[0]).right>=ink(models[1]).left)faults.push('model overlap '+item);
                       for(const g of models){const r=ink(g);if(r.width<=0||r.height<=0||r.top<top||r.bottom>rowTop-2||r.left<bb.left-1||r.right>bb.right+1)faults.push('model ink '+item);}
                       const art=[...b.querySelectorAll('.letter-art,.letter-word,.count-object,.zero-basket')];
                       for(const a of art){const r=a.getBoundingClientRect();if(r.top<top-1||r.bottom>rowTop-2||r.right>bb.right+1)faults.push('illustration bounds '+item);for(const g of models){const m=ink(g);if(r.left<m.right&&r.right>m.left&&r.top<m.bottom&&r.bottom>m.top)faults.push('model overlaps art '+item);}}
@@ -105,7 +107,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vietnamese-v5-paired-case-pdfs
+          name: vietnamese-v6-two-letter-pdfs
           path: /tmp/vietnamese-a4/*.pdf
           if-no-files-found: ignore
           retention-days: 7
