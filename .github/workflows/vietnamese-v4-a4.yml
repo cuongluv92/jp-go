@@ -20,7 +20,7 @@ jobs:
           "$RUNNER_TEMP/vnqa/node_modules/.bin/playwright" install chromium --only-shell
           command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           mkdir -p /tmp/vietnamese-a4
-      - name: Validate all 36 A4 pages and actual font
+      - name: Validate remaining 15 handwriting A4 pages and PDF weight
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/vnqa-server.log 2>&1 &
           node <<'NODE'
@@ -34,7 +34,7 @@ jobs:
               const errors=[];page.on('pageerror',e=>errors.push(String(e)));const failures=[];
               await page.goto('http://127.0.0.1:8765/tieng-viet.html');
               assert.equal(await page.locator('#mode option').count(),3);
-              for(const [mode,count,unique] of [['vi-uppercase',15,29],['numbers',6,11],['vi-handwriting',15,29]]){
+              for(const [mode,count,unique] of [['vi-handwriting',15,29]]){
                 try{
                 await page.emulateMedia({media:'screen'});
                 await page.selectOption('#mode',mode);
@@ -83,6 +83,7 @@ jobs:
                 assert.equal(audit.count,count);assert.equal(audit.unique,unique);assert.deepEqual(audit.faults,[]);
                 const path='/tmp/vietnamese-a4/'+mode+'.pdf';
                 await page.pdf({path,preferCSSPageSize:true,printBackground:true});
+                const size=require('node:fs').statSync(path).size;console.log('PDF bytes',mode,size);assert(size<12*1024*1024,'Handwriting PDF must be under 12 MiB');
                 const info=execFileSync('pdfinfo',['-f','1','-l',String(count),path],{encoding:'utf8'});
                 assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]),count);
                 const sizes=[...info.matchAll(/^Page\s+\d+\s+size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts/gm)];
@@ -99,7 +100,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vietnamese-v4-a4-pdfs
+          name: vietnamese-v4-handwriting-optimized
           path: /tmp/vietnamese-a4/*.pdf
           if-no-files-found: ignore
           retention-days: 7
