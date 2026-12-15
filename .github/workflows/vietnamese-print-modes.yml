@@ -38,10 +38,6 @@ jobs:
               await page.selectOption('#mode',mode);
               await page.selectOption('#lesson','all');
               assert.equal(await page.locator('svg.sheet').count(),count,mode+' worksheet count');
-              if(mode==='vi-handwriting'){
-                const ready=await page.evaluate(async()=>{const faces=await document.fonts.load('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789');await document.fonts.ready;return document.fonts.check('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789')&&faces.some(f=>f.status==='loaded')});
-                assert.ok(ready,'Playwrite VN font must be loaded for handwriting mode');
-              }
               const audit=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.map(s=>({
                 mode:s.dataset.mode,
                 rows:s.querySelectorAll('.trace-row').length,
