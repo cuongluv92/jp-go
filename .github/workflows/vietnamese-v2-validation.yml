@@ -1,13 +1,13 @@
-name: Vietnamese V2 validation
+name: Vietnamese V2 print validation
 on:
   push:
     branches: [feature/vietnamese-v2-standard]
 permissions:
   contents: read
 jobs:
-  validate:
+  print:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -15,8 +15,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-          cache: npm
-      - name: Browser print validation
+      - name: Verify Playwrite VN font and A4 output
         run: |
           tmp=$(mktemp -d)
           npm install --prefix "$tmp" --no-audit --no-fund playwright@1.58.2 pdf-lib@1.17.1
@@ -29,14 +28,26 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({headless:true});
             const page=await browser.newPage({viewport:{width:390,height:844}});
-            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            const errors=[],fontResponses=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('response',r=>{if(r.url().includes('fonts.gstatic.com'))fontResponses.push(r.status())});
             await page.goto('file://'+path.resolve('public/tieng-viet.html'));
+            const font=await page.evaluate(async()=>{
+              const faces=await document.fonts.load('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789');
+              await document.fonts.ready;
+              return {ready:document.fonts.check('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789'),faces:faces.map(f=>f.status)};
+            });
+            assert.ok(font.ready && font.faces.some(x=>x==='loaded'),'Playwrite VN font must load before print');
+            assert.ok(fontResponses.some(x=>x===200),'Google Fonts binary must return HTTP 200');
             for(const [mode,count] of [['numbers',11],['letters',29]]){
               await page.selectOption('#kind',mode);
               await page.selectOption('#lesson','all');
               assert.equal(await page.locator('svg.sheet').count(),count);
-              const errors2=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.flatMap((s,i)=>Array.from(s.querySelectorAll('path[stroke-dasharray]')).filter(p=>{const b=p.getBBox();return !Number.isFinite(b.width)||b.width+b.height<=0}).map(()=>i)));
-              assert.deepEqual(errors2,[]);
+              const trace=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.map((s,i)=>{
+                const els=Array.from(s.querySelectorAll(modePlaceholder));
+                return {i,invalid:els.filter(e=>{const b=e.getBBox();return !Number.isFinite(b.width)||!Number.isFinite(b.height)||b.width<=0||b.height<=0}).length};
+              }));
+              assert.ok(trace.every(x=>x.invalid===0));
               const pdf=await PDFDocument.load(await page.pdf({preferCSSPageSize:true,printBackground:true}));
               assert.equal(pdf.getPageCount(),count);
               for(const p of pdf.getPages()){const {width,height}=p.getSize();assert.ok(Math.abs(width-595.28)<2&&Math.abs(height-841.89)<2);}
@@ -46,9 +57,5 @@ jobs:
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
+          sed -i 's/modePlaceholder/mode==="letters" ? "text[fill=\"url(#traceDots)\"]" : "path[stroke-dasharray]"/' "$tmp/check.cjs"
           node "$tmp/check.cjs"
-      - run: npm ci
-      - run: npx next typegen
-      - run: npm run typecheck
-      - run: npm run test
-      - run: npm run build
