@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Vietnamese V4 checkpoint 2026-12-15 JST: V2 main 07dcceab; V3 source blob 856dd7f. Structural JS generation PASS: 15+15+6 pages, 144 trace rows, 29 Vietnamese letters and 0–10 numbers, exact object counts. Last X–Y / 9–10 repeat preceding item. Original illustrations from V2/V3, no third-party asset imports. Browser PDF visual gate and actual font loading NOT YET VERIFIED; do not merge/deploy until PASS. No JLPT/StudyV2 changes. -->
+<!-- Vietnamese V4 checkpoint 2026-12-16 JST: V2/V3 inherited; V4.1 corrects actual Playwrite VN glyph geometry and removes overlapping model labels. Two items / four traced rows per A4, 29 letters and 0–10, exact object counts. Final X–Y / 9–10 repeat preceding item. Release evidence maintained separately on feature branch. Original artwork retained. -->
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bé tập tô · Vietnamese · JP-GO</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -145,13 +145,13 @@ function text(x,y,s,size=22,weight=500,fill="#263b50",anchor="start"){return '<t
 function modeItems(mode){return mode==="numbers"?numberArt.map((a,n)=>({upper:String(n),lower:String(n),word:n===0?"Không có đồ vật":String(n),art:a,n,style:"print"})):letters.map(a=>({upper:a[0],lower:a[1],word:a[2],art:a[3],style:mode==="vi-handwriting"?"handwriting":"print"}))}
 function pairs(mode){const a=modeItems(mode),out=[];for(let i=0;i<a.length;i+=2)out.push(a.slice(Math.min(i,a.length-2),Math.min(i,a.length-2)+2));return out}
 function traceRow(item,ch,y,pattern){
- const n=4,w=165,h=150,x0=50,base=y+110;
+ const n=4,w=165,h=150,x0=50,base=y+(item.style==="handwriting"?100:110);
  let out='<g class="trace-row" data-trace-row="true" data-letter="'+esc(item.upper)+'" data-char="'+esc(ch)+'">';
  for(let i=0;i<n;i++){
   const x=x0+i*w,cx=x+w/2;
   out+='<rect x="'+(x+5)+'" y="'+y+'" width="155" height="'+h+'" rx="8" fill="#fff" stroke="#dbe3e7" stroke-width="1"/>';
-  for(const offset of [12,55,110,140])out+='<path d="M'+(x+10)+' '+(y+offset)+' h145" stroke="'+(offset===110?'#a1b5be':'#e0e7ea')+'" stroke-width="'+(offset===110?1.3:.8)+'" '+(offset===55?'stroke-dasharray="3 5"':'')+'/>';
-  out+=item.n!==undefined?numberGlyph(ch,cx,base,1.58,true,pattern):glyph(ch,cx,base,item.style==="handwriting"?1.32:1.24,true,item.style,pattern);
+  for(const offset of (item.style==="handwriting"?[7,65,100,145]:[12,55,110,140]))out+='<path d="M'+(x+10)+' '+(y+offset)+' h145" stroke="'+(offset===(item.style==="handwriting"?100:110)?'#a1b5be':'#e0e7ea')+'" stroke-width="'+(offset===110?1.3:.8)+'" '+(offset===(item.style==="handwriting"?65:55)?'stroke-dasharray="3 5"':'')+'/>';
+  out+=item.n!==undefined?numberGlyph(ch,cx,base,1.58,true,pattern):glyph(ch,cx,base,item.style==="handwriting"?.90:1.24,true,item.style,pattern);
  }
  return out+"</g>";
 }
@@ -159,15 +159,14 @@ function block(mode,item,y,pattern){
  const isNum=item.n!==undefined,hw=item.style==="handwriting",ch=item.upper;
  let out='<g class="practice-block" data-item="'+esc(ch)+'">';
  out+='<rect x="50" y="'+y+'" width="660" height="2" fill="#d9e6e3"/>';
- out+=text(53,y+24,isNum?"SỐ "+ch:"CHỮ "+ch,16,800,"#39777b");
  if(isNum){
   out+=numberGlyph(ch,116,y+102,1.38,false,pattern);
   if(item.n===0){out+='<g class="zero-basket">'+illustration("empty",408,y+18,78)+'</g>'+text(502,y+67,"Không có đồ vật",21,700,"#52636d")}
   else{const size=item.n<=5?70:49,cols=5;for(let i=0;i<item.n;i++)out+='<g class="count-object">'+illustration(item.art,315+(i%cols)*(size+6),y+7+Math.floor(i/cols)*(size+4),size)+'</g>'}
  }else{
-  out+=glyph(ch,118,y+102,1.15,false,item.style,pattern);
-  if(hw)out+=glyph(item.lower,230,y+102,1.15,false,item.style,pattern);
-  out+=illustration(item.art,506,y+7,93)+text(500,y+66,item.word,23,700,"#39777b","end");
+  out+=glyph(ch,118,y+(hw?72:102),hw?.60:1.15,false,item.style,pattern);
+  if(hw)out+=glyph(item.lower,230,y+72,.60,false,item.style,pattern);
+  out+='<g class="letter-art">'+illustration(item.art,506,y+7,93)+'</g><g class="letter-word">'+text(500,y+66,item.word,23,700,"#39777b","end")+'</g>';
  }
  out+=traceRow(item,ch,y+120,pattern)+traceRow(item,hw?item.lower:ch,y+286,pattern);
  return out+"</g>";
