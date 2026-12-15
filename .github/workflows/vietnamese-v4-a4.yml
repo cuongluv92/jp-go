@@ -1,0 +1,78 @@
+name: Vietnamese V4 targeted A4 validation
+on:
+  push:
+    branches: [feature/vietnamese-print-modes-v2]
+    paths:
+      - public/tieng-viet.html
+      - .github/workflows/vietnamese-v4-a4.yml
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser only (no JP-GO build)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vnqa" playwright@1.58.2 --no-audit --no-fund
+          "$RUNNER_TEMP/vnqa/node_modules/.bin/playwright" install chromium
+          command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Validate all 36 A4 pages and actual font
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/vnqa-server.log 2>&1 &
+          node <<'NODE'
+          const { chromium } = require(process.env.RUNNER_TEMP+'/vnqa/node_modules/playwright');
+          const { execFileSync } = require('node:child_process');
+          const assert = require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              await page.goto('http://127.0.0.1:8765/tieng-viet.html');
+              assert.equal(await page.locator('#mode option').count(),3);
+              for(const [mode,count,unique] of [['vi-uppercase',15,29],['numbers',6,11],['vi-handwriting',15,29]]){
+                await page.emulateMedia({media:'screen'});
+                await page.selectOption('#mode',mode);
+                await page.click('#all');
+                await page.waitForFunction(()=>!document.querySelector('#print').disabled);
+                if(mode==='vi-handwriting') assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Playwrite VN')&&f.status==='loaded')));
+                await page.emulateMedia({media:'print'});
+                const audit=await page.evaluate(()=>{
+                  const sheets=[...document.querySelectorAll('.sheet')],seen=new Set(),faults=[];
+                  for(const [i,s] of sheets.entries()){
+                    const blocks=[...s.querySelectorAll('.practice-block')],rows=[...s.querySelectorAll('.trace-row')];
+                    if(blocks.length!==2||rows.length!==4)faults.push('page '+i+' blocks/rows');
+                    for(const b of blocks){
+                      const item=b.dataset.item;seen.add(item);
+                      if(b.querySelectorAll('.trace-row').length!==2)faults.push('item '+item+' rows');
+                      if(s.dataset.mode==='numbers'&&b.querySelectorAll('.count-object').length!==Number(item))faults.push('item '+item+' objects');
+                    }
+                    for(const row of rows){
+                      const box=row.getBoundingClientRect(),glyphs=[...row.querySelectorAll('.trace-glyph')];
+                      if(glyphs.length<4)faults.push('empty row');
+                      for(const g of glyphs){
+                        const r=g.getBoundingClientRect();
+                        if(r.width<=0||r.height<=0||r.top<box.top-1||r.bottom>box.bottom+1||r.left<box.left-1||r.right>box.right+1)faults.push('glyph bounds '+g.dataset.char+' page '+i);
+                      }
+                    }
+                  }
+                  return {count:sheets.length,unique:seen.size,faults};
+                });
+                assert.equal(audit.count,count);assert.equal(audit.unique,unique);assert.deepEqual(audit.faults,[]);
+                const path='/tmp/'+mode+'.pdf';
+                await page.pdf({path,preferCSSPageSize:true,printBackground:true});
+                const info=execFileSync('pdfinfo',['-f','1','-l',String(count),path],{encoding:'utf8'});
+                assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]),count);
+                const sizes=[...info.matchAll(/^Page\s+\d+\s+size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts/gm)];
+                assert.equal(sizes.length,count);
+                for(const size of sizes){assert(Math.abs(Number(size[1])-595.28)<2);assert(Math.abs(Number(size[2])-841.89)<2)}
+                console.log('PASS',mode,audit,'A4 PDF',count);
+              }
+              assert.deepEqual(errors,[]);
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
