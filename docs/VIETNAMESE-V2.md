@@ -34,3 +34,10 @@
 ## Tiếp theo
 - Hậu kiểm bản Production và thử in thực tế trên iPhone.
 - Sau đó mới phát triển tiếp: nét cơ bản → dấu thanh → ghép từ → phát âm → trò chơi.
+
+## Production hậu kiểm — 2026-12-15
+- Release commit on main: 07dcceab30979c2af266929f967bdf78df32180a. Diff from prior production V2 commit 5dc8b94baa426780263642ca696c4b5f818ca28d is exactly two files: public/tieng-viet.html and docs/VIETNAMESE-V2.md.
+- Vercel deployment dpl_Fjc6aD4brDGDpQNhsKnXspPFiRYh: READY, target production, aliases include https://jp-goo.vercel.app; build completed in 50s. Full Vercel test run: 284 passed across 34 test files; TypeScript completed; 37/37 static pages generated. Existing workbook audit reports 0 missing/incomplete/invalid/overlap/render mismatch for N5–N1.
+- Existing proxy.ts matcher includes .html requests and Supabase middleware redirects unauthenticated users to /login. This page does not bypass the app's existing session gate. No JLPT/StudyV2 source files changed in this release.
+- Previous deployment dpl_8VoSTWs9w7bppYczocqy7vCAz7jU is retained as rollback candidate.
+- Physical Safari/iPhone print remains unverified; test one page on the device before printing all 40 pages.
