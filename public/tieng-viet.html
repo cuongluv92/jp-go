@@ -1,16 +1,62 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mẫu chữ: Playwrite VN · JP-GO</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17233a;font:16px system-ui,-apple-system,sans-serif}main{max-width:960px;margin:auto;padding:18px}a{color:#285a77}.panel{background:white;border:1px solid #dbe5eb;border-radius:18px;padding:18px;margin-bottom:18px}h1{font-size:26px;margin:10px 0 4px}p{line-height:1.5;margin:6px 0 14px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{display:grid;gap:5px;font-size:14px;font-weight:600}select,button{font:inherit;min-height:44px;border:1px solid #bccbd5;border-radius:10px;padding:8px 12px;background:white;color:#17233a}button{cursor:pointer}.primary{background:#235e62;color:white;border-color:#235e62}.sheet{display:block;width:100%;max-width:760px;height:auto;margin:0 auto 16px;background:#fff;box-shadow:0 3px 15px #253e5320;border-radius:4px}.status{font-size:14px;color:#52636d;margin:12px 0 0}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 8%,#fff1d8 0,transparent 22%),radial-gradient(circle at 90% 18%,#e4f4ee 0,transparent 24%),#f1f5f9;color:#17233a;font:16px system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:auto;padding:22px}
+a{color:#285a77;text-decoration:none;font-weight:650}
+.panel{background:rgba(255,255,255,.96);border:1px solid #dbe5eb;border-radius:24px;padding:22px;margin-bottom:22px;box-shadow:0 12px 36px #253e5310}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-pill{background:#e7f4ee;color:#367b65;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+h1{font-size:30px;margin:18px 0 4px;letter-spacing:-.5px}
+p{line-height:1.5;margin:6px 0 14px}
+.subtitle{color:#617180}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:18px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;min-width:220px}
+select,button{font:inherit;min-height:46px;border:1px solid #c7d4dc;border-radius:13px;padding:9px 13px;background:white;color:#17233a}
+button{cursor:pointer;font-weight:700;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 5px 14px #253e5318}
+.primary{background:#286d68;color:white;border-color:#286d68}
+.secondary{background:#fff8e9;border-color:#f1dfb6}
+.sheet{display:block;width:100%;max-width:760px;height:auto;margin:0 auto 20px;background:#fff;box-shadow:0 8px 26px #253e5318;border-radius:16px}
+.status{font-size:14px;color:#52636d;margin:12px 0 0}
+#font-status{color:#617180}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
 @page{size:A4 portrait;margin:10mm}
-@media print{html,body{background:white!important;margin:0!important;padding:0!important;overflow:visible!important}main{max-width:none;margin:0;padding:0}.panel{display:none!important}.sheet{width:190mm!important;height:262.5mm!important;max-width:none!important;box-shadow:none;border-radius:0;margin:0;display:block;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet:last-child{break-after:auto;page-break-after:auto}}
-</style></head><body><main><section class="panel"><a href="/">← Về JP-GO</a><h1>Vietnamese</h1><p>Bé tập tô · Bài in A4 theo mẫu chữ viết tay Việt Nam.</p><div class="controls"><label>Chủ đề<select id="kind"><option value="numbers">Tập tô số 0–10</option><option value="letters">Tập tô 29 chữ cái</option></select></label><label>Bài tập<select id="lesson"></select></label><button id="all" type="button">Chọn cả bộ</button><button class="primary" id="print" type="button">In bài tập</button></div><p id="status" class="status" role="status"></p><p id="font-status" class="status">Đang tải mẫu chữ viết tay Việt Nam…</p><p class="status">Trên iPhone, mở bằng Safari nếu chế độ ứng dụng không hỗ trợ in. Chọn khổ A4, tắt đầu/chân trang nếu có.</p></section><div id="sheets"></div></main>
+@media print{
+ html,body{background:white!important;margin:0!important;padding:0!important;overflow:visible!important}
+ main{max-width:none;margin:0;padding:0}
+ .panel{display:none!important}
+ .sheet{width:190mm!important;height:262.5mm!important;max-width:none!important;box-shadow:none;border-radius:0;margin:0;display:block;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+</style></head><body><main><section class="panel">
+<div class="topline"><a href="/">← Về JP-GO</a><span class="brand-pill">🌈 Bé vui học mỗi ngày</span></div>
+<h1>Vietnamese</h1><p class="subtitle">Bé làm quen với chữ cái và con số qua hình minh họa đáng yêu.</p>
+<div class="controls">
+<label>Chế độ học<select id="mode">
+<option value="numbers">🔢 Tập tô số 0–10</option>
+<option value="vi-uppercase">🇻🇳 Chữ in hoa Việt Nam</option>
+<option value="vi-handwriting">✍️ Chữ viết tay Việt Nam (hoa + thường)</option>
+<option value="english">🔤 English – uppercase & lowercase</option>
+</select></label>
+<label>Chọn bài<select id="lesson"></select></label>
+<button class="secondary" id="all" type="button">Chọn cả bộ</button>
+<button class="primary" id="print" type="button">🖨️ In bài tập</button>
+</div>
+<p id="status" class="status" role="status"></p><p id="font-status" class="status">Chọn chế độ để bắt đầu.</p>
+<p class="status">Mỗi trang có 3 hàng nét chấm lớn để bé tô theo. Chọn khổ A4 khi in.</p>
+</section><div id="sheets"></div></main>
 <script>
 "use strict";
 // Original monoline practice forms and original vector illustrations.
 // Upright monoline type-1 handwriting shapes independently redrawn by reference to the Vietnamese 2002 charts; not an official digital font.
 const nums=["M40 28 C24 28 24 76 40 76 C56 76 56 28 40 28","M32 40 L44 28 V76","M28 40 C28 24 52 23 52 42 Q52 47 28 76 H52","M28 28 H52 L34 47 C58 41 60 76 40 76 Q27 76 28 64","M48 28 L22 64 H52 M44 40 V76","M28 28 H52 M28 28 V52 C36 43 53 45 53 61 C53 81 30 80 28 64","M52 40 C52 23 28 24 28 52 V64 C28 82 53 80 53 63 C53 47 28 46 28 64","M28 28 H52 L29 76 M28 52 H47","M40 50 C17 39 28 28 40 28 C52 28 63 39 40 50 C13 65 26 76 40 76 C54 76 67 65 40 50","M52 40 C52 24 28 24 28 40 C28 58 52 58 52 40 V58 C52 76 30 82 28 64"];
 const letters=[["A","a","Áo","shirt"],["Ă","ă","Măng","bamboo"],["Â","â","Ấm","kettle"],["B","b","Bóng","ball"],["C","c","Cá","fish"],["D","d","Dê","goat"],["Đ","đ","Đèn","lamp"],["E","e","Em bé","baby"],["Ê","ê","Ếch","frog"],["G","g","Gà","chicken"],["H","h","Hoa","flower"],["I","i","In giấy","printer"],["K","k","Kẹo","candy"],["L","l","Lá","leaf"],["M","m","Mèo","cat"],["N","n","Nai","deer"],["O","o","Ong","bee"],["Ô","ô","Ô tô","car"],["Ơ","ơ","Ớt","pepper"],["P","p","Pin","battery"],["Q","q","Quà","gift"],["R","r","Rùa","turtle"],["S","s","Sao","star"],["T","t","Táo","apple"],["U","u","Ủng","boot"],["Ư","ư","Chim ưng","bird"],["V","v","Voi","elephant"],["X","x","Xe đạp","bike"],["Y","y","Yoyo","yoyo"]];
+const englishLetters=[
+["A","a","Apple","apple"],["B","b","Bee","bee"],["C","c","Cat","cat"],["D","d","Deer","deer"],["E","e","Elephant","elephant"],["F","f","Fish","fish"],["G","g","Goat","goat"],["H","h","Hen","chicken"],["I","i","Ice cream","icecream"],["J","j","Jellyfish","jellyfish"],["K","k","Kite","kite"],["L","l","Leaf","leaf"],["M","m","Moon","moon"],["N","n","Nest","nest"],["O","o","Owl","owl"],["P","p","Penguin","penguin"],["Q","q","Queen","queen"],["R","r","Rabbit","rabbit"],["S","s","Star","star"],["T","t","Train","train"],["U","u","Umbrella","umbrella"],["V","v","Van","car"],["W","w","Whale","whale"],["X","x","Xylophone","xylophone"],["Y","y","Yo-yo","yoyo"],["Z","z","Zebra","zebra"]
+];
 const numberArt=["empty","cat","fish","apple","flower","star","bee","ball","chicken","car","train"];
 const C={pink:"#f4a9b5",yellow:"#ffd779",green:"#a5d9ae",blue:"#a8d3ef",orange:"#f6b47a",cream:"#fff2cc",purple:"#c9b5ed"};
 const shape=(tag,attrs)=>"<"+tag+" "+attrs+"/>";
@@ -50,34 +96,137 @@ elephant:()=>ellipse(19,50,17,27,C.blue)+ellipse(81,50,17,27,C.blue)+ellipse(50,
 bike:()=>circle(20,72,16,"#fff")+circle(80,72,16,"#fff")+path("M20 72 L40 38 57 72 H20 L80 72 65 28 H78 M33 38 H48 M57 72 L65 38"),
 yoyo:()=>circle(46,60,29,C.purple)+circle(46,60,17,C.pink)+circle(46,60,5,C.cream)+path("M65 41 Q91 15 76 5 Q61 2 63 15"),
 train:()=>rect(10,35,67,40,C.blue)+rect(20,13,40,36,C.green)+rect(26,20,27,20,"#fff")+rect(72,49,17,26,C.yellow)+rect(78,31,10,18,C.orange)+circle(27,78,11,"#64748b")+circle(65,78,11,"#64748b"),
+
+jellyfish:()=>ellipse(50,37,34,25,C.purple)+path("M18 48 Q8 65 22 79 M35 55 Q24 70 39 86 M54 55 Q46 72 60 84 M74 49 Q88 65 78 81",C.blue)+circle(39,35,3,"#334155")+circle(61,35,3,"#334155")+path("M42 45 Q50 51 58 45"),
+kite:()=>path("M50 5 L88 45 L50 82 L12 45 Z",C.yellow)+path("M50 5 L50 82 M12 45 H88 M50 82 Q35 98 52 104 Q70 110 61 94"),
+icecream:()=>path("M28 53 L72 53 L52 96 Z",C.yellow)+ellipse(50,43,24,24,C.pink)+circle(42,39,3,"#334155")+circle(58,39,3,"#334155")+path("M44 49 Q50 54 56 49"),
+moon:()=>path("M69 17 Q29 13 23 50 Q20 83 54 88 Q29 63 46 39 Q55 26 69 17 Z",C.yellow)+circle(68,31,3,C.pink)+circle(78,52,2,C.blue),
+nest:()=>path("M12 65 Q50 35 88 65 Q78 90 22 90 Z",C.orange)+ellipse(36,55,10,15,C.cream)+ellipse(57,51,10,15,C.blue)+ellipse(72,59,9,13,C.pink)+path("M18 70 Q50 52 82 70 M24 79 Q50 62 77 79"),
+owl:()=>ellipse(50,57,35,37,C.purple)+circle(35,42,17,C.cream)+circle(65,42,17,C.cream)+circle(35,42,5,"#334155")+circle(65,42,5,"#334155")+path("M44 56 L50 66 56 56 Z",C.yellow)+path("M25 20 L19 8 39 18 M61 18 L81 8 75 25"),
+penguin:()=>ellipse(50,55,34,42,"#64748b")+ellipse(50,64,23,29,"#fff")+circle(39,40,4,"#17233a")+circle(61,40,4,"#17233a")+path("M43 49 L57 49 50 59 Z",C.orange)+path("M32 94 L21 100 43 100 M58 100 L79 100 68 94",C.orange),
+queen:()=>path("M15 38 L9 13 L32 29 L50 7 L68 29 L91 13 L85 38 Z",C.yellow)+rect(17,39,66,17,C.pink,4)+circle(50,20,4,C.blue)+circle(28,30,3,C.green)+circle(72,30,3,C.green),
+rabbit:()=>ellipse(34,27,10,25,C.pink)+ellipse(66,27,10,25,C.pink)+ellipse(50,60,32,29,C.cream)+circle(39,54,3,"#334155")+circle(61,54,3,"#334155")+circle(50,65,4,C.pink)+path("M43 72 Q50 78 57 72 M19 64 L6 60 M19 72 L6 76 M81 64 L94 60 M81 72 L94 76"),
+umbrella:()=>path("M8 52 Q50 -2 92 52 Q72 43 65 54 Q50 42 37 54 Q23 43 8 52 Z",C.blue)+path("M50 51 V86 Q50 101 66 92",C.pink)+path("M20 52 L20 63 M50 23 V50 M80 52 L80 63"),
+whale:()=>ellipse(48,57,39,27,C.blue)+path("M79 56 L97 39 V73 Z",C.blue)+circle(27,50,3,"#334155")+path("M30 69 Q45 80 59 69 M38 25 Q32 12 43 7 M48 25 Q46 12 56 7",C.blue),
+xylophone:()=>path("M10 70 L88 70 L79 88 H19 Z",C.orange)+[0,1,2,3,4].map((v)=>rect(16+v*14,30+v*5,11,39-v*5,[C.pink,C.yellow,C.green,C.blue,C.purple][v],3)).join("")+path("M70 15 L89 4 M84 24 L98 13",C.pink),
+zebra:()=>ellipse(50,56,34,35,C.cream)+path("M26 34 L20 13 L40 25 M60 25 L80 13 L74 38 M31 33 L39 50 M51 23 L58 44 M70 34 L61 54 M23 57 L36 64 M63 69 L78 60", "#64748b")+circle(39,52,3,"#334155")+circle(61,52,3,"#334155")+path("M43 70 Q50 76 57 70"),
+
 empty:()=>path("M11 35 H89 L78 86 H22 Z","#fff")+path("M22 50 H78 M28 66 H72 M35 35 L41 86 M65 35 L59 86 M30 35 Q30 5 50 5 Q70 5 70 35")
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function illustration(name,x,y,size){return '<g transform="translate('+x+' '+y+') scale('+(size/100)+')" stroke="#34465a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+art[name]()+'</g>'}
-function glyph(ch,x,y,scale,dotted){
-if(/^\d$/.test(ch)){const d=nums[Number(ch)];return '<path transform="translate('+x+' '+y+') scale('+scale+')" d="'+d+'" fill="none" stroke="'+(dotted?"#a0aab2":"#263b50")+'" stroke-width="'+(dotted?2.4:3.2)+'" stroke-linecap="round" stroke-linejoin="round" '+(dotted?'stroke-dasharray="0.1 4.8"':'')+'/>'}
-return '<text transform="translate('+x+' '+y+') scale('+scale+')" x="40" y="76" text-anchor="middle" font-family="Playwrite VN, cursive" font-size="60" font-weight="300" font-feature-settings="&quot;calt&quot; 1" fill="'+(dotted?'url(#traceDots)':'#263b50')+'">'+esc(ch)+'</text>';
+function glyph(ch,x,y,scale,dotted,style="print"){
+ if(/^\d$/.test(ch)){
+  const d=nums[Number(ch)];
+  return '<path transform="translate('+x+' '+y+') scale('+scale+')" d="'+d+'" fill="none" stroke="'+(dotted?"#9aa8b2":"#263b50")+'" stroke-width="'+(dotted?2.8:3.6)+'" stroke-linecap="round" stroke-linejoin="round" '+(dotted?'stroke-dasharray="0.1 5.2"':'')+'/>';
+ }
+ const handwriting=style==="handwriting",family=handwriting?"Playwrite VN, cursive":"Arial, 'DejaVu Sans', sans-serif",size=handwriting?60:88,weight=handwriting?300:700;
+ return '<text transform="translate('+x+' '+y+') scale('+scale+')" x="40" y="76" text-anchor="middle" font-family="'+family+'" font-size="'+size+'" font-weight="'+weight+'" font-feature-settings="&quot;calt&quot; 1" fill="'+(dotted?'url(#traceDots)':'#263b50')+'">'+esc(ch)+'</text>';
 }
-function wordGlyph(s,x,y,scale,dotted){return Array.from(s).map((ch,i)=>glyph(ch,x+i*74*scale,y,scale,dotted)).join("")}
-function text(x,y,s,size=22,weight=500,fill="#263b50",anchor="start"){return '<text x="'+x+'" y="'+y+'" font-family="Arial, sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(s)+'</text>'}
-function row(s,y,blank=false){let out="";const isNumeric=/^\d+$/.test(s),multi=s.length>1,n=multi?4:6,w=multi?166:110,scale=0.94,base=76;for(let i=0;i<n;i++){const x=50+i*w;out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="118" rx="3" fill="none" stroke="#d1d9df"/>';const first=isNumeric?28:16,last=isNumeric?76:100;for(let gy=first;gy<=last;gy+=12){const yy=y+gy*scale;out+='<path d="M'+x+' '+yy+' h'+w+'" stroke="'+(gy===base?"#7795a2":"#c1d5dd")+'" stroke-width="'+(gy===base?1.2:0.65)+'"/>'}for(let gx=w/2;gx>0;gx-=12*scale){out+='<path d="M'+(x+gx)+' '+(y+first*scale)+' V'+(y+last*scale)+'" stroke="#d9e5ea" stroke-width="0.5"/>';if(gx!==w/2)out+='<path d="M'+(x+w-gx)+' '+(y+first*scale)+' V'+(y+last*scale)+'" stroke="#d9e5ea" stroke-width="0.5"/>'}if(!blank)out+=wordGlyph(s,x+(w-(multi?154:80)*scale)/2,y,scale,i!==0)}return out}
-function sheet(kind,index){let isNum=kind==="numbers",item=isNum?null:letters[index],s=isNum?String(index):item[0],lo=isNum?s:item[1];let title=isNum?"Số "+s:"Chữ "+s+" "+lo;let out='<svg class="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1050" role="img" aria-label="'+esc(title)+'"><defs><pattern id="traceDots" width="4.8" height="4.8" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.8" fill="#a0aab2"/></pattern></defs><rect width="760" height="1050" fill="white"/><rect x="30" y="25" width="700" height="1000" rx="22" fill="none" stroke="#a9c8cf" stroke-width="2"/>';
-out+=text(50,66,"BÉ TẬP TÔ",20,700,"#39777b")+text(710,66,"Tên bé: ______________",18,400,"#52636d","end")+text(50,117,title,42,700);
-if(isNum){out+=wordGlyph(s,68,150,1.9,false);const count=index===0?1:index;for(let i=0;i<count;i++)out+=illustration(numberArt[index],300+(i%5)*78,151+Math.floor(i/5)*79,69);out+=text(50,351,index===0?"Không có đồ vật nào trong giỏ.":"Bé hãy đếm các hình bên trên.",22,500);out+=text(50,398,"1. Tô theo mẫu",23,700)+row(s,420)+row(s,550)+text(50,710,"2. Bé tự viết",23,700)+row(s,731,true)+row(s,861,true)}
-else{out+=wordGlyph(s,75,154,1.65,false)+wordGlyph(lo,222,154,1.65,false)+illustration(item[3],470,139,145)+text(542,320,item[2],26,700,"#263b50","middle");out+=text(50,365,"1. Tô chữ hoa",23,700)+row(s,385)+text(50,540,"2. Tô chữ thường",23,700)+row(lo,560)+text(50,715,"3. Bé tự viết chữ hoa",22,700)+row(s,735,true)+text(50,877,"4. Bé tự viết chữ thường",22,700)+row(lo,892,true)}
-out+=text(710,1018,"Vietnamese · JP-GO",14,400,"#52636d","end")+"</svg>";return out}
-const kind=document.getElementById("kind"),lesson=document.getElementById("lesson"),sheets=document.getElementById("sheets"),status=document.getElementById("status");
+function text(x,y,s,size=22,weight=500,fill="#263b50",anchor="start"){
+ return '<text x="'+x+'" y="'+y+'" font-family="Arial, \'DejaVu Sans\', sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
+}
+function traceRow(mode,index,y){
+ const isNum=mode==="numbers",isPair=mode==="vi-handwriting"||mode==="english";
+ const item=mode==="english"?englishLetters[index]:letters[index];
+ const upper=isNum?String(index):item[0],lower=isNum?upper:item[1];
+ const style=mode==="vi-handwriting"?"handwriting":"print",w=165,h=150,n=4,x0=50;
+ let out='<g class="trace-row" data-trace-row="true">';
+ for(let i=0;i<n;i++){
+  const x=x0+i*w;
+  out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+(i%2===0?"#fff":"#fffefa")+'" stroke="#d9e2e8" stroke-width="1"/>';
+  const guides=isNum?[y+16,y+75,y+134]:[y+16,y+68,y+118,y+140];
+  for(let k=0;k<guides.length;k++)out+='<path d="M'+x+' '+guides[k]+' h'+w+'" stroke="'+(k===guides.length-2?"#8ca7b2":"#d4e0e6")+'" stroke-width="'+(k===guides.length-2?1.4:.8)+'" '+(k===1?'stroke-dasharray="3 5"':'')+'/>';
+  if(isNum){out+=glyph(upper,x+19,y+12,1.28,true,"print");}
+  else if(isPair){
+   const sc=mode==="english"?0.86:0.82;
+   const firstX=x+50-40*sc,secondX=x+116-40*sc;
+   out+=glyph(upper,firstX,y+24,sc,true,style)+glyph(lower,secondX,y+24,sc,true,style);
+  }else{
+   const sc=1.12,tx=x+(w-80*sc)/2;
+   out+=glyph(upper,tx,y+15,sc,true,"print");
+  }
+ }
+ return out+"</g>";
+}
+function modeCount(mode){return mode==="numbers"?11:mode==="english"?englishLetters.length:letters.length;}
+function modeItem(mode,index){
+ if(mode==="numbers")return {upper:String(index),lower:String(index),word:index===0?"Không":String(index),art:numberArt[index],title:"Số "+index,style:"print"};
+ if(mode==="english"){const a=englishLetters[index];return {upper:a[0],lower:a[1],word:a[2],art:a[3],title:a[0]+" "+a[1],style:"print"};}
+ const a=letters[index];return {upper:a[0],lower:a[1],word:mode==="vi-uppercase"?a[2].toLocaleUpperCase("vi-VN"):a[2],art:a[3],title:mode==="vi-uppercase"?a[0]:a[0]+" "+a[1],style:mode==="vi-handwriting"?"handwriting":"print"};
+}
+function sheet(mode,index){
+ const isNum=mode==="numbers",item=modeItem(mode,index),style=item.style;
+ const title=isNum?"Số "+item.upper:mode==="english"?"Letter "+item.title:mode==="vi-uppercase"?"Chữ in hoa "+item.upper:"Chữ viết tay "+item.title;
+ let out='<svg class="sheet" data-mode="'+mode+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1050" role="img" aria-label="'+esc(title)+'"><defs><pattern id="traceDots" width="5.2" height="5.2" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1" fill="#8f9eaa"/></pattern></defs>';
+ out+='<rect width="760" height="1050" fill="#fff"/><rect x="30" y="25" width="700" height="1000" rx="26" fill="#fff" stroke="#a9c8cf" stroke-width="2"/>';
+ out+='<rect x="30" y="25" width="700" height="88" rx="25" fill="#f1faf7"/><circle cx="670" cy="65" r="18" fill="#ffe5a8"/><circle cx="706" cy="92" r="8" fill="#f6c6d3"/><path d="M635 43 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1 Z" fill="#f5d98e"/>';
+ out+=text(52,62,"BÉ VUI HỌC CHỮ & SỐ",20,800,"#39777b")+text(708,62,"Tên bé: ______________",17,500,"#52636d","end");
+ out+=text(52,148,title,34,800,"#263b50");
+ if(isNum){
+  out+=glyph(item.upper,65,170,2.0,false,"print");
+  const count=index===0?1:index;
+  for(let i=0;i<count;i++)out+=illustration(item.art,292+(i%5)*78,157+Math.floor(i/5)*74,59);
+  out+=text(292,316,index===0?"Không có đồ vật nào.":"Bé hãy đếm hình nhé!",21,700,"#39777b");
+ }else{
+  if(mode==="vi-handwriting"){
+   out+=glyph(item.upper,63,165,1.55,false,"handwriting")+glyph(item.lower,194,165,1.55,false,"handwriting");
+  }else if(mode==="english"){
+   const sc=1.55;out+=glyph(item.upper,68,165,sc,false,"print")+glyph(item.lower,194,165,sc,false,"print");
+  }else{
+   out+=glyph(item.upper,65,165,1.9,false,"print");
+  }
+  out+='<circle cx="555" cy="236" r="83" fill="#fff3d9"/><circle cx="624" cy="173" r="13" fill="#e5f3ee"/><circle cx="475" cy="164" r="9" fill="#f7d7e0"/>';
+  out+=illustration(item.art,485,154,140);
+  out+=text(555,337,item.word,25,800,"#39777b","middle");
+ }
+ out+='<rect x="50" y="354" width="660" height="1" fill="#e6edf0"/>';
+ out+=text(52,383,isNum?"BÉ TÔ THEO NÉT CHẤM":"BÉ TẬP TÔ THEO MẪU",21,800,"#39777b");
+ out+=traceRow(mode,index,405)+traceRow(mode,index,585)+traceRow(mode,index,765);
+ out+='<circle cx="76" cy="982" r="7" fill="#f4cbd5"/><circle cx="96" cy="982" r="7" fill="#d7eadf"/><circle cx="116" cy="982" r="7" fill="#f8e5b8"/>';
+ out+=text(708,989,"Vietnamese · JP-GO",14,600,"#71818b","end")+"</svg>";
+ return out;
+}
+const mode=document.getElementById("mode"),lesson=document.getElementById("lesson"),sheets=document.getElementById("sheets"),status=document.getElementById("status");
 const fontStatus=document.getElementById("font-status"),printButton=document.getElementById("print");
 let handwritingFontReady=false;
 async function ensureHandwritingFont(){
- if(handwritingFontReady)return true;
- try{await document.fonts.load('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789');await document.fonts.ready;handwritingFontReady=document.fonts.check('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789')}catch{handwritingFontReady=false}
- fontStatus.textContent=handwritingFontReady?'Mẫu chữ viết tay Việt Nam đã sẵn sàng.':'Chưa tải được phông chữ mẫu. Cần kết nối mạng trước khi in.';
+ if(mode.value!=="vi-handwriting"){
+  fontStatus.textContent="Chữ in hoa và English dùng nét in rõ ràng.";
+  printButton.disabled=false;
+  return true;
+ }
+ if(handwritingFontReady){printButton.disabled=false;return true;}
+ fontStatus.textContent="Đang tải mẫu chữ viết tay Việt Nam…";
+ try{
+  const faces=await document.fonts.load('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789');
+  await document.fonts.ready;
+  handwritingFontReady=document.fonts.check('300 60px "Playwrite VN"','AaĂăÂâĐđÊêÔôƠơƯư0123456789')&&faces.some(f=>f.status==="loaded");
+ }catch{handwritingFontReady=false;}
+ fontStatus.textContent=handwritingFontReady?"Mẫu chữ viết tay Việt Nam đã sẵn sàng.":"Không tải được phông chữ viết tay. Cần kết nối mạng trước khi in.";
  printButton.disabled=!handwritingFontReady;
  return handwritingFontReady;
 }
-function count(){return kind.value==="numbers"?11:letters.length}
-function render(){let ids=lesson.value==="all"?Array.from({length:count()},(_,i)=>i):[Number(lesson.value)];sheets.innerHTML=ids.map(i=>sheet(kind.value,i)).join("");status.textContent=ids.length+" trang A4 · Có thể in riêng từng bài hoặc cả bộ."}
-function options(){lesson.replaceChildren();for(let i=0;i<count();i++){let o=document.createElement("option");o.value=String(i);o.textContent=kind.value==="numbers"?"Số "+i:"Chữ "+letters[i][0]+" "+letters[i][1]+" · "+letters[i][2];lesson.appendChild(o)}let all=document.createElement("option");all.value="all";all.textContent="Cả bộ ("+count()+" trang)";lesson.appendChild(all);render()}
-kind.addEventListener("change",options);lesson.addEventListener("change",render);document.getElementById("all").addEventListener("click",()=>{lesson.value="all";render()});printButton.addEventListener("click",async()=>{if(await ensureHandwritingFont())window.print()});options();ensureHandwritingFont();
-</script></body></html>
+function count(){return modeCount(mode.value);}
+function render(){
+ const ids=lesson.value==="all"?Array.from({length:count()},(_,i)=>i):[Number(lesson.value)];
+ sheets.innerHTML=ids.map(i=>sheet(mode.value,i)).join("");
+ status.textContent=ids.length+" trang A4 · Mỗi trang có 3 hàng nét chấm, 4 mẫu mỗi hàng.";
+ ensureHandwritingFont();
+}
+function options(){
+ lesson.replaceChildren();
+ for(let i=0;i<count();i++){
+  const item=modeItem(mode.value,i),o=document.createElement("option");
+  o.value=String(i);
+  o.textContent=mode.value==="numbers"?"Số "+i:mode.value==="english"?item.title+" · "+item.word:mode.value==="vi-uppercase"?item.upper+" · "+item.word:item.title+" · "+item.word;
+  lesson.appendChild(o);
+ }
+ const all=document.createElement("option");all.value="all";all.textContent="Cả bộ ("+count()+" trang)";lesson.appendChild(all);
+ render();
+}
+mode.addEventListener("change",options);
+lesson.addEventListener("change",render);
+document.getElementById("all").addEventListener("click",()=>{lesson.value="all";render();});
+printButton.addEventListener("click",async()=>{if(await ensureHandwritingFont())window.print();});
+options();ensureHandwritingFont();</script></body></html>
