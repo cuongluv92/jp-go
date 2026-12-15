@@ -1,0 +1,41 @@
+name: Tieng Viet V1 validation
+on:
+  push:
+    branches: [feature/tieng-viet-nam-v1]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate all worksheet SVGs
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('public/tieng-viet.html','utf8');
+          const els = {};
+          const document = { getElementById(id) { return els[id] ||= {value:id==='kind'?'numbers':'0',children:[],addEventListener(){},replaceChildren(){this.children=[]},appendChild(o){this.children.push(o)}} },createElement(){return {}} };
+          const ctx = vm.createContext({document,window:{print(){}}});
+          vm.runInContext(html.split('<script>')[1].split('</script>')[0],ctx);
+          const result = vm.runInContext('({letters, numbers:Array.from({length:11},(_,i)=>sheet("numbers",i)), alphabet:letters.map((_,i)=>sheet("letters",i))})',ctx);
+          assert.equal(result.letters.map(x=>x[0]).join(''),'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY');
+          assert.equal(result.numbers.length,11);
+          assert.equal(result.alphabet.length,29);
+          for (const [i,s] of result.numbers.entries()) assert.equal((s.match(/stroke="#34465a"/g)||[]).length,Math.max(1,i));
+          for (const s of [...result.numbers,...result.alphabet]) { assert.ok(s.startsWith('<svg') && s.endsWith('</svg>')); assert.ok(s.includes('stroke-dasharray="0.1 6"')); assert.ok(!s.includes('undefined')); }
+          console.log('40 worksheet SVGs validated');
+          NODE
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
