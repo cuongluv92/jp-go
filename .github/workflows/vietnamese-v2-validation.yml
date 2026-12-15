@@ -1,0 +1,54 @@
+name: Vietnamese V2 validation
+on:
+  push:
+    branches: [feature/vietnamese-v2-standard]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Browser print validation
+        run: |
+          tmp=$(mktemp -d)
+          npm install --prefix "$tmp" --no-audit --no-fund playwright@1.58.2 pdf-lib@1.17.1
+          "$tmp/node_modules/.bin/playwright" install chromium
+          cat > "$tmp/check.cjs" <<'NODE'
+          const {chromium}=require('playwright');
+          const {PDFDocument}=require('pdf-lib');
+          const assert=require('node:assert/strict');
+          const path=require('node:path');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844}});
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('file://'+path.resolve('public/tieng-viet.html'));
+            for(const [mode,count] of [['numbers',11],['letters',29]]){
+              await page.selectOption('#kind',mode);
+              await page.selectOption('#lesson','all');
+              assert.equal(await page.locator('svg.sheet').count(),count);
+              const errors2=await page.locator('svg.sheet').evaluateAll(sheets=>sheets.flatMap((s,i)=>Array.from(s.querySelectorAll('path[stroke-dasharray]')).filter(p=>{const b=p.getBBox();return !Number.isFinite(b.width)||b.width+b.height<=0}).map(()=>i)));
+              assert.deepEqual(errors2,[]);
+              const pdf=await PDFDocument.load(await page.pdf({preferCSSPageSize:true,printBackground:true}));
+              assert.equal(pdf.getPageCount(),count);
+              for(const p of pdf.getPages()){const {width,height}=p.getSize();assert.ok(Math.abs(width-595.28)<2&&Math.abs(height-841.89)<2);}
+              console.log(mode+': '+count+' A4 pages');
+            }
+            assert.deepEqual(errors,[]);
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+          node "$tmp/check.cjs"
+      - run: npm ci
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
