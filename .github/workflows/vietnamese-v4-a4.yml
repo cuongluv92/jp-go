@@ -15,13 +15,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 6
+          fetch-depth: 7
       - name: Prepare isolated browser test (no JP-GO build)
         run: |
           npm install --prefix "$RUNNER_TEMP/vnqa" playwright@1.58.2 --no-audit --no-fund
           "$RUNNER_TEMP/vnqa/node_modules/.bin/playwright" install chromium --only-shell
-          command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          fc-list :lang=ja | grep -q . || (sudo apt-get update && sudo apt-get install -y fonts-noto-cjk)
+          command -v pdfinfo || (sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update && sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y poppler-utils)
+          fc-list :lang=ja | grep -q . || (sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update && sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y fonts-noto-cjk)
           mkdir -p /tmp/vietnamese-a4 /tmp/vietnamese-fixture
           git show 7d356cd64d691122e3d07e9b07dacd695c668b0f:public/tieng-viet.html > /tmp/vietnamese-fixture/v8.html
           cp public/tieng-viet.html /tmp/vietnamese-fixture/v9.html
