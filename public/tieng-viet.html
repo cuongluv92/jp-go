@@ -149,17 +149,17 @@ function block(mode,item,y,pattern,p){
 
 const railThemes=[
  ["yamanote","山手線"],["shonan","湘南新宿ライン"],["chuo","中央線"],["sobu","中央・総武線"],["azusa","あずさ"],["narita","成田エクスプレス"],
- ["seibu","西武池袋線"],["e5","東北新幹線 E5系"],["keihin","京浜東北線"],["ginza","東京メトロ銀座線"],["saikyo","埼京線"],["e7","北陸新幹線 E7系"],
+ ["seibu","西武池袋線"],["e5","東北新幹線 E5系"],["keihin","京浜東北線"],["ginza","東京メトロ銀座線"],["saikyo","埼京線"],["e7","北陸新幹線 W7系"],
  ["keiyo","京葉線"],["laview","西武特急ラビュー"],["soburapid","総武快速線"],["monorail","東京モノレール"]
 ];
 const vehicleLabels={car:"自動車",plane:"飛行機",fire:"消防車",ambulance:"救急車"};
 const palettes=[
- {tint:"#fcf5f8",edge:"#e6b6cc",pop:"#a9d5c7",ink:"#864963"},
- {tint:"#f3f8fd",edge:"#accce6",pop:"#eebfac",ink:"#365e83"},
- {tint:"#f4faf5",edge:"#a9d3b8",pop:"#f3ca8e",ink:"#3a715a"},
- {tint:"#f8f5fc",edge:"#c7b5e6",pop:"#b2d7d5",ink:"#67548c"},
- {tint:"#fff9ef",edge:"#e8c48e",pop:"#ddbacf",ink:"#8a6338"},
- {tint:"#f1fafb",edge:"#9ed3d9",pop:"#ebbea4",ink:"#316b79"}
+ {tint:"#fdf8fa",edge:"#e6b6cc",pop:"#a9d5c7",ink:"#864963"},
+ {tint:"#f7fafd",edge:"#accce6",pop:"#eebfac",ink:"#365e83"},
+ {tint:"#f7fcf8",edge:"#a9d3b8",pop:"#f3ca8e",ink:"#3a715a"},
+ {tint:"#faf8fd",edge:"#c7b5e6",pop:"#b2d7d5",ink:"#67548c"},
+ {tint:"#fffbf5",edge:"#e8c48e",pop:"#ddbacf",ink:"#8a6338"},
+ {tint:"#f6fcfc",edge:"#9ed3d9",pop:"#ebbea4",ink:"#316b79"}
 ];
 function palette(mode,index){return palettes[(index+(mode==="vi-handwriting"?2:mode==="numbers"?4:0))%palettes.length]}
 function tinyStar(x,y,c,r=6){return '<path d="M'+x+' '+(y-r)+' q'+(r/4)+' '+(r*.75)+' '+r+' '+r+' -'+(r*.75)+' '+(r/4)+' -'+r+' '+r+' -'+(r/4)+' -'+(r*.75)+' -'+r+' -'+r+' '+(r*.75)+' -'+(r/4)+' '+r+' -'+r+'Z" fill="'+c+'"/>'}
@@ -200,7 +200,7 @@ function borderPath(p,kind){
 }
 function creditLine(x,y,key,maxWidth=330){
  const a=photoAssets[key],label=a.short+" · "+a.license;
- return '<text class="print-credit" x="'+x+'" y="'+y+'" font-family="Arial, sans-serif" font-size="10" fill="#52636d"'+(label.length>53?' textLength="'+maxWidth+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(label)+'</text>';
+ return '<text class="print-credit" x="'+x+'" y="'+y+'" font-family="Arial, sans-serif" font-size="10" fill="#52636d"'+(label.length>36?' textLength="'+maxWidth+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(label)+'</text>';
 }
 function transportName(cx,y,label,p){
  return '<text class="transport-name" x="'+cx+'" y="'+y+'" text-anchor="middle" lang="ja" xml:lang="ja" font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="700" fill="'+p.ink+'">'+esc(label)+'</text>';
@@ -219,8 +219,8 @@ function frameScene(mode,index,p){
  s+=fittedPhoto(rail,241,1005,372,126,4,"rail-photo",p.edge)+fittedPhoto(second,578.5,1005,255,126,4,"vehicle-photo",p.edge);
  // Separate printed credits, retained for all images (including public domain where information helps).
  const keys=[...new Set([rail,second,...items.map(a=>a.art)])];
- keys.forEach((k,i)=>{s+=creditLine(i%2===0?50:385,1079+Math.floor(i/2)*10,k,325)});
- s+=text(50,1098,"Nguồn ảnh: jp-goo.vercel.app/tieng-viet.html#nguon-anh",9,500,"#52636d")+text(710,1098,"Vietnamese · JP-GO",12,600,p.ink,"end");
+ keys.forEach((k,i)=>{s+=creditLine(i%2===0?50:270,1080+Math.floor(i/2)*16,k,207)});
+ s+=text(490,1080,"Nguồn: jp-goo.vercel.app/tieng-viet.html#nguon-anh",9,500,"#52636d")+text(710,1096,"Vietnamese · JP-GO",12,600,p.ink,"end");
  return s+'</g>';
 }
 function renderPhotoCredits(){
