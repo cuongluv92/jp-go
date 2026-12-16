@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Prepare isolated browser test (no JP-GO build)
         run: |
           npm install --prefix "$RUNNER_TEMP/vnqa" playwright@1.58.2 --no-audit --no-fund
@@ -78,8 +78,8 @@ jobs:
               for(const ver of ['v8','v9']){
                 await page.goto('http://127.0.0.1:8765/'+ver+'.html');
                 assert.equal(await page.locator('#photo-credits li').count(),50);
-                const current=await page.evaluate(()=>JSON.stringify(photoAssets));
-                if(ver==='v8')photos=current;else assert.equal(current,photos);
+                const current=await page.evaluate(()=>JSON.parse(JSON.stringify(photoAssets)));
+                if(ver==='v8'){photos=current;delete photos.soburapid;}else{assert.equal(current.tozai.title,"Tokyo-Metro Series15000-15013.jpg");assert.equal(current.tozai.license,"CC BY-SA 4.0");delete current.tozai;assert.deepEqual(current,photos);}
                 assert.equal(await page.evaluate(async()=>{await Promise.all(Object.values(photoAssets).map(async a=>{const im=new Image();im.src=a.data;await im.decode();if(!im.naturalWidth)throw Error('bad image')}));return Object.keys(photoAssets).length}),50);
                 for(const [mode,count] of modes){
                   await page.selectOption('#mode',mode);
@@ -88,7 +88,7 @@ jobs:
                   if(mode==='vi-handwriting')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Playwrite VN')&&f.status==='loaded')));
                   const data=await page.evaluate(snapshot);assert.equal(data.length,count);
                   if(ver==='v8'){baselines[mode]=data;continue}
-                  assert.deepEqual(data,baselines[mode]);
+                  assert.deepEqual(data,JSON.parse(JSON.stringify(baselines[mode]).replaceAll("soburapid","tozai")));
                   const faults=await page.evaluate(audit);assert.deepEqual(faults,[]);
                   const path='/tmp/vietnamese-a4/'+mode+'.pdf';
                   await page.pdf({path,preferCSSPageSize:true,printBackground:true});
@@ -101,7 +101,7 @@ jobs:
                 }
               }
               assert.deepEqual(errors,[]);
-              console.log('PASS all 36 pages, 50 original assets');
+              console.log('PASS all 36 pages, 49 original assets and verified licensed Tozai photo');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
