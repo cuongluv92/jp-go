@@ -1,0 +1,14 @@
+# Vietnamese V9.1 — four-photo checkpoint (2026-12-16 JST)
+- Baseline Production: 1be0471d8830639659a076349ed3f2ce2e3b9038, V9 checkpoint 034aba0421ff2a066e4033aa2b07a4faa0174354.
+- Candidate: 6641ff336bbc9d1ff352572fa53b783f510ac516; QA-only follow-up 16b93eca08edd647cdc84a15890dd059cf4e2945.
+- HTML blob 856c3fe0acd319b01521ff76ba86d7d9afdd6a1a; SHA-256 0916a57f9dfc1d791c1db08d314e9631f0620526a32e4a982924e3718043f92d.
+- Release commit 642034f360922c6cc78899cc820daddc1f19f83f; only public/tieng-viet.html changed from V9. All other components including JLPT, StudyV2, data unchanged.
+- Four replacements only; 46 existing photo records and bytes identical, including 東西線. Real photography, crop/resize only, no generated illustrations. User typo "qau" interpreted as existing Q: Quà.
+- Baby: Henley Design Studio, Pexels License; https://www.pexels.com/photo/laughing-baby-wearing-white-shirt-1108193/; 373×400; SHA256 01a269600832eb2d53ad06b40390f77f0827d9e4c3de9b763f3d43b841410e5b.
+- Bamboo: May_hokkaido, Pixabay Content License; https://pixabay.com/photos/bamboo-shoot-sprout-food-ingredient-4968949/; 322×400; SHA256 606965eaaf9095143813e1d19b705a0072e085be9a8b2dec1e7b8cf4477a0388.
+- Gift: Boris Hamer, Pexels License; https://www.pexels.com/photo/gifts-with-white-background-13975260/; 400×314; SHA256 05795c8180cbd387573368762fec0323eb8f41c7c72bd7e023c4277bda9b6616.
+- Chicken: Sóc Năng Động, Pexels License; https://www.pexels.com/photo/colorful-rooster-standing-on-lush-green-grass-33809618/; 400×397; SHA256 fb0585d56df5fa63c1a9132b64fa0a6f2cf490b56a893997fc5f4341e220dfd9. Whole bird including comb, tail and feet; also used in numeric exercise 8.
+- Source credits and license in HTML and print; natural backgrounds retained for bamboo and chicken. Pexels https://www.pexels.com/license/; Pixabay https://pixabay.com/service/license-summary/.
+- Local VM 36/36 unchanged glyphs, rows, content, mappings and counts. 9 affected pages rendered and visually inspected. Actual Chromium print test 36/36 passed. https://github.com/cuongluv92/jp-go/actions/runs/49721224236; PDF artifact https://github.com/cuongluv92/jp-go/actions/runs/49721224236/artifacts/16963273533 (7-day retention).
+- First QA run failed due upstream unrelated Microsoft apt mirror 403; retested against Ubuntu package sources successfully. No preview build. Production triggered once after QA. Deployment dpl_9xcNAGpPBwwq7ANT23QkDPYs1gmE status BUILDING; do not trigger again. Physical iPhone printing not tested.
+- Next mini: Tiếp tục Vietnamese V9.1, chỉ sửa ảnh/chi tiết có phản hồi thực tế, giữ nguyên 36 trang, nét chấm và 4 hàng, ảnh tàu Đông Tây và JLPT/StudyV2. Không build thừa.
