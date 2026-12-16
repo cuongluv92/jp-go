@@ -20,7 +20,7 @@ Six distinct pastel border families, white practice surfaces, unchanged letters/
 - Chromium GitHub Actions: SUCCESS, run 49719380592, job 153158934538. 15 uppercase + 15 handwriting + 6 numeric actual A4 PDF pages, valid sizes, no overlaps or out-of-bounds, all 50 images correctly decoded, labels and credit counts checked, 49 original assets matched.
 - https://github.com/cuongluv92/jp-go/actions/runs/49719380592
 - PDF evidence (retention 7 days): https://github.com/cuongluv92/jp-go/actions/runs/49719380592/artifacts/16963621500
-- No JP-GO preview build from candidate; Vercel Production triggered once via main ref after passing QA. Deployment dpl_7rHQdKm6kuJZ17rRB1FJ53RB5DEc, state BUILDING at checkpoint creation. Do not trigger another deployment. Check Vercel then production URL https://jp-goo.vercel.app/tieng-viet.html.
+- No JP-GO preview build from candidate; Vercel Production triggered once via main ref after passing QA. Deployment dpl_7rHQdKm6kuJZ17rRB1FJ53RB5DEc, state READY, exactly one Production deployment record for release SHA. Live Production check at https://jp-goo.vercel.app/tieng-viet.html, X x – Y y: one sheet, exactly four trace rows, vehicle labels 東京メトロ東西線 and 消防車, photo keys tozai/fire/bike/yoyo. Do not trigger another deployment.
 - Physical iPhone Safari/AirPrint not tested. Practice region kept light, but total raster coverage proxy has increased because photos are bigger; actual ink usage not measured. Canva inspiration used; Pinterest search did not return a usable worksheet example. No external layouts copied.
 
 ## Mini command
