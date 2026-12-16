@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Vietnamese V9.2: iPhone/iPad print via pre-rendered A4 PDF and native file sharing; desktop print remains synchronous. No worksheet changes. Vietnamese V9.1: owner-requested replacements for baby, bamboo shoot, gift and chicken with clear whole-subject photography; 46 other photos identical, including Tozai. Vietnamese V9: original varied pastel A4 page layouts, full-bleed native-aspect photo cards and Japanese vehicle labels. 49 V8 photos and licences preserved; Sōbu Rapid replaced with licensed Tōzai Line 15000 series by owner request. Original glyphs and item counts preserved. Vietnamese V8 (2026-12-16 JST): 50 genuine licensed photographs, embedded offline, larger rail photo strip; identical V7 practice geometry and all content. Photos cropped/resized, original photo licenses retained. Vietnamese V7 (2026-12-16 JST): visual-only update; original shaded kawaii illustrations and pastel rail-themed margin vignettes. V6 layout, all content, lettering, dotted traces and print styles preserved. Vietnamese V6 (2026-12-16 JST): two Vietnamese letters per A4 sheet, one uppercase row and one lowercase row per letter (four rows), 15 pages per alphabet mode; final X/Y sheet revisits X. Number sheets unchanged. Previous Vietnamese V4 checkpoint 2026-12-16 JST: V2/V3 inherited; V4.2 corrects glyph geometry, removes overlapping labels, and replaces heavyweight handwriting PDF font-pattern rasterization with original vector dot worksheet artwork derived from Playwrite VN Regular (OFL 1.1). Two items / four traced rows per A4, 29 letters and 0–10, exact object counts. V4 final X–Y / 9–10 repeated preceding item; V6 restores both original pairs, with upper and lower rows. Release evidence maintained separately on feature branch. Original artwork retained. -->
+<!-- Vietnamese V9.3: replace only non-rail footer transport photographs with existing licensed Tokyo rail and Shinkansen photos. Practice content and iPhone printing unchanged. Vietnamese V9.2: iPhone/iPad print via pre-rendered A4 PDF and native file sharing; desktop print remains synchronous. No worksheet changes. Vietnamese V9.1: owner-requested replacements for baby, bamboo shoot, gift and chicken with clear whole-subject photography; 46 other photos identical, including Tozai. Vietnamese V9: original varied pastel A4 page layouts, full-bleed native-aspect photo cards and Japanese vehicle labels. 49 V8 photos and licences preserved; Sōbu Rapid replaced with licensed Tōzai Line 15000 series by owner request. Original glyphs and item counts preserved. Vietnamese V8 (2026-12-16 JST): 50 genuine licensed photographs, embedded offline, larger rail photo strip; identical V7 practice geometry and all content. Photos cropped/resized, original photo licenses retained. Vietnamese V7 (2026-12-16 JST): visual-only update; original shaded kawaii illustrations and pastel rail-themed margin vignettes. V6 layout, all content, lettering, dotted traces and print styles preserved. Vietnamese V6 (2026-12-16 JST): two Vietnamese letters per A4 sheet, one uppercase row and one lowercase row per letter (four rows), 15 pages per alphabet mode; final X/Y sheet revisits X. Number sheets unchanged. Previous Vietnamese V4 checkpoint 2026-12-16 JST: V2/V3 inherited; V4.2 corrects glyph geometry, removes overlapping labels, and replaces heavyweight handwriting PDF font-pattern rasterization with original vector dot worksheet artwork derived from Playwrite VN Regular (OFL 1.1). Two items / four traced rows per A4, 29 letters and 0–10, exact object counts. V4 final X–Y / 9–10 repeated preceding item; V6 restores both original pairs, with upper and lower rows. Release evidence maintained separately on feature branch. Original artwork retained. -->
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bé tập tô · Vietnamese · JP-GO</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -209,15 +209,20 @@ function transportName(cx,y,label,p){
 }
 function frameScene(mode,index,p){
  const seed=index+(mode==="vi-handwriting"?5:mode==="numbers"?10:0);
- const countTrain=mode==="numbers"&&index===5,countCar=mode==="numbers"&&index>=4;
- const [rail,label]=countTrain?["plane",vehicleLabels.plane]:railThemes[seed%railThemes.length];
- const second=countCar?"ambulance":["car","plane","fire","ambulance"][seed%4],items=pairs(mode)[index];
+ const countTrain=mode==="numbers"&&index===5;
+ // Keep every existing rail photo; only replace non-rail footer slots.
+ const [rail,label]=countTrain?railThemes[7]:railThemes[seed%railThemes.length];
+ const replacements=["e5","tozai","e7","keihin","azusa","e5","laview","e7","ginza","narita","e5","seibu","shonan","e7","saikyo","keiyo","yamanote","sobu","chuo","monorail"];
+ const offset=mode==="vi-handwriting"?6:mode==="numbers"?13:0;
+ let second=replacements[(index+offset)%replacements.length];
+ if(second===rail)second=replacements[(index+offset+1)%replacements.length];
+ const secondLabel=railThemes.find(t=>t[0]===second)[1],items=pairs(mode)[index];
  const kind=(index+(mode==="vi-handwriting"?3:mode==="numbers"?1:0))%6;
  let s=borderPath(p,kind);
  s+='<g class="decor-footer" data-theme="'+esc(label)+'">';
  // Fine pastel title pills above two photo cards; their native aspect ratios fill the frames.
  s+='<rect x="50" y="914" width="382" height="26" rx="13" fill="'+p.tint+'" stroke="'+p.edge+'"/><rect x="447" y="914" width="263" height="26" rx="13" fill="'+p.tint+'" stroke="'+p.edge+'"/>';
- s+=transportName(241,933,label,p)+transportName(578.5,933,vehicleLabels[second],p);
+ s+=transportName(241,933,label,p)+transportName(578.5,933,secondLabel,p);
  s+=fittedPhoto(rail,241,1005,372,126,4,"rail-photo",p.edge)+fittedPhoto(second,578.5,1005,255,126,4,"vehicle-photo",p.edge);
  // Separate printed credits, retained for all images (including public domain where information helps).
  const keys=[...new Set([rail,second,...items.map(a=>a.art)])];
@@ -246,7 +251,7 @@ const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platf
 let preparedFile=null,preparedUrl="",pdfController=null;
 function pdfPath(){
  const suffix=lesson.value==="all"?"all":String(Number(lesson.value)+1).padStart(2,"0");
- return "/vietnamese-a4/v92/"+mode.value+"-"+suffix+".pdf";
+ return "/vietnamese-a4/v93/"+mode.value+"-"+suffix+".pdf";
 }
 function printMessage(message){printStatus.hidden=!message;printStatus.textContent=message}
 function preparePDF(){
