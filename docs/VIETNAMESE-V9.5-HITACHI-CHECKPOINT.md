@@ -1,0 +1,3 @@
+# Vietnamese V9.5 — Hitachi red K12
+Parent: c2be01f1dc00138cba354a14d006d16c81d7f1ab
+Replace Odakyu Romancecar only: uppercase page 08, handwriting page 13, right footer. Real E657 K12 Scarlet Blossom photo: https://commons.wikimedia.org/wiki/File:JRE_Series-E657-K12_Hitachi-6.jpg (MaedaAkihiko, CC0). Label 特急ひたち E657系. 34 sheets identical; 36 sheets / four tracing rows each; 32 rail types, no duplicates within each set. 39 A4 PDFs verified, four regenerated; iOS print/share mock passed. JLPT and StudyV2 untouched. One production deployment. Next mini command: Tiếp tục Vietnamese từ checkpoint V9.5, chỉ thay ảnh theo yêu cầu, bảo toàn nội dung và PDF iPhone; kiểm định trước khi phát hành.
