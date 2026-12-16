@@ -1,4 +1,4 @@
-name: Vietnamese V9 A4 validation
+name: Vietnamese V9.1 four-photo A4 validation
 on:
   push:
     branches: [feature/vietnamese-print-modes-v2]
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 6
       - name: Prepare isolated browser test (no JP-GO build)
         run: |
           npm install --prefix "$RUNNER_TEMP/vnqa" playwright@1.58.2 --no-audit --no-fund
@@ -23,7 +23,7 @@ jobs:
           command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           fc-list :lang=ja | grep -q . || (sudo apt-get update && sudo apt-get install -y fonts-noto-cjk)
           mkdir -p /tmp/vietnamese-a4 /tmp/vietnamese-fixture
-          git show d965102db00c697639485b96726e7cb6ec6a2101:public/tieng-viet.html > /tmp/vietnamese-fixture/v8.html
+          git show 7d356cd64d691122e3d07e9b07dacd695c668b0f:public/tieng-viet.html > /tmp/vietnamese-fixture/v8.html
           cp public/tieng-viet.html /tmp/vietnamese-fixture/v9.html
       - name: Validate content, geometry and 36 A4 pages
         run: |
@@ -80,7 +80,7 @@ jobs:
                 await page.goto('http://127.0.0.1:8765/'+ver+'.html');
                 assert.equal(await page.locator('#photo-credits li').count(),50);
                 const current=await page.evaluate(()=>JSON.parse(JSON.stringify(photoAssets)));
-                if(ver==='v8'){photos=current;delete photos.soburapid;}else{assert.equal(current.tozai.title,"Tokyo-Metro Series15000-15013.jpg");assert.equal(current.tozai.license,"CC BY-SA 4.0");delete current.tozai;assert.deepEqual(current,photos);}
+                if(ver==='v8'){photos=current;}else{const expected={baby:"01a269600832eb2d53ad06b40390f77f0827d9e4c3de9b763f3d43b841410e5b",bamboo:"606965eaaf9095143813e1d19b705a0072e085be9a8b2dec1e7b8cf4477a0388",gift:"05795c8180cbd387573368762fec0323eb8f41c7c72bd7e023c4277bda9b6616",chicken:"fb0585d56df5fa63c1a9132b64fa0a6f2cf490b56a893997fc5f4341e220dfd9"};for(const [k,sha] of Object.entries(expected)){assert.notEqual(current[k].data,photos[k].data);assert.equal(current[k].sha256,sha);assert.equal(require("node:crypto").createHash("sha256").update(Buffer.from(current[k].data.split(",")[1],"base64")).digest("hex"),sha);delete current[k];delete photos[k];}assert.deepEqual(current,photos);}
                 assert.equal(await page.evaluate(async()=>{await Promise.all(Object.values(photoAssets).map(async a=>{const im=new Image();im.src=a.data;await im.decode();if(!im.naturalWidth)throw Error('bad image')}));return Object.keys(photoAssets).length}),50);
                 for(const [mode,count] of modes){
                   await page.selectOption('#mode',mode);
@@ -89,7 +89,7 @@ jobs:
                   if(mode==='vi-handwriting')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Playwrite VN')&&f.status==='loaded')));
                   const data=await page.evaluate(snapshot);assert.equal(data.length,count);
                   if(ver==='v8'){baselines[mode]=data;continue}
-                  assert.deepEqual(JSON.parse(JSON.stringify(data)),JSON.parse(JSON.stringify(baselines[mode]).replaceAll("soburapid","tozai")));
+                  assert.deepEqual(JSON.parse(JSON.stringify(data)),JSON.parse(JSON.stringify(baselines[mode])));
                   const faults=await page.evaluate(audit);assert.deepEqual(faults,[]);
                   const path='/tmp/vietnamese-a4/'+mode+'.pdf';
                   await page.pdf({path,preferCSSPageSize:true,printBackground:true});
@@ -102,7 +102,7 @@ jobs:
                 }
               }
               assert.deepEqual(errors,[]);
-              console.log('PASS all 36 pages, 49 original assets and verified licensed Tozai photo');
+              console.log('PASS all 36 pages, 46 original assets including Tozai, four replacement assets verified');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
@@ -110,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vietnamese-v9-a4-pdfs
+          name: vietnamese-v91-a4-pdfs
           path: /tmp/vietnamese-a4/*.pdf
           if-no-files-found: ignore
           retention-days: 7
