@@ -4,6 +4,7 @@ on:
     branches: [feature/vietnamese-print-modes-v2]
     paths:
       - public/tieng-viet.html
+      - .github/workflows/vietnamese-v4-a4.yml
 permissions:
   contents: read
 jobs:
@@ -14,7 +15,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 5
       - name: Prepare isolated browser test (no JP-GO build)
         run: |
           npm install --prefix "$RUNNER_TEMP/vnqa" playwright@1.58.2 --no-audit --no-fund
@@ -88,7 +89,7 @@ jobs:
                   if(mode==='vi-handwriting')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Playwrite VN')&&f.status==='loaded')));
                   const data=await page.evaluate(snapshot);assert.equal(data.length,count);
                   if(ver==='v8'){baselines[mode]=data;continue}
-                  assert.deepEqual(data,JSON.parse(JSON.stringify(baselines[mode]).replaceAll("soburapid","tozai")));
+                  assert.deepEqual(JSON.parse(JSON.stringify(data)),JSON.parse(JSON.stringify(baselines[mode]).replaceAll("soburapid","tozai")));
                   const faults=await page.evaluate(audit);assert.deepEqual(faults,[]);
                   const path='/tmp/vietnamese-a4/'+mode+'.pdf';
                   await page.pdf({path,preferCSSPageSize:true,printBackground:true});
