@@ -1,4 +1,5 @@
 "use client";
+import {ReviewPrintControls,ReviewPrintSheet,reviewPrintCss} from "@/components/review-print";
 import { StudyToolPanel } from "@/components/study-tool-panel";
 import {AnswerInk} from "./ink-pad";
 
@@ -304,6 +305,8 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
   const [grammar, setGrammar] = useState(true);
   const [showAnswers, setShowAnswers] = useState(false);
   const [scope, setScope] = useState<Scope>("one");
+  const [reviewPrint,setReviewPrint]=useState(false);
+  const [reviewSeed,setReviewSeed]=useState(1);
   const [printKind, setPrintKind] = useState<PrintKind>("questions");
   const [printFurigana, setPrintFurigana] = useState(true);
   const [printReading, setPrintReading] = useState(true);
@@ -334,8 +337,9 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
       <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number,level)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
-        <label className="text-xs">Nội dung<select aria-label="Nội dung" className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
+        <label className="text-xs">Nội dung<select disabled={reviewPrint} aria-label="Nội dung" className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
       </div>
+      <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
       {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
       <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={printFurigana} onChange={e=>setPrintFurigana(e.target.checked)} /> In kèm furigana tiếng Nhật</label>
       {mode!=="conversation" && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={printReading} onChange={event=>setPrintReading(event.target.checked)} /> Kèm phần Đọc hiểu tổng hợp</label>}
@@ -370,7 +374,13 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
     {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={timedReading} onTimedChange={setTimedReading}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
-    {mounted && createPortal(<div id="n5-print-root"><style>{printCss+(printLarge?"@media print{#n5-print-root{font-size:13pt}}":"")}</style>{answerModes.flatMap(answers => printable.flatMap(l => {
+    {mounted && createPortal(<div id="n5-print-root"><style>{printCss+(printLarge?"@media print{#n5-print-root{font-size:13pt}}":"")+(reviewPrint?reviewPrintCss("n5-print-root"):"")}</style>{reviewPrint ? printable.flatMap((l,i)=>{
+      const dialogue=conversations.find(c=>c.id===l.id);
+      const pairs=mode==="conversation"?(dialogue?.turns??[]):l.pairs;
+      const r=mode!=="conversation"&&printReading?reviews.find(v=>groupEnd(v.start,level)===l.number):undefined;
+      return [<ReviewPrintSheet key={l.id} title={level+" · Bài "+l.number+" · "+l.title} seed={reviewSeed+i} pageSize={4} items={pairs.map((p,j)=>({id:String(j),jp:<PrintJapanese text={p.jp} tokens={tokens} furigana={printFurigana}/>,vi:p.vi}))}/>,
+        ...(r?[<PrintReview key={"passage"+r.start} review={r} level={level} answers={false} tokens={tokens} furigana={printFurigana} format={readingFormat}/>,<ReviewPrintSheet key={"review"+r.start} title={level+" · Đọc hiểu · "+r.title} seed={reviewSeed+i} pageSize={6} items={r.questions.map((q,j)=>({id:String(j),jp:<PrintJapanese text={q.q} tokens={tokens} furigana={printFurigana}/>,vi:q.questionVi??"—"}))}/>]:[])];
+    }) : answerModes.flatMap(answers => printable.flatMap(l => {
       if (mode === "conversation") {
         const dialogue = conversations.find(c=>c.id===l.id);
         return dialogue ? [<PrintConversation key={String(answers)+l.id} lesson={l} conversation={dialogue} level={level} bilingual={answers} tokens={tokens} furigana={printFurigana}/>] : [];
@@ -415,3 +425,4 @@ function WorkbookLessons({ level, entry }: { level: WorkbookLevel; entry: string
     <N5TranslationPractice key={lesson.id} lesson={lesson} level={level} workbook initialMode={directEntry && firstDialogue ? "conversation" : "write"} startTimed={directEntry && !!firstReview} openPrint={directEntry && entry === "print"} />
   </div>;
 }
+

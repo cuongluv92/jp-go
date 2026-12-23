@@ -1,4 +1,5 @@
 "use client";
+import {ReviewPrintControls,ReviewPrintSheet,reviewPrintCss,type ReviewPrintItem} from "@/components/review-print";
 import {formGuide} from "@/lib/foundation-form-guide";
 import {formKeys,formLabels} from "@/lib/foundation-verbs";
 import {pairContrast} from "@/lib/foundation-pair-contrast";
@@ -56,12 +57,21 @@ export function FoundationBookPrint({selected,answers=false}:{selected:BookSecti
 const btn="rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold disabled:opacity-40";
 export function FoundationBook({onBack}:{onBack:()=>void}){
   const [selected,setSelected]=useState<BookSection[]>(["grammar"]);
+  const [reviewPrint,setReviewPrint]=useState(false),[reviewSeed,setReviewSeed]=useState(1);
   const [answers,setAnswers]=useState(false);
   const [largeText,setLargeText]=useState(false);
   const [orientation,setOrientation]=useState<"portrait"|"landscape">("portrait");
   const count=foundationLessons.filter(lesson=>selected.includes(lesson.group)).length;
+  const reviewGroups=bookSections.filter(s=>selected.includes(s.id)).flatMap(s=>{
+    if(s.id==="sentences")return [{title:s.label,items:sentenceExercises.map(e=>({id:e.id,jp:sentenceText(e),vi:e.vi}))}];
+    if(s.id==="pitch")return [{title:s.label,items:pitchWords.map(w=>({id:w.id,jp:w.jp,vi:w.vi}))}];
+    if(s.id==="verbs")return [{title:s.label,items:verbs.map(v=>({id:v.jp,jp:v.jp+"（"+v.kana+"）",vi:v.vi}))}];
+    if(s.id==="pairs")return [{title:s.label,items:verbPairs.flatMap(p=>(["auto","trans"] as const).map(side=>({id:p.id+side,jp:p[side].jp,vi:p[side].vi})))}];
+    if(s.id==="scenes")return foundationScenes.map(scene=>({title:scene.title,items:scene.turns.map((t,i)=>({id:String(i),jp:t.jp,vi:t.vi}))}));
+    return foundationLessons.filter(l=>l.group===s.id).map(l=>({title:l.title,items:l.examples.map((x,i)=>({id:String(i),jp:x.jp+"（"+x.kana+"）",vi:x.vi}))}));
+  }) satisfies {title:string;items:ReviewPrintItem[]}[];
   const printCss = foundationBookCss.replace("size:A4 portrait", `size:A4 ${orientation}`)
-    + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
+    + (reviewPrint ? reviewPrintCss("foundation-book-print") : "") + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
 
   return <section className="space-y-3">
     <button className={btn} onClick={onBack}>← Mục lục</button>
@@ -82,13 +92,14 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
               {section.label}
             </label>)}
           </fieldset>
+          <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
           <label className="block text-sm">Hướng giấy
-            <select className={btn+" mt-1 block w-full"} value={orientation} onChange={event=>setOrientation(event.target.value==="landscape"?"landscape":"portrait")}>
+            <select className={btn+" mt-1 block w-full"} value={orientation} disabled={reviewPrint} onChange={event=>setOrientation(event.target.value==="landscape"?"landscape":"portrait")}>
               <option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option>
             </select>
           </label>
           <div className="flex flex-wrap gap-3 text-sm">
-            <label><input type="checkbox" checked={answers} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
+            <label><input type="checkbox" checked={answers} disabled={reviewPrint} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
             <label><input type="checkbox" checked={largeText} onChange={event=>setLargeText(event.target.checked)}/> Chữ lớn</label>
           </div>
           <button type="button" className={btn+" w-full font-semibold text-accent"} disabled={!selected.length} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
@@ -100,6 +111,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
       {bookSections.filter(section=>selected.includes(section.id)).map(section=><li key={section.id} className="rounded-lg border border-border px-3 py-2 text-sm">{section.label}</li>)}
     </ul>
     <style>{printCss}</style>
-    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print"><FoundationBookPrint selected={selected} answers={answers}/></div>,document.body)}
+    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print">{reviewPrint?reviewGroups.map((g,i)=><ReviewPrintSheet key={i} title={g.title} items={g.items} seed={reviewSeed+i} pageSize={6}/>):<FoundationBookPrint selected={selected} answers={answers}/>}</div>,document.body)}
   </section>;
 }
+

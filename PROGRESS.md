@@ -702,3 +702,8 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 ## Kho đề JLPT cá nhân
 - Đề và lượt làm dùng chính sách theo chủ tài khoản trên Supabase. Endpoint media kiểm tra quyền cho cả yêu cầu Range trước khi đọc từ R2.
 - Phát hành riêng từng phần có nội dung đã đối chiếu, ghi phạm vi trong tên. Giữ nguyên các đề hiện có.
+
+
+## Print review upgrade · 2026-12-23 JST
+- Draft: add all-lesson print for vocabulary/Kanji/foundations; reuse existing all scopes for workbook and radical book. Opt-in A4 landscape with original and shuffled paired items, each side 4 columns. No DB, content, electrical or Vietnamese worksheet changes.
+- Local checks: permutation invariants 2,850 cases, TypeScript JSX syntax, shared sheet SSR 25 rows/8 cells/50 blank cells. Full TypeScript/build/print PDF and Production not yet verified. Branch-only CI and Vercel disable config must not enter main.

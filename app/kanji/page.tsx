@@ -128,7 +128,7 @@ function KanjiListContent() {
   }
 
   const tone = JLPT_TONES[level];
-  if(writing&&lessonKanji.length)return <KanjiWritingPractice key={level+":"+selectedLesson} rows={lessonKanji} level={level} lesson={clampLesson(selectedLesson, kanjiList.length, LESSON_SIZES.kanji)} entry={writing} onExit={()=>setWriting(null)}/>;
+  if(writing&&lessonKanji.length)return <KanjiWritingPractice key={level+":"+selectedLesson} rows={lessonKanji} allLessons={Array.from({length:lessonCount},(_,i)=>sliceLesson(kanjiList,i+1,LESSON_SIZES.kanji))} level={level} lesson={clampLesson(selectedLesson, kanjiList.length, LESSON_SIZES.kanji)} entry={writing} onExit={()=>setWriting(null)}/>;
 
   return (
     <div className="flex flex-col gap-4">
@@ -247,3 +247,4 @@ function KanjiListContent() {
     </div>
   );
 }
+
