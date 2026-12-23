@@ -2,7 +2,7 @@ import {describe,it,expect,vi} from "vitest";
 import {createRequire} from "node:module";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout,vocabularyWritingOptions,defaultWritingGroup,isWritingLevel,writingPrintBatch,resolveWritingDensity} from "@/lib/vocabulary-writing";
+import {checkWritingAnswer,kanaAnswer,writingPageOrientation,writingPrompts,sourceWritingGroups,writingPrintLayout,vocabularyWritingOptions,defaultWritingGroup,isWritingLevel,writingPrintBatch,resolveWritingDensity,writingPrintGroups,writingColumnWidths,writingBatchSizes} from "@/lib/vocabulary-writing";
 import {VocabularyWritingSheet,VocabularyWritingPractice,writingSheetCss} from "@/components/vocabulary-writing-practice";
 const {create,act}=createRequire(import.meta.url)("react-test-renderer");
 type Node={children:unknown[];props:Record<string,unknown>};
@@ -153,7 +153,7 @@ describe("large-text 20-word A4 printing",()=>{
   expect(parts.map(p=>p.words.length)).toEqual([20,20,12]);
   expect(parts.flatMap(p=>p.words.map(w=>w.id))).toEqual(words.map(w=>w.id));
   expect(writingPrintBatch(words,null).words).toEqual(words);
-  for (const size of [10,15,20] as const) {
+  for (const size of writingBatchSizes) {
     const total = writingPrintBatch(words,0,size).total;
     const batches = Array.from({length: total}, (_, index) => writingPrintBatch(words,index,size));
     expect(batches.flatMap(batch=>batch.words)).toEqual(words);
@@ -161,5 +161,31 @@ describe("large-text 20-word A4 printing",()=>{
   }
   const html=renderToStaticMarkup(createElement(VocabularyWritingSheet,{words:parts[2].words,lesson:1,visible:{word:true,reading:true,meaningVi:true},count:3,startNumber:41}));
   expect(html).toContain("<td>41</td>");expect(html).toContain("<td>52</td>");
+ });
+});
+
+
+describe("continuous compact A4 worksheets",()=>{
+ it("combines app lessons without omissions and can keep lessons separate",()=>{
+  const words=Array.from({length:65},(_,i)=>({...word,id:String(i)}));
+  const lessons=[0,20,40,60].map((n,i)=>({id:String(i),label:"Bài "+(i+1),words:words.slice(n,n+20)}));
+  const merged=writingPrintGroups(lessons,30,true);
+  expect(merged.map(g=>g.words.length)).toEqual([30,30,5]);
+  expect(merged.map(g=>g.startNumber)).toEqual([1,31,61]);
+  expect(merged.flatMap(g=>g.words)).toEqual(words);
+  expect(writingPrintGroups(lessons,40,true).map(g=>g.words.length)).toEqual([40,25]);
+  expect(writingPrintGroups(lessons,40,false).map(g=>g.words.length)).toEqual([20,20,20,5]);
+ });
+ it("gives short prompts less width and distributes spare space to writing",()=>{
+  const vis={word:true,reading:false,meaningVi:false};
+  const width=(words:typeof word[],count=1)=>writingColumnWidths(words,vis,count,97,9.5,9.5,true,40);
+  const short=width([word]),long=width([{...word,word:"気分がとても悪くなりました"}]);
+  expect(short.fields.word!).toBeLessThan(long.fields.word!);
+  expect(short.write).toBeGreaterThan(60);
+  expect(short.number+short.fields.word!+short.write).toBeCloseTo(97);
+  expect(width([word],2).write).toBeCloseTo(short.write/2);
+  const dense=writingColumnWidths([{...word,meaningVi:"rất nhiều chữ ".repeat(30)}],{word:true,reading:true,meaningVi:true},5,97,9.5,9.5,true,3000);
+  expect(dense.number+Object.values(dense.fields).reduce((a,b)=>a+b,0)+dense.write*5).toBeCloseTo(97);
+  expect(dense.write).toBeGreaterThan(7);
  });
 });

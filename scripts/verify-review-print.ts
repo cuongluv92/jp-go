@@ -6,6 +6,8 @@ import {pathToFileURL} from "node:url";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {ReviewPrintSheet,reviewPrintCss} from "../components/review-print";
+import {writingColumnWidths,writingPrintLayout} from "../lib/vocabulary-writing";
+import {VocabularyWritingSheet,writingSheetCss} from "../components/vocabulary-writing-practice";
 const chrome=process.env.CHROME_BIN||["google-chrome","google-chrome-stable","chromium"].find(c=>spawnSync(c,["--version"],{stdio:"ignore"}).status===0);
 if(!chrome)throw Error("Chrome unavailable");
 const dir=mkdtempSync(join(tmpdir(),"jp-review-print-"));
@@ -34,5 +36,24 @@ try{
  if(extracted.status!==0)throw Error("pdftotext failed");
  for(const item of items)if((extracted.stdout.match(new RegExp(item.vi,"g"))||[]).length!==2)throw Error("Missing or duplicated pair: "+item.vi);
  console.log("PASS: 25 items, three A4 portrait pages, every meaning exactly twice");
+ for(const size of [30,35,40]){
+  const words=Array.from({length:size},(_,i)=>({id:String(i),word:"ROW"+String(i+1).padStart(3,"0"),reading:"",meaningVi:""}));
+  const visible={word:true,reading:false,meaningVi:false};
+  const layout=writingPrintLayout(1,size,"portrait","compact");
+  const w=writingColumnWidths(words,visible,1,97,layout.fontPt,layout.japanesePt,true,size);
+  for(const review of [false,true]){
+   const output=review?renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"N4",items:words.map(w=>({id:w.id,jp:w.word,vi:""})),seed:5,pageSize:size,showHeader:true,columns:[{key:"jp",label:"Từ tiếng Nhật",lang:"ja",weight:w.fields.word}],numberWeight:w.number,writeWeight:w.write,writeColumns:1,fontPt:layout.fontPt,japanesePt:layout.japanesePt,rowMm:layout.rowMm,paddingMm:layout.paddingMm})):renderToStaticMarkup(createElement(VocabularyWritingSheet,{words,level:"N4",lesson:1,visible,count:1,layout,showMora:false}));
+   const root=review?"review-root":"vocab-writing-print";
+   writeFileSync(html,'<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>'+(review?reviewPrintCss(root):writingSheetCss(1,size,"portrait","compact"))+'</style></head><body><div id="'+root+'">'+output+'</div></body></html>');
+   const r=spawnSync(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,"profile"),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});
+   if(r.status!==0)throw Error("Compact print failed: "+r.stderr);
+   const info=spawnSync("pdfinfo",[pdf],{encoding:"utf8"});
+   if(!/^Pages:\s+1\s*$/m.test(info.stdout))throw Error("Expected one compact A4 for "+size+" review="+review+": "+info.stdout);
+   const extracted=spawnSync("pdftotext",["-layout",pdf,"-"],{encoding:"utf8"});
+   for(const word of words)if((extracted.stdout.match(new RegExp(word.word,"g"))||[]).length!==(review?2:1))throw Error("Missing compact item: "+word.word);
+   console.log("PASS: "+size+" compact items on one A4, review="+review);
+  }
+ }
 }finally{rmSync(dir,{recursive:true,force:true});}
+
 
