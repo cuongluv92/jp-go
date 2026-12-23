@@ -65,7 +65,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  const [showAccent,setShowAccent]=useState(false);const [showMora,setShowMora]=useState(true);
  const printGroups=printAll?printLessons:[{id:"current",label:printed.part===null?lessonLabel??"Bài "+lesson:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,words:printed.words}];
  const printWords=printGroups.flatMap(g=>g.words);
- const accentBatch=useAccentBatch(printWords,tab==="print"&&!review&&showAccent&&visible.reading);
+ const accentBatch=useAccentBatch(printWords,tab==="print"&&showAccent&&visible.reading);
  const layout=writingPrintLayout(count,printed.words.length,orientation,density);
  const [mode,setMode]=useState<WritingMode>("word");
  const [showReading,setShowReading]=useState(false);
@@ -83,7 +83,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  function check(){if(!word||result||!answer.trim()||composing.current)return;const valid=checkWritingAnswer(word,mode,answer);if(valid===null)setResult("manual");else grade(valid);}
  function next(){if(result!=="correct"&&result!=="wrong")return;setIndex(i=>i+1);setAnswer("");setResult(null);composing.current=false;}
  const sheetProps={words:printed.words,level,lesson,lessonLabel:printed.part===null?lessonLabel:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,visible,count,showMora,startNumber:printed.start+1,showHeader,showNumber,accents:showAccent&&visible.reading&&!accentBatch.loading&&!accentBatch.errors.length?accentBatch.map:undefined};
- const printSheets=printGroups.map((g,i)=>review?<ReviewPrintSheet key={g.id} title={level+" · "+g.label} seed={reviewSeed+i} startNumber={printAll?1:printed.start+1} items={g.words.map(w=>({id:w.id,jp:<>{w.word}{w.reading&&w.reading!==w.word&&<><br/>{w.reading}</>}</>,vi:w.meaningVi}))}/>:<div className="vw-print-lesson" key={g.id}><VocabularyWritingSheet {...sheetProps} words={g.words} lessonLabel={g.label} startNumber={printAll?1:printed.start+1}/></div>);
+ const printSheets=printGroups.map((g,i)=>review?<ReviewPrintSheet key={g.id} title={level+" · "+g.label} seed={reviewSeed+i} startNumber={printAll?1:printed.start+1} pageSize={batchSize} showHeader={showHeader} showNumber={showNumber} writeColumns={count} fontPt={layout.fontPt} japanesePt={layout.japanesePt} rowMm={layout.rowMm} paddingMm={layout.paddingMm} columns={writingColumns.filter(c=>visible[c.key]).map(c=>({key:c.key,label:c.label,lang:c.key==="meaningVi"?"vi":"ja",weight:c.key==="meaningVi"?24:17}))} footer={sheetProps.accents?accentNotice+" · /pitch-accent/v1/NOTICE.txt":undefined} items={g.words.map(w=>({id:w.id,jp:w.word,vi:w.meaningVi,fields:{word:w.word,meaningVi:w.meaningVi,reading:<>{w.reading}{showMora&&<VocabularyMora reading={w.reading} compact/>}{sheetProps.accents&&<AccentDisplay compact match={sheetProps.accents[accentKey(w)]} reading={w.reading}/>}</>}}))}/>:<div className="vw-print-lesson" key={g.id}><VocabularyWritingSheet {...sheetProps} words={g.words} lessonLabel={g.label} startNumber={printAll?1:printed.start+1}/></div>);
  if(tab==="memory")return <MemoryWriting title={"Tự viết từ vựng "+level} square={false} items={vocabularyMemoryItems(words)} onBack={()=>setTab("quiz")}/>;
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
@@ -91,20 +91,20 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     {lessonPicker}
     {printLessons.length>1&&<label className="block text-sm">Phạm vi in<select className={control+" block w-full"} value={printAll?"all":"one"} onChange={e=>setPrintAll(e.target.value==="all")}><option value="one">Bài đang chọn</option><option value="all">In tất cả {printLessons.length} bài {level}</option></select></label>}
     <ReviewPrintControls enabled={review} onChange={setReview} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
-    {!printAll&&<><label className="block text-sm">Số từ mỗi phần
+    {(!printAll||review)&&<><label className="block text-sm">Số từ mỗi phần
       <select className={control+" mt-1 block w-full"} value={batchSize} onChange={event=>{
         setBatchSize(Number(event.target.value) as 10|15|20);
         setPrintPart(null);
       }}>{[10,15,20].map(size=><option key={size} value={size}>{size} từ</option>)}</select>
     </label>
-    {words.length>batchSize&&<label className="block text-sm">Phần cần in
+    {!printAll&&words.length>batchSize&&<label className="block text-sm">Phần cần in
       <select className={control+" mt-1 block w-full"} value={printPart===null?"all":String(printed.part)} onChange={e=>setPrintPart(e.target.value==="all"?null:Number(e.target.value))}>
         <option value="all">Cả bài ({words.length} từ)</option>
         {Array.from({length:printed.total},(_,i)=><option key={i} value={i}>Phần {i+1}/{printed.total} · Từ {i*batchSize+1}–{Math.min((i+1)*batchSize,words.length)}</option>)}
       </select>
     </label>}
     </>}
-    {!review&&<><div className="flex flex-wrap gap-3 text-sm">
+    <div className="flex flex-wrap gap-3 text-sm">
       <label><input type="checkbox" checked={showHeader} onChange={e=>setShowHeader(e.target.checked)}/> Họ tên và ngày</label>
       <label><input type="checkbox" checked={showNumber} onChange={e=>setShowNumber(e.target.checked)}/> Số thứ tự</label>
     </div>
@@ -116,9 +116,8 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     {!Object.values(visible).some(Boolean)&&<p className="text-xs text-muted">Đã ẩn hết gợi ý: phiếu trắng chỉ còn số thứ tự và ô viết.</p>}
     <p className="text-xs text-muted">A4 dọc · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printWords.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
 
-    </>}
     <p className="text-xs text-muted">{printWords.length} từ · {printGroups.length} bài/phần</p>
-    <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!printWords.length||(!review&&(accentBatch.loading||(showAccent&&visible.reading&&accentBatch.errors.length>0)))} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
+    <button type="button" className={control+" w-full font-semibold text-accent"} disabled={!printWords.length||(accentBatch.loading||(showAccent&&visible.reading&&accentBatch.errors.length>0))} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
 </div></StudyToolPanel> : <StudyIconButton title="Mở phiếu in A4" icon="print" onClick={()=>{firstPrint.current=true;setTab("print");}}/>}</div><p className="text-sm text-muted">{words.length} từ · học và in toàn bộ từ trong bài đã chọn.</p>
   {tab!=="print" && lessonPicker}
   <div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={tab==="quiz"} onClick={()=>setTab("quiz")}>Luyện nhập</button><button type="button" className={control} onClick={()=>setTab("memory")} disabled={!words.length}>Tự viết bằng bút</button></div>
@@ -142,4 +141,5 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
   </section>}
  </section>;
 }
+
 

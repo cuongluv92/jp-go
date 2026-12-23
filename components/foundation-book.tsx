@@ -62,7 +62,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
   const [largeText,setLargeText]=useState(false);
   const count=foundationLessons.filter(lesson=>selected.includes(lesson.group)).length;
   const reviewGroups=bookSections.filter(s=>selected.includes(s.id)).flatMap(s=>{
-    if(s.id==="sentences")return [{title:s.label,items:sentenceExercises.map(e=>({id:e.id,jp:sentenceText(e),vi:e.vi}))}];
+    if(s.id==="sentences")return [{title:s.label,items:sentenceExercises.map(e=>({id:e.id,jp:answers?sentenceText(e):[...e.chunks].reverse().join(" ／ "),vi:e.vi}))}];
     if(s.id==="pitch")return [{title:s.label,items:pitchWords.map(w=>({id:w.id,jp:w.jp,vi:w.vi}))}];
     if(s.id==="verbs")return [{title:s.label,items:verbs.map(v=>({id:v.jp,jp:v.jp+"（"+v.kana+"）",vi:v.vi}))}];
     if(s.id==="pairs")return [{title:s.label,items:verbPairs.flatMap(p=>(["auto","trans"] as const).map(side=>({id:p.id+side,jp:p[side].jp,vi:p[side].vi})))}];
@@ -70,7 +70,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
     return foundationLessons.filter(l=>l.group===s.id).map(l=>({title:l.title,items:l.examples.map((x,i)=>({id:String(i),jp:x.jp+"（"+x.kana+"）",vi:x.vi}))}));
   }) satisfies {title:string;items:ReviewPrintItem[]}[];
   const printCss = foundationBookCss
-    + (reviewPrint ? reviewPrintCss("foundation-book-print") : "") + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
+    + (reviewPrint ? reviewPrintCss("foundation-book-print")+"@media print{#foundation-book-print>article{break-after:page}}" : "") + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
 
   return <section className="space-y-3">
     <button className={btn} onClick={onBack}>← Mục lục</button>
@@ -94,7 +94,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
           <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
           <p className="text-sm">Hướng giấy: A4 dọc</p>
           <div className="flex flex-wrap gap-3 text-sm">
-            <label><input type="checkbox" checked={answers} disabled={reviewPrint} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
+            <label><input type="checkbox" checked={answers} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
             <label><input type="checkbox" checked={largeText} onChange={event=>setLargeText(event.target.checked)}/> Chữ lớn</label>
           </div>
           <button type="button" className={btn+" w-full font-semibold text-accent"} disabled={!selected.length} onClick={()=>window.print()}>In A4 / Lưu PDF</button>
@@ -106,7 +106,8 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
       {bookSections.filter(section=>selected.includes(section.id)).map(section=><li key={section.id} className="rounded-lg border border-border px-3 py-2 text-sm">{section.label}</li>)}
     </ul>
     <style>{printCss}</style>
-    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print">{reviewPrint?reviewGroups.map((g,i)=><ReviewPrintSheet key={i} title={g.title} items={g.items} seed={reviewSeed+i} pageSize={6}/>):<FoundationBookPrint selected={selected} answers={answers}/>}</div>,document.body)}
+    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print">{<FoundationBookPrint selected={selected} answers={answers}/>}{reviewPrint&&reviewGroups.map((g,i)=><ReviewPrintSheet key={i} title={g.title} items={g.items} seed={reviewSeed+i} pageSize={6} fontPt={largeText?12:9.5} japanesePt={largeText?13:10.5}/>)}</div>,document.body)}
   </section>;
 }
+
 
