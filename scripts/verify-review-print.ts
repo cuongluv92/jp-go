@@ -18,7 +18,9 @@ try{
  const run=spawnSync(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,"profile"),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});
  if(run.status!==0)throw Error("Chrome print failed: "+run.stderr);
  const info=spawnSync("pdfinfo",[pdf],{encoding:"utf8"});
- if(info.status!==0||!/^Pages:\s+3\s*$/m.test(info.stdout)||!/^Page size:\s+841\.[0-9]+ x 595\.[0-9]+ pts/m.test(info.stdout))throw Error("Expected exactly three A4 landscape sheets: "+info.stdout);
+ if(info.status!==0)throw Error("pdfinfo unavailable: "+(info.error?.message??info.stderr));
+ const dims=info.stdout.match(/^Page size:\s+([0-9.]+) x ([0-9.]+) pts/m);
+ if(!/^Pages:\s+3\s*$/m.test(info.stdout)||!dims||Math.abs(Number(dims[1])-841.89)>2||Math.abs(Number(dims[2])-595.28)>2)throw Error("Expected exactly three A4 landscape sheets: "+info.stdout);
  const extracted=spawnSync("pdftotext",["-layout",pdf,"-"],{encoding:"utf8"});
  if(extracted.status!==0)throw Error("pdftotext failed");
  for(const item of items)if((extracted.stdout.match(new RegExp(item.vi,"g"))||[]).length!==2)throw Error("Missing or duplicated pair: "+item.vi);
