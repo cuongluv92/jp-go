@@ -7,7 +7,12 @@ import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {ReviewPrintSheet,reviewPrintCss} from "../components/review-print";
 import {writingColumnWidths,writingPrintLayout} from "../lib/vocabulary-writing";
-import {VocabularyWritingSheet,writingSheetCss} from "../components/vocabulary-writing-practice";
+import {createRequire} from "node:module";
+// The SSR sheet imports UI components with CSS modules; the actual print
+// styles are supplied explicitly below. Node does not process CSS modules.
+const nodeRequire=createRequire(import.meta.url);
+nodeRequire.extensions[".css"]=(module)=>{module.exports={};};
+const {VocabularyWritingSheet,writingSheetCss}=nodeRequire("../components/vocabulary-writing-practice") as typeof import("../components/vocabulary-writing-practice");
 const chrome=process.env.CHROME_BIN||["google-chrome","google-chrome-stable","chromium"].find(c=>spawnSync(c,["--version"],{stdio:"ignore"}).status===0);
 if(!chrome)throw Error("Chrome unavailable");
 const dir=mkdtempSync(join(tmpdir(),"jp-review-print-"));
