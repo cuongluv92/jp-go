@@ -153,7 +153,7 @@ function VocabularyPageContent() {
   if (writingLesson && writingGroup && isWritingLevel(effectiveLevel)) {
     return <VocabularyWritingPractice key={effectiveLevel+":"+writingGroup.id}
       level={effectiveLevel} lesson={selectedLesson} lessonLabel={writingGroup.label}
-      words={writingGroup.words} entry={writingEntry} onExit={()=>setWritingLesson(null)}
+      words={writingGroup.words} printLessons={writingOptions.filter(g=>g.id.startsWith("app-"))} entry={writingEntry} onExit={()=>setWritingLesson(null)}
       lessonPicker={<label className="block text-sm font-semibold">Bài cần luyện hoặc in
         <select className="mt-1 block min-h-11 w-full rounded-lg border border-border bg-surface p-2"
           value={writingLesson} onChange={event=>setWritingLesson(event.target.value)}>
@@ -370,3 +370,4 @@ function SelectChip({ label, value, options, onChange }: { label: string; value?
     </label>
   );
 }
+

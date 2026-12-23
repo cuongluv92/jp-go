@@ -702,3 +702,13 @@ Mục 2 của UX đã lên Production tại `5d89506183a6f8471fea3e8b37dc0f47c79
 ## Kho đề JLPT cá nhân
 - Đề và lượt làm dùng chính sách theo chủ tài khoản trên Supabase. Endpoint media kiểm tra quyền cho cả yêu cầu Range trước khi đọc từ R2.
 - Phát hành riêng từng phần có nội dung đã đối chiếu, ghi phạm vi trong tên. Giữ nguyên các đề hiện có.
+
+
+## Print review upgrade · 2026-12-23 JST
+- Draft: add all-lesson print for vocabulary/Kanji/foundations; reuse existing all scopes for workbook and radical book. Opt-in A4 landscape with original and shuffled paired items, each side 4 columns. No DB, content, electrical or Vietnamese worksheet changes.
+- Local checks: permutation invariants 2,850 cases, TypeScript JSX syntax, shared sheet SSR 25 rows/8 cells/50 blank cells. Full TypeScript/build/print PDF and Production not yet verified. Branch-only CI and Vercel disable config must not enter main.
+
+- Verification after draft: GitHub Actions `51243486256`: Next typegen, TypeScript, 74 test files / 686 tests PASS. PDF inspection initially lacked poppler utilities; fixed in branch-only workflow. Run `51243914021`: real Chromium PDF 25 items → 3 A4 landscape pages, each meaning exactly twice, PASS; build PASS, 284 workbook tests, 37/37 static pages. Application code unchanged between those two runs.
+- Production still READY at `8c9cf99ed65dedee074552c27044699033bcdfba`; no deployment from work/print-review-r1 observed. Await explicit release confirmation; do not merge CI workflow or branch-only Vercel config. Release only app/components/lib and scripts/verify-review-print.ts plus this checkpoint onto current main after checking for conflicts. User device and physical printing not verified. JLPT import R61 paused; no database/media modifications.
+
+- 2026-12-23: Người dùng xác nhận toàn bộ phiếu học tiếng Nhật dùng A4 đứng và đảo ngẫu nhiên. Khổ dọc cho mẫu thường và ôn 8 cột, giữ phạm vi bài/trang/toàn bộ và random khi bật/đảo lại. CI `51253743221` (commit `133074bac6bf54ec421e46fd530ca2dcc7e94905`): TypeScript PASS, 687/687 Vitest; PDF Chromium 3 A4 portrait / 25 mục đủ hai bên PASS; 284 workbook tests, 37/37 static pages, build PASS. Phát hành được người dùng duyệt. Không mang workflow CI-only hoặc Vercel branch config sang main; không sửa database, media, dữ liệu học, Vietnamese hoặc module điện. Hậu kiểm Production sau khi deployment READY; máy in vật lý/iPhone chưa kiểm.
