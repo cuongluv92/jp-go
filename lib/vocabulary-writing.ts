@@ -126,7 +126,7 @@ export function writingPrintGroups<T>(lessons:readonly {id:string;label:string;w
  * of consuming the space reserved for handwriting. Both sides of a review
  * share one width calculation; blank columns receive all remaining space. */
 export function writingColumnWidths(words:readonly WritingWord[],visible:Record<WritingColumn,boolean>,count:number,widthMm:number,fontPt:number,japanesePt:number,showNumber:boolean,lastNumber:number,paddingMm=.55){
-  const number=showNumber?Math.max(7,Math.min(11,String(lastNumber).length*fontPt*.56*25.4/72+2*paddingMm+1)):0;
+  const number=showNumber?Math.max(9,Math.min(13,String(lastNumber).length*fontPt*.56*25.4/72+2*paddingMm+1)):0;
   const keys=writingColumns.filter(c=>visible[c.key]).map(c=>c.key);
   const minimumWriting=Math.min(12,(widthMm-number)*.45/Math.max(1,count));
   const promptBudget=widthMm-number-minimumWriting*count;
@@ -134,10 +134,10 @@ export function writingColumnWidths(words:readonly WritingWord[],visible:Record<
     const pt=key==="meaningVi"?fontPt:japanesePt;
     let longest=0;
     for(const w of words)for(const line of w[key].split(/\r?\n/)){
-      const em=Array.from(line.normalize("NFC")).reduce((sum,ch)=>sum+(/[\u3000-\u9fff\uff00-\uffef]/u.test(ch)?1:.56),0);
+      const em=Array.from(line.normalize("NFC")).reduce((sum,ch)=>sum+(/[\u3000-\u9fff\uff00-\uffef]/u.test(ch)?1:/[MW]/u.test(ch)?.95:/[A-Z]/u.test(ch)?.75:.56),0);
       longest=Math.max(longest,em*pt*25.4/72);
     }
-    return Math.max(9,Math.min(widthMm*.42,longest+2*paddingMm+2));
+    return Math.max(11,Math.min(widthMm*.42,longest+2*paddingMm+3.5));
   });
   const total=desired.reduce((a,b)=>a+b,0);
   const scale=total>promptBudget?promptBudget/total:1;
