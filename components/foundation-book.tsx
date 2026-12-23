@@ -1,4 +1,5 @@
 "use client";
+import {reviewGroupOrder,type ReviewShuffleScope} from "@/lib/review-print";
 import {ReviewPrintControls,ReviewPrintSheet,reviewPrintCss,type ReviewPrintItem} from "@/components/review-print";
 import {formGuide} from "@/lib/foundation-form-guide";
 import {formKeys,formLabels} from "@/lib/foundation-verbs";
@@ -57,7 +58,7 @@ export function FoundationBookPrint({selected,answers=false}:{selected:BookSecti
 const btn="rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold disabled:opacity-40";
 export function FoundationBook({onBack}:{onBack:()=>void}){
   const [selected,setSelected]=useState<BookSection[]>(["grammar"]);
-  const [reviewPrint,setReviewPrint]=useState(false),[reviewSeed,setReviewSeed]=useState(1);
+  const [reviewPrint,setReviewPrint]=useState(false),[reviewSeed,setReviewSeed]=useState(1),[reviewScope,setReviewScope]=useState<ReviewShuffleScope>("page");
   const [answers,setAnswers]=useState(false);
   const [largeText,setLargeText]=useState(false);
   const count=foundationLessons.filter(lesson=>selected.includes(lesson.group)).length;
@@ -69,6 +70,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
     if(s.id==="scenes")return foundationScenes.map(scene=>({title:scene.title,items:scene.turns.map((t,i)=>({id:String(i),jp:t.jp,vi:t.vi}))}));
     return foundationLessons.filter(l=>l.group===s.id).map(l=>({title:l.title,items:l.examples.map((x,i)=>({id:String(i),jp:x.jp+"（"+x.kana+"）",vi:x.vi}))}));
   }) satisfies {title:string;items:ReviewPrintItem[]}[];
+  const rightGroups=reviewGroupOrder(reviewGroups.map(g=>g.items),reviewSeed,reviewScope);
   const printCss = foundationBookCss
     + (reviewPrint ? reviewPrintCss("foundation-book-print")+"@media print{#foundation-book-print>article{break-after:page}}" : "") + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
 
@@ -91,7 +93,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
               {section.label}
             </label>)}
           </fieldset>
-          <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
+          <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} scope={reviewScope} onScopeChange={setReviewScope} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
           <p className="text-sm">Hướng giấy: A4 dọc</p>
           <div className="flex flex-wrap gap-3 text-sm">
             <label><input type="checkbox" checked={answers} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
@@ -106,7 +108,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
       {bookSections.filter(section=>selected.includes(section.id)).map(section=><li key={section.id} className="rounded-lg border border-border px-3 py-2 text-sm">{section.label}</li>)}
     </ul>
     <style>{printCss}</style>
-    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print">{<FoundationBookPrint selected={selected} answers={answers}/>}{reviewPrint&&reviewGroups.map((g,i)=><ReviewPrintSheet key={i} title={g.title} items={g.items} seed={reviewSeed+i} pageSize={6} fontPt={largeText?12:9.5} japanesePt={largeText?13:10.5}/>)}</div>,document.body)}
+    {selected.length>0&&typeof document!=="undefined"&&createPortal(<div id="foundation-book-print">{<FoundationBookPrint selected={selected} answers={answers}/>}{reviewPrint&&reviewGroups.map((g,i)=><ReviewPrintSheet key={i} title={g.title} items={g.items} seed={reviewSeed+i} scope={reviewScope} rightItems={rightGroups[i]} pageSize={6} fontPt={largeText?12:9.5} japanesePt={largeText?13:10.5}/>)}</div>,document.body)}
   </section>;
 }
 

@@ -1,6 +1,6 @@
 import type {KanjiRow,KanjiReadingRow,KanjiWordRow} from "@/lib/data/kanji-service";
 export type KanjiSheetRow=Pick<KanjiRow,"id"|"kanji_character"|"han_viet"|"meaning_vi_summary"|"stroke_count"|"radical"> & {on:string[];kun:string[];examples:{jp:string;kana:string;vi:string}[]};
-export type KanjiSheetSettings={perPage:4|5|6|10;copies:6|8;trace:0|1|2|3;showMeaning:boolean;showReading:boolean;showExamples:boolean;showModel:boolean;strokeNumbers:boolean;traceNumbers:boolean;strokeColors:boolean};
+export type KanjiSheetSettings={perPage:4|5|6|10;copies:1|6|8;trace:0|1|2|3;showMeaning:boolean;showReading:boolean;showExamples:boolean;showModel:boolean;strokeNumbers:boolean;traceNumbers:boolean;strokeColors:boolean};
 export const kanjiSheetDefaults:KanjiSheetSettings={perPage:10,copies:8,trace:2,showMeaning:true,showReading:true,showExamples:true,showModel:true,strokeNumbers:true,traceNumbers:true,strokeColors:true};
 export function kanjiSheetRows(rows:KanjiRow[],readings:KanjiReadingRow[],words:KanjiWordRow[]):KanjiSheetRow[]{
  return rows.map(r=>{
@@ -10,3 +10,4 @@ export function kanjiSheetRows(rows:KanjiRow[],readings:KanjiReadingRow[],words:
  });
 }
 export function kanjiSheetPages<T>(rows:readonly T[],perPage:4|5|6|10){return Array.from({length:Math.ceil(rows.length/perPage)},(_,i)=>rows.slice(i*perPage,(i+1)*perPage));}
+

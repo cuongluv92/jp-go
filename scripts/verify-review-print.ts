@@ -17,6 +17,11 @@ try{
  if((flexible.match(/review-blank/g)||[]).length!==150||flexible.includes(">STT<")||flexible.includes(">Tiếng Nhật<")||!flexible.includes("Họ tên:")||!flexible.includes("--review-font:12pt")||!flexible.includes("--review-row:16mm"))throw Error("Flexible options not respected");
  const empty=renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"Phiếu trắng",items,seed:5,columns:[],showNumber:false,writeColumns:2}));
  if((empty.match(/review-blank/g)||[]).length!==100||empty.includes("MUC001"))throw Error("Hidden prompts were printed");
+ const one=renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"Một cột",items,seed:5,pageSize:10,writeColumns:1,scope:"all",columns:[{key:"vi",label:"Nghĩa"}],showNumber:false}));
+ if((one.match(/review-blank/g)||[]).length!==50)throw Error("One writing column per side failed");
+ const order=items.slice().reverse();
+ const global=renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"Toàn bộ",items,seed:5,pageSize:10,rightItems:order}));
+ if(!global.includes("MUC025")||global.indexOf("MUC025")>global.indexOf("MUC011"))throw Error("Global cross-page order not preserved");
  const html=join(dir,"review.html"),pdf=join(dir,"review.pdf");
  writeFileSync(html,'<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>'+reviewPrintCss("review-root")+'</style></head><body><div id="review-root">'+markup+'</div></body></html>');
  const run=spawnSync(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,"profile"),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});
