@@ -32,10 +32,10 @@ export function ReviewPrintSheet({title,items,seed,pageSize=12,startNumber=1,col
 export function reviewPrintCss(id:string){
  return `
  .review-print-page{font:var(--review-font,9.5pt)/1.35 Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#fff;color:#111;width:194mm;max-width:none;margin:0 auto 6mm}
- .review-print-page h1{font-size:13pt;text-align:center;margin:0 0 3mm}
+ .review-print-page h1{font-size:13pt;text-align:center;margin:0 0 2mm}
  .review-print-page table{border-collapse:collapse;table-layout:fixed;width:100%}
  .review-print-page th,.review-print-page td{box-sizing:border-box;border:1px solid #777;padding:var(--review-padding,.8mm);vertical-align:middle;white-space:pre-wrap;overflow-wrap:anywhere}
- .review-print-page th{font-weight:700;text-align:center;background:#eee}
+ .review-print-page th{font-weight:700;text-align:center;background:#eee;line-height:1.1;padding:.4mm}
  .review-print-page td{height:var(--review-row,13mm)}
  .review-print-page .review-split{border-left:2px solid #333}
  .review-print-page td[lang=ja]{font-size:var(--review-jp,10.5pt)}

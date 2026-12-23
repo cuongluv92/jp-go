@@ -63,7 +63,7 @@ export function writingPrintLayout(count:number,rows:number,choice:WritingOrient
   // Use the full printable A4 height but keep a minimum writable row height.
   // Wrapped content may grow naturally; the browser must paginate, never clip.
   const available=orientation==="portrait"?281:194;
-  const reserved=orientation==="landscape"?34:26; // Heading, table header, border and browser pagination tolerance.
+  const reserved=34; // Heading, table header, border and browser pagination tolerance.
   const resolved=resolveWritingDensity(rows,density);
   // Fill mode grows rows only within the printable height budget; long text
   // can wrap and paginate naturally. Do not scale down or clip any word.
@@ -126,7 +126,7 @@ export function writingPrintGroups<T>(lessons:readonly {id:string;label:string;w
  * of consuming the space reserved for handwriting. Both sides of a review
  * share one width calculation; blank columns receive all remaining space. */
 export function writingColumnWidths(words:readonly WritingWord[],visible:Record<WritingColumn,boolean>,count:number,widthMm:number,fontPt:number,japanesePt:number,showNumber:boolean,lastNumber:number,paddingMm=.55){
-  const number=showNumber?Math.max(6,Math.min(11,String(lastNumber).length*fontPt*.56*25.4/72+2*paddingMm+1)):0;
+  const number=showNumber?Math.max(7,Math.min(11,String(lastNumber).length*fontPt*.56*25.4/72+2*paddingMm+1)):0;
   const keys=writingColumns.filter(c=>visible[c.key]).map(c=>c.key);
   const minimumWriting=Math.min(12,(widthMm-number)*.45/Math.max(1,count));
   const promptBudget=widthMm-number-minimumWriting*count;

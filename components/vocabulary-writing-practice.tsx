@@ -38,7 +38,7 @@ export function writingSheetCss(count:number,rows:number,orientation:WritingOrie
 .vw-sheet table {width:100%;table-layout:fixed;border-collapse:collapse;}
 .vw-preview .vw-sheet {width:${layout.orientation==="landscape"?281:194}mm;max-width:none}
 .vw-sheet th,.vw-sheet td {border:1px solid #777;box-sizing:border-box;padding:var(--vw-padding,${layout.paddingMm}mm);vertical-align:middle;overflow-wrap:anywhere;white-space:normal;line-height:1.2;}
-.vw-sheet th {font-weight:bold;text-align:center;background:#eee;}
+.vw-sheet th {font-weight:bold;text-align:center;background:#eee;line-height:1.05;padding:.4mm;}
 .vw-sheet td {height:var(--vw-row,${layout.rowMm}mm);}
 .vw-sheet td[lang="ja"] {font-size:var(--vw-jp,${layout.japanesePt}pt);}
 .vw-sheet td:first-child:not([lang]):not(.vw-blank) {text-align:center;}
