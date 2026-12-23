@@ -1,4 +1,5 @@
 "use client";
+import {reviewGroupOrder,type ReviewShuffleScope} from "@/lib/review-print";
 import {ReviewPrintControls,ReviewPrintSheet,reviewPrintCss} from "@/components/review-print";
 import { StudyIconButton, StudyToolPanel } from "@/components/study-tool-panel";
 import {AnswerInk} from "./ink-pad";
@@ -60,6 +61,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  const [printAll,setPrintAll]=useState(false);
  const [review,setReview]=useState(false);
  const [reviewSeed,setReviewSeed]=useState(1);
+ const [reviewScope,setReviewScope]=useState<ReviewShuffleScope>("page");
  const firstPrint=useRef(entry==="print");
  const printed=writingPrintBatch(words,printPart,batchSize);
  const [showAccent,setShowAccent]=useState(false);const [showMora,setShowMora]=useState(true);
@@ -83,14 +85,16 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  function check(){if(!word||result||!answer.trim()||composing.current)return;const valid=checkWritingAnswer(word,mode,answer);if(valid===null)setResult("manual");else grade(valid);}
  function next(){if(result!=="correct"&&result!=="wrong")return;setIndex(i=>i+1);setAnswer("");setResult(null);composing.current=false;}
  const sheetProps={words:printed.words,level,lesson,lessonLabel:printed.part===null?lessonLabel:(lessonLabel??"Bài "+lesson)+" · Phần "+(printed.part+1)+"/"+printed.total,visible,count,showMora,startNumber:printed.start+1,showHeader,showNumber,accents:showAccent&&visible.reading&&!accentBatch.loading&&!accentBatch.errors.length?accentBatch.map:undefined};
- const printSheets=printGroups.map((g,i)=>review?<ReviewPrintSheet key={g.id} title={level+" · "+g.label} seed={reviewSeed+i} startNumber={printAll?1:printed.start+1} pageSize={batchSize} showHeader={showHeader} showNumber={showNumber} writeColumns={count} fontPt={layout.fontPt} japanesePt={layout.japanesePt} rowMm={layout.rowMm} paddingMm={layout.paddingMm} columns={writingColumns.filter(c=>visible[c.key]).map(c=>({key:c.key,label:c.label,lang:c.key==="meaningVi"?"vi":"ja",weight:c.key==="meaningVi"?24:17}))} footer={sheetProps.accents?accentNotice+" · /pitch-accent/v1/NOTICE.txt":undefined} items={g.words.map(w=>({id:w.id,jp:w.word,vi:w.meaningVi,fields:{word:w.word,meaningVi:w.meaningVi,reading:<>{w.reading}{showMora&&<VocabularyMora reading={w.reading} compact/>}{sheetProps.accents&&<AccentDisplay compact match={sheetProps.accents[accentKey(w)]} reading={w.reading}/>}</>}}))}/>:<div className="vw-print-lesson" key={g.id}><VocabularyWritingSheet {...sheetProps} words={g.words} lessonLabel={g.label} startNumber={printAll?1:printed.start+1}/></div>);
+ const reviewItem=(w:WritingWord)=>({id:w.id,jp:w.word,vi:w.meaningVi,fields:{word:w.word,meaningVi:w.meaningVi,reading:<>{w.reading}{showMora&&<VocabularyMora reading={w.reading} compact/>}{sheetProps.accents&&<AccentDisplay compact match={sheetProps.accents[accentKey(w)]} reading={w.reading}/>}</>}});
+ const rightGroups=reviewGroupOrder(printGroups.map(g=>g.words),reviewSeed,reviewScope);
+ const printSheets=printGroups.map((g,i)=>review?<ReviewPrintSheet key={g.id} title={level+" · "+g.label} seed={reviewSeed+i} startNumber={printAll?1:printed.start+1} pageSize={batchSize} showHeader={showHeader} showNumber={showNumber} writeColumns={count} fontPt={layout.fontPt} japanesePt={layout.japanesePt} rowMm={layout.rowMm} paddingMm={layout.paddingMm} columns={writingColumns.filter(c=>visible[c.key]).map(c=>({key:c.key,label:c.label,lang:c.key==="meaningVi"?"vi":"ja",weight:c.key==="meaningVi"?24:17}))} footer={sheetProps.accents?accentNotice+" · /pitch-accent/v1/NOTICE.txt":undefined} scope={reviewScope} rightItems={rightGroups[i]?.map(reviewItem)} items={g.words.map(reviewItem)}/>:<div className="vw-print-lesson" key={g.id}><VocabularyWritingSheet {...sheetProps} words={g.words} lessonLabel={g.label} startNumber={printAll?1:printed.start+1}/></div>);
  if(tab==="memory")return <MemoryWriting title={"Tự viết từ vựng "+level} square={false} items={vocabularyMemoryItems(words)} onBack={()=>setTab("quiz")}/>;
  return <section className="space-y-3">
   <button type="button" className={control} onClick={onExit}>← Kho từ vựng</button>
   <div className="flex items-start justify-between gap-2">  <h1 className="text-xl font-bold">Luyện viết từ vựng {level} · {lessonLabel??"Bài "+lesson}</h1>{tab==="print" ? <StudyToolPanel title="In phiếu từ vựng A4" icon="print" initiallyOpen={firstPrint.current}><div className="space-y-3">
     {lessonPicker}
     {printLessons.length>1&&<label className="block text-sm">Phạm vi in<select className={control+" block w-full"} value={printAll?"all":"one"} onChange={e=>setPrintAll(e.target.value==="all")}><option value="one">Bài đang chọn</option><option value="all">In tất cả {printLessons.length} bài {level}</option></select></label>}
-    <ReviewPrintControls enabled={review} onChange={setReview} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
+    <ReviewPrintControls enabled={review} onChange={setReview} scope={reviewScope} onScopeChange={setReviewScope} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
     {(!printAll||review)&&<><label className="block text-sm">Số từ mỗi phần
       <select className={control+" mt-1 block w-full"} value={batchSize} onChange={event=>{
         setBatchSize(Number(event.target.value) as 10|15|20);
@@ -111,7 +115,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     {writingColumns.map(c=><label key={c.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={visible[c.key]} onChange={e=>setVisible(v=>({...v,[c.key]:e.target.checked}))}/>Hiện {c.label}</label>)}
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showMora} disabled={!visible.reading} onChange={e=>setShowMora(e.target.checked)}/>In nhịp mora trong cột kana</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} disabled={!visible.reading} onChange={e=>setShowAccent(e.target.checked)}/>In biểu đồ trọng âm trong cột kana</label>
     {showAccent&&visible.reading&&<p className="text-xs text-muted">{accentBatch.loading?"Đang tải dữ liệu trọng âm…":accentBatch.errors.length?"Một số phần không tải được. Thử lại hoặc tắt biểu đồ để in.":"Biểu đồ có thể làm tăng số trang A4. Từ chưa khớp không tự đoán."} {accentBatch.errors.length>0&&<button className="underline" onClick={accentBatch.retry}>Thử lại</button>}</p>}
-    <label className="block text-sm">Số cột luyện viết <select className={control} value={count} onChange={e=>setCount(Number(e.target.value))}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+    <label className="block text-sm">Số cột luyện viết <select className={control} value={count} onChange={e=>setCount(Number(e.target.value))}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
     <div className="grid gap-2 sm:grid-cols-2"><p className="text-sm">Hướng giấy: A4 dọc</p><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="auto">Tự động · chữ lớn khi tối đa 20 từ</option><option value="fill">Giãn đầy A4 · chữ và ô viết lớn</option><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
     {!Object.values(visible).some(Boolean)&&<p className="text-xs text-muted">Đã ẩn hết gợi ý: phiếu trắng chỉ còn số thứ tự và ô viết.</p>}
     <p className="text-xs text-muted">A4 dọc · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printWords.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>

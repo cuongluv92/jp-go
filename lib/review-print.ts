@@ -14,3 +14,12 @@ export function reviewPages<T>(items: readonly T[], size: number): T[][] {
   const limit = Math.max(1, Math.floor(size));
   return Array.from({length: Math.ceil(items.length / limit)}, (_, i) => items.slice(i * limit, (i + 1) * limit));
 }
+
+export type ReviewShuffleScope = "page"|"all";
+/** One global permutation, sliced back into the original group boundaries. */
+export function reviewGroupOrder<T>(groups:readonly (readonly T[])[],seed:number,scope:ReviewShuffleScope): (T[]|undefined)[]{
+ if(scope==="page")return groups.map(()=>undefined);
+ const ordered=shuffledReview(groups.flat(),seed);
+ let offset=0;
+ return groups.map(group=>{const result=ordered.slice(offset,offset+group.length);offset+=group.length;return result;});
+}

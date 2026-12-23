@@ -1,5 +1,6 @@
 "use client";
 import type {CSSProperties} from "react";
+import type {ReviewShuffleScope} from "@/lib/review-print";
 import {ReviewPrintSheet} from "./review-print";
 import {ReviewStrokeModel,ReviewStrokeWriting,SheetStrokeDiagram} from "./kanji-writing-practice";
 import type {KanjiSheetRow} from "@/lib/kanji-sheet";
@@ -43,6 +44,6 @@ export function RadicalPrintSheet({rows,settings,strokes={},previewOnly=false}:{
 }
 
 
-export function RadicalReviewSheet({rows,settings,strokes={},seed,previewOnly=false}:{rows:readonly KanjiSheetRow[];settings:RadicalPrintSettings;strokes?:SheetStrokeMap;seed:number;previewOnly?:boolean}){
- return <ReviewPrintSheet title="214 bộ thủ · 部首" seed={seed} pageSize={settings.perPage} previewOnly={previewOnly} showHeader writeColumns={0} columns={[{key:"jp",label:"Chữ mẫu",lang:"ja",weight:16},{key:"vi",label:"Nghĩa",weight:20},{key:"practice",label:"Ô luyện viết",weight:40}]} fontPt={settings.perPage>=15?8:9} rowMm={settings.perPage>=15?10:16} footer={rows.some(k=>strokes[k.kanji_character])?KANJI_VG_CREDIT:undefined} items={rows.map(k=>{const glyph=k.kanji_character,stroke=strokes[glyph];return {id:k.id,jp:<ReviewStrokeModel glyph={glyph} stroke={stroke} colors={settings.colors} numbers={settings.numbers}/>,vi:<><strong>{k.han_viet}</strong> · {stroke?.paths.length??k.stroke_count} nét<br/>{k.meaning_vi_summary}{stroke===null&&settings.numbers&&<p>Chưa có sơ đồ nét</p>}</>,practice:pageLength=><ReviewStrokeWriting glyph={glyph} stroke={stroke} copies={radicalPrintCellCount(pageLength,settings.copies)} trace={settings.trace} numbers={settings.numbers}/>};})}/>;
+export function RadicalReviewSheet({rows,settings,strokes={},seed,previewOnly=false,scope="page"}:{rows:readonly KanjiSheetRow[];settings:RadicalPrintSettings;strokes?:SheetStrokeMap;seed:number;previewOnly?:boolean;scope?:ReviewShuffleScope}){
+ return <ReviewPrintSheet title="214 bộ thủ · 部首" seed={seed} scope={scope} pageSize={settings.perPage} previewOnly={previewOnly} showHeader writeColumns={0} columns={[{key:"jp",label:"Chữ mẫu",lang:"ja",weight:16},{key:"vi",label:"Nghĩa",weight:20},{key:"practice",label:"Ô luyện viết",weight:40}]} fontPt={settings.perPage>=15?8:9} rowMm={settings.perPage>=15?10:16} footer={rows.some(k=>strokes[k.kanji_character])?KANJI_VG_CREDIT:undefined} items={rows.map(k=>{const glyph=k.kanji_character,stroke=strokes[glyph];return {id:k.id,jp:<ReviewStrokeModel glyph={glyph} stroke={stroke} colors={settings.colors} numbers={settings.numbers}/>,vi:<><strong>{k.han_viet}</strong> · {stroke?.paths.length??k.stroke_count} nét<br/>{k.meaning_vi_summary}{stroke===null&&settings.numbers&&<p>Chưa có sơ đồ nét</p>}</>,practice:pageLength=><ReviewStrokeWriting glyph={glyph} stroke={stroke} copies={radicalPrintCellCount(pageLength,settings.copies)} trace={settings.trace} numbers={settings.numbers}/>};})}/>;
 }

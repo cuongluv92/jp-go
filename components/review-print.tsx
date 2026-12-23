@@ -1,20 +1,21 @@
 import type {ReactNode,CSSProperties} from "react";
-import {reviewPages,shuffledReview} from "@/lib/review-print";
+import {reviewPages,shuffledReview,type ReviewShuffleScope} from "@/lib/review-print";
 
 export type ReviewPrintItem = {id: string; jp: ReactNode; vi: ReactNode; fields?: Record<string,ReactNode>; practice?: (pageLength:number)=>ReactNode};
 export type ReviewPrintColumn = {key:string;label:string;weight?:number;lang?:"ja"|"vi";blank?:boolean};
 const defaultColumns:ReviewPrintColumn[]=[{key:"jp",label:"Tiếng Nhật",lang:"ja",weight:17},{key:"vi",label:"Nghĩa",lang:"vi",weight:16}];
-export function ReviewPrintControls({enabled,onChange,onReshuffle}:{enabled:boolean;onChange:(value:boolean)=>void;onReshuffle:()=>void}){
- return <div className="space-y-2"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={enabled} onChange={e=>{onChange(e.target.checked);if(e.target.checked)onReshuffle();}}/> Đảo lộn ôn tập</label>{enabled&&<><p className="text-xs text-muted">A4 dọc · trái giữ thứ tự, phải đảo ngẫu nhiên trong từng nhóm in. Các tùy chọn in bên dưới áp dụng cho cả hai bên.</p><button type="button" className="rounded-lg border border-border px-3 py-2 text-sm" onClick={onReshuffle}>Đảo thứ tự lại</button></>}</div>;
+export function ReviewPrintControls({enabled,onChange,onReshuffle,scope="page",onScopeChange}:{enabled:boolean;onChange:(value:boolean)=>void;onReshuffle:()=>void;scope?:ReviewShuffleScope;onScopeChange?:(scope:ReviewShuffleScope)=>void}){
+ return <div className="space-y-2"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={enabled} onChange={e=>{onChange(e.target.checked);if(e.target.checked)onReshuffle();}}/> Đảo lộn ôn tập</label>{enabled&&<><p className="text-xs text-muted">A4 dọc · trái giữ thứ tự, phải đảo ngẫu nhiên. Các tùy chọn in áp dụng cho cả hai bên.</p>{onScopeChange&&<label className="block text-sm">Phạm vi đảo thứ tự<select className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2" value={scope} onChange={e=>onScopeChange(e.target.value as ReviewShuffleScope)}><option value="page">Đảo riêng từng trang / nhóm in</option><option value="all">Đảo toàn bộ phạm vi in đã chọn</option></select></label>}<button type="button" className="rounded-lg border border-border px-3 py-2 text-sm" onClick={onReshuffle}>Đảo thứ tự lại</button></>}</div>;
 }
-export function ReviewPrintSheet({title,items,seed,pageSize=12,startNumber=1,columns=defaultColumns,showNumber=true,writeColumns=1,showHeader=false,fontPt=9.5,japanesePt=10.5,rowMm=13,paddingMm=.8,footer,previewOnly=false}:{title:string;items:readonly ReviewPrintItem[];seed:number;pageSize?:number;startNumber?:number;columns?:readonly ReviewPrintColumn[];showNumber?:boolean;writeColumns?:number;showHeader?:boolean;fontPt?:number;japanesePt?:number;rowMm?:number;paddingMm?:number;footer?:ReactNode;previewOnly?:boolean}){
+export function ReviewPrintSheet({title,items,seed,pageSize=12,startNumber=1,columns=defaultColumns,showNumber=true,writeColumns=1,showHeader=false,fontPt=9.5,japanesePt=10.5,rowMm=13,paddingMm=.8,footer,previewOnly=false,scope="page",rightItems}:{title:string;items:readonly ReviewPrintItem[];seed:number;pageSize?:number;startNumber?:number;columns?:readonly ReviewPrintColumn[];showNumber?:boolean;writeColumns?:number;showHeader?:boolean;fontPt?:number;japanesePt?:number;rowMm?:number;paddingMm?:number;footer?:ReactNode;previewOnly?:boolean;scope?:ReviewShuffleScope;rightItems?:readonly ReviewPrintItem[]}){
  const pages=reviewPages(items,pageSize);
+ const globalRight=rightItems??(scope==="all"?shuffledReview(items,seed):undefined);
  const cols:ReviewPrintColumn[]=[...(showNumber?[{key:"number",label:"STT",weight:4}]:[]),...columns,...Array.from({length:writeColumns},(_,i)=>({key:"blank"+i,label:writeColumns===1?"Luyện viết":"Lần "+(i+1),weight:13,blank:true}))];
  if(!cols.length)return null;
  const total=cols.reduce((s,c)=>s+(c.weight??16),0);
  const both=[...cols,...cols];
  return <>{(previewOnly?pages.slice(0,1):pages).map((page,p)=>{
-  const other=shuffledReview(page,seed+p);
+  const other=globalRight?globalRight.slice(p*pageSize,p*pageSize+page.length):shuffledReview(page,seed+p);
   const style={"--review-font":fontPt+"pt","--review-jp":japanesePt+"pt","--review-row":rowMm+"mm","--review-padding":paddingMm+"mm"} as CSSProperties;
   return <section className="review-print-page" key={p} style={style}><h1>{title} · Ôn tập{pages.length>1?" · Phần "+(p+1)+"/"+pages.length:""}</h1>
    {showHeader&&<p className="review-header">Họ tên: ....................................　Ngày: ....................　{items.length} mục</p>}
@@ -47,7 +48,7 @@ export function reviewPrintCss(id:string){
  .review-print-page .review-stroke{width:min(100%,18mm);aspect-ratio:1;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22pt}
  .review-print-page .review-stroke svg{width:100%;height:100%}
  .review-print-page .review-writing{display:grid;gap:.6mm;grid-template-columns:repeat(var(--review-copies),minmax(0,1fr))}
- .review-print-page .review-write-cell{position:relative;aspect-ratio:1;border:1px solid #888;display:flex;align-items:center;justify-content:center;font-size:12pt}
+ .review-print-page .review-write-cell{position:relative;aspect-ratio:1;max-width:18mm;width:100%;justify-self:center;border:1px solid #888;display:flex;align-items:center;justify-content:center;font-size:12pt}
  .review-print-page .review-write-cell svg{position:absolute;inset:0;width:100%;height:100%}
  .review-print-page .review-write-cell span{color:#bbb!important;line-height:1}
  @media print{

@@ -148,12 +148,12 @@ function VocabularyPageContent() {
   const safeAccentPage=Math.min(accentPage,accentPageCount-1);
   const visibleAccentWords=showAccent?filtered.slice(safeAccentPage*40,safeAccentPage*40+40):filtered;
   const accents=useAccentBatch(showAccent&&!writingLesson?visibleAccentWords:[],showAccent&&!writingLesson);
-  const writingOptions=useMemo(()=>collection==="current"&&isWritingLevel(effectiveLevel)?vocabularyWritingOptions(lessonOrderedWords):[],[collection,effectiveLevel,lessonOrderedWords]);
+  const writingOptions=useMemo(()=>isWritingLevel(effectiveLevel)?vocabularyWritingOptions(lessonOrderedWords):[],[effectiveLevel,lessonOrderedWords]);
   const writingGroup=writingOptions.find(group=>group.id===writingLesson);
   if (writingLesson && writingGroup && isWritingLevel(effectiveLevel)) {
     return <VocabularyWritingPractice key={effectiveLevel+":"+writingGroup.id}
-      level={effectiveLevel} lesson={selectedLesson} lessonLabel={writingGroup.label}
-      words={writingGroup.words} printLessons={writingOptions.filter(g=>g.id.startsWith("app-"))} entry={writingEntry} onExit={()=>setWritingLesson(null)}
+      level={effectiveLevel} lesson={selectedLesson} lessonLabel={collection==="tango-n3"?currentCollection.label+" · "+writingGroup.label:writingGroup.label}
+      words={writingGroup.words} printLessons={writingOptions.filter(g=>g.id.startsWith("app-")).map(g=>collection==="tango-n3"?{...g,label:currentCollection.label+" · "+g.label}:g)} entry={writingEntry} onExit={()=>setWritingLesson(null)}
       lessonPicker={<label className="block text-sm font-semibold">Bài cần luyện hoặc in
         <select className="mt-1 block min-h-11 w-full rounded-lg border border-border bg-surface p-2"
           value={writingLesson} onChange={event=>setWritingLesson(event.target.value)}>
@@ -162,7 +162,7 @@ function VocabularyPageContent() {
       </label>} />;
   }
 
-  const canWrite = collection === "current" && isWritingLevel(effectiveLevel) &&
+  const canWrite = isWritingLevel(effectiveLevel) &&
     viewMode === "lesson" && !queryActive && lessonWords.length > 0;
   const currentLesson = clampLesson(selectedLesson, lessonOrderedWords.length, LESSON_SIZES.vocabulary);
 
