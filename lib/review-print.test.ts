@@ -1,6 +1,11 @@
 import {describe,it,expect} from "vitest";
 import {reviewPages,shuffledReview} from "./review-print";
 describe("review print",()=>{
+ it("produces diverse random orders without changing the original pairs",()=>{
+  const source=Array.from({length:12},(_,i)=>i);
+  const orders=new Set(Array.from({length:100},(_,i)=>shuffledReview(source,Math.imul(i+1,2654435761)).join(",")));
+  expect(orders.size).toBeGreaterThan(90);
+ });
  it("keeps every paired item once and does not mutate the original",()=>{
   for(let n=0;n<100;n++){
    const source=Array.from({length:n},(_,i)=>({id:i,jp:String(i),vi:"meaning "+i}));

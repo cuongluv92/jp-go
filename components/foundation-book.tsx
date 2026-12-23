@@ -60,7 +60,6 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
   const [reviewPrint,setReviewPrint]=useState(false),[reviewSeed,setReviewSeed]=useState(1);
   const [answers,setAnswers]=useState(false);
   const [largeText,setLargeText]=useState(false);
-  const [orientation,setOrientation]=useState<"portrait"|"landscape">("portrait");
   const count=foundationLessons.filter(lesson=>selected.includes(lesson.group)).length;
   const reviewGroups=bookSections.filter(s=>selected.includes(s.id)).flatMap(s=>{
     if(s.id==="sentences")return [{title:s.label,items:sentenceExercises.map(e=>({id:e.id,jp:sentenceText(e),vi:e.vi}))}];
@@ -70,7 +69,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
     if(s.id==="scenes")return foundationScenes.map(scene=>({title:scene.title,items:scene.turns.map((t,i)=>({id:String(i),jp:t.jp,vi:t.vi}))}));
     return foundationLessons.filter(l=>l.group===s.id).map(l=>({title:l.title,items:l.examples.map((x,i)=>({id:String(i),jp:x.jp+"（"+x.kana+"）",vi:x.vi}))}));
   }) satisfies {title:string;items:ReviewPrintItem[]}[];
-  const printCss = foundationBookCss.replace("size:A4 portrait", `size:A4 ${orientation}`)
+  const printCss = foundationBookCss
     + (reviewPrint ? reviewPrintCss("foundation-book-print") : "") + (largeText ? "@media print{#foundation-book-print{font-size:12pt}}" : "");
 
   return <section className="space-y-3">
@@ -93,11 +92,7 @@ export function FoundationBook({onBack}:{onBack:()=>void}){
             </label>)}
           </fieldset>
           <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
-          <label className="block text-sm">Hướng giấy
-            <select className={btn+" mt-1 block w-full"} value={orientation} disabled={reviewPrint} onChange={event=>setOrientation(event.target.value==="landscape"?"landscape":"portrait")}>
-              <option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option>
-            </select>
-          </label>
+          <p className="text-sm">Hướng giấy: A4 dọc</p>
           <div className="flex flex-wrap gap-3 text-sm">
             <label><input type="checkbox" checked={answers} disabled={reviewPrint} onChange={event=>setAnswers(event.target.checked)}/> Kèm đáp án</label>
             <label><input type="checkbox" checked={largeText} onChange={event=>setLargeText(event.target.checked)}/> Chữ lớn</label>

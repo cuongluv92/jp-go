@@ -51,7 +51,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  const [tab,setTab]=useState<"print"|"quiz"|"memory">(entry==="write"?"quiz":"print");
  const [visible,setVisible]=useState(defaultVisible);
  const [count,setCount]=useState(3);
- const [orientation,setOrientation]=useState<WritingOrientation>("auto");
+ const orientation:WritingOrientation="portrait";
  const [density,setDensity]=useState<WritingDensity>("auto");
  const [printPart,setPrintPart]=useState<number|null>(null);
  const [batchSize,setBatchSize]=useState<10|15|20>(20);
@@ -112,9 +112,9 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showMora} disabled={!visible.reading} onChange={e=>setShowMora(e.target.checked)}/>In nhịp mora trong cột kana</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAccent} disabled={!visible.reading} onChange={e=>setShowAccent(e.target.checked)}/>In biểu đồ trọng âm trong cột kana</label>
     {showAccent&&visible.reading&&<p className="text-xs text-muted">{accentBatch.loading?"Đang tải dữ liệu trọng âm…":accentBatch.errors.length?"Một số phần không tải được. Thử lại hoặc tắt biểu đồ để in.":"Biểu đồ có thể làm tăng số trang A4. Từ chưa khớp không tự đoán."} {accentBatch.errors.length>0&&<button className="underline" onClick={accentBatch.retry}>Thử lại</button>}</p>}
     <label className="block text-sm">Số cột luyện viết <select className={control} value={count} onChange={e=>setCount(Number(e.target.value))}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
-    <div className="grid gap-2 sm:grid-cols-2"><label className="text-sm">Hướng giấy<select className={control+" mt-1 block w-full"} value={orientation} onChange={e=>setOrientation(e.target.value as WritingOrientation)}><option value="auto">Tự chọn (ưu tiên gọn)</option><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="auto">Tự động · chữ lớn khi tối đa 20 từ</option><option value="fill">Giãn đầy A4 · chữ và ô viết lớn</option><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
+    <div className="grid gap-2 sm:grid-cols-2"><p className="text-sm">Hướng giấy: A4 dọc</p><label className="text-sm">Bố cục<select className={control+" mt-1 block w-full"} value={density} onChange={e=>setDensity(e.target.value as WritingDensity)}><option value="auto">Tự động · chữ lớn khi tối đa 20 từ</option><option value="fill">Giãn đầy A4 · chữ và ô viết lớn</option><option value="compact">Gọn · ưu tiên 1 trang</option><option value="comfortable">Thoáng · ô viết rộng</option></select></label></div>
     {!Object.values(visible).some(Boolean)&&<p className="text-xs text-muted">Đã ẩn hết gợi ý: phiếu trắng chỉ còn số thứ tự và ô viết.</p>}
-    <p className="text-xs text-muted">A4 {layout.orientation==="landscape"?"ngang":"dọc"} · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printWords.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
+    <p className="text-xs text-muted">A4 dọc · {layout.density==="fill"?"giãn chữ và ô viết":layout.density==="compact"?"ưu tiên vừa một trang":"ưu tiên ô viết rộng"} · In đủ {printWords.length} từ của lượt đã chọn. Nếu chữ dài hoặc bài quá nhiều từ, tự sang trang và lặp tiêu đề cột, không cắt chữ.</p>
 
     </>}
     <p className="text-xs text-muted">{printWords.length} từ · {printGroups.length} bài/phần</p>

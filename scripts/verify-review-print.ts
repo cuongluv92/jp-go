@@ -20,9 +20,9 @@ try{
  const info=spawnSync("pdfinfo",[pdf],{encoding:"utf8"});
  if(info.status!==0)throw Error("pdfinfo unavailable: "+(info.error?.message??info.stderr));
  const dims=info.stdout.match(/^Page size:\s+([0-9.]+) x ([0-9.]+) pts/m);
- if(!/^Pages:\s+3\s*$/m.test(info.stdout)||!dims||Math.abs(Number(dims[1])-841.89)>2||Math.abs(Number(dims[2])-595.28)>2)throw Error("Expected exactly three A4 landscape sheets: "+info.stdout);
+ if(!/^Pages:\s+3\s*$/m.test(info.stdout)||!dims||Math.abs(Number(dims[1])-595.28)>2||Math.abs(Number(dims[2])-841.89)>2)throw Error("Expected exactly three A4 portrait sheets: "+info.stdout);
  const extracted=spawnSync("pdftotext",["-layout",pdf,"-"],{encoding:"utf8"});
  if(extracted.status!==0)throw Error("pdftotext failed");
  for(const item of items)if((extracted.stdout.match(new RegExp(item.vi,"g"))||[]).length!==2)throw Error("Missing or duplicated pair: "+item.vi);
- console.log("PASS: 25 items, three A4 landscape pages, every meaning exactly twice");
+ console.log("PASS: 25 items, three A4 portrait pages, every meaning exactly twice");
 }finally{rmSync(dir,{recursive:true,force:true});}

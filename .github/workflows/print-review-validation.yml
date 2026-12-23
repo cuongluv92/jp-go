@@ -15,7 +15,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      # Typecheck + 686 tests passed on the identical application code in run 51243486256.
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm run test
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npx tsx scripts/verify-review-print.ts
         continue-on-error: false
