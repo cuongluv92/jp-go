@@ -1,5 +1,5 @@
 "use client";
-import {reviewGroupOrder,type ReviewShuffleScope} from "@/lib/review-print";
+import {reviewGroupOrder,shuffledReview,type ReviewShuffleScope} from "@/lib/review-print";
 import {ReviewPrintControls,ReviewPrintSheet,reviewPrintCss} from "@/components/review-print";
 import { StudyIconButton, StudyToolPanel } from "@/components/study-tool-panel";
 import {AnswerInk} from "./ink-pad";
@@ -95,7 +95,7 @@ export function VocabularyWritingPractice({words,level="N5",lesson,lessonLabel,o
  const rightGroups=reviewGroupOrder(printGroups.map(g=>g.words),reviewSeed,reviewScope);
  const printSheets=printGroups.map((g,i)=>{
   const pageLayout=writingPrintLayout(count,g.words.length,orientation,density);
-  const right=rightGroups[i]??g.words;
+  const right=rightGroups[i]??shuffledReview(g.words,reviewSeed+i);
   const widths=writingColumnWidths([...g.words,...right],visible,count,97,pageLayout.fontPt,pageLayout.japanesePt,showNumber,g.startNumber+g.words.length-1,pageLayout.paddingMm);
   return review?<ReviewPrintSheet key={g.id} title={level+" · "+g.label} seed={reviewSeed+i} startNumber={g.startNumber} pageSize={batchSize} showHeader={showHeader} showNumber={showNumber} writeColumns={count} numberWeight={widths.number} writeWeight={widths.write} fontPt={pageLayout.fontPt} japanesePt={pageLayout.japanesePt} rowMm={pageLayout.rowMm} paddingMm={pageLayout.paddingMm} columns={writingColumns.filter(c=>visible[c.key]).map(c=>({key:c.key,label:c.label,lang:c.key==="meaningVi"?"vi":"ja",weight:widths.fields[c.key]}))} footer={sheetProps.accents?accentNotice+" · /pitch-accent/v1/NOTICE.txt":undefined} scope={reviewScope} rightItems={right.map(reviewItem)} items={g.words.map(reviewItem)}/>:<div className="vw-print-lesson" key={g.id}><VocabularyWritingSheet {...sheetProps} words={g.words} lessonLabel={g.label} startNumber={g.startNumber} layout={pageLayout}/></div>;
  });
