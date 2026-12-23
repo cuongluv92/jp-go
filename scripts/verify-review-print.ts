@@ -13,6 +13,10 @@ try{
  const items=Array.from({length:25},(_,i)=>({id:String(i),jp:"先生 "+(i+1),vi:"MUC"+String(i+1).padStart(3,"0")}));
  const markup=renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"N3 · Bài 1",items,seed:5}));
  if((markup.match(/class="review-blank"/g)||[]).length!==50)throw Error("Wrong blank cell count");
+ const flexible=renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"Tuỳ chọn",items,seed:5,pageSize:10,columns:[{key:"vi",label:"Nghĩa",lang:"vi"}],showNumber:false,writeColumns:3,showHeader:true,fontPt:12,rowMm:16}));
+ if((flexible.match(/review-blank/g)||[]).length!==150||flexible.includes(">STT<")||flexible.includes(">Tiếng Nhật<")||!flexible.includes("Họ tên:")||!flexible.includes("--review-font:12pt")||!flexible.includes("--review-row:16mm"))throw Error("Flexible options not respected");
+ const empty=renderToStaticMarkup(createElement(ReviewPrintSheet,{title:"Phiếu trắng",items,seed:5,columns:[],showNumber:false,writeColumns:2}));
+ if((empty.match(/review-blank/g)||[]).length!==100||empty.includes("MUC001"))throw Error("Hidden prompts were printed");
  const html=join(dir,"review.html"),pdf=join(dir,"review.pdf");
  writeFileSync(html,'<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>'+reviewPrintCss("review-root")+'</style></head><body><div id="review-root">'+markup+'</div></body></html>');
  const run=spawnSync(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--no-pdf-header-footer","--user-data-dir="+join(dir,"profile"),"--print-to-pdf="+pdf,pathToFileURL(html).href],{encoding:"utf8",timeout:60000});
@@ -26,3 +30,4 @@ try{
  for(const item of items)if((extracted.stdout.match(new RegExp(item.vi,"g"))||[]).length!==2)throw Error("Missing or duplicated pair: "+item.vi);
  console.log("PASS: 25 items, three A4 portrait pages, every meaning exactly twice");
 }finally{rmSync(dir,{recursive:true,force:true});}
+

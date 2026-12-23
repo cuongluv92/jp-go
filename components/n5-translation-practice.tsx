@@ -206,17 +206,10 @@ function ConversationPractice({ conversation, tokens, lesson, openWorkshop = fal
 
 const choiceLetter = (i:number) => "ABCD"[i];
 
-export function PrintReview({ review, answers, tokens, furigana, level, format = "choice" }: { level: WorkbookLevel; review: Review; answers: boolean; tokens: N5FuriganaMap; furigana: boolean; format?: ReadingFormat }) {
+export function PrintReview({ review, answers, tokens, furigana, level, format = "choice", reviewSeed, large=false }: { level: WorkbookLevel; review: Review; answers: boolean; tokens: N5FuriganaMap; furigana: boolean; format?: ReadingFormat; reviewSeed?:number; large?:boolean }) {
   const multipleChoice = format === "choice" && hasReadingChoices(review);
-  return <section className="n5-paper">
-    <div className="n5-meta"><span>JP-GO · Đọc hiểu {level} · {multipleChoice?"Trắc nghiệm":"Tự luận"}</span><span>{answers ? "Đáp án tham khảo" : "Ngày: __________"}</span></div>
-    <h1>Ôn tập bài {review.start}–{groupEnd(review.start,level)}: {review.title}</h1>
-    <p className="n5-center"><PrintJapanese text={review.titleJp} tokens={tokens} furigana={furigana}/></p>
-    <h2>Đọc đoạn văn</h2><p lang="ja" className="n5-passage"><PrintJapanese text={reviewText(review.passage)} tokens={tokens} furigana={furigana}/></p>
-    {answers && review.translationVi && <><h2>Bản dịch tiếng Việt</h2><p lang="vi" className="n5-passage">{review.translationVi}</p></>}
-    <h2>Câu hỏi</h2>
-    {review.questions.map((q,i)=><div key={i} className="n5-review-question">
-      <p lang="ja"><strong>{i+1}.</strong> <PrintJapanese text={q.q} tokens={tokens} furigana={furigana}/></p>
+  const renderQuestion=(q:Review["questions"][number],i:number,showNumber=false)=><div key={i} className="n5-review-question">
+      <p lang="ja">{showNumber&&<strong>{i+1}. </strong>}<PrintJapanese text={q.q} tokens={tokens} furigana={furigana}/></p>
       {multipleChoice&&isChoiceQuestion(q)?q.choices.map((c,k)=><div className="n5-review-choice" key={k}>
         <p lang="ja">{choiceLetter(k)}. <PrintJapanese text={c.jp} tokens={tokens} furigana={furigana}/>{answers&&k===q.correctIndex?" ✓":""}</p>
         {answers&&<p lang="vi">{c.vi} — {k===q.correctIndex?"Đúng":"Sai"}: {c.explanationVi}</p>}
@@ -224,8 +217,16 @@ export function PrintReview({ review, answers, tokens, furigana, level, format =
       {answers&&q.questionVi&&<p lang="vi">Câu hỏi: {q.questionVi}</p>}
       {answers&&!multipleChoice&&isChoiceQuestion(q)&&<p lang="vi">{q.choices[q.correctIndex].vi} — {q.choices[q.correctIndex].explanationVi}</p>}
       {answers&&q.evidenceJp&&<p lang="ja">根拠: <PrintJapanese text={q.evidenceJp} tokens={tokens} furigana={furigana}/></p>}
-    </div>)}
-  </section>;
+    </div>;
+  return <><section className="n5-paper">
+    <div className="n5-meta"><span>JP-GO · Đọc hiểu {level} · {multipleChoice?"Trắc nghiệm":"Tự luận"}</span><span>{answers ? "Đáp án tham khảo" : "Ngày: __________"}</span></div>
+    <h1>Ôn tập bài {review.start}–{groupEnd(review.start,level)}: {review.title}</h1>
+    <p className="n5-center"><PrintJapanese text={review.titleJp} tokens={tokens} furigana={furigana}/></p>
+    <h2>Đọc đoạn văn</h2><p lang="ja" className="n5-passage"><PrintJapanese text={reviewText(review.passage)} tokens={tokens} furigana={furigana}/></p>
+    {answers && review.translationVi && <><h2>Bản dịch tiếng Việt</h2><p lang="vi" className="n5-passage">{review.translationVi}</p></>}
+    {reviewSeed===undefined&&<h2>Câu hỏi</h2>}
+    {reviewSeed===undefined&&review.questions.map((q,i)=>renderQuestion(q,i,true))}
+  </section>{reviewSeed!==undefined&&<ReviewPrintSheet title={level+" · Đọc hiểu · "+review.title+(answers?" · Đáp án":" · Đề")} seed={reviewSeed} pageSize={4} fontPt={large?12:9.5} japanesePt={large?13:10.5} columns={[{key:"jp",label:"Câu hỏi",lang:"ja",weight:45}]} writeColumns={0} items={review.questions.map((q,i)=>({id:String(i),jp:renderQuestion(q,i),vi:null}))}/>} </>;
 }
 
 type ReadingReviewProps = {level:WorkbookLevel;review:Review;tokens:N5FuriganaMap;format:ReadingFormat;onFormatChange:(format:ReadingFormat)=>void;timed?:boolean;onTimedChange?:(timed:boolean)=>void};
@@ -337,7 +338,7 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
       <p className="mt-1 text-xs text-muted">{mode === "conversation" ? "In hội thoại tiếng Nhật hoặc song ngữ, có chỗ ghi chú luyện nói." : (level==="N3" || level==="N2") ? `Mỗi bài ${level} có trang đề và trang viết riêng, có thể in riêng đáp án.` : "Bản đề có dòng kẻ viết tay, mỗi bài một trang; có thể in riêng đáp án."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs">Phạm vi<select className={control + " mt-1 block w-full"} value={scope} onChange={e => setScope(e.target.value as Scope)}><option value="one">Bài hiện tại</option><option value="group">Nhóm {groupStart(lesson.number,level)}–{groupEnd(lesson.number,level)}</option><option value="all">Toàn bộ {lessons.length} bài {level}</option></select></label>
-        <label className="text-xs">Nội dung<select disabled={reviewPrint} aria-label="Nội dung" className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
+        <label className="text-xs">Nội dung<select aria-label="Nội dung" className={control + " mt-1 block w-full"} value={printKind} onChange={e => setPrintKind(e.target.value as PrintKind)}><option value="questions">{mode==="conversation"?"Chỉ tiếng Nhật":"Chỉ in đề"}</option><option value="answers">{mode==="conversation"?"Song ngữ Nhật – Việt":"Chỉ in đáp án"}</option><option value="both">{mode==="conversation"?"Tiếng Nhật trước, song ngữ sau":"Đề trước, đáp án sau"}</option></select></label>
       </div>
       <ReviewPrintControls enabled={reviewPrint} onChange={setReviewPrint} onReshuffle={()=>setReviewSeed(()=>Math.floor(Math.random()*4294967296))}/>
       {mode!=="conversation"&&reviews.some(hasReadingChoices)&&<label className="mt-3 block text-xs">Dạng đọc hiểu khi in<select className={control+" mt-1 block w-full"} value={readingFormat} onChange={e=>setReadingFormat(e.target.value as ReadingFormat)}><option value="choice">Trắc nghiệm</option><option value="written">Tự luận</option></select></label>}
@@ -374,19 +375,17 @@ export function N5TranslationPractice({ lesson, workbook = false, level = "N5", 
     {review && <ReadingReview key={review.start} review={review} tokens={tokens} level={level} format={readingFormat} onFormatChange={setReadingFormat} timed={timedReading} onTimedChange={setTimedReading}/>}
     </>}
     {mode === "conversation" && !tokensReady && <p className="mt-2 text-xs text-muted">{tokenError ? <>Không tải được furigana. <button type="button" className="text-accent underline" onClick={() => {setTokenError(false);setRetry(v=>v+1);}}>Thử lại</button></> : "Đang tải furigana..."}</p>}
-    {mounted && createPortal(<div id="n5-print-root"><style>{printCss+(printLarge?"@media print{#n5-print-root{font-size:13pt}}":"")+(reviewPrint?reviewPrintCss("n5-print-root"):"")}</style>{reviewPrint ? printable.flatMap((l,i)=>{
+    {mounted && createPortal(<div id="n5-print-root"><style>{printCss+(printLarge?"@media print{#n5-print-root{font-size:13pt}}":"")+(reviewPrint?reviewPrintCss("n5-print-root"):"")}</style>{answerModes.flatMap(answers => printable.flatMap((l,i) => {
+      const key=String(answers)+l.id;
       const dialogue=conversations.find(c=>c.id===l.id);
-      const pairs=mode==="conversation"?(dialogue?.turns??[]):l.pairs;
-      const r=mode!=="conversation"&&printReading?reviews.find(v=>groupEnd(v.start,level)===l.number):undefined;
-      return [<ReviewPrintSheet key={l.id} title={level+" · Bài "+l.number+" · "+l.title} seed={reviewSeed+i} pageSize={4} items={pairs.map((p,j)=>({id:String(j),jp:<PrintJapanese text={p.jp} tokens={tokens} furigana={printFurigana}/>,vi:p.vi}))}/>,
-        ...(r?[<PrintReview key={"passage"+r.start} review={r} level={level} answers={false} tokens={tokens} furigana={printFurigana} format={readingFormat}/>,<ReviewPrintSheet key={"review"+r.start} title={level+" · Đọc hiểu · "+r.title} seed={reviewSeed+i} pageSize={6} items={r.questions.map((q,j)=>({id:String(j),jp:<PrintJapanese text={q.q} tokens={tokens} furigana={printFurigana}/>,vi:q.questionVi??"—"}))}/>]:[])];
-    }) : answerModes.flatMap(answers => printable.flatMap(l => {
-      if (mode === "conversation") {
-        const dialogue = conversations.find(c=>c.id===l.id);
-        return dialogue ? [<PrintConversation key={String(answers)+l.id} lesson={l} conversation={dialogue} level={level} bilingual={answers} tokens={tokens} furigana={printFurigana}/>] : [];
+      if(mode==="conversation"){
+        if(!dialogue)return [];
+        return [<PrintConversation key={key} lesson={l} conversation={dialogue} level={level} bilingual={answers} tokens={tokens} furigana={printFurigana}/>,...(reviewPrint?[<ReviewPrintSheet key={key+"shuffle"} title={level+" · Bài "+l.number+" · Hội thoại"+(answers?" · Song ngữ":" · Tiếng Nhật")} seed={reviewSeed+i} pageSize={4} fontPt={printLarge?12:9.5} japanesePt={printLarge?13:10.5} columns={[{key:"jp",label:"Tiếng Nhật",lang:"ja",weight:25},...(answers?[{key:"vi",label:"Nghĩa",lang:"vi" as const,weight:22}]:[])]} items={dialogue.turns.map((p,j)=>({id:String(j),jp:<>{j%2?"B":"A"}. <PrintJapanese text={p.jp} tokens={tokens} furigana={printFurigana}/></>,vi:p.vi}))}/>]:[])];
       }
-      const r = reviews.find(v => groupEnd(v.start,level) === l.number);
-      return [<PrintLesson key={String(answers)+l.id} lesson={l} level={level} mode={mode} answers={answers} vocab={vocab} grammar={grammar} tokens={tokens} furigana={printFurigana} />, ...(printReading && r ? [<PrintReview key={String(answers)+"review"+r.start} review={r} level={level} answers={answers} tokens={tokens} furigana={printFurigana} format={readingFormat}/>] : [])];
+      const r=reviews.find(v=>groupEnd(v.start,level)===l.number);
+      return [<PrintLesson key={key} lesson={l} level={level} mode={mode} answers={answers} vocab={vocab} grammar={grammar} tokens={tokens} furigana={printFurigana}/>,
+        ...(reviewPrint?[<ReviewPrintSheet key={key+"shuffle"} title={level+" · Bài "+l.number+" · "+l.title+(answers?" · Đáp án":" · Đề")} seed={reviewSeed+i} pageSize={4} fontPt={printLarge?12:9.5} japanesePt={printLarge?13:10.5} columns={[...(mode==="read"||answers?[{key:"jp",label:"Tiếng Nhật",lang:"ja" as const,weight:25}]:[]),...(mode==="write"||answers?[{key:"vi",label:"Tiếng Việt",lang:"vi" as const,weight:25}]:[])]} items={l.pairs.map((p,j)=>({id:String(j),jp:<PrintJapanese text={p.jp} tokens={tokens} furigana={printFurigana}/>,vi:p.vi}))}/>]:[]),
+        ...(printReading&&r?[<PrintReview key={key+"reading"} review={r} level={level} answers={answers} tokens={tokens} furigana={printFurigana} format={readingFormat} reviewSeed={reviewPrint?reviewSeed+i:undefined} large={printLarge}/>]:[])];
     }))}</div>, document.body)}
   </section>;
 }
@@ -425,4 +424,5 @@ function WorkbookLessons({ level, entry }: { level: WorkbookLevel; entry: string
     <N5TranslationPractice key={lesson.id} lesson={lesson} level={level} workbook initialMode={directEntry && firstDialogue ? "conversation" : "write"} startTimed={directEntry && !!firstReview} openPrint={directEntry && entry === "print"} />
   </div>;
 }
+
 
