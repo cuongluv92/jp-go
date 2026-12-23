@@ -46,7 +46,9 @@ export type WritingOrientation="auto"|"portrait"|"landscape";
 export type WritingDensity="auto"|"fill"|"compact"|"comfortable";
 export function resolveWritingDensity(rows:number,density:WritingDensity){return density==="auto"?(rows<=20?"fill":"compact"):density;}
 /** Subsets partition the entire selected lesson, never silently drop its tail. */
-export function writingPrintBatch<T>(words:readonly T[],batch:number|null,size:10|15|20=LESSON_SIZES.vocabulary){
+export const writingBatchSizes=[5,10,15,20,25,30,35,40] as const;
+export type WritingBatchSize=typeof writingBatchSizes[number];
+export function writingPrintBatch<T>(words:readonly T[],batch:number|null,size:WritingBatchSize=LESSON_SIZES.vocabulary){
   const total=Math.max(1,Math.ceil(words.length/size));
   const part=batch===null?null:Math.max(0,Math.min(total-1,Math.trunc(batch)||0));
   const start=part===null?0:part*size;
@@ -61,7 +63,7 @@ export function writingPrintLayout(count:number,rows:number,choice:WritingOrient
   // Use the full printable A4 height but keep a minimum writable row height.
   // Wrapped content may grow naturally; the browser must paginate, never clip.
   const available=orientation==="portrait"?281:194;
-  const reserved=orientation==="landscape"?34:26; // Heading, table header, border and browser pagination tolerance.
+  const reserved=34; // Heading, table header, border and browser pagination tolerance.
   const resolved=resolveWritingDensity(rows,density);
   // Fill mode grows rows only within the printable height budget; long text
   // can wrap and paginate naturally. Do not scale down or clip any word.
@@ -101,4 +103,44 @@ export function defaultWritingGroup<T extends {id:string;lessonNo?:number|null}>
   const app=options.find(g=>g.id==="app-"+appLesson);
   const first=app?.words[0];
   return options.find(g=>g.id.startsWith("source-")&&g.words.some(w=>w.id===first?.id))?.id??app?.id??options[0]?.id??null;
+}
+
+
+/** Partition in source order. The optional continuous mode can use spare
+ * capacity across lesson boundaries without changing the study lessons. */
+export function writingPrintGroups<T>(lessons:readonly {id:string;label:string;words:readonly T[]}[],size:WritingBatchSize,merge=false){
+  const sources=merge?[{id:"all",label:"Toàn bộ",words:lessons.flatMap(g=>g.words)}]:lessons;
+  let startNumber=1;
+  return sources.flatMap(g=>{
+    const total=Math.ceil(g.words.length/size);
+    return Array.from({length:total},(_,i)=>{
+      const words=g.words.slice(i*size,(i+1)*size);
+      const result={id:g.id+"-"+i,label:g.label+(total>1?" · Phần "+(i+1)+"/"+total:""),words,startNumber};
+      startNumber+=words.length;
+      return result;
+    });
+  });
+}
+
+/** Intrinsic text-size estimate in mm, capped so long prompts wrap instead
+ * of consuming the space reserved for handwriting. Both sides of a review
+ * share one width calculation; blank columns receive all remaining space. */
+export function writingColumnWidths(words:readonly WritingWord[],visible:Record<WritingColumn,boolean>,count:number,widthMm:number,fontPt:number,japanesePt:number,showNumber:boolean,lastNumber:number,paddingMm=.55){
+  const number=showNumber?Math.max(9,Math.min(13,String(lastNumber).length*fontPt*.56*25.4/72+2*paddingMm+1)):0;
+  const keys=writingColumns.filter(c=>visible[c.key]).map(c=>c.key);
+  const minimumWriting=Math.min(12,(widthMm-number)*.45/Math.max(1,count));
+  const promptBudget=widthMm-number-minimumWriting*count;
+  const desired=keys.map(key=>{
+    const pt=key==="meaningVi"?fontPt:japanesePt;
+    let longest=0;
+    for(const w of words)for(const line of w[key].split(/\r?\n/)){
+      const em=Array.from(line.normalize("NFC")).reduce((sum,ch)=>sum+(/[\u3000-\u9fff\uff00-\uffef]/u.test(ch)?1:/[MW]/u.test(ch)?.95:/[A-Z]/u.test(ch)?.75:.56),0);
+      longest=Math.max(longest,em*pt*25.4/72);
+    }
+    return Math.max(11,Math.min(widthMm*.42,longest+2*paddingMm+3.5));
+  });
+  const total=desired.reduce((a,b)=>a+b,0);
+  const scale=total>promptBudget?promptBudget/total:1;
+  const fields=Object.fromEntries(keys.map((key,i)=>[key,desired[i]*scale])) as Partial<Record<WritingColumn,number>>;
+  return {number,fields,write:(widthMm-number-Math.min(total,promptBudget))/Math.max(1,count)};
 }
