@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { PracticeSaveNotice, usePracticeAttempt } from "./practice-attempt-status";
+import { OfficialJlptResources } from "./official-jlpt-resources";
 import { QuizRunner } from "@/components/quiz-runner";
 import { SegmentedTabs } from "@/components/segmented-tabs";
 import { getCached, getFreshCached, setCached } from "@/lib/data/client-cache";
@@ -110,7 +111,8 @@ function PaperShelf({ userId }: { userId: string | null }) {
           : <span key={part} aria-disabled="true" className="rounded-xl border border-border px-2 py-2 text-center text-xs text-muted">{label} · Chưa đủ dữ liệu</span>;
       })}</div>
     </article>)}
-    {!available?.length && <p className="text-sm text-muted">{available === undefined ? status || "Đang tải kho đề…" : `Chưa có đề thật ${level}.`}</p>}
+    {!available?.length && <p className="text-sm text-muted">{available === undefined ? status || "Đang tải kho đề…" : `Chưa có đề trong kho ${level}.`}</p>}
+    <OfficialJlptResources />
   </section>;
 }
 
