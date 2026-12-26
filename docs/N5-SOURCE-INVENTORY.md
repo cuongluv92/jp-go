@@ -54,7 +54,7 @@ The following PDFs are present in Dropbox and their final pages visibly contain 
 ## External reference availability
 
 - LearnWithSubs N2 2023-12 listening was inspected for layout and study interactions.
-- The matching LearnWithSubs N5 route was not available in the public catalogue checked; no N5 transcript, answer, audio, or translation was imported from that site.
+- LearnWithSubs is used only as an N2 UI/interaction reference. Its exam material is N1–N3, not N5. No further N5 route access is needed; no N2/N3 transcript, answer, audio, or translation is imported into N5.
 - No other external exam source was used for this inventory.
 
 ## Release disposition
